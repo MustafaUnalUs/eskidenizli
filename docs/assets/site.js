@@ -1,0 +1,105 @@
+/* Eski Denizli — küçük yardımcılar */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const kucuk = (s) => (s || "").toLocaleLowerCase("tr-TR");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* görünüm: gün ışığı / karanlık oda */
+  const tema = $("#tema");
+  if (tema) tema.addEventListener("click", () => {
+    const koyu = document.documentElement.dataset.tema === "koyu" ||
+      (!document.documentElement.dataset.tema && matchMedia("(prefers-color-scheme: dark)").matches);
+    const yeni = koyu ? "acik" : "koyu";
+    document.documentElement.dataset.tema = yeni;
+    try { localStorage.setItem("tema", yeni); } catch { /* yok say */ }
+  });
+
+  /* fotoğraf büyütme */
+  const dlg = $("#buyut");
+  if (dlg) {
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-buyut]");
+      if (!b) return;
+      $("img", dlg).src = b.dataset.buyut;
+      $("img", dlg).alt = b.dataset.ad;
+      $$(".no", dlg).forEach((x) => (x.textContent = b.dataset.no));
+      $("figcaption b", dlg).textContent = b.dataset.ad;
+      $(".bilgi", dlg).textContent = b.dataset.bilgi || "";
+      dlg.showModal();
+    });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  }
+
+  /* Şehit Bilgi Kapısı */
+  const liste = $("#liste");
+  if (!liste) return;
+  const q = $("#q"), savas = $("#savas"), ilce = $("#ilce"), sayac = $("#sayac"), daha = $("#daha");
+  const SAYFA = 50;
+  let H = [], R = [], ARA = [], bulunan = [], gosterilen = SAYFA;
+  const v = (r, ad) => { const x = r[H.indexOf(ad)]; return x && x !== "-" ? x : ""; };
+  const guzel = (s) => s.split(" ").map((w) => w ? w[0] + kucuk(w.slice(1)) : w).join(" ");
+  const ESKI = { kızılhisar: ["serinhisar"], serinhisar: ["kızılhisar"], gaysar: ["kayser"], "yeşilyuva": ["kayser"] };
+  const doldur = (sel, ad) => {
+    const say = {};
+    R.forEach((r) => { const x = v(r, ad); if (x) say[x] = (say[x] || 0) + 1; });
+    Object.keys(say).sort((a, b) => a.localeCompare(b, "tr")).forEach((k) => {
+      const o = document.createElement("option"); o.value = k; o.textContent = `${guzel(k)} (${say[k]})`; sel.append(o);
+    });
+  };
+  const ALAN = ["BABA ADI", "LAKABI", "DOĞUM TARİHİ", "İLÇE", "MAHALLE - KÖY", "SINIF", "RÜTBE", "CEPHE", "ŞEHADET TARİHİ", "ŞEHADET YERİ", "BİRLİK", "KOLORDU", "FIRKA", "ALAY", "TABUR", "BÖLÜK"];
+  const ciz = () => {
+    const t = kucuk(q.value.trim());
+    const ts = t ? [t].concat(ESKI[t] || []) : [];
+    bulunan = R.map((r, i) => i).filter((i) => {
+      const r = R[i];
+      return (!savas.value || v(r, "HARP") === savas.value) && (!ilce.value || v(r, "İLÇE") === ilce.value)
+        && (!ts.length || ts.some((x) => ARA[i].includes(x)));
+    });
+    liste.innerHTML = bulunan.slice(0, gosterilen).map((i) => {
+      const r = R[i];
+      const yer = [v(r, "MAHALLE - KÖY"), v(r, "İLÇE")].filter(Boolean).map(guzel).join(", ") || "Denizli";
+      const dl = ALAN.map((f) => v(r, f) ? `<div><dt>${esc(guzel(f))}</dt><dd>${esc(v(r, f))}</dd></div>` : "").join("");
+      return `<li><details id="k${esc(v(r, "ID"))}"><summary><b>${esc(v(r, "AD SOYAD"))}</b><span class="kno">No. ${esc(v(r, "ID"))}</span><span class="yer">${esc(yer)}</span>` +
+        `<span class="savas">${esc(v(r, "HARP"))}${v(r, "ŞEHADET TARİHİ") ? " · " + esc(v(r, "ŞEHADET TARİHİ")) : ""}</span></summary>` +
+        `<dl>${dl}<p class="paylas"><a href="?q=${encodeURIComponent(v(r, "ID"))}">Bu kaydın bağlantısı</a></p></dl></details></li>`;
+    }).join("");
+    if (bulunan.length === 1) { const d = $("details", liste); if (d) d.open = true; }
+    const n = bulunan.length.toLocaleString("tr-TR");
+    if (!bulunan.length) {
+      sayac.innerHTML = `“${esc(q.value.trim())}” ile eşleşen kayıt bulunamadı. Arşivde köy adları dönemin yazımıyla geçer; kayıt olmadığı anlamına gelmeyebilir.<br>` +
+        (ilce.value || savas.value ? `<button type="button" class="dugme dugme-cizgi" data-temizle>Süzgeçleri kaldır</button>` : "") +
+        (q.value ? `<button type="button" class="dugme dugme-cizgi" data-sil>Aramayı temizle</button>` : "");
+    } else {
+      sayac.textContent = bulunan.length === R.length ? `${n} kaydın tamamı · bir kayda dokunun, ayrıntılar açılsın` : `${n} kayıt bulundu`;
+    }
+    daha.hidden = bulunan.length <= gosterilen;
+    $$(".ilce-dugme button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ilce === ilce.value));
+    const u = new URLSearchParams();
+    if (q.value.trim()) u.set("q", q.value.trim());
+    if (ilce.value) u.set("ilce", ilce.value);
+    if (savas.value) u.set("savas", savas.value);
+    history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : ""));
+  };
+  const bastan = () => { gosterilen = SAYFA; ciz(); };
+  fetch("/veri/sehitler.json").then((r) => r.json()).then((d) => {
+    H = d.h; R = d.r; ARA = R.map((r) => kucuk(r.join(" ")));
+    doldur(savas, "HARP"); doldur(ilce, "İLÇE");
+    const u = new URLSearchParams(location.search);
+    if (u.get("q")) q.value = u.get("q");
+    if (u.get("ilce")) ilce.value = u.get("ilce");
+    if (u.get("savas")) savas.value = u.get("savas");
+    ciz();
+  }).catch(() => { sayac.textContent = "Kayıtlar yüklenemedi. Sayfayı yenileyin."; });
+  let zaman;
+  q.addEventListener("input", () => { clearTimeout(zaman); zaman = setTimeout(bastan, 140); });
+  savas.addEventListener("change", bastan); ilce.addEventListener("change", bastan);
+  $$(".ilce-dugme button").forEach((b) => b.addEventListener("click", () => { ilce.value = ilce.value === b.dataset.ilce ? "" : b.dataset.ilce; bastan(); }));
+  sayac.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-temizle")) { ilce.value = ""; savas.value = ""; }
+    if (b.hasAttribute("data-sil")) q.value = "";
+    bastan(); q.focus();
+  });
+  daha.addEventListener("click", () => { gosterilen += SAYFA; ciz(); });
+})();

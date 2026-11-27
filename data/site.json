@@ -1,0 +1,35 @@
+{
+  "baslik": "Eski Denizli",
+  "aciklama": "Eski Denizli: 50.000'i aşkın takipçiyle büyüyen topluluk fotoğraf arşivi. Sokaklar, mahalleler, düğünler, pazar yerleri; şehrin hafızası fotoğraflarla.",
+  "ust": "50.000+ takipçili topluluk",
+  "h1": "Eski Denizli’nin hafızasını birlikte yaşatıyoruz",
+  "giris": "Sokaklardan, mahallelerden, düğünlerden ve pazar yerlerinden: binlerce nostaljik fotoğrafı bir araya getiren, topluluğun birlikte büyüttüğü bir arşiv.",
+  "soz": "Fazla ciddiye almayın dünyayı. Gün gelecek her şey sadece fotoğraflarda kalacak.",
+  "sayilar": [
+    ["50.000+", "Facebook takipçisi"],
+    ["41.000+", "grup üyesi"],
+    ["1.000+", "paylaşılan fotoğraf"]
+  ],
+  "baglantilar": {
+    "facebook": "https://www.facebook.com/eskidenizli",
+    "grup": "https://www.facebook.com/groups/eskidenizli",
+    "instagram": "https://www.instagram.com/eskidenizlim",
+    "whatsapp": "https://wa.me/mustafaunal_tr"
+  },
+  "neden": [
+    ["Gerçek anılar", "Her fotoğraf, takipçilerimizin çekmecelerinden, albümlerinden çıkan gerçek bir ana tanıklık ediyor."],
+    ["Topluluk katkısı", "Arşiv, 50.000’i aşkın takipçinin paylaşımları, hatırladıkları ve düzeltmeleriyle her gün biraz daha büyüyor."],
+    ["Şehrin tarihi", "Bugün artık değişmiş sokaklar, yıkılmış binalar, kapanmış dükkânlar burada yaşamaya devam ediyor."]
+  ],
+  "sehit": {
+    "baslik": "Denizli Şehit Bilgi Kapısı",
+    "ust": "Anma arşivi · 1853–1928",
+    "lead": "1853–1928 yılları arasında savaşlarda ve muharebelerde şehit düşen 3.290 Denizlili askerimizin kaydı. Adına, baba adına, köyüne, ilçesine ve savaşa göre arayın.",
+    "soz": ["Kim bu cennet vatanın uğruna olmaz ki fedâ?", "Şühedâ fışkıracak toprağı sıksan, şühedâ!"],
+    "kaynak": ["MSB Şehit Bilgi Kapısı", "https://www.msb.gov.tr/SehitBilgiKapisi/SehitListesi"]
+  },
+  "kardes": [
+    ["acipayam.com", "https://acipayam.com/", "Acıpayam’ın ortak hafızası: kitaplar, köyler, sözlü tarih"],
+    ["mustafaunal.tr", "https://mustafaunal.tr/", "Mustafa Ünal: yazılar, kitaplar, fotoğraflar"]
+  ]
+}
