@@ -365,3 +365,33 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("pointermove", (e) => { if (!bas) return; const dx = e.clientX - bas[0], dy = e.clientY - bas[1]; if (Math.abs(dx) + Math.abs(dy) > 4) surukledi = true; alan.scrollLeft = bas[2] - dx; alan.scrollTop = bas[3] - dy; });
   window.addEventListener("pointerup", () => { bas = null; setTimeout(() => (surukledi = false), 0); });
 })();
+
+/* paylaşım planı: bu haftaya kaydır, metni kopyala, görseli paylaş */
+(() => {
+  const pl = document.querySelector(".pl");
+  if (!pl) return;
+  const bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+  const haftalar = [...pl.querySelectorAll(".pl-hafta")];
+  const bu = haftalar.find((h, i) => { const s = haftalar[i + 1]; return new Date(h.dataset.hafta) <= bugun && (!s || new Date(s.dataset.hafta) > bugun); }) || haftalar[0];
+  if (bu) { bu.classList.add("bu-hafta"); setTimeout(() => bu.scrollIntoView({ block: "start" }), 200); }
+  const kopyala = async (li, b) => {
+    const t = li.querySelector("textarea");
+    try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand("copy"); }
+    if (b) { const e = b.textContent; b.textContent = "Kopyalandı ✓"; setTimeout(() => (b.textContent = e), 1600); }
+  };
+  pl.addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const li = b.closest(".pl-kart");
+    if (b.hasAttribute("data-metin")) return kopyala(li, b);
+    if (b.dataset.paylas) {
+      await kopyala(li);
+      try {
+        const blob = await (await fetch(b.dataset.paylas)).blob();
+        const dosya = new File([blob], b.dataset.paylas.split("/").pop(), { type: "image/jpeg" });
+        if (navigator.canShare && navigator.canShare({ files: [dosya] })) {
+          await navigator.share({ files: [dosya], text: li.querySelector("textarea").value });
+        } else { window.open(b.dataset.paylas, "_blank"); }
+      } catch { /* kullanıcı vazgeçti */ }
+    }
+  });
+})();

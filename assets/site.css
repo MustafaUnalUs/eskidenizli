@@ -460,3 +460,13 @@ a.tema { text-decoration: none; color: inherit; }
 .zum.buyuk .zum-alan img { max-width: none; cursor: grab; }
 .zum-dugme { position: fixed; top: 12px; right: 12px; display: flex; gap: .5rem; z-index: 2; }
 .zum-dugme button { width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: #1f2630; font: 600 1.3rem/1 var(--sans); cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+
+/* paylaşım planı */
+.pl-hafta { border-top: 1px dashed var(--cizgi); padding-top: 1rem; margin-top: 1.5rem; }
+.pl-hafta.bu-hafta h2::after { content: " · bu hafta"; color: var(--vurgu); }
+.pl-hafta ul { list-style: none; padding: 0; display: grid; gap: 1.5rem; }
+.pl-kart { display: grid; grid-template-columns: 240px 1fr; gap: 1.2rem; align-items: start; }
+.pl-kart img { width: 100%; height: auto; box-shadow: var(--golge); }
+.pl-kart textarea { width: 100%; font: 400 .92rem/1.45 var(--sans); padding: .7rem; border: 1px solid var(--cizgi); background: var(--baski); color: #1f2630; resize: vertical; }
+.pl-kart .dugmeler { margin-top: .6rem; }
+@media (max-width: 640px) { .pl-kart { grid-template-columns: 1fr; } }
