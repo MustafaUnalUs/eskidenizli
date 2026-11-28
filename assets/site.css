@@ -384,3 +384,22 @@ mark { background: #f3d48a; color: inherit; padding: 0 .1em; }
 .yil-kart small { font: 500 .72rem/1 var(--mono); color: #7b7263; text-transform: uppercase; letter-spacing: .05em; }
 .harita svg { width: auto; height: auto; fill: initial; stroke: initial; stroke-width: initial; }
 .harita img { max-width: none; }
+
+/* tanıyor musunuz */
+.tn-album { border-top: 1px dashed var(--cizgi); }
+.tn-album summary { cursor: pointer; padding: .9rem 0; display: flex; justify-content: space-between; gap: 1rem; list-style: none; }
+.tn-album summary::-webkit-details-marker { display: none; }
+.tn-album summary b { font: 650 1.15rem/1.3 var(--serif); }
+.tn-album summary b::before { content: "+ "; color: var(--vurgu); }
+.tn-album[open] summary b::before { content: "– "; }
+.tn-album summary span { font: 500 .75rem/1.6 var(--mono); color: var(--soluk); text-transform: uppercase; }
+.tn-album .album-sayfa { margin-bottom: 1.5rem; }
+.kare small { font: 500 .7rem/1.3 var(--sans); color: #7b7263; font-style: normal; }
+/* vekiller */
+.vk-liste { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.2rem; }
+.vk details { background: var(--baski); box-shadow: var(--golge); padding: 6px; color: #1f2630; }
+.vk summary { list-style: none; cursor: pointer; }
+.vk summary::-webkit-details-marker { display: none; }
+.vk img { width: 100%; height: auto; }
+.vk-metin { padding: .8rem .5rem .4rem; font-size: .92rem; }
+.vk-metin b { font: 650 1.05rem/1.3 var(--serif); }

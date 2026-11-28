@@ -208,3 +208,43 @@ window.addEventListener("load", () => {
   });
   if (sinir.length) h.fitBounds(sinir, { padding: [30, 30] });
 });
+
+/* tanıyor musunuz: günün 12 fotoğrafı */
+(() => {
+  const yer = document.getElementById("tn-gun");
+  if (!yer) return;
+  const M = yer.dataset.medya;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let L = [], bas = 0;
+  const ciz = () => {
+    const parca = [];
+    for (let i = 0; i < 12 && L.length; i++) parca.push(L[(bas + i) % L.length]);
+    yer.innerHTML = parca.map(([no, id, alb]) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${M}/b/${id}.jpg" data-no="Fotoğraf No. ${no}" data-sayfa="/foto/${no}/" data-ad="${esc(alb)}" data-bilgi="Bu fotoğrafın açıklaması yok. Tanıyorsanız yazın."><img src="${M}/k/${id}.jpg" alt="Açıklaması olmayan fotoğraf, ${esc(alb)}" loading="lazy"></button><figcaption><span class="no">No. ${no}</span><em>Tanıyor musunuz?</em><br><small>${esc(alb)}</small></figcaption></figure>`).join("");
+  };
+  fetch("/veri/taniyor.json").then((r) => r.json()).then((d) => {
+    // her gün aynı karışık sıra, gün gün ilerler
+    let t = 20261128;
+    const rnd = () => ((t = (t * 1103515245 + 12345) % 2147483648) / 2147483648);
+    L = d.map((x) => [rnd(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    const gun = Math.floor(Date.now() / 864e5);
+    bas = (gun * 12) % L.length;
+    ciz();
+  });
+  document.getElementById("tn-baska").addEventListener("click", () => { bas = (bas + 12) % L.length; ciz(); yer.scrollIntoView({ behavior: "smooth", block: "start" }); });
+})();
+
+/* vekillerde arama */
+(() => {
+  const q = document.getElementById("vq");
+  if (!q) return;
+  const lis = [...document.querySelectorAll("#vliste > li")];
+  const say = document.getElementById("vsayac");
+  const k = (s) => (s || "").toLocaleLowerCase("tr-TR");
+  const ara = lis.map((li) => k(li.dataset.ara));
+  q.addEventListener("input", () => {
+    const ts = k(q.value.trim()).split(/\s+/).filter(Boolean);
+    let n = 0;
+    lis.forEach((li, i) => { const g = ts.every((t) => ara[i].includes(t)); li.hidden = !g; if (g) n++; });
+    say.textContent = ts.length ? `${n} kart bulundu` : `${lis.length} kart`;
+  });
+})();

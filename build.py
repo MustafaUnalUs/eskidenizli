@@ -13,13 +13,14 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+import katki
 import mekan
 import sayfalar
 
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "5"
+ASSET_V = "6"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -114,7 +115,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     </div>
     <div>
       <p class="kucuk-baslik">Sayfalar</p>
-      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
+      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
     </div>
     <div>
       <p class="kucuk-baslik">Kardeş siteler</p>
@@ -326,6 +327,7 @@ def build_album():
     <div><input id="fq" type="search" placeholder="Örn. Delikliçınar, Denizli Lisesi, 1960, Pamukkale" autocomplete="off"></div></form>
   <p class="sayac" id="fsayac" aria-live="polite"></p>
   <div class="album-sayfa foto-sonuc" id="fsonuc" hidden></div>
+  <p class="dugmeler"><a class="dugme" href="/taniyor-musunuz/">Açıklama bekleyen fotoğraflar</a> <a class="dugme dugme-cizgi" href="/vekiller/">Denizli’nin vekilleri 1920–2020</a></p>
   <nav class="grup-nav" aria-label="Albüm grupları">{"".join(f'<a href="#{g}">{E(b)}</a>' for g, b, _ in GRUPLAR)}</nav>
 </header>
 {bolumler}
@@ -414,7 +416,7 @@ GUNUN = []
 def yardim():
     return {"E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
             "paylasim": paylasim, "nokta": nokta, "layout": layout, "write": write, "gonder_kutusu": gonder_kutusu,
-            "kare": kare, "DATA": DATA}
+            "kare": kare, "DATA": DATA, "OUT": OUT, "WA_IC": sayfalar.WA_IC}
 
 
 def write(path, text):
@@ -444,6 +446,8 @@ def main():
     for m, F in mekanlar:
         for f, a, y in F:
             H["foto_mekan"].setdefault(f["id"], []).append(m)
+    katki.build_taniyor(H)
+    katki.build_vekiller(H)
     sayfalar.build_foto_sayfalari(H)
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
