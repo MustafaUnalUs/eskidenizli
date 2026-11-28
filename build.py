@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "23"
+ASSET_V = "24"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -69,7 +69,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     if og.startswith("http"):  # fotoğraf sayfası: fotoğrafın kendisi
         og_meta = f'<meta property="og:image" content="{E(og)}">'
     else:
-        og_meta = (f'<meta property="og:image" content="{ORIGIN}/img/{og}">\n'
+        og_meta = (f'<meta property="og:image" content="{ORIGIN}/img/{og}?v={ASSET_V}">\n'
                    '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -90,8 +90,8 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F3F5F4">
 <script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t!=="koyu"&&t!=="acik")t=matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";document.documentElement.dataset.tema=t}})()</script>
-<link rel="icon" href="/img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/img/simge-180.png">
+<link rel="icon" href="/img/favicon.png?v={ASSET_V}" type="image/png">
+<link rel="apple-touch-icon" href="/img/simge-180.png?v={ASSET_V}">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Eski Denizli · Yeni eklenenler" href="/rss.xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -109,7 +109,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
   <div class="ust-ic">
     <div class="ust-araclar"><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button></div>
-    <a class="marka" href="/"><img src="/img/logo-kucuk.svg" alt="" width="40" height="40"><span>Eski Denizli</span></a>
+    <a class="marka" href="/"><img src="/img/logo-kucuk.svg?v={ASSET_V}" alt="" width="40" height="40"><span>Eski Denizli</span></a>
     <nav class="menu" aria-label="Ana menü">{nav}</nav>
   </div>
 </header>
@@ -256,7 +256,7 @@ def build_home():
         f'<span class="yil">{d}</span><span class="adet">{say[d]}</span></a></li>' for d in sorted(say))
     body = f"""<section class="giris" aria-labelledby="g-ad">
   <div class="kolaj">{kolaj}</div>
-  <h1 id="g-ad" class="rozet"><img src="/img/logo-yazi.svg" alt="Eski Denizli · www.eskidenizli.com" width="200" height="200"></h1>
+  <h1 id="g-ad" class="rozet"><img src="/img/logo-yazi.svg?v={ASSET_V}" alt="Eski Denizli · www.eskidenizli.com" width="200" height="200"></h1>
 </section>
 <div class="giris-alti">
   <p>Denizli’nin {nokta(len(TEKIL))} eski fotoğrafı; sokaklar, okullar, düğünler, Pamukkale. Hepsi 2014’ten beri 50.000 kişilik topluluğumuzun aile albümlerinden.</p>
@@ -551,8 +551,8 @@ def main():
     (OUT / "site.webmanifest").write_text(json.dumps({
         "name": "Eski Denizli", "short_name": "Eski Denizli", "lang": "tr", "start_url": "/", "display": "standalone",
         "background_color": "#efe6d4", "theme_color": "#1d3349",
-        "icons": [{"src": "/img/simge-192.png", "sizes": "192x192", "type": "image/png"},
-                  {"src": "/img/simge-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
+        "icons": [{"src": f"/img/simge-192.png?v={ASSET_V}", "sizes": "192x192", "type": "image/png"},
+                  {"src": f"/img/simge-512.png?v={ASSET_V}", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
     tekrar = J("tekrarlar.json") if (DATA / "tekrarlar.json").exists() else {}
     (OUT / "_redirects").write_text("".join(f"/foto/{k}/ /foto/{v}/ 301\n" for k, v in tekrar.items()), encoding="utf-8")
     (OUT / "_headers").write_text("/sw.js\n  Cache-Control: no-cache\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n/veri/*\n  Cache-Control: public, max-age=86400\n/medya/*\n  Cache-Control: public, max-age=2592000\n", encoding="utf-8")
