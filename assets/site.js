@@ -395,3 +395,20 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     }
   });
 })();
+
+/* YouTube yardımcısı: numarayla süz, kopyala */
+(() => {
+  const q = document.getElementById("ytq");
+  if (!q) return;
+  const lis = [...document.querySelectorAll("#ytliste > li")];
+  q.addEventListener("input", () => {
+    const t = q.value.trim().toLocaleLowerCase("tr-TR");
+    lis.forEach((li) => (li.hidden = t && !li.dataset.ara.toLocaleLowerCase("tr-TR").includes(t)));
+  });
+  document.getElementById("ytliste").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-kopya]"); if (!b) return;
+    const t = b.closest("li").querySelectorAll("textarea")[+b.dataset.kopya];
+    try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand("copy"); }
+    const eski = b.textContent; b.textContent = "Kopyalandı ✓"; setTimeout(() => (b.textContent = eski), 1500);
+  });
+})();

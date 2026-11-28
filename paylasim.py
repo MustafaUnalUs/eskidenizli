@@ -32,7 +32,8 @@ def build(H):
   <p class="giris">Her hafta 3 paylaşım: pazartesi ve cuma “Tanıyor musunuz?”, çarşamba “Arşivden”. <b>Paylaş</b> düğmesi metni panoya kopyalar ve görseli telefonun paylaşım menüsüyle açar; Facebook’u seçin, metni yapıştırın. Bu sayfa arama motorlarına kapalıdır.</p>
   <p class="kucuk">Gelen yorumlardaki bilgileri “No. ….: bilgi – gönderen” biçiminde iletin; arşive işlenir.</p>
   <p class="dugmeler"><a class="dugme dugme-cizgi" href="{MEDYA}/afis/eski-denizli-afis.pdf" download>QR kodlu afiş (A4, PDF)</a>
-    <a class="dugme dugme-cizgi" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf" download>Fotoğraf kitabı taslağı (PDF, 25 MB)</a></p>
+    <a class="dugme dugme-cizgi" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf" download>Fotoğraf kitabı taslağı (PDF, 25 MB)</a>
+    <a class="dugme dugme-cizgi" href="/paylasim/youtube/">YouTube başlık ve açıklamaları</a></p>
 </header>
 <section class="bolum ust-yok pl">{"".join(bloklar)}</section>"""
     H["write"]("/paylasim/", H["layout"]("/paylasim/", "Paylaşım planı", body, desc="Yönetici sayfası.", cls="paylasim-s", ek_bas='<meta name="robots" content="noindex, nofollow">'))

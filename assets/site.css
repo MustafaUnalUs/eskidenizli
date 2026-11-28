@@ -490,3 +490,11 @@ a.tema { text-decoration: none; color: inherit; }
 .ek-bilgi h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
 .ek-bilgi ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
 .ek-bilgi li p { margin: 0; } .ek-bilgi li p:first-child { font: italic 1.02rem/1.45 var(--serif); }
+
+/* YouTube yardımcısı */
+.yt-liste { list-style: none; padding: 0; display: grid; gap: 1.4rem; }
+.yt { background: var(--baski); color: #1f2630; padding: 1rem; box-shadow: var(--golge); display: grid; gap: .5rem; }
+.yt label { display: grid; gap: .3rem; font: 500 .75rem/1.2 var(--mono); text-transform: uppercase; color: #5c5447; }
+.yt textarea { font: 400 .95rem/1.45 var(--sans); padding: .6rem; border: 1px solid rgba(0,0,0,.15); background: #fff; color: #1f2630; text-transform: none; }
+.yt .dugme { justify-self: start; }
+.yt-var { color: #1f7a4d; font-weight: 600; margin-left: .4rem; }

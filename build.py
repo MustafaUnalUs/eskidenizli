@@ -16,6 +16,7 @@ from pathlib import Path
 import ingilizce
 import arama
 import katki
+import yt_yardim
 import yeni
 import paylasim as paylasim_plani
 import videolar
@@ -26,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "15"
+ASSET_V = "16"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -508,6 +509,7 @@ def main():
     videolar.build(H)
     paylasim_plani.build(H)
     yeni.build(H)
+    yt_yardim.build(H)
     sayfalar.build_foto_sayfalari(H)
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
