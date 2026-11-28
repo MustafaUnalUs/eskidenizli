@@ -1,0 +1,213 @@
+"""eskidenizli.com ek sayfaları: fotoğraf sayfaları, bugün arşivden, eski ve yeni, künye.
+
+build.py içinden çağrılır; build.py'deki yardımcıları (layout, write, E, kisalt…) parametre olarak alır.
+"""
+import hashlib
+import json
+import re
+from datetime import date
+from urllib.parse import quote
+
+WA_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.4-1.7-2.9-2.9l1-1-1-2z"/></svg>'
+FB_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>'
+LINK_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+
+
+def foto_baslik(f, a, kisalt):
+    return kisalt(f["a"], 70) if f["a"] else f"Fotoğraf No. {f['no']}"
+
+
+def build_foto_sayfalari(H):
+    """Her fotoğrafa kalıcı bir sayfa: /foto/0169/"""
+    E, kisalt, MEDYA, ORIGIN, L = H["E"], H["kisalt"], H["MEDYA"], H["ORIGIN"], H["L"]
+    for a in H["ALB"]:
+        F = a["foto"]
+        for i, f in enumerate(F):
+            onceki, sonraki = (F[i - 1] if i else None), (F[i + 1] if i + 1 < len(F) else None)
+            yol = f"/foto/{f['no']}/"
+            baslik = foto_baslik(f, a, kisalt)
+            url = quote(ORIGIN + yol, safe=":/")
+            metin = quote(f"Eski Denizli · {baslik}")
+            komsu = [x for x in F[max(0, i - 4):i + 5] if x is not f][:8]
+            komsu_html = "".join(
+                f'<a href="/foto/{x["no"]}/"><img src="{MEDYA}/k/{x["id"]}.jpg" alt="{E(kisalt(x["a"], 80) or "Fotoğraf No. " + x["no"])}" loading="lazy"></a>'
+                for x in komsu)
+            sol = f'<a href="/foto/{onceki["no"]}/" rel="prev">← Önceki</a>' if onceki else "<span></span>"
+            sag = f'<a href="/foto/{sonraki["no"]}/" rel="next">Sonraki →</a>' if sonraki else "<span></span>"
+            gez = f'<nav class="foto-gez">{sol}<a href="/fotograflar/{a["slug"]}/#f{f["no"]}">Albüme dön</a>{sag}</nav>'
+            body = f"""<article class="foto-sayfa">
+  <p class="dosya"><a href="/fotograflar/">Albüm</a> · <a href="/fotograflar/{a['slug']}/">{E(a['ad'])}</a></p>
+  <figure class="foto-buyuk">
+    <img src="{MEDYA}/b/{f['id']}.jpg" alt="{E(kisalt(f['a'], 160) or a['ad'] + ': açıklaması olmayan eski bir fotoğraf')}" width="{f['w']}" height="{f['h']}">
+  </figure>
+  <div class="foto-bilgi">
+    <p class="no">Fotoğraf No. {f['no']}</p>
+    <h1>{E(f['a']) if f['a'] else '<em>Bu fotoğrafı tanıyor musunuz?</em>'}</h1>
+    <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t'])) if f['t'] else ''}</p>
+    <div class="katki">
+      <p><b>{'Bildiğiniz bir şey var mı?' if f['a'] else 'Yeri, yılı, içindekiler…'}</b> {'Fotoğraftaki kişileri, yeri ya da yılı biliyorsanız yazın; adınızla ekleyelim.' if f['a'] else 'Bu fotoğrafın açıklaması yok. Bildiğiniz bir şey varsa yazın; adınızla ekleyelim.'}</p>
+      <a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{WA_IC}<span>WhatsApp’tan yazın</span></a>
+      <p class="ipucu">Mesajın başına <b>Fotoğraf No. {f['no']}</b> yazmanız yeterli.</p>
+    </div>
+    <p class="paylas-sat"><span>Paylaşın:</span>
+      <a href="https://wa.me/?text={metin}%20{url}" rel="noopener" target="_blank">{WA_IC}WhatsApp</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u={url}" rel="noopener" target="_blank">{FB_IC}Facebook</a>
+      <button type="button" data-kopyala="{ORIGIN}{yol}">{LINK_IC}Bağlantıyı kopyala</button></p>
+  </div>
+  {gez}
+  {f'<section class="komsu"><h2>Aynı albümden</h2><div>{komsu_html}</div></section>' if komsu_html else ''}
+</article>"""
+            desc = kisalt(f["a"], 150) if f["a"] else f"{a['ad']} albümünden eski bir Denizli fotoğrafı. Tanıyorsanız yazın."
+            H["write"](yol, H["layout"](yol, f"{baslik} · No. {f['no']}", body, desc=desc,
+                                        og=f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", cls="foto-s"))
+
+
+def gunun_listesi(ALB):
+    """Ana sayfadaki 'Bugün arşivden' için 366 fotoğraf: açıklamalı, yatay, karışık sırada."""
+    aday = [(f, a) for a in ALB for f in a["foto"]
+            if f["a"] and 20 <= len(f["a"]) <= 220 and 1.15 <= f["w"] / f["h"] <= 1.9 and f["w"] >= 700]
+    aday.sort(key=lambda x: hashlib.md5(x[0]["id"].encode()).hexdigest())
+    return [[f["no"], f["id"], f["a"], a["ad"]] for f, a in aday[:366]]
+
+
+def gunun_kutusu(H, liste):
+    E, MEDYA, IC = H["E"], H["MEDYA"], H["IC"]
+    no, fid, aciklama, album = liste[(date.today().timetuple().tm_yday - 1) % len(liste)]
+    return f"""<section class="bolum gunun" aria-labelledby="gun-b" data-gunun>
+  <div class="gunun-yazi">
+    <p class="dosya">Bugün arşivden · <span data-gun>{date.today().day} {H['AY'][date.today().month - 1]}</span></p>
+    <h2 id="gun-b" data-gunun-baslik>{E(aciklama)}</h2>
+    <p class="kucuk"><span data-gunun-no>Fotoğraf No. {no}</span> · <span data-gunun-album>{E(album)}</span></p>
+    <p class="dugmeler"><a class="dugme" href="/foto/{no}/" data-gunun-link>Fotoğrafın sayfası{IC['ok']}</a>
+      <button type="button" class="dugme dugme-cizgi" data-gunun-baska>Başka bir fotoğraf</button></p>
+  </div>
+  <a class="gunun-baski" href="/foto/{no}/" data-gunun-link><img src="{MEDYA}/b/{fid}.jpg" alt="{E(aciklama)}" loading="lazy" data-gunun-img></a>
+</section>"""
+
+
+def ikiye_bol(kaynak, hedef_e, hedef_y):
+    """Birleşik eski/yeni görselini ikiye böler: dikeyse üst/alt, yataysa sol/sağ."""
+    from PIL import Image, ImageChops
+    im = Image.open(kaynak).convert("RGB")
+    w, h = im.size
+    if h > w * 1.05:
+        e, y = im.crop((0, 0, w, h // 2)), im.crop((0, h - h // 2, w, h))
+    else:
+        e, y = im.crop((0, 0, w // 2, h)), im.crop((w - w // 2, 0, w, h))
+
+    def kirp(p):
+        bg = Image.new("RGB", p.size, p.getpixel((0, 0)))
+        kutu = ImageChops.difference(p, bg).convert("L").point(lambda v: 255 if v > 28 else 0).getbbox()
+        return p.crop(kutu) if kutu and (kutu[2] - kutu[0]) > p.width * .6 and (kutu[3] - kutu[1]) > p.height * .6 else p
+    e, y = kirp(e), kirp(y)
+    # ikisini aynı boyuta getir
+    W = min(e.width, y.width); Hh = round(W * min(e.height / e.width, y.height / y.width))
+    def sigdir(p):
+        r = max(W / p.width, Hh / p.height)
+        p = p.resize((round(p.width * r), round(p.height * r)), Image.LANCZOS)
+        L_, T_ = (p.width - W) // 2, (p.height - Hh) // 2
+        return p.crop((L_, T_, L_ + W, T_ + Hh))
+    sigdir(e).save(hedef_e, quality=80, optimize=True, progressive=True)
+    sigdir(y).save(hedef_y, quality=80, optimize=True, progressive=True)
+    return W, Hh
+
+
+def build_eski_yeni(H, ciftler):
+    """/eski-ve-yeni/: kaydırmalı karşılaştırma."""
+    E, MEDYA, kisalt = H["E"], H["MEDYA"], H["kisalt"]
+    bulunan = {f["id"]: (f, a) for a in H["ALB"] for f in a["foto"]}
+    kartlar = []
+    for c in ciftler:
+        f, a = bulunan[c["id"]]
+        kartlar.append(f"""<figure class="ey" style="--oran:{c['w']}/{c['h']}">
+  <div class="ey-alan">
+    <img src="{MEDYA}/ey/{c['id']}-y.jpg" alt="Bugün: {E(c['baslik'])}" loading="lazy" width="{c['w']}" height="{c['h']}">
+    <img class="ey-eski" src="{MEDYA}/ey/{c['id']}-e.jpg" alt="Eskiden: {E(c['baslik'])}" loading="lazy" width="{c['w']}" height="{c['h']}">
+    <span class="ey-cizgi" aria-hidden="true"></span>
+    <span class="ey-etiket ey-e" aria-hidden="true">Eskiden</span><span class="ey-etiket ey-y" aria-hidden="true">Bugün</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Eski ve yeni arasında kaydırın: {E(c['baslik'])}">
+  </div>
+  <figcaption><b>{E(c['baslik'])}</b><a href="/foto/{f['no']}/">Fotoğraf No. {f['no']}</a></figcaption>
+</figure>""")
+    body = f"""<header class="sayfa-bas">
+  <p class="dosya">Dosya 06 · Eski ve yeni</p>
+  <h1>Aynı yer, <em>iki zaman</em></h1>
+  <p class="giris">Ortadaki çizgiyi parmağınızla ya da farenizle sağa sola kaydırın: bir yanda eski Denizli, öbür yanda bugünü. Takipçilerimizin hazırladığı karşılaştırmalardan {len(kartlar)} tanesi.</p>
+</header>
+<section class="bolum ust-yok"><div class="ey-liste">{''.join(kartlar)}</div></section>
+{H['gonder_kutusu']()}"""
+    H["write"]("/eski-ve-yeni/", H["layout"]("/eski-ve-yeni/", "Eski ve yeni", body,
+                                            desc="Denizli’nin aynı sokakları, meydanları ve binaları: eski ve bugünkü halleri, kaydırmalı karşılaştırma.",
+                                            cls="eski-yeni"))
+
+
+def katkilar(ALB):
+    """Açıklamalardaki 'Gönderen:' ve 'Katkı:' adlarını toplar."""
+    say = {}
+    for a in ALB:
+        for f in a["foto"]:
+            for m in re.finditer(r"(?:Gönderen|Katkı)\s*:\s*([^\n.,;(]{3,40})", f["a"]):
+                ad = re.sub(r"^(Torunu|torunu)\s+", "", m.group(1)).strip()
+                ad = re.sub(r"\s+", " ", ad)
+                if len(ad.split()) < 2 or len(ad.split()) > 4 or any(ch.isdigit() for ch in ad):
+                    continue
+                k = ad.replace("I", "ı").replace("İ", "i").lower()
+                guzel = " ".join(("İ" if w[0] == "i" else w[0].upper()) + w[1:] for w in k.split())
+                say.setdefault(k, [guzel, 0])[1] += 1
+    return sorted(say.values(), key=lambda x: (-x[1], x[0]))
+
+
+KOLEKSIYON_NOT = {
+    "abdulhamid-albumleri": "İstanbul Üniversitesi Nadir Eserler Kütüphanesi, II. Abdülhamid Yıldız Albümleri",
+    "l-illustration-1950": "L’Illustration de l’Orient dergisi, 1950 Denizli özel sayısı",
+    "albert-eckstein": "Prof. Dr. Albert Eckstein (1891–1950) fotoğrafları",
+    "josephine-powell": "Josephine Powell Koleksiyonu",
+    "cengiz-bektas-pamukkale-1989": "Mimar Cengiz Bektaş’ın fotoğrafları",
+    "cengiz-bektas-babadag": "Mimar Cengiz Bektaş’ın fotoğrafları",
+    "cengiz-bektas-1976-deprem": "Mimar Cengiz Bektaş’ın fotoğrafları",
+    "zehra-yetimalar": "Muallim Zehra Yetimalar ailesinin arşivi",
+    "besim-yazici": "Resim öğretmeni Besim Yazıcı’nın arşivi (gönderen: Ziya Yazıcı)",
+    "hasan-gonullu-belediye": "Belediye Başkanı Hasan Gönüllü dönemi (1974–1980) belediye albümü",
+    "kasikci-ailesi": "Kaşıkçı ailesi (gönderen: Nilgün Kaşıkçı)",
+    "kasap-ismail-albas": "İsmail Albaş’ın özel albümü",
+}
+
+
+def build_kunye(H):
+    E, L, S = H["E"], H["L"], H["S"]
+    kol = "".join(f'<li><a href="/fotograflar/{a["slug"]}/">{E(a["ad"])}</a><small>{E(KOLEKSIYON_NOT.get(a["slug"], ""))}</small></li>'
+                  for a in H["ALB"] if a["grup"] == "koleksiyon")
+    kisiler = katkilar(H["ALB"])
+    kisi_html = "".join(f"<li>{E(ad)}</li>" for ad, _ in kisiler)
+    toplam = sum(len(a["foto"]) for a in H["ALB"])
+    body = f"""<header class="sayfa-bas">
+  <p class="dosya">Künye</p>
+  <h1>Bu arşiv kimin?</h1>
+  <p class="giris">Hepimizin. Eski Denizli, 2014’ten beri Facebook’ta büyüyen bir topluluğun ortak emeği. Bu sitede o emeğin {H['nokta'](toplam)} fotoğrafı, albümleriyle ve açıklamalarıyla, kalıcı ve aranabilir biçimde duruyor.</p>
+</header>
+<section class="bolum kunye">
+  <div class="kunye-izgara">
+    <div>
+      <h2>Yayın</h2>
+      <p><b>Eski Denizli</b> · <a href="{L['facebook']}" rel="noopener">facebook.com/eskidenizli</a></p>
+      <p>Site yapımı ve arşiv düzeni: Mustafa Ünal · <a href="https://mustafaunal.tr/" rel="noopener">mustafaunal.tr</a></p>
+      <p>Kardeş siteler: <a href="https://acipayam.com/" rel="noopener">acipayam.com</a>, <a href="https://mustafaunal.tr/" rel="noopener">mustafaunal.tr</a></p>
+      <h2>Şehit Bilgi Kapısı</h2>
+      <p>Kayıtlar, T.C. Millî Savunma Bakanlığı’nın <a href="{S['sehit']['kaynak'][1]}" rel="noopener">{E(S['sehit']['kaynak'][0])}</a> verisinden derlenmiştir; özgün yazımı korunmuştur.</p>
+    </div>
+    <div>
+      <h2>Fotoğraflar ve haklar</h2>
+      <p>Fotoğrafların büyük bölümü takipçilerimizin aile albümlerinden gönderildi; her birinin hakkı sahibine aittir. Burada yalnızca şehrin ortak hafızasını yaşatmak için, ticari olmayan amaçla yayımlanıyor.</p>
+      <p><b>Fotoğrafınızın kaldırılmasını, adınızın eklenmesini ya da bir bilginin düzeltilmesini mi istiyorsunuz?</b> Fotoğraf numarasıyla bize yazın; en kısa sürede yerine getiririz.</p>
+      <p><a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{WA_IC}<span>WhatsApp’tan yazın</span></a></p>
+      <p class="kucuk">Fotoğrafları kullanmak isterseniz lütfen önce bize sorun ve kaynak olarak “Eski Denizli” ile varsa gönderenin adını belirtin.</p>
+    </div>
+  </div>
+  <h2>Koleksiyonlar</h2>
+  <ul class="kunye-liste">{kol}</ul>
+  {f'<h2>Fotoğraf gönderen ve bilgi katan dostlarımız</h2><p class="kucuk">Açıklamalarda adı geçenler. Adınız eksikse yazın, ekleyelim.</p><ul class="kunye-kisiler">{kisi_html}</ul>' if kisi_html else ''}
+  <p>Ve fotoğrafların altına yorum yazan, “burası bizim sokak”, “bu benim dedem” diyen on binlerce takipçimiz. Bu arşiv sizinle büyüdü.</p>
+</section>"""
+    H["write"]("/kunye/", H["layout"]("/kunye/", "Künye", body,
+                                      desc="Eski Denizli arşivinin künyesi: koleksiyonlar, fotoğraf gönderenler, haklar ve kaldırma talebi.",
+                                      cls="kunye-s"))

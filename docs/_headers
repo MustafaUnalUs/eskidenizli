@@ -1,8 +1,0 @@
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-/img/*
-  Cache-Control: public, max-age=604800
-/veri/*
-  Cache-Control: public, max-age=86400
-/medya/*
-  Cache-Control: public, max-age=2592000

@@ -26,6 +26,8 @@
       $$(".no", dlg).forEach((x) => (x.textContent = b.dataset.no));
       $("figcaption b", dlg).textContent = b.dataset.ad;
       $(".bilgi", dlg).textContent = b.dataset.bilgi || "";
+      const sl = $(".sayfa-link", dlg);
+      if (sl) { sl.hidden = !b.dataset.sayfa; if (b.dataset.sayfa) sl.href = b.dataset.sayfa; }
       g.hidden = sira <= 0; i.hidden = sira >= grup.length - 1;
       const fig = b.closest("figure[id]");
       if (fig) history.replaceState(null, "", "#" + fig.id);
@@ -55,7 +57,7 @@
     let V = null, zaman;
     const yukle = () => V ? Promise.resolve(V) : fetch("/veri/fotolar.json").then((r) => r.json()).then((d) => {
       V = d; V.ara = d.f.map((f) => kucuk(f[3] + " " + d.a[f[1]][1])); return V; });
-    const kart = (d, f) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${d.m}/b/${f[2]}.jpg" data-no="Fotoğraf No. ${f[0]}" data-ad="${esc(f[3])}" data-bilgi="${esc(d.a[f[1]][1])}"><img src="${d.m}/k/${f[2]}.jpg" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></button><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`;
+    const kart = (d, f) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${d.m}/b/${f[2]}.jpg" data-no="Fotoğraf No. ${f[0]}" data-sayfa="/foto/${f[0]}/" data-ad="${esc(f[3])}" data-bilgi="${esc(d.a[f[1]][1])}"><img src="${d.m}/k/${f[2]}.jpg" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></button><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`;
     const ara = () => {
       const t = kucuk(fq.value.trim());
       if (t.length < 2) { sonuc.hidden = true; sayac.textContent = ""; return; }
@@ -142,4 +144,44 @@
     bastan(); q.focus();
   });
   daha.addEventListener("click", () => { gosterilen += SAYFA; ciz(); });
+})();
+
+/* eski ve yeni: kaydırmalı karşılaştırma */
+document.querySelectorAll(".ey-alan input").forEach((r) => {
+  const alan = r.parentElement;
+  const ayarla = () => alan.style.setProperty("--x", r.value + "%");
+  r.addEventListener("input", ayarla);
+  ayarla();
+});
+
+/* bağlantıyı kopyala */
+document.querySelectorAll("[data-kopyala]").forEach((b) => b.addEventListener("click", async () => {
+  const eski = b.lastChild.textContent;
+  try { await navigator.clipboard.writeText(b.dataset.kopyala); b.lastChild.textContent = "Kopyalandı"; }
+  catch { prompt("Bağlantıyı kopyalayın:", b.dataset.kopyala); }
+  setTimeout(() => { b.lastChild.textContent = eski; }, 1800);
+}));
+
+/* bugün arşivden: yılın gününe göre ve "başka bir fotoğraf" */
+(() => {
+  const k = document.querySelector("[data-gunun]");
+  if (!k) return;
+  const ay = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  let L = null;
+  const goster = (x) => {
+    const [no, id, a, alb] = x;
+    k.querySelector("[data-gunun-baslik]").textContent = a;
+    k.querySelector("[data-gunun-no]").textContent = "Fotoğraf No. " + no;
+    k.querySelector("[data-gunun-album]").textContent = alb;
+    const img = k.querySelector("[data-gunun-img]");
+    img.src = img.src.replace(/[^/]+\.jpg$/, id + ".jpg"); img.alt = a;
+    k.querySelectorAll("[data-gunun-link]").forEach((l) => (l.href = "/foto/" + no + "/"));
+  };
+  const yukle = () => L ? Promise.resolve(L) : fetch("/veri/gunun.json").then((r) => r.json()).then((d) => (L = d));
+  const bugun = new Date();
+  const gun = Math.floor((bugun - new Date(bugun.getFullYear(), 0, 0)) / 864e5);
+  k.querySelector("[data-gun]").textContent = bugun.getDate() + " " + ay[bugun.getMonth()];
+  yukle().then((d) => goster(d[(gun - 1) % d.length])).catch(() => {});
+  k.querySelector("[data-gunun-baska]").addEventListener("click", () =>
+    yukle().then((d) => goster(d[Math.floor(Math.random() * d.length)])));
 })();

@@ -7,15 +7,18 @@ Görseller (logo, simgeler, paylaşım kartları) için: python3 tools/gorseller
 """
 import html
 import json
+import re
 import os
 import shutil
 from datetime import date
 from pathlib import Path
 
+import sayfalar
+
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "3"
+ASSET_V = "4"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -35,8 +38,8 @@ IC = {
     "gunes": '<svg class="i-gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
 }
 
-NAV = [("/fotograflar/", "Albüm"), ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı"),
-       ("/#topluluk", "Topluluk"), ("/#gonder", "Gönder")]
+NAV = [("/fotograflar/", "Albüm"), ("/eski-ve-yeni/", "Eski ve yeni"),
+       ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı"), ("/#gonder", "Gönder")]
 
 
 def foto_no(i):
@@ -52,6 +55,11 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls=""):
     desc = desc or S["aciklama"]
     nav = "".join(f'<a href="{h}"{" aria-current=page" if path == h else ""}>{t}</a>' for h, t in NAV)
     PAGES.append(path)
+    if og.startswith("http"):  # fotoğraf sayfası: fotoğrafın kendisi
+        og_meta = f'<meta property="og:image" content="{E(og)}">'
+    else:
+        og_meta = (f'<meta property="og:image" content="{ORIGIN}/img/{og}">\n'
+                   '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
     return f"""<!doctype html>
 <html lang="tr">
 <head>
@@ -66,9 +74,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls=""):
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{ORIGIN}{path}">
-<meta property="og:image" content="{ORIGIN}/img/{og}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+{og_meta}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#efe6d4">
 <script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t==="koyu"||t==="acik")document.documentElement.dataset.tema=t}})()</script>
@@ -106,7 +112,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls=""):
     </div>
     <div>
       <p class="kucuk-baslik">Sayfalar</p>
-      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li></ul>
+      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
     </div>
     <div>
       <p class="kucuk-baslik">Kardeş siteler</p>
@@ -123,6 +129,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls=""):
     <p>Bu fotoğrafı tanıyor musunuz? Yeri, yılı, içindekileri biliyorsanız yazın; adınızla ekleyelim.</p>
     <a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{IC['wa']}<span>WhatsApp’tan yazın</span></a>
     <p class="ipucu">Mesajın başına <b class="no"></b> yazmanız yeterli.</p>
+    <p><a class="sayfa-link" href="/" hidden>Fotoğrafın sayfası ve paylaşım →</a></p>
   </div>
 </dialog>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
@@ -198,6 +205,7 @@ def build_home():
   <div class="yigin" aria-label="Arşivden fotoğraflar">{yigin}</div>
 </section>
 <ul class="sayilar" aria-label="Topluluk sayıları">{sayilar}</ul>
+{sayfalar.gunun_kutusu(yardim(), GUNUN) if GUNUN else ""}
 
 <section class="bolum" id="hakkinda" aria-labelledby="hak-b">
   <div class="bolum-bas"><p class="dosya">Dosya 01 · Neden buradayız</p>
@@ -263,6 +271,7 @@ def albumler():
     for a in A:
         for f in a["foto"]:
             n += 1; f["no"] = f"{n:04d}"
+            f["a"] = re.sub(r"@\[\d+:\d+:([^\]]+)\]", r"\1", f["a"])
     return A
 
 
@@ -285,7 +294,7 @@ def kisalt(s, n=90):
 def kare(f, a, yukle="lazy"):
     alt = kisalt(f["a"], 140) or f"{a['ad']}: açıklaması olmayan eski bir fotoğraf"
     return (f'<figure class="kare" id="f{f["no"]}"><button type="button" class="baski-ac" data-buyut="{MEDYA}/b/{f["id"]}.jpg" '
-            f'data-no="Fotoğraf No. {f["no"]}" data-ad="{E(f["a"] or a["ad"])}" data-bilgi="{E(paylasim(f["t"]))}" aria-label="Büyüt: {E(alt)}">'
+            f'data-no="Fotoğraf No. {f["no"]}" data-sayfa="/foto/{f["no"]}/" data-ad="{E(f["a"] or a["ad"])}" data-bilgi="{E(paylasim(f["t"]))}" aria-label="Büyüt: {E(alt)}">'
             f'<img src="{MEDYA}/k/{f["id"]}.jpg" alt="{E(alt)}" width="{min(420, f["w"]) if f["w"] >= f["h"] else round(420 * f["w"] / f["h"])}" '
             f'height="{round(420 * f["h"] / f["w"]) if f["w"] >= f["h"] else 420}" loading="{yukle}" decoding="async"></button>'
             f'<figcaption><span class="no">No. {f["no"]}</span>{E(kisalt(f["a"])) if f["a"] else "<em>Tanıyor musunuz?</em>"}</figcaption></figure>')
@@ -397,6 +406,14 @@ def build_404():
     PAGES.remove("/404")
 
 
+GUNUN = []
+
+
+def yardim():
+    return {"E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
+            "paylasim": paylasim, "nokta": nokta, "layout": layout, "write": write, "gonder_kutusu": gonder_kutusu}
+
+
 def write(path, text):
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -411,7 +428,15 @@ def main():
     shutil.copytree(ASSETS, OUT / "assets")
     if (ROOT / "medya").exists():
         shutil.copytree(ROOT / "medya", OUT / "medya")
+    global GUNUN
+    GUNUN = sayfalar.gunun_listesi(ALB)
+    (OUT / "veri").mkdir(parents=True, exist_ok=True)
+    (OUT / "veri" / "gunun.json").write_text(json.dumps(GUNUN, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     build_home(); build_album(); build_sehit(); build_404()
+    H = yardim()
+    sayfalar.build_eski_yeni(H, J("eski-yeni.json"))
+    sayfalar.build_kunye(H)
+    sayfalar.build_foto_sayfalari(H)
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                      "".join(f"  <url><loc>{ORIGIN}{p}</loc><lastmod>{today}</lastmod></url>\n" for p in PAGES) + "</urlset>\n", encoding="utf-8")
