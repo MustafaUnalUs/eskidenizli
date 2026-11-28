@@ -1,0 +1,63 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karanlık oda (aşırı)</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0}img{display:block;max-width:100%}a{color:inherit}
+:root{--kir:#ff4a33;--amber:#ffb27a;--soluk:#a8574a}
+body{color:var(--amber);font:400 16px/1.55 "Old Standard",Georgia,serif;
+  background:radial-gradient(ellipse 120% 60% at 50% -10%,#6a0c06 0%,#2a0302 45%,#0a0101 80%) fixed,#0a0101;min-height:100vh}
+.lamba{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 12px 4px;font:400 12px Daktilo,monospace;letter-spacing:.12em;color:var(--kir)}
+.lamba i{width:14px;height:14px;border-radius:50%;background:#ff2a14;box-shadow:0 0 12px 4px rgba(255,40,20,.7),0 0 40px 12px rgba(255,40,20,.35)}
+.etiket{display:block;width:max-content;margin:12px auto 4px;background:#160403;color:#ffd0c4;font:400 30px/1 Daktilo,monospace;letter-spacing:.18em;padding:10px 16px 8px;border-radius:4px;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.6),0 6px 20px rgba(0,0,0,.6);transform:rotate(-1.2deg);text-shadow:0 1px 0 #000,0 0 8px rgba(255,74,51,.6)}
+.alt-etiket{text-align:center;font:400 12px Daktilo,monospace;color:var(--soluk);letter-spacing:.1em}
+nav{display:flex;gap:16px;overflow:auto;padding:12px;font:700 12px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--kir);white-space:nowrap;border-bottom:1px solid #3a0805}
+.ip{position:relative;height:250px;margin:26px 0 6px}
+.ip::before{content:"";position:absolute;left:-10px;right:-10px;top:18px;height:60px;border-top:2px solid #6b3a2a;border-radius:50%}
+.asili{position:absolute;top:22px;width:34%;background:#f3d8cf;padding:6px 6px 18px;box-shadow:0 10px 24px rgba(0,0,0,.7);transform-origin:50% -10px}
+.asili img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) sepia(1) hue-rotate(-35deg) saturate(2.2) brightness(.75) contrast(1.2)}
+.asili::before{content:"";position:absolute;top:-16px;left:50%;width:12px;height:30px;margin-left:-6px;background:linear-gradient(90deg,#7a4a2a,#a8714a,#7a4a2a);border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.a1{left:3%;transform:rotate(-4deg)}.a2{left:34%;top:34px;transform:rotate(2deg)}.a3{left:65%;transform:rotate(5deg)}
+.asili small{position:absolute;bottom:2px;left:6px;font:400 9px Daktilo,monospace;color:#5a1d14}
+main{padding:0 14px 20px}
+h1{font:700 clamp(2.6rem,11vw,5.5rem)/.95 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--kir);text-shadow:0 0 18px rgba(255,60,40,.45);margin:10px 0 8px}
+h1 span{color:var(--amber)}
+.giris{font:italic 18px/1.45 "Old Standard",serif;color:var(--amber)}
+.btn{display:inline-block;border:1.5px solid var(--kir);color:var(--kir);padding:10px 16px;font:700 13px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;box-shadow:0 0 14px rgba(255,60,40,.35),inset 0 0 10px rgba(255,60,40,.15)}
+.leğen{margin:22px 0;padding:14px;background:linear-gradient(180deg,#1b0303,#260504);border:3px solid #3d0906;border-radius:14px;box-shadow:inset 0 10px 30px rgba(0,0,0,.8),0 0 30px rgba(255,40,20,.15)}
+.leğen p{margin:0 0 8px;font:400 11px Daktilo,monospace;letter-spacing:.14em;color:var(--soluk)}
+.leğen img{width:100%;filter:grayscale(1) sepia(1) hue-rotate(-35deg) saturate(1.8) brightness(.85) contrast(1.15);animation:bel 5s ease-out both}
+@keyframes bel{0%{filter:grayscale(1) brightness(3.5) contrast(.2)}100%{filter:grayscale(1) sepia(1) hue-rotate(-35deg) saturate(1.8) brightness(.85) contrast(1.15)}}
+.negatif{background:#3a1a08;padding:16px 0;margin:18px -14px;position:relative;overflow:hidden}
+.negatif::before,.negatif::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 6px,#0a0101 6px 14px)}
+.negatif::before{top:4px}.negatif::after{bottom:4px}
+.kareler{display:flex;gap:6px;padding:0 10px}
+.kareler img{width:96px;height:66px;object-fit:cover;filter:grayscale(1) invert(1) sepia(.8) hue-rotate(-20deg) brightness(.8)}
+.kenar{font:400 9px Daktilo,monospace;color:#ff9a3c;letter-spacing:.2em;padding:2px 12px;white-space:nowrap}
+.kontak{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#140202;padding:10px;border:1px solid #3a0805;position:relative}
+.kontak img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) sepia(1) hue-rotate(-35deg) saturate(1.8) brightness(.7)}
+.kontak .isaret{position:absolute;width:38%;height:42%;left:31%;top:5%;border:3px solid #ff2a14;border-radius:50%/45%;transform:rotate(-8deg);box-shadow:0 0 10px rgba(255,40,20,.6)}
+.kontak-not{font:400 13px Daktilo,monospace;color:var(--kir);margin:6px 0 0;transform:rotate(-2deg)}
+h2{font:700 24px/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--kir);margin:22px 0 8px}
+@media(min-width:900px){main,nav{max-width:1100px;margin:auto}.ip{height:340px}.asili{width:22%}.a1{left:12%}.a2{left:39%}.a3{left:66%}}
+</style></head><body>
+<div class="lamba"><i></i>KARANLIK ODA · IŞIĞI AÇMAYIN<i></i></div>
+<span class="etiket">ESKİ DENİZLİ</span>
+<p class="alt-etiket">2.988 FOTOĞRAF · BANYO EDİLİYOR</p>
+<nav><a>Albüm</a><a>Mekânlar</a><a>Yıllar</a><a>Eski ve yeni</a><a>Kitaplık</a><a>Şehitler</a></nav>
+<div class="ip">
+<div class="asili a1"><img src="/medya/k/895763337174941.webp" alt=""><small>No. 0619</small></div>
+<div class="asili a2"><img src="/medya/k/629768059157334.webp" alt=""><small>No. 1255</small></div>
+<div class="asili a3"><img src="/medya/k/720346404716636.webp" alt=""><small>No. 0002</small></div>
+</div>
+<main>
+<h1>Bir şehrin <span>sepya</span> hafızası</h1>
+<p class="giris">Elli bin kişinin çekmecesinden çıkan fotoğraflar, burada yeniden banyo ediliyor.</p>
+<a class="btn">Arşive girin</a>
+<div class="leğen"><p>BANYO · 00:45 · BUGÜN ARŞİVDEN</p><img src="/medya/b/742406382510638.jpg" alt=""><p style="margin:8px 0 0;color:#ffb27a;font-family:'Old Standard';font-style:italic;font-size:15px;letter-spacing:0">1955 yılındaki Delikliçınar meydanı · Fotoğraf No. 0169</p></div>
+<div class="negatif"><div class="kenar">KODAK SAFETY FILM 5063 ▸ 14 ▸ 14A ▸ 15 ▸ 15A ▸ ESKİ DENİZLİ</div><div class="kareler">
+<img src="/medya/k/515344380599703.webp" alt=""><img src="/medya/k/739386982812578.webp" alt=""><img src="/medya/k/515306430603498.webp" alt=""><img src="/medya/k/742406382510638.webp" alt=""><img src="/medya/k/895763337174941.webp" alt=""></div></div>
+<h2>Kontak baskı: albümler</h2>
+<div class="kontak"><img src="/medya/k/515344380599703.webp" alt=""><img src="/medya/k/895763337174941.webp" alt=""><img src="/medya/k/629768059157334.webp" alt=""><img src="/medya/k/739386982812578.webp" alt=""><img src="/medya/k/720346404716636.webp" alt=""><img src="/medya/k/515306430603498.webp" alt=""><span class="isaret"></span></div>
+<p class="kontak-not">✎ bunu bas — No. 0619</p>
+</main></body></html>

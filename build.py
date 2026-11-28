@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "18"
+ASSET_V = "19"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -89,18 +89,19 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 {og_meta}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#efebe1">
-<script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t==="koyu"||t==="acik")document.documentElement.dataset.tema=t}})()</script>
+<script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t!=="koyu"&&t!=="acik")t=matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";document.documentElement.dataset.tema=t}})()</script>
 <link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/simge-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Eski Denizli · Yeni eklenenler" href="/rss.xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Eski Denizli">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Arimo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/gazete.css?v={ASSET_V}">
+<link rel="stylesheet" href="/assets/tema.css?v={ASSET_V}">
 {ek_bas}
 </head>
 <body class="{cls}">
@@ -109,8 +110,10 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
   <div class="ust-ic">
     <div class="ust-araclar"><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button></div>
+    <p class="lamba" aria-hidden="true"><i></i>Karanlık oda · ışığı açmayın<i></i></p>
+    <div class="kunye-kutu" aria-hidden="true"><span>Sayı<br>{nokta(len(TEKIL))}</span><span data-bugun>Denizli’nin<br>hafıza gazetesi</span><span>Fiyatı<br>Ücretsiz</span></div>
     <a class="marka" href="/"><span class="mast">Eski Denizli</span></a>
-    <p class="mast-alt">Topluluk Fotoğraf Arşivi · 2014’ten beri · {nokta(len(TEKIL))} fotoğraf</p>
+    <p class="mast-alt"><span class="g">Denizli’nin Hafıza Gazetesi · Tesisi 2014 · 50.000 okur</span><span class="k">{nokta(len(TEKIL))} fotoğraf · banyo ediliyor</span></p>
     <nav class="menu" aria-label="Ana menü">{nav}</nav>
   </div>
 </header>
@@ -202,10 +205,20 @@ def kapak_baski(fid, i):
     return ""
 
 
+def ip_baskilari():
+    """Karanlık oda: ipe asılı üç baskı."""
+    out = []
+    for j, fid in enumerate(KAPAK[1:4]):
+        for f, a in TEKIL:
+            if f["id"] == fid:
+                out.append(f'<a class="asili a{j + 1}" href="/foto/{f["no"]}/" tabindex="-1"><img src="{MEDYA}/k/{fid}.webp" alt=""><small>No. {f["no"]}</small></a>')
+    return "".join(out)
+
+
 def manset_foto():
     for f, a in TEKIL:
         if f["id"] == KAPAK[0]:
-            return (f'<figure class="manset-foto"><a href="/foto/{f["no"]}/"><img src="{MEDYA}/b/{f["id"]}.jpg" alt="{E(f["a"])}" width="{f["w"]}" height="{f["h"]}"></a>'
+            return (f'<figure class="manset-foto"><p class="legen-k" aria-hidden="true">Banyo · 00:45 · manşet</p><a href="/foto/{f["no"]}/"><img src="{MEDYA}/b/{f["id"]}.jpg" alt="{E(f["a"])}" width="{f["w"]}" height="{f["h"]}"></a>'
                     f'<figcaption>{E(f["a"])}. Fotoğraf No. {f["no"]}</figcaption></figure>')
     return ""
 
@@ -217,12 +230,15 @@ def build_home():
                     for i, (a, b) in enumerate(S["neden"]))
     sh = S["sehit"]
     body = f"""<section class="kapak gazete-kapak">
-  <p class="manset-k">Manşet</p>
-  <h1>Şehrin hafızası <em>sayfa sayfa</em> açılıyor</h1>
-  <div class="serit" aria-label="Arşivden fotoğraflar">{yigin}</div>
+  <div class="ip" aria-hidden="true">{ip_baskilari()}</div>
+  <p class="manset-k"><span>Son baskı</span></p>
+  <h1><span class="g">Şehrin hafızası <em>sayfa sayfa</em> açılıyor!</span><span class="k">Bir şehrin <em>sepya</em> hafızası</span></h1>
+  <p class="spot"><span class="g">Binlerce eski fotoğraf, elli bin okurun çekmecelerinden çıkıp bu sayfalarda buluştu.</span><span class="k">Elli bin kişinin çekmecesinden çıkan fotoğraflar burada yeniden banyo ediliyor.</span></p>
   {manset_foto()}
+  <div class="serit" aria-label="Arşivden fotoğraflar"><span class="kenar">KODAK SAFETY FILM 5063 ▸ 14 ▸ 14A ▸ 15 ▸ 15A ▸ ESKİ DENİZLİ</span><div>{yigin}</div></div>
   <div class="sutun">
     <p class="ilk-harf">{E(S['giris'])} {E(S['ust'])}, {nokta(len(TEKIL))} fotoğraf.</p>
+    <div class="ilan"><b>İlân</b>Çekmecenizde eski fotoğraf mı var? Gönderin, adınızla yayımlayalım. <a href="#gonder">Nasıl?</a></div>
     <blockquote class="el">“{E(S['soz'])}”</blockquote>
     <p class="dugmeler">
       <a class="dugme" href="/fotograflar/">Albümü açın{IC['ok']}</a>
