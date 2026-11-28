@@ -14,6 +14,7 @@ from datetime import date
 from pathlib import Path
 
 import ingilizce
+import arama
 import katki
 import videolar
 import kitaplik
@@ -23,7 +24,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "8"
+ASSET_V = "9"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -101,6 +102,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
   <div class="ust-ic">
     <a class="marka" href="/"><img src="/img/simge-180.png" alt="" width="40" height="40"><span>Eski <i>Denizli</i></span></a>
     <nav class="menu" aria-label="Ana menü">{nav}</nav>
+    <a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button>
   </div>
 </header>
@@ -475,6 +477,7 @@ def main():
     sayfalar.build_eski_yeni(H, J("eski-yeni.json"))
     sayfalar.build_kunye(H)
     mekanlar = mekan.build(H)
+    arama.build(H, mekanlar)
     H["foto_mekan"] = {}
     for m, F in mekanlar:
         for f, a, y in F:

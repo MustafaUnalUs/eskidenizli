@@ -434,3 +434,16 @@ mark { background: #f3d48a; color: inherit; padding: 0 .1em; }
 .vd figcaption b { font: 600 1.05rem/1.3 var(--serif); }
 .vd details p { font-size: .9rem; white-space: pre-line; margin: .4rem 0 0; color: #3b3a35; }
 .vd summary { cursor: pointer; font: 500 .75rem/1.4 var(--mono); text-transform: uppercase; color: #7b7263; }
+
+/* arama */
+a.tema { text-decoration: none; color: inherit; }
+.foto-ara.genis { max-width: 46rem; }
+.foto-ara.genis input { font-size: 1.15rem; padding: .9em 1em; }
+.ara-bolum { margin-bottom: 2.2rem; }
+.ara-bolum h2 { font-size: 1.4rem; border-bottom: 1px dashed var(--cizgi); padding-bottom: .4rem; }
+.ara-bolum h2 small { font: 500 .8rem/1 var(--mono); color: var(--vurgu); margin-left: .3rem; }
+.ara-cip { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ara-cip a { padding: .5em .8em; border: 1px solid var(--cizgi); border-radius: 99px; text-decoration: none; font-size: .95rem; }
+.ara-cip a small { font-family: var(--mono); color: var(--soluk); }
+.ara-liste { padding-left: 1.1rem; display: grid; gap: .6rem; }
+@media (max-width: 860px) { .ust-ic > a.tema { margin-left: auto; } }

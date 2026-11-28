@@ -258,3 +258,64 @@ document.querySelectorAll(".vd-oynat").forEach((b) => b.addEventListener("click"
   f.allowFullscreen = true;
   b.replaceWith(f);
 }));
+
+/* bütün arşivde arama */
+(() => {
+  const q = document.getElementById("aq");
+  if (!q) return;
+  const yer = document.getElementById("asonuc"), say = document.getElementById("asayac");
+  const k = (s) => (s || "").toLocaleLowerCase("tr-TR");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let A = null, F = null, S = null;
+  const yukle = () => Promise.all([
+    A || fetch("/veri/ara.json").then((r) => r.json()).then((d) => (A = d)),
+    F || fetch("/veri/fotolar.json").then((r) => r.json()).then((d) => { F = d; F.ara = d.f.map((f) => k(f[3] + " " + d.a[f[1]][1])); }),
+    S || fetch("/veri/sehitler.json").then((r) => r.json()).then((d) => { S = d; S.ara = d.r.map((r) => k(r.join(" "))); }),
+  ]);
+  const kes = (metin, t) => {
+    const i = k(metin).indexOf(t);
+    if (i < 0) return esc(metin.slice(0, 160));
+    const bas = Math.max(0, i - 70);
+    return (bas ? "…" : "") + esc(metin.slice(bas, i)) + "<mark>" + esc(metin.slice(i, i + t.length)) + "</mark>" + esc(metin.slice(i + t.length, i + t.length + 90)) + "…";
+  };
+  const ara = () => {
+    const ham = q.value.trim(), t = k(ham);
+    history.replaceState(null, "", t ? "?q=" + encodeURIComponent(ham) : location.pathname);
+    if (t.length < 2) { yer.innerHTML = ""; say.textContent = ""; return; }
+    yukle().then(() => {
+      const ts = t.split(/\s+/);
+      const uy = (s) => ts.every((x) => s.includes(x));
+      const mekan = A.mekan.filter((m) => uy(k(m[1])));
+      const album = A.album.filter((a) => uy(k(a[1])));
+      const foto = F.f.filter((f, i) => uy(F.ara[i]));
+      const seh = S.r.filter((r, i) => uy(S.ara[i]));
+      const vek = A.vekil.filter((v) => uy(k(v.join(" "))));
+      const kit = A.kitap.filter((s) => uy(k(s[3])));
+      const bolum = (baslik, n, ic, daha) => n ? `<section class="ara-bolum"><h2>${baslik} <small>${n.toLocaleString("tr-TR")}</small></h2>${ic}${daha || ""}</section>` : "";
+      let h = "";
+      h += bolum("Mekânlar", mekan.length, `<p class="ara-cip">${mekan.map((m) => `<a href="/mekan/${m[0]}/">${esc(m[1])} <small>${m[2]}</small></a>`).join("")}</p>`);
+      h += bolum("Albümler", album.length, `<p class="ara-cip">${album.map((a) => `<a href="/fotograflar/${a[0]}/">${esc(a[1])} <small>${a[2]}</small></a>`).join("")}</p>`);
+      h += bolum("Fotoğraflar", foto.length, `<div class="album-sayfa">${foto.slice(0, 24).map((f) => `<figure class="kare"><a class="baski-ac" href="/foto/${f[0]}/"><img src="${F.m}/k/${f[2]}.webp" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></a><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}</figcaption></figure>`).join("")}</div>`,
+        foto.length > 24 ? `<p><a class="ok-link" href="/fotograflar/">Albüm aramasında devamı (${foto.length})</a></p>` : "");
+      h += bolum("Şehit kayıtları", seh.length, `<p>${seh.slice(0, 6).map((r) => esc(r[1])).join(", ")}${seh.length > 6 ? "…" : ""}</p>`,
+        `<p><a class="ok-link" href="/sehit-bilgi-kapisi/?q=${encodeURIComponent(ham)}">${seh.length.toLocaleString("tr-TR")} kaydın hepsi Şehit Bilgi Kapısı’nda</a></p>`);
+      h += bolum("Milletvekilleri", vek.length, `<ul class="ara-liste">${vek.slice(0, 12).map((v) => `<li><b>${esc(v[0])}</b> ${esc([v[1], v[2]].filter(Boolean).join(" · "))}</li>`).join("")}</ul>`,
+        `<p><a class="ok-link" href="/vekiller/?q=${encodeURIComponent(ham)}">Vekiller sayfasında aç</a></p>`);
+      h += bolum("Kitap sayfaları", kit.length, `<ul class="ara-liste">${kit.slice(0, 8).map((s) => `<li><a href="/kitaplik/${s[0]}/#s${s[2]}"><b>${esc(s[1])}, sayfa ${s[2]}</b></a><br>${kes(s[3], ts[0])}</li>`).join("")}</ul>`);
+      const top = mekan.length + album.length + foto.length + seh.length + vek.length + kit.length;
+      say.textContent = top ? `“${ham}” için ${top.toLocaleString("tr-TR")} sonuç` : `“${ham}” için sonuç bulunamadı. Başka bir yazımla deneyin (örn. Kızılhisar / Serinhisar).`;
+      yer.innerHTML = h;
+    });
+  };
+  let z;
+  q.addEventListener("input", () => { clearTimeout(z); z = setTimeout(ara, 250); });
+  const u = new URLSearchParams(location.search).get("q");
+  if (u) { q.value = u; ara(); }
+})();
+
+/* vekiller: ?q= ile gelen arama */
+(() => {
+  const q = document.getElementById("vq");
+  const u = new URLSearchParams(location.search).get("q");
+  if (q && u) { q.value = u; q.dispatchEvent(new Event("input")); }
+})();
