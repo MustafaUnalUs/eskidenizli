@@ -218,3 +218,10 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
 .kolaj img { height: auto; }
 .rozet { width: min(48%, 300px); }
 @media (min-width: 900px) { .kolaj img { aspect-ratio: 2 / 3; } .rozet { width: 270px; } }
+
+/* giriş: Çatalçeşme Pazarı fotoğrafı arka planda, rozet ortada */
+.giris-foto { display: block; border-radius: 12px; overflow: hidden; }
+.giris-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 55%; }
+@media (min-width: 701px) { .giris-foto img { aspect-ratio: 16 / 8; object-position: center 60%; } }
+.giris .rozet { width: min(52%, 300px); }
+@media (max-width: 700px) { .giris .rozet { width: 42%; } .giris-foto img { aspect-ratio: 5 / 4; } }

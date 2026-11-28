@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "24"
+ASSET_V = "26"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -255,7 +255,7 @@ def build_home():
         f'<li><a href="/yillar/{onyil_yolu(d)}/" aria-label="{d}’ler: {say[d]} fotoğraf"><span class="cubuk" style="--h:{max(6, round(100 * say[d] / enbuyuk))}%"></span>'
         f'<span class="yil">{d}</span><span class="adet">{say[d]}</span></a></li>' for d in sorted(say))
     body = f"""<section class="giris" aria-labelledby="g-ad">
-  <div class="kolaj">{kolaj}</div>
+  <picture class="giris-foto"><source media="(max-width: 700px)" srcset="/img/giris-catalcesme-k.jpg?v={ASSET_V}"><img src="/img/giris-catalcesme.jpg?v={ASSET_V}" alt="Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar" width="2000" height="1250"></picture>
   <h1 id="g-ad" class="rozet"><img src="/img/logo-yazi.svg?v={ASSET_V}" alt="Eski Denizli · www.eskidenizli.com" width="200" height="200"></h1>
 </section>
 <div class="giris-alti">
