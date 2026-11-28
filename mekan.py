@@ -85,12 +85,16 @@ def build(H):
         if acik:
             bolumler.append(f'<div class="album-sayfa">{"".join(acik)}</div>')
         alb = next((a for a in H["ALB"] if a["slug"] == m.get("album")), None)
+        import videolar
+        ilgili = [v for v in videolar.gosterilecek(H["DATA"]) if any(k in kucuk(v["baslik"] + " " + v["aciklama"]) + " " for k in m["ara"])]
+        vd_html = (f'<section class="bolum ust-yok"><h2 class="onyil-bas">Videolar</h2><div class="vd-liste">{"".join(videolar.kart(v, E) for v in ilgili[:6])}</div>'
+                   + (f'<p><a class="ok-link" href="/videolar/">Bütün videolar</a></p>' if len(ilgili) > 6 else "") + "</section>") if ilgili else ""
         body = f"""<header class="sayfa-bas">
   <p class="dosya"><a href="/mekanlar/">Mekânlar</a> · {E({"sehir": "Şehir merkezi", "antik": "Pamukkale ve antik kentler", "ilce": "İlçeler"}[m["tur"]])}</p>
   <h1>{E(m["ad"])}</h1>
   <p class="giris">{E(m.get("not") or "")} Arşivimizde {E(m["ad"])} ile ilgili {nokta(len(F))} fotoğraf var{f"; {nokta(yilli)} tanesi yıllara göre sıralı" if yilli else ""}.{f' Ayrıca <a href="/fotograflar/{alb["slug"]}/">{E(alb["ad"])}</a> albümüne bakın.' if alb else ""}{' Köyleri tek tek, kitapları, sözlü tarihi ve haritasıyla Acıpayam için kardeş sitemiz <a href="https://acipayam.com/" rel="noopener">acipayam.com</a>.' if m["slug"] == "acipayam" else ""}</p>
 </header>
-<section class="bolum ust-yok mekan-fotolar">{"".join(bolumler)}</section>
+{vd_html}<section class="bolum ust-yok mekan-fotolar">{"".join(bolumler)}</section>
 {H["gonder_kutusu"]()}"""
         write(f"/mekan/{m['slug']}/", layout(f"/mekan/{m['slug']}/", f"Eski {m['ad']}", body,
                                              desc=f"Eski {m['ad']} fotoğrafları: {nokta(len(F))} fotoğraf, yıllara göre sıralı. Eski Denizli arşivinden.",

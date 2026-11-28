@@ -20,9 +20,8 @@ def topla(o, out, dev):
     if isinstance(o, dict):
         if "lockupViewModel" in o:
             l = o["lockupViewModel"]
-            s = json.dumps(l, ensure_ascii=False)
-            t = re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', s)
-            out.append([l.get("contentId"), json.loads('"' + t.group(1) + '"') if t else ""])
+            baslik = (((l.get("metadata") or {}).get("lockupMetadataViewModel") or {}).get("title") or {}).get("content", "")
+            out.append([l.get("contentId"), baslik])
         if "richGridMedia" in o or "videoRenderer" in o:
             v = o.get("videoRenderer") or o["richGridMedia"]
             out.append([v.get("videoId"), "".join(r.get("text", "") for r in v.get("title", {}).get("runs", []))])
