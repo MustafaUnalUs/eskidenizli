@@ -13,12 +13,13 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+import mekan
 import sayfalar
 
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "4"
+ASSET_V = "5"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -38,8 +39,8 @@ IC = {
     "gunes": '<svg class="i-gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
 }
 
-NAV = [("/fotograflar/", "Albüm"), ("/eski-ve-yeni/", "Eski ve yeni"),
-       ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı"), ("/#gonder", "Gönder")]
+NAV = [("/fotograflar/", "Albüm"), ("/mekanlar/", "Mekânlar"), ("/yillar/", "Yıllar"),
+       ("/eski-ve-yeni/", "Eski ve yeni"), ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı")]
 
 
 def foto_no(i):
@@ -50,7 +51,7 @@ def foto_ad(f):
     return f["baslik"] or "Burası neresi?"
 
 
-def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls=""):
+def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_bas=""):
     full = title if title == S["baslik"] else f"{title} · {S['baslik']}"
     desc = desc or S["aciklama"]
     nav = "".join(f'<a href="{h}"{" aria-current=page" if path == h else ""}>{t}</a>' for h, t in NAV)
@@ -85,6 +86,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Work+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
+{ek_bas}
 </head>
 <body class="{cls}">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -112,7 +114,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls=""):
     </div>
     <div>
       <p class="kucuk-baslik">Sayfalar</p>
-      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
+      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
     </div>
     <div>
       <p class="kucuk-baslik">Kardeş siteler</p>
@@ -411,7 +413,8 @@ GUNUN = []
 
 def yardim():
     return {"E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
-            "paylasim": paylasim, "nokta": nokta, "layout": layout, "write": write, "gonder_kutusu": gonder_kutusu}
+            "paylasim": paylasim, "nokta": nokta, "layout": layout, "write": write, "gonder_kutusu": gonder_kutusu,
+            "kare": kare, "DATA": DATA}
 
 
 def write(path, text):
@@ -436,6 +439,11 @@ def main():
     H = yardim()
     sayfalar.build_eski_yeni(H, J("eski-yeni.json"))
     sayfalar.build_kunye(H)
+    mekanlar = mekan.build(H)
+    H["foto_mekan"] = {}
+    for m, F in mekanlar:
+        for f, a, y in F:
+            H["foto_mekan"].setdefault(f["id"], []).append(m)
     sayfalar.build_foto_sayfalari(H)
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

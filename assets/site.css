@@ -366,3 +366,21 @@ mark { background: #f3d48a; color: inherit; padding: 0 .1em; }
 .buyut .sayfa-link { color: #f0b9a6; font-weight: 600; }
 .ey-liste { align-items: start; }
 .foto-buyuk img { background: transparent; }
+
+/* mekânlar, harita, yıllar */
+.harita { height: min(70vh, 560px); border: 8px solid var(--baski); box-shadow: var(--golge); background: var(--kagit-2); z-index: 0; }
+.harita .leaflet-popup-content a { font: 600 .95rem/1.3 var(--sans); color: #a8432a; }
+.onyil-bas { font-size: 1.5rem; margin: 2.2rem 0 1rem; padding-top: 1rem; border-top: 1px dashed var(--cizgi); }
+.mekan-fotolar > .onyil-bas:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.mekan-cip { display: flex; flex-wrap: wrap; gap: .4rem; }
+.mekan-cip a { font: 500 .85rem/1 var(--sans); padding: .45em .75em; border-radius: 99px; background: var(--murekkep); color: var(--kagit); text-decoration: none; }
+.mekan-cip a::before { content: "◉ "; color: var(--vurgu); }
+.yil-serit { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.6rem 1.2rem; }
+.yil-kart { display: grid; gap: .2rem; text-decoration: none; background: var(--baski); color: #1f2630; padding: 8px 8px 10px; box-shadow: var(--golge); transition: transform .2s; }
+.yil-kart:nth-child(odd) { transform: rotate(-1.2deg); } .yil-kart:nth-child(even) { transform: rotate(1deg); }
+.yil-kart:hover { transform: rotate(0) scale(1.03); color: #1f2630; }
+.yil-kart img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(.25); }
+.yil-kart b { font: 700 1.5rem/1.1 var(--serif); margin-top: .4rem; }
+.yil-kart small { font: 500 .72rem/1 var(--mono); color: #7b7263; text-transform: uppercase; letter-spacing: .05em; }
+.harita svg { width: auto; height: auto; fill: initial; stroke: initial; stroke-width: initial; }
+.harita img { max-width: none; }

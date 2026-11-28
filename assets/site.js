@@ -185,3 +185,26 @@ document.querySelectorAll("[data-kopyala]").forEach((b) => b.addEventListener("c
   k.querySelector("[data-gunun-baska]").addEventListener("click", () =>
     yukle().then((d) => goster(d[Math.floor(Math.random() * d.length)])));
 })();
+
+/* mekânlar haritası (Leaflet + OpenStreetMap) */
+window.addEventListener("load", () => {
+  const el = document.getElementById("harita");
+  if (!el || !window.L) return;
+  const pinler = JSON.parse(el.dataset.pinler);
+  const h = L.map(el, { scrollWheelZoom: false }).setView([37.75, 29.25], 8);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(h);
+  const renk = { sehir: "#a8432a", antik: "#1d3349", ilce: "#6c5a3d" };
+  const sinir = [];
+  pinler.forEach((p) => {
+    const r = Math.max(7, Math.min(18, 5 + Math.sqrt(p.n) * 1.1));
+    const m = L.circleMarker(p.k, { radius: r, color: "#fff", weight: 2, fillColor: renk[p.t] || "#a8432a", fillOpacity: .9 }).addTo(h);
+    const a = document.createElement("a");
+    a.href = p.u; a.textContent = `${p.ad} · ${p.n} fotoğraf →`;
+    m.bindPopup(a);
+    m.bindTooltip(p.ad, { direction: "top", offset: [0, -r] });
+    sinir.push(p.k);
+  });
+  if (sinir.length) h.fitBounds(sinir, { padding: [30, 30] });
+});

@@ -44,6 +44,7 @@ def build_foto_sayfalari(H):
     <p class="no">Fotoğraf No. {f['no']}</p>
     <h1>{E(f['a']) if f['a'] else '<em>Bu fotoğrafı tanıyor musunuz?</em>'}</h1>
     <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t'])) if f['t'] else ''}</p>
+    {{mekan_html}}
     <div class="katki">
       <p><b>{'Bildiğiniz bir şey var mı?' if f['a'] else 'Yeri, yılı, içindekiler…'}</b> {'Fotoğraftaki kişileri, yeri ya da yılı biliyorsanız yazın; adınızla ekleyelim.' if f['a'] else 'Bu fotoğrafın açıklaması yok. Bildiğiniz bir şey varsa yazın; adınızla ekleyelim.'}</p>
       <a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{WA_IC}<span>WhatsApp’tan yazın</span></a>
@@ -57,6 +58,8 @@ def build_foto_sayfalari(H):
   {gez}
   {f'<section class="komsu"><h2>Aynı albümden</h2><div>{komsu_html}</div></section>' if komsu_html else ''}
 </article>"""
+            ms = H.get("foto_mekan", {}).get(f["id"], [])
+            body = body.replace("{mekan_html}", ('<p class="mekan-cip">' + "".join(f'<a href="/mekan/{m["slug"]}/">{E(m["ad"])}</a>' for m in ms) + '</p>') if ms else "")
             desc = kisalt(f["a"], 150) if f["a"] else f"{a['ad']} albümünden eski bir Denizli fotoğrafı. Tanıyorsanız yazın."
             H["write"](yol, H["layout"](yol, f"{baslik} · No. {f['no']}", body, desc=desc,
                                         og=f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", cls="foto-s"))
