@@ -1,8 +1,51 @@
 [
- {"tarih": "2026-11-28", "tur": "duyuru", "baslik": "Kitaplık açıldı: Küçük Denizli Tarihi (1945)", "yol": "/kitaplik/kucuk-denizli-tarihi/", "metin": "F. Akçakoca Akça’nın 1945 baskısı Küçük Denizli Tarihi sayfa sayfa ve okunur metniyle sitede."},
- {"tarih": "2026-11-28", "tur": "duyuru", "baslik": "Denizli’nin vekilleri, 1920–2020", "yol": "/vekiller/", "metin": "Yüz yılın milletvekili kartları: ad, ilçe, parti, meslek ya da dönemle aranabilir."},
- {"tarih": "2026-11-28", "tur": "duyuru", "baslik": "Tanıyor musunuz?", "yol": "/taniyor-musunuz/", "metin": "Açıklaması olmayan fotoğraflar tek sayfada. Her gün 12 yeni soru."},
- {"tarih": "2026-11-28", "tur": "duyuru", "baslik": "Mekânlar, harita ve yıllar", "yol": "/mekanlar/", "metin": "Delikliçınar’dan Pamukkale’ye mekân mekân, 1900 öncesinden 1980’lere onyıl onyıl."},
- {"tarih": "2026-11-28", "tur": "duyuru", "baslik": "Eski ve yeni: kaydırmalı karşılaştırmalar", "yol": "/eski-ve-yeni/", "metin": "Aynı sokak, aynı meydan: bir yanda eski Denizli, öbür yanda bugünü."},
- {"tarih": "2026-11-28", "tur": "duyuru", "baslik": "Fotoğraf albümü: 44 albüm", "yol": "/fotograflar/", "metin": "Facebook sayfamızın albümleri açıklamalarıyla birlikte sitede; her fotoğrafın kendi numarası ve sayfası var."}
+ {
+  "tarih": "2026-11-28",
+  "tur": "duyuru",
+  "baslik": "Videolar: 13 yeni video",
+  "yol": "/videolar/",
+  "metin": "1956 Denizli, 1950–60’lar tanıtım filmi, Babadağ, Hüdai Oral evi ve 1985-86 sezonu Denizlispor maçları."
+ },
+ {
+  "tarih": "2026-11-28",
+  "tur": "duyuru",
+  "baslik": "Kitaplık açıldı: Küçük Denizli Tarihi (1945)",
+  "yol": "/kitaplik/kucuk-denizli-tarihi/",
+  "metin": "F. Akçakoca Akça’nın 1945 baskısı Küçük Denizli Tarihi sayfa sayfa ve okunur metniyle sitede."
+ },
+ {
+  "tarih": "2026-11-28",
+  "tur": "duyuru",
+  "baslik": "Denizli’nin vekilleri, 1920–2020",
+  "yol": "/vekiller/",
+  "metin": "Yüz yılın milletvekili kartları: ad, ilçe, parti, meslek ya da dönemle aranabilir."
+ },
+ {
+  "tarih": "2026-11-28",
+  "tur": "duyuru",
+  "baslik": "Tanıyor musunuz?",
+  "yol": "/taniyor-musunuz/",
+  "metin": "Açıklaması olmayan fotoğraflar tek sayfada. Her gün 12 yeni soru."
+ },
+ {
+  "tarih": "2026-11-28",
+  "tur": "duyuru",
+  "baslik": "Mekânlar, harita ve yıllar",
+  "yol": "/mekanlar/",
+  "metin": "Delikliçınar’dan Pamukkale’ye mekân mekân, 1900 öncesinden 1980’lere onyıl onyıl."
+ },
+ {
+  "tarih": "2026-11-28",
+  "tur": "duyuru",
+  "baslik": "Eski ve yeni: kaydırmalı karşılaştırmalar",
+  "yol": "/eski-ve-yeni/",
+  "metin": "Aynı sokak, aynı meydan: bir yanda eski Denizli, öbür yanda bugünü."
+ },
+ {
+  "tarih": "2026-11-28",
+  "tur": "duyuru",
+  "baslik": "Fotoğraf albümü: 44 albüm",
+  "yol": "/fotograflar/",
+  "metin": "Facebook sayfamızın albümleri açıklamalarıyla birlikte sitede; her fotoğrafın kendi numarası ve sayfası var."
+ }
 ]
