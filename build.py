@@ -25,7 +25,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "13"
+ASSET_V = "14"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -236,7 +236,7 @@ def build_home():
 </section>
 
 <section class="bolum anma" id="sehitler" aria-labelledby="seh-b">
-  <a class="anma-kapak" href="/sehit-bilgi-kapisi/"><img src="/img/kapak-sehit-450.jpg" alt="" width="450" height="600" loading="lazy"></a>
+  <a class="anma-kapak" href="/sehit-bilgi-kapisi/" aria-label="Denizli Şehit Bilgi Kapısı"><img src="/img/kapak-sehit-450.jpg" alt="" width="450" height="600" loading="lazy"></a>
   <div>
     <p class="dosya">Dosya 03 · {E(sh['ust'])}</p>
     <h2 id="seh-b">{E(sh['baslik'])}</h2>

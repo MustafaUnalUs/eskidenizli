@@ -470,3 +470,12 @@ a.tema { text-decoration: none; color: inherit; }
 .pl-kart textarea { width: 100%; font: 400 .92rem/1.45 var(--sans); padding: .7rem; border: 1px solid var(--cizgi); background: var(--baski); color: #1f2630; resize: vertical; }
 .pl-kart .dugmeler { margin-top: .6rem; }
 @media (max-width: 640px) { .pl-kart { grid-template-columns: 1fr; } }
+
+/* erişilebilirlik: daha okunaklı soluk etiketler */
+.neden .sira { color: #8a3220; }
+:root[data-tema="koyu"] .neden .sira { color: #ff8a70; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="acik"]) .neden .sira { color: #ff8a70; } }
+.baski .no, .kare .no, .buyut figcaption .no, .yil-kart small, .ey figcaption a { color: #5c5447; }
+.kayitlar summary .kno, .kayitlar dt { color: #5c5447; font-size: .75rem; }
+.kayitlar summary .savas { font-size: .75rem; }
+#asonuc { min-height: 60vh; }

@@ -42,7 +42,7 @@ def build_foto_sayfalari(H):
             body = f"""<article class="foto-sayfa">
   <p class="dosya"><a href="/fotograflar/">Albüm</a> · <a href="/fotograflar/{a['slug']}/">{E(a['ad'])}</a></p>
   <figure class="foto-buyuk">
-    <button type="button" class="zum-ac" data-zum="{MEDYA}/{'t' if f['id'] in H['TAM'] else 'b'}/{f['id']}.{'webp' if f['id'] in H['TAM'] else 'jpg'}" aria-label="Fotoğrafı tam ekran açıp yakınlaştırın">
+    <button type="button" class="zum-ac" data-zum="{MEDYA}/{'t' if f['id'] in H['TAM'] else 'b'}/{f['id']}.{'webp' if f['id'] in H['TAM'] else 'jpg'}" aria-label="Yakınlaştır: fotoğrafı tam ekran açın">
       <img src="{MEDYA}/b/{f['id']}.jpg" alt="{E(kisalt(f['a'], 160) or a['ad'] + ': açıklaması olmayan eski bir fotoğraf')}" width="{f['w']}" height="{f['h']}">
       <span class="zum-ipucu" aria-hidden="true">⤢ Yakınlaştır</span>
     </button>
