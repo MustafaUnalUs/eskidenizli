@@ -324,3 +324,44 @@ document.querySelectorAll(".vd-oynat").forEach((b) => b.addEventListener("click"
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
+
+/* fotoğraf sayfası: tam ekran yakınlaştırma (dokununca büyür, sürükleyerek gezilir; telefonda iki parmakla da) */
+(() => {
+  const ac = document.querySelector(".zum-ac");
+  if (!ac) return;
+  const kat = document.createElement("div");
+  kat.className = "zum"; kat.hidden = true;
+  kat.innerHTML = '<div class="zum-alan"><img alt=""></div><div class="zum-dugme"><button type="button" data-z="-">−</button><button type="button" data-z="+">+</button><button type="button" data-z="x" aria-label="Kapat">✕</button></div>';
+  document.body.append(kat);
+  const alan = kat.querySelector(".zum-alan"), img = kat.querySelector("img");
+  let olcek = 1;
+  const uygula = (yeni, cx, cy) => {
+    const r = alan.getBoundingClientRect();
+    const ox = (alan.scrollLeft + (cx ?? r.width / 2)) / (img.offsetWidth || 1);
+    const oy = (alan.scrollTop + (cy ?? r.height / 2)) / (img.offsetHeight || 1);
+    olcek = Math.min(4, Math.max(1, yeni));
+    img.style.width = olcek === 1 ? "" : (alan.clientWidth * olcek) + "px";
+    img.style.maxHeight = olcek === 1 ? "" : "none";
+    kat.classList.toggle("buyuk", olcek > 1);
+    alan.scrollLeft = ox * img.offsetWidth - (cx ?? r.width / 2);
+    alan.scrollTop = oy * img.offsetHeight - (cy ?? r.height / 2);
+  };
+  ac.addEventListener("click", () => {
+    img.src = ac.dataset.zum; img.alt = ac.querySelector("img").alt;
+    kat.hidden = false; document.body.style.overflow = "hidden"; olcek = 1; uygula(1);
+    kat.querySelector('[data-z="x"]').focus();
+  });
+  const kapat = () => { kat.hidden = true; document.body.style.overflow = ""; };
+  kat.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-z]");
+    if (b) { if (b.dataset.z === "x") kapat(); else uygula(olcek * (b.dataset.z === "+" ? 1.6 : 1 / 1.6)); return; }
+    if (e.target === img && !surukledi) { const r = alan.getBoundingClientRect(); uygula(olcek > 1 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top); }
+    else if (e.target === alan && olcek === 1) kapat();
+  });
+  document.addEventListener("keydown", (e) => { if (!kat.hidden && e.key === "Escape") kapat(); });
+  alan.addEventListener("wheel", (e) => { if (kat.hidden) return; e.preventDefault(); const r = alan.getBoundingClientRect(); uygula(olcek * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  let surukledi = false, bas = null;
+  alan.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || olcek === 1) return; bas = [e.clientX, e.clientY, alan.scrollLeft, alan.scrollTop]; surukledi = false; });
+  window.addEventListener("pointermove", (e) => { if (!bas) return; const dx = e.clientX - bas[0], dy = e.clientY - bas[1]; if (Math.abs(dx) + Math.abs(dy) > 4) surukledi = true; alan.scrollLeft = bas[2] - dx; alan.scrollTop = bas[3] - dy; });
+  window.addEventListener("pointerup", () => { bas = null; setTimeout(() => (surukledi = false), 0); });
+})();
