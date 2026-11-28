@@ -15,20 +15,60 @@
     try { localStorage.setItem("tema", yeni); } catch { /* yok say */ }
   });
 
-  /* fotoğraf büyütme */
+  /* fotoğraf büyütme: önceki / sonraki, klavye, kaydırma */
   const dlg = $("#buyut");
   if (dlg) {
-    document.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-buyut]");
-      if (!b) return;
+    let grup = [], sira = 0;
+    const g = $(".ok-g", dlg), i = $(".ok-i", dlg);
+    const goster = (b) => {
       $("img", dlg).src = b.dataset.buyut;
       $("img", dlg).alt = b.dataset.ad;
       $$(".no", dlg).forEach((x) => (x.textContent = b.dataset.no));
       $("figcaption b", dlg).textContent = b.dataset.ad;
       $(".bilgi", dlg).textContent = b.dataset.bilgi || "";
-      dlg.showModal();
+      g.hidden = sira <= 0; i.hidden = sira >= grup.length - 1;
+      const fig = b.closest("figure[id]");
+      if (fig) history.replaceState(null, "", "#" + fig.id);
+    };
+    const git = (d) => { const y = sira + d; if (y >= 0 && y < grup.length) { sira = y; goster(grup[sira]); } };
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-buyut]");
+      if (!b || dlg.contains(b)) return;
+      grup = $$("[data-buyut]").filter((x) => !x.closest("[hidden]")); sira = grup.indexOf(b);
+      goster(b); dlg.showModal();
     });
+    g.addEventListener("click", () => git(-1)); i.addEventListener("click", () => git(1));
+    dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") git(-1); if (e.key === "ArrowRight") git(1); });
+    let x0 = null;
+    dlg.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) git(dx < 0 ? 1 : -1); x0 = null; });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+    const h = location.hash && document.getElementById(location.hash.slice(1));
+    if (h && h.querySelector("[data-buyut]")) setTimeout(() => h.querySelector("[data-buyut]").click(), 300);
+  }
+
+  /* albümlerde arama */
+  const fq = $("#fq");
+  if (fq) {
+    const sonuc = $("#fsonuc"), sayac = $("#fsayac");
+    let V = null, zaman;
+    const yukle = () => V ? Promise.resolve(V) : fetch("/veri/fotolar.json").then((r) => r.json()).then((d) => {
+      V = d; V.ara = d.f.map((f) => kucuk(f[3] + " " + d.a[f[1]][1])); return V; });
+    const kart = (d, f) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${d.m}/b/${f[2]}.jpg" data-no="Fotoğraf No. ${f[0]}" data-ad="${esc(f[3])}" data-bilgi="${esc(d.a[f[1]][1])}"><img src="${d.m}/k/${f[2]}.jpg" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></button><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`;
+    const ara = () => {
+      const t = kucuk(fq.value.trim());
+      if (t.length < 2) { sonuc.hidden = true; sayac.textContent = ""; return; }
+      yukle().then((d) => {
+        const ts = t.split(/\s+/);
+        const b = d.f.filter((f, k) => ts.every((x) => d.ara[k].includes(x)));
+        sayac.textContent = b.length ? `${b.length.toLocaleString("tr-TR")} fotoğraf bulundu` + (b.length > 60 ? " · ilk 60 tanesi" : "") : "Bu sözcükle açıklaması olan fotoğraf yok. Başka bir yazımla deneyin.";
+        sonuc.innerHTML = b.slice(0, 60).map((f) => kart(d, f)).join("");
+        sonuc.hidden = !b.length;
+      });
+    };
+    fq.addEventListener("input", () => { clearTimeout(zaman); zaman = setTimeout(ara, 200); });
+    fq.addEventListener("focus", yukle, { once: true });
   }
 
   /* Şehit Bilgi Kapısı */

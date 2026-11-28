@@ -7,6 +7,7 @@ Görseller (logo, simgeler, paylaşım kartları) için: python3 tools/gorseller
 """
 import html
 import json
+import os
 import shutil
 from datetime import date
 from pathlib import Path
@@ -14,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "1"
+ASSET_V = "3"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -116,6 +117,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls=""):
 </footer>
 <dialog class="buyut" id="buyut" aria-label="Fotoğraf">
   <form method="dialog"><button class="kapat" aria-label="Kapat">✕</button></form>
+  <button type="button" class="ok ok-g" aria-label="Önceki fotoğraf" hidden>‹</button><button type="button" class="ok ok-i" aria-label="Sonraki fotoğraf" hidden>›</button>
   <figure><img alt=""><figcaption><span class="no"></span><b></b><span class="bilgi"></span></figcaption></figure>
   <div class="buyut-alt">
     <p>Bu fotoğrafı tanıyor musunuz? Yeri, yılı, içindekileri biliyorsanız yazın; adınızla ekleyelim.</p>
@@ -161,9 +163,24 @@ def gonder_kutusu():
 </section>"""
 
 
+KAPAK = ["515344380599703", "895763337174941", "629768059157334", "515306430603498", "739386982812578", "720346404716636"]
+VITRIN = ("manzara-ve-mimari", "gundelik-hayat", "okul-hatiralari", "pamukkale-ve-antik-kentler",
+          "kartpostallar", "ataturk-ugurlama-1938", "abdulhamid-albumleri", "acipayam-ve-cameli")
+
+
+def kapak_baski(fid, i):
+    for a in ALB:
+        for f in a["foto"]:
+            if f["id"] == fid:
+                return (f'<figure class="baski y{i}" style="--e:{(-2.2, 1.6, -1, 2.4, -1.8, 1.1)[i % 6]}deg">'
+                        f'<a class="baski-ac" href="/fotograflar/{a["slug"]}/#f{f["no"]}"><img src="{MEDYA}/k/{fid}.jpg" alt="{E(f["a"])}" loading="{"eager" if i < 3 else "lazy"}"></a>'
+                        f'<figcaption><span class="no">No. {f["no"]}</span>{E(kisalt(f["a"], 40))}</figcaption></figure>')
+    return ""
+
+
 def build_home():
     sayilar = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in S["sayilar"])
-    yigin = "".join(baski(f, i, "y" + str(i), "eager" if i < 3 else "lazy") for i, f in enumerate(FOTO[:6]))
+    yigin = "".join(kapak_baski(fid, i) for i, fid in enumerate(KAPAK))
     neden = "".join(f'<li><span class="sira">{i + 1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p></li>'
                     for i, (a, b) in enumerate(S["neden"]))
     sh = S["sehit"]
@@ -192,7 +209,7 @@ def build_home():
 <section class="bolum bolum-album" aria-labelledby="alb-b">
   <div class="bolum-bas"><p class="dosya">Dosya 02 · Albüm</p>
   <h2 id="alb-b">Burası neresi, bu kim, hangi yıl?</h2>
-  <p>Albümdeki her fotoğrafın bir numarası var. Tanıdığınız bir yer ya da yüz görürseniz fotoğrafa dokunun, numarasıyla bize yazın.</p>
+  <p>{len(ALB)} albüm: sokaklar, okullar, sinemalar, Pamukkale, ilçeler, Milli Mücadele ve ailelerin özel arşivleri. Her fotoğrafın bir numarası var; tanıdığınız bir yer ya da yüz görürseniz numarasıyla bize yazın.</p>
   <p><a class="ok-link" href="/fotograflar/">Bütün albüm{IC['ok']}</a></p></div>
 </section>
 
@@ -220,26 +237,118 @@ def build_home():
   </div>
 </section>
 {gonder_kutusu()}"""
-    # albüm vitrinini ana sayfada "Dosya 02" altına koy
-    vitrin = "".join(baski(f, i + 6) for i, f in enumerate(FOTO[6:12]))
+    vitrin = "".join(album_kart(a) for a in ALB if a["slug"] in VITRIN)
     body = body.replace('Bütün albüm' + IC['ok'] + '</a></p></div>\n</section>',
-                        'Bütün albüm' + IC['ok'] + (f'</a></p></div>\n  <div class="album-sayfa">{vitrin}</div>\n</section>' if vitrin else '</a></p></div>\n</section>'), 1)
+                        f'{nokta(sum(len(a["foto"]) for a in ALB))} fotoğrafın hepsi' + IC['ok'] + f'</a></p></div>\n  <div class="alb-kartlar">{vitrin}</div>\n</section>', 1)
     write("/", layout("/", S["baslik"], body, cls="ana"))
 
 
+MEDYA = os.environ.get("MEDYA", "/medya")
+GRUPLAR = [
+    ("sehir", "Şehir ve gündelik hayat", "Sokaklar, meydanlar, çarşı, okullar, spor, düğünler, bayramlar."),
+    ("ilceler", "İlçeler", "Acıpayam’dan Çivril’e, Denizli’nin ilçelerinden eski fotoğraflar."),
+    ("tarih", "Tarih, belge ve basın", "Milli Mücadele, Atatürk, gazete küpürleri, gravürler, kartpostallar."),
+    ("koleksiyon", "Özel koleksiyonlar", "Ailelerin, fotoğrafçıların ve araştırmacıların arşivlerinden."),
+]
+def albumler():
+    """data/albumler.json + data/album-adlari.json: sıra, ad, grup; her fotoğrafa kalıcı bir numara."""
+    p = DATA / "albumler.json"
+    if not p.exists(): return []
+    ham = {a["slug"]: a for a in json.loads(p.read_text(encoding="utf-8"))}
+    A, n = [], 0
+    for o in J("album-adlari.json"):
+        a = ham.get(o["eski"])
+        if not a: continue
+        A.append(dict(a, slug=o["slug"], ad=o["ad"], grup=o["grup"]))
+    for a in A:
+        for f in a["foto"]:
+            n += 1; f["no"] = f"{n:04d}"
+    return A
+
+
+ALB = albumler()
+AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+
+def paylasim(t):
+    if not t: return ""
+    from datetime import datetime, timezone
+    d = datetime.fromtimestamp(t, timezone.utc)
+    return f"Eski Denizli sayfasında paylaşıldı: {AY[d.month - 1]} {d.year}"
+
+
+def kisalt(s, n=90):
+    s = " ".join((s or "").split())
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "…"
+
+
+def kare(f, a, yukle="lazy"):
+    alt = kisalt(f["a"], 140) or f"{a['ad']}: açıklaması olmayan eski bir fotoğraf"
+    return (f'<figure class="kare" id="f{f["no"]}"><button type="button" class="baski-ac" data-buyut="{MEDYA}/b/{f["id"]}.jpg" '
+            f'data-no="Fotoğraf No. {f["no"]}" data-ad="{E(f["a"] or a["ad"])}" data-bilgi="{E(paylasim(f["t"]))}" aria-label="Büyüt: {E(alt)}">'
+            f'<img src="{MEDYA}/k/{f["id"]}.jpg" alt="{E(alt)}" width="{min(420, f["w"]) if f["w"] >= f["h"] else round(420 * f["w"] / f["h"])}" '
+            f'height="{round(420 * f["h"] / f["w"]) if f["w"] >= f["h"] else 420}" loading="{yukle}" decoding="async"></button>'
+            f'<figcaption><span class="no">No. {f["no"]}</span>{E(kisalt(f["a"])) if f["a"] else "<em>Tanıyor musunuz?</em>"}</figcaption></figure>')
+
+
+def album_kart(a):
+    kapak = next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])
+    return (f'<a class="alb-kart" href="/fotograflar/{a["slug"]}/"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.jpg" alt="" loading="lazy"></span>'
+            f'<b>{E(a["ad"])}</b><small>{len(a["foto"])} fotoğraf</small></a>')
+
+
 def build_album():
-    tum = "".join(baski(f, i) for i, f in enumerate(FOTO))
-    bilinmeyen = sum(1 for f in FOTO if not f["baslik"])
+    if not ALB:
+        return
+    toplam = sum(len(a["foto"]) for a in ALB)
+    aciklamali = sum(1 for a in ALB for f in a["foto"] if f["a"])
+    bolumler = ""
+    for g, baslik, alt in GRUPLAR:
+        kartlar = "".join(album_kart(a) for a in ALB if a["grup"] == g)
+        if kartlar:
+            bolumler += f'<section class="bolum alb-grup" id="{g}"><div class="bolum-bas"><h2>{E(baslik)}</h2><p>{E(alt)}</p></div><div class="alb-kartlar">{kartlar}</div></section>'
     body = f"""<header class="sayfa-bas">
   <p class="dosya">Dosya 02 · Albüm</p>
   <h1>Fotoğraf albümü</h1>
-  <p class="giris">Şimdilik {len(FOTO)} fotoğraf; {bilinmeyen} tanesinin yeri henüz bilinmiyor. Albüm, sizin gönderdiğiniz fotoğraflarla büyüyecek. Bir fotoğrafa dokunun, büyütün; tanıdığınız bir şey varsa numarasıyla yazın.</p>
+  <p class="giris">{len(ALB)} albümde {nokta(toplam)} eski fotoğraf. {nokta(aciklamali)} tanesinin altında açıklaması var; geri kalanını birlikte tamamlayacağız. Tanıdığınız bir yer ya da yüz görürseniz fotoğrafın numarasıyla bize yazın.</p>
+  <form class="foto-ara" role="search" onsubmit="return false"><label for="fq">Albümlerde ara</label>
+    <div><input id="fq" type="search" placeholder="Örn. Delikliçınar, Denizli Lisesi, 1960, Pamukkale" autocomplete="off"></div></form>
+  <p class="sayac" id="fsayac" aria-live="polite"></p>
+  <div class="album-sayfa foto-sonuc" id="fsonuc" hidden></div>
+  <nav class="grup-nav" aria-label="Albüm grupları">{"".join(f'<a href="#{g}">{E(b)}</a>' for g, b, _ in GRUPLAR)}</nav>
 </header>
-<section class="bolum"><div class="album-sayfa album-tam">{tum}</div></section>
+{bolumler}
 {gonder_kutusu()}"""
     write("/fotograflar/", layout("/fotograflar/", "Fotoğraf albümü", body,
-                                  desc="Eski Denizli fotoğraf albümü: numaralı fotoğraflar. Tanıdığınız bir yer ya da yüz varsa bize yazın.",
+                                  desc=f"Eski Denizli fotoğraf albümü: {len(ALB)} albümde {nokta(toplam)} eski fotoğraf. Şehir, ilçeler, okullar, Pamukkale, Milli Mücadele ve özel koleksiyonlar.",
                                   cls="album"))
+    # arama dizini
+    (OUT / "veri").mkdir(parents=True, exist_ok=True)
+    (OUT / "veri" / "fotolar.json").write_text(json.dumps(
+        {"m": MEDYA, "a": [[a["slug"], a["ad"]] for a in ALB],
+         "f": [[f["no"], i, f["id"], f["a"]] for i, a in enumerate(ALB) for f in a["foto"] if f["a"]]},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for i, a in enumerate(ALB):
+        onceki, sonraki = ALB[i - 1] if i else None, ALB[i + 1] if i + 1 < len(ALB) else None
+        kareler = "".join(kare(f, a, "eager" if j < 6 else "lazy") for j, f in enumerate(a["foto"]))
+        gezinti = (f'<nav class="alb-gez">{f"<a href=/fotograflar/{onceki["slug"]}/>← {E(onceki["ad"])}</a>" if onceki else "<span></span>"}'
+                   f'<a href="/fotograflar/">Bütün albümler</a>{f"<a href=/fotograflar/{sonraki["slug"]}/>{E(sonraki["ad"])} →</a>" if sonraki else "<span></span>"}</nav>')
+        body = f"""<header class="sayfa-bas">
+  <p class="dosya"><a href="/fotograflar/">Albüm</a> · {E(dict((g, b) for g, b, _ in GRUPLAR)[a["grup"]])}</p>
+  <h1>{E(a["ad"])}</h1>
+  {f'<p class="giris">{E(kisalt(a["aciklama"], 600))}</p>' if a["aciklama"] else ""}
+  <p class="sayac">{len(a["foto"])} fotoğraf · bir fotoğrafa dokunun, büyüsün</p>
+</header>
+<section class="bolum ust-yok"><div class="album-sayfa">{kareler}</div>{gezinti}</section>
+{gonder_kutusu()}"""
+        ilk = a["foto"][0]
+        write(f"/fotograflar/{a['slug']}/", layout(f"/fotograflar/{a['slug']}/", a["ad"], body,
+                                                    desc=kisalt(a["aciklama"] or f"Eski Denizli albümü: {a['ad']}. {len(a['foto'])} eski fotoğraf.", 155),
+                                                    cls="album"))
+
+
+def nokta(n):
+    return f"{n:,}".replace(",", ".")
 
 
 def build_sehit():
@@ -300,6 +409,8 @@ def main():
     OUT.mkdir()
     shutil.copytree(STATIC, OUT, dirs_exist_ok=True)
     shutil.copytree(ASSETS, OUT / "assets")
+    if (ROOT / "medya").exists():
+        shutil.copytree(ROOT / "medya", OUT / "medya")
     build_home(); build_album(); build_sehit(); build_404()
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -310,7 +421,7 @@ def main():
         "background_color": "#efe6d4", "theme_color": "#1d3349",
         "icons": [{"src": "/img/simge-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/img/simge-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
-    (OUT / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n/veri/*\n  Cache-Control: public, max-age=86400\n", encoding="utf-8")
+    (OUT / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n/veri/*\n  Cache-Control: public, max-age=86400\n/medya/*\n  Cache-Control: public, max-age=2592000\n", encoding="utf-8")
     print("tamam:", len(PAGES), "sayfa")
 
 

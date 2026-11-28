@@ -1,0 +1,266 @@
+[
+ {
+  "eski": "manzara-ve-mimari-yapilar-eski-fotograflari",
+  "slug": "manzara-ve-mimari",
+  "ad": "Manzara ve mimari yapılar",
+  "grup": "sehir"
+ },
+ {
+  "eski": "gundelik-hayat-eski-fotograflari",
+  "slug": "gundelik-hayat",
+  "ad": "Gündelik hayat",
+  "grup": "sehir"
+ },
+ {
+  "eski": "cemiyet-ve-ticari-hayat-eski-fotograflari",
+  "slug": "cemiyet-ve-ticaret",
+  "ad": "Cemiyet ve ticaret hayatı",
+  "grup": "sehir"
+ },
+ {
+  "eski": "okul-hatiralari-eski-fotograflari",
+  "slug": "okul-hatiralari",
+  "ad": "Okul hatıraları",
+  "grup": "sehir"
+ },
+ {
+  "eski": "denizli-lisesi-eski-19-mayis-gosteri-fotograflari-",
+  "slug": "denizli-lisesi-19-mayis",
+  "ad": "Denizli Lisesi 19 Mayıs gösterileri, 70’ler",
+  "grup": "sehir"
+ },
+ {
+  "eski": "bayram-toren-secim-v-s-eski-fotograflari",
+  "slug": "bayram-toren-secim",
+  "ad": "Bayramlar, törenler, seçimler",
+  "grup": "sehir"
+ },
+ {
+  "eski": "denizlispor-ve-diger-spor-dallari-eski-fotograflar",
+  "slug": "denizlispor-ve-spor",
+  "ad": "Denizlispor ve diğer sporlar",
+  "grup": "sehir"
+ },
+ {
+  "eski": "otomobil-otobus-kamyon-eski-fotograflari",
+  "slug": "otomobil-otobus-kamyon",
+  "ad": "Otomobil, otobüs, kamyon",
+  "grup": "sehir"
+ },
+ {
+  "eski": "deliklicinar-yeni-cami-eski-fotograflari",
+  "slug": "deliklicinar-yeni-cami",
+  "ad": "Delikliçınar Yeni Cami",
+  "grup": "sehir"
+ },
+ {
+  "eski": "pamukkale-ve-antik-yapi-eski-fotograflari",
+  "slug": "pamukkale-ve-antik-kentler",
+  "ad": "Pamukkale ve antik kentler",
+  "grup": "sehir"
+ },
+ {
+  "eski": "yakin-zaman-eski-denizli-fotograflari-albumu",
+  "slug": "yakin-zaman",
+  "ad": "Yakın zamanın Denizli’si",
+  "grup": "sehir"
+ },
+ {
+  "eski": "eski-ve-yeni-kiyaslama-fotograflari",
+  "slug": "eski-ve-yeni",
+  "ad": "Eski ve yeni: karşılaştırmalar",
+  "grup": "sehir"
+ },
+ {
+  "eski": "denizli-de-bazi-eski-yapilarin-simdiki-halleri",
+  "slug": "eski-yapilar-bugun",
+  "ad": "Eski yapıların bugünkü halleri",
+  "grup": "sehir"
+ },
+ {
+  "eski": "aslinda-dunya-hep-renkliydi",
+  "slug": "dunya-hep-renkliydi",
+  "ad": "Aslında dünya hep renkliydi",
+  "grup": "sehir"
+ },
+ {
+  "eski": "acipayam-ve-cameli-yoresi-eski-fotograflari",
+  "slug": "acipayam-ve-cameli",
+  "ad": "Acıpayam ve Çameli",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "babadag-eski-fotograflari",
+  "slug": "babadag",
+  "ad": "Babadağ",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "buldan-ve-guney-eski-fotograflari",
+  "slug": "buldan-ve-guney",
+  "ad": "Buldan ve Güney",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "cal-baklan-bekilli-eski-fotograflari",
+  "slug": "cal-baklan-bekilli",
+  "ad": "Çal, Baklan, Bekilli",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "cardak-ve-bozkurt-eski-fotograflari",
+  "slug": "cardak-ve-bozkurt",
+  "ad": "Çardak ve Bozkurt",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "civril-eski-fotograflari",
+  "slug": "civril",
+  "ad": "Çivril",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "honaz-eski-fotograflari",
+  "slug": "honaz",
+  "ad": "Honaz",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "saraykoy-eski-fotograflari",
+  "slug": "saraykoy",
+  "ad": "Sarayköy",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "serinhisar-kizilhisar-eski-fotograflari",
+  "slug": "serinhisar",
+  "ad": "Serinhisar (Kızılhisar)",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "tavas-kale-beyagac-eski-fotograflari",
+  "slug": "tavas-kale-beyagac",
+  "ad": "Tavas, Kale, Beyağaç",
+  "grup": "ilceler"
+ },
+ {
+  "eski": "milli-mucadelede-denizli-heyeti-milliyesi",
+  "slug": "milli-mucadele-heyet-i-milliye",
+  "ad": "Milli Mücadelede Denizli Heyet-i Milliyesi",
+  "grup": "tarih"
+ },
+ {
+  "eski": "21-11-1938-de-ataturk-un-denizli-de-ebediyete-ugur",
+  "slug": "ataturk-ugurlama-1938",
+  "ad": "Atatürk’ü ebediyete uğurlama törenleri, 21 Kasım 1938",
+  "grup": "tarih"
+ },
+ {
+  "eski": "istiklal-harbi-gazetesi-arjivinden-bazi-sayfalar",
+  "slug": "istiklal-harbi-gazetesi",
+  "ad": "İstiklal Harbi gazetesi arşivinden",
+  "grup": "tarih"
+ },
+ {
+  "eski": "eski-denizli-den-gazete-kupur-kitap-ilan-reklam-v-",
+  "slug": "gazete-kupurleri",
+  "ad": "Gazete küpürleri, kitaplar, ilanlar",
+  "grup": "tarih"
+ },
+ {
+  "eski": "eski-reklamlar",
+  "slug": "eski-reklamlar",
+  "ad": "Eski reklamlar",
+  "grup": "tarih"
+ },
+ {
+  "eski": "eski-denizli-gravurleri",
+  "slug": "gravurler",
+  "ad": "Eski Denizli gravürleri",
+  "grup": "tarih"
+ },
+ {
+  "eski": "pamukkale-ve-denizli-eski-karpostallari",
+  "slug": "kartpostallar",
+  "ad": "Pamukkale ve Denizli kartpostalları",
+  "grup": "tarih"
+ },
+ {
+  "eski": "denizlili-degerlerimiz",
+  "slug": "denizlili-degerlerimiz",
+  "ad": "Denizlili değerlerimiz",
+  "grup": "tarih"
+ },
+ {
+  "eski": "sultan-abdulhamit-denizli-albumunden",
+  "slug": "abdulhamid-albumleri",
+  "ad": "Sultan II. Abdülhamid albümlerinden Denizli",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "1950-l-illustration-de-l-orient-dergisi-denizli-oz",
+  "slug": "l-illustration-1950",
+  "ad": "L’Illustration de l’Orient, 1950 Denizli sayısı",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "prof-albert-eckstein-denizli-ozel-albumu",
+  "slug": "albert-eckstein",
+  "ad": "Prof. Albert Eckstein’ın Denizli fotoğrafları",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "powell-josephine-denizli-arsivi",
+  "slug": "josephine-powell",
+  "ad": "Josephine Powell’ın Denizli arşivi",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "cengiz-bektas-pamukkale-1989",
+  "slug": "cengiz-bektas-pamukkale-1989",
+  "ad": "Cengiz Bektaş: Pamukkale, 1989",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "cengiz-bektas-babadag-gezisi-arsivi",
+  "slug": "cengiz-bektas-babadag",
+  "ad": "Cengiz Bektaş: Babadağ gezisi",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "cengiz-bektas-1976-denizli-depremi-ozel-albumu",
+  "slug": "cengiz-bektas-1976-deprem",
+  "ad": "Cengiz Bektaş: 1976 Denizli depremi",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "muallim-zehra-yetimalar-ozel-eski-fotograflar-arsi",
+  "slug": "zehra-yetimalar",
+  "ad": "Muallim Zehra Yetimalar’ın arşivi",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "besim-yazici-ozel-eski-fotograflar-arsivi",
+  "slug": "besim-yazici",
+  "ad": "Resim öğretmeni Besim Yazıcı’nın arşivi",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "hasan-gonullu-donemi-belediye-albumu-1974-1980",
+  "slug": "hasan-gonullu-belediye",
+  "ad": "Hasan Gönüllü dönemi belediye albümü, 1974–1980",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "kasikci-ailesi-ozel-albumu",
+  "slug": "kasikci-ailesi",
+  "ad": "Kaşıkçı ailesinin albümü",
+  "grup": "koleksiyon"
+ },
+ {
+  "eski": "bizim-kasap-ismail-albas-ozel-albumu",
+  "slug": "kasap-ismail-albas",
+  "ad": "Bizim Kasap İsmail Albaş",
+  "grup": "koleksiyon"
+ }
+]
