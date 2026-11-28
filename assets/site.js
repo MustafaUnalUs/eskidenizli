@@ -319,3 +319,8 @@ document.querySelectorAll(".vd-oynat").forEach((b) => b.addEventListener("click"
   const u = new URLSearchParams(location.search).get("q");
   if (q && u) { q.value = u; q.dispatchEvent(new Event("input")); }
 })();
+
+/* çevrimdışı açılma için servis çalışanı */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}

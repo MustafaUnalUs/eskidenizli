@@ -24,7 +24,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "9"
+ASSET_V = "10"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -90,6 +90,8 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/simge-180.png">
 <link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eski Denizli">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Work+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -437,6 +439,14 @@ def ilce_ad(k):
     return ("İ" if low[0] == "i" else low[0].upper()) + low[1:]
 
 
+def build_cevrimdisi():
+    body = """<header class="sayfa-bas"><p class="dosya">Bağlantı yok</p><h1>Şu an çevrimdışısınız</h1>
+<p class="giris">Bu sayfa henüz cihazınıza kaydedilmemiş. İnternete bağlanınca kaldığınız yerden devam edebilirsiniz; daha önce açtığınız sayfalar ve fotoğraflar bağlantı olmadan da açılır.</p>
+<p class="dugmeler"><a class="dugme" href="/">Ana sayfa</a></p></header>"""
+    (OUT / "cevrimdisi.html").write_text(layout("/cevrimdisi", "Çevrimdışı", body), encoding="utf-8")
+    PAGES.remove("/cevrimdisi")
+
+
 def build_404():
     body = """<header class="sayfa-bas"><p class="dosya">Dosya bulunamadı</p><h1>Bu fotoğraf albümden düşmüş</h1>
 <p class="giris">Aradığınız sayfa burada yok. Ana sayfadan devam edebilirsiniz.</p><p class="dugmeler"><a class="dugme" href="/">Ana sayfa</a> <a class="dugme dugme-cizgi" href="/fotograflar/">Albüm</a></p></header>"""
@@ -465,6 +475,10 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(STATIC, OUT, dirs_exist_ok=True)
+    (OUT / "sw.tmpl.js").unlink()
+    from datetime import datetime
+    surum = f"ed-{ASSET_V}-{datetime.now().strftime('%Y%m%d%H%M')}"
+    (OUT / "sw.js").write_text((STATIC / "sw.tmpl.js").read_text(encoding="utf-8").replace("__V__", surum).replace("__A__", ASSET_V), encoding="utf-8")
     shutil.copytree(ASSETS, OUT / "assets")
     if (ROOT / "medya").exists():
         shutil.copytree(ROOT / "medya", OUT / "medya")
@@ -472,7 +486,7 @@ def main():
     GUNUN = sayfalar.gunun_listesi(ALB)
     (OUT / "veri").mkdir(parents=True, exist_ok=True)
     (OUT / "veri" / "gunun.json").write_text(json.dumps(GUNUN, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    build_home(); build_album(); build_sehit(); build_404()
+    build_home(); build_album(); build_sehit(); build_404(); build_cevrimdisi()
     H = yardim()
     sayfalar.build_eski_yeni(H, J("eski-yeni.json"))
     sayfalar.build_kunye(H)
@@ -503,7 +517,7 @@ def main():
                   {"src": "/img/simge-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
     tekrar = J("tekrarlar.json") if (DATA / "tekrarlar.json").exists() else {}
     (OUT / "_redirects").write_text("".join(f"/foto/{k}/ /foto/{v}/ 301\n" for k, v in tekrar.items()), encoding="utf-8")
-    (OUT / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n/veri/*\n  Cache-Control: public, max-age=86400\n/medya/*\n  Cache-Control: public, max-age=2592000\n", encoding="utf-8")
+    (OUT / "_headers").write_text("/sw.js\n  Cache-Control: no-cache\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n/veri/*\n  Cache-Control: public, max-age=86400\n/medya/*\n  Cache-Control: public, max-age=2592000\n", encoding="utf-8")
     print("tamam:", len(PAGES), "sayfa")
 
 
