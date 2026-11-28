@@ -422,3 +422,15 @@ mark { background: #f3d48a; color: inherit; padding: 0 .1em; }
 .kt-metin summary { cursor: pointer; font: 500 .8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--soluk); }
 .kt-metin p { font: 400 1.02rem/1.7 var(--serif); }
 .en-liste { padding-left: 1.1rem; display: grid; gap: .5rem; }
+
+/* videolar */
+.vd-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 2rem 1.5rem; align-items: start; }
+.vd { margin: 0; background: var(--baski); padding: 8px 8px 0; box-shadow: var(--golge); color: #1f2630; }
+.vd-oynat { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #111; cursor: pointer; aspect-ratio: 16 / 9; overflow: hidden; }
+.vd-oynat img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.15); }
+.vd-ok { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: rgba(168, 67, 42, .92); color: #fff; display: grid; place-items: center; font-size: 1.5rem; padding-left: 4px; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+.vd iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+.vd figcaption { padding: .7rem .2rem .8rem; display: grid; gap: .3rem; }
+.vd figcaption b { font: 600 1.05rem/1.3 var(--serif); }
+.vd details p { font-size: .9rem; white-space: pre-line; margin: .4rem 0 0; color: #3b3a35; }
+.vd summary { cursor: pointer; font: 500 .75rem/1.4 var(--mono); text-transform: uppercase; color: #7b7263; }

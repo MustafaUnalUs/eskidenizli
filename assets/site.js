@@ -248,3 +248,13 @@ window.addEventListener("load", () => {
     say.textContent = ts.length ? `${n} kart bulundu` : `${lis.length} kart`;
   });
 })();
+
+/* videolar: dokununca YouTube oynatıcısını yükle */
+document.querySelectorAll(".vd-oynat").forEach((b) => b.addEventListener("click", () => {
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+  f.title = b.getAttribute("aria-label").replace("Oynat: ", "");
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+}));

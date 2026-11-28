@@ -97,9 +97,17 @@ def main():
                       "tarih": datetime.date.fromtimestamp(v["creation_timestamp"]).isoformat()})
     for s in secki:
         s["mb"] = round(boyut[s["uri"]] / 1e6, 1)
-    (ROOT / "data" / "videolar.json").write_text(json.dumps(
-        [{"id": s["id"], "baslik": s["baslik"], "aciklama": s["aciklama"], "tarih": s["tarih"], "youtube": ""} for s in secki],
+    # daha önce işlenmiş YouTube kimliklerini ve yalnız YouTube'da olan videoları koru
+    yol = ROOT / "data" / "videolar.json"
+    eski = {v["id"]: v for v in json.loads(yol.read_text(encoding="utf-8"))} if yol.exists() else {}
+    for s in secki:
+        s["youtube"] = eski.get(s["id"], {}).get("youtube", "")
+    yalniz_yt = [v for k, v in eski.items() if k.startswith("yt-")]
+    yol.write_text(json.dumps(
+        [{"id": s["id"], "baslik": s["baslik"], "aciklama": s["aciklama"], "tarih": s["tarih"], "youtube": s["youtube"]} for s in secki] + yalniz_yt,
         ensure_ascii=False, indent=1), encoding="utf-8")
+    kanalda = [s for s in secki if s["youtube"]]
+    secki = [s for s in secki if not s["youtube"]]
     E = lambda x: html.escape(x or "")
     satirlar = "".join(
         f"<tr><td>{i + 1}</td><td><code>{E(s['id'])}.mp4</code><br><small>{s['mb']} MB · {s['tarih']}</small></td>"
@@ -112,6 +120,7 @@ body{{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#f6f1e
 table{{border-collapse:collapse;width:100%;background:#fff}}td{{border-bottom:1px solid #ddd;padding:.6rem;vertical-align:top}}
 code{{background:#eee;padding:.1em .3em;font-size:.95em}}pre{{white-space:pre-wrap;font:14px/1.4 system-ui;background:#f6f6f6;padding:.6rem}}small{{color:#666}}
 </style></head><body><h1>Eski Denizli · YouTube’a yüklenecek {len(secki)} video</h1>
+<p><b>Zaten kanalda olan {len(kanalda)} video bu listede yok:</b> {", ".join(E(s["baslik"]) for s in kanalda)}.</p>
 <p>Toplam yaklaşık {round(toplam)} MB. Dosyalar Facebook arşivinin ikinci zip’inde, <code>this_profile's_activity_across_facebook/posts/media/videos/</code> klasöründe.
 Dosya adını YouTube’da başlık olarak bırakabilirsiniz; siteye eklerken başlıkları ben düzenlerim. İsterseniz buradaki başlık ve açıklamayı kopyalayıp yapıştırın.</p>
 <table>{satirlar}</table></body></html>""", encoding="utf-8")
