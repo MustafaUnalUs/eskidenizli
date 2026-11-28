@@ -50,7 +50,7 @@ def build(H):
         belge_html += (f'<a class="kt-kart" href="/vekiller/"><img src="{MEDYA}/v/{V[0]["id"]}.jpg" alt="" loading="lazy">'
                        f'<span><b>Denizli’nin vekilleri 1920–2020</b><small>{len(V)} özgeçmiş kartı, aranabilir</small></span></a>')
     body = f"""<header class="sayfa-bas">
-  <p class="dosya">Dosya 10 · Kitaplık</p>
+  <p class="dosya">Kitaplık</p>
   <h1>Eski Denizli <em>kitaplığı</em></h1>
   <p class="giris">Denizli üzerine eski kitaplar, gazeteler ve belgeler; sayfa sayfa, okunur ve aranabilir halde. Elinizde Denizli’yi anlatan eski bir kitap, dergi ya da gazete varsa taratıp ekleyelim.</p>
 </header>

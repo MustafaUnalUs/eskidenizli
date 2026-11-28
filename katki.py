@@ -15,7 +15,7 @@ def build_taniyor(H):
         f'<div class="album-sayfa">{"".join(kare(f, a) for f in F)}</div></details>'
         for a, F in sorted(gruplar.values(), key=lambda x: -len(x[1])))
     body = f"""<header class="sayfa-bas">
-  <p class="dosya">Dosya 09 · Katkı</p>
+  <p class="dosya">Katkı</p>
   <h1>Bunları <em>tanıyor musunuz?</em></h1>
   <p class="giris">Arşivdeki {nokta(len(bos))} fotoğrafın henüz açıklaması yok: yeri, yılı, içindekiler bilinmiyor. Birini tanırsanız fotoğrafa dokunun, numarasıyla bize yazın. Bilgiyi adınızla fotoğrafın altına ekleriz.</p>
   <p class="dugmeler"><a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{H['WA_IC']}<span>WhatsApp’tan yazın</span></a></p>

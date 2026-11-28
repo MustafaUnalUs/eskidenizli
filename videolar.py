@@ -61,7 +61,7 @@ def build(H):
             nav.append(f'<a href="#{k}">{E(ad)} <small>{len(xs)}</small></a>')
             bolumler.append(f'<section class="bolum" id="{k}"><div class="bolum-bas"><h2>{E(ad)}</h2></div><div class="vd-liste">{"".join(kart(v, E) for v in xs)}</div></section>')
     body = f"""<header class="sayfa-bas">
-  <p class="dosya">Dosya 11 · Videolar</p>
+  <p class="dosya">Videolar</p>
   <h1>Hareketli <em>hatıralar</em></h1>
   <p class="giris">Eski Denizli YouTube kanalından {nokta(len(V))} video: 1950’lerin tanıtım filmlerinden Pamukkale’nin 8 mm görüntülerine, Denizlispor maçlarından fotoğraf derlemelerine. Videoya dokununca oynar.</p>
   <p class="dugmeler"><a class="dugme" href="{KANAL}" rel="noopener">YouTube kanalına abone olun</a></p>

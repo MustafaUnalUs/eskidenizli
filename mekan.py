@@ -115,7 +115,7 @@ def build(H):
     sehir_say = sum(len(F) for m, F in mekanlar if m["tur"] == "sehir")
     pinler.append({"ad": "Denizli şehir merkezi", "u": "#sehir", "n": sehir_say, "k": MERKEZ, "t": "sehir"})
     body = f"""<header class="sayfa-bas">
-  <p class="dosya">Dosya 07 · Mekânlar</p>
+  <p class="dosya">Mekânlar</p>
   <h1>Denizli’yi <em>yer yer</em> gezin</h1>
   <p class="giris">Fotoğraf açıklamalarında geçen meydanlar, caddeler, parklar, antik kentler ve ilçeler. Her mekânın bütün fotoğrafları tek sayfada, yıllara göre sıralı. Haritadaki iğnelere dokunun.</p>
 </header>
@@ -153,7 +153,7 @@ def build(H):
         f'<a class="yil-kart" href="/yillar/{k[0]}/"><img src="{MEDYA}/k/{next((f for f, a, y in sorted(gruplar[k], key=lambda x: x[2]) if f["w"] >= f["h"]), gruplar[k][0][0])["id"]}.webp" alt="" loading="lazy">'
         f'<b>{E(k[1])}</b><small>{len(gruplar[k])} fotoğraf</small></a>' for k in sira)
     body = f"""<header class="sayfa-bas">
-  <p class="dosya">Dosya 08 · Yıllar</p>
+  <p class="dosya">Yıllar</p>
   <h1>Onyıl onyıl <em>Denizli</em></h1>
   <p class="giris">Açıklamasında yıl geçen {nokta(sum(len(v) for v in gruplar.values()))} fotoğraf, dönemlerine göre. 1890’ların gravürlerinden 1970’lerin okul hatıralarına.</p>
 </header>

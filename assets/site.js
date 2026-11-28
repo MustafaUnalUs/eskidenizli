@@ -412,3 +412,36 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     const eski = b.textContent; b.textContent = "Kopyalandı ✓"; setTimeout(() => (b.textContent = eski), 1500);
   });
 })();
+
+/* ana sayfa: zaman cetveli */
+(() => {
+  const k = document.querySelector("[data-zaman]");
+  if (!k) return;
+  const yil = k.querySelector("[data-z-yil]"), img = k.querySelector("[data-z-img]"), bas = k.querySelector("[data-z-baslik]"), bil = k.querySelector("[data-z-bilgi]");
+  const linkler = document.querySelectorAll("[data-z-link]"), onyil = document.querySelector("[data-z-onyil]");
+  const dugmeler = [...document.querySelectorAll(".cetvel button")];
+  const medya = (img.getAttribute("src").match(/^(.*)\/b\//) || [, "/medya"])[1];
+  let D = null, d = (dugmeler.find((b) => b.getAttribute("aria-pressed") === "true") || {}).dataset?.d, i = 0;
+  const yukle = () => D ? Promise.resolve(D) : fetch("/veri/onyillar.json").then((r) => r.json()).then((x) => (D = x));
+  const goster = () => {
+    const L = D[d]; if (!L || !L.length) return;
+    const [no, id, a, y, alb] = L[i % L.length];
+    const src = `${medya}/b/${id}.jpg`;
+    const on = new Image();
+    on.onload = () => {
+      img.src = src; img.alt = a; yil.textContent = y; yil.style.setProperty("--foto", `url(${src})`);
+      bas.textContent = a; bil.textContent = `Fotoğraf ${no}, ${alb}.`;
+      linkler.forEach((l) => (l.href = `/foto/${no}/`));
+      if (onyil) { onyil.href = d >= 1900 && d < 1990 ? `/yillar/${d}ler/` : "/yillar/"; onyil.textContent = `${d}’lerin bütün fotoğrafları`; }
+    };
+    on.src = src;
+  };
+  dugmeler.forEach((b) => b.addEventListener("click", () => {
+    if (b.disabled) return;
+    d = b.dataset.d; dugmeler.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    yukle().then(() => { i = Math.floor(Math.random() * D[d].length); goster(); });
+  }));
+  k.querySelector("[data-z-baska]").addEventListener("click", () => yukle().then(() => { i++; goster(); }));
+  const sec = dugmeler.find((b) => b.getAttribute("aria-pressed") === "true");
+  if (sec) sec.parentElement.parentElement.scrollLeft = sec.offsetLeft - 120;
+})();

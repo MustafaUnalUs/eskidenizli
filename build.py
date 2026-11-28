@@ -21,13 +21,13 @@ import yeni
 import paylasim as paylasim_plani
 import videolar
 import kitaplik
-import mekan
+import mekan  # noqa: E402
 import sayfalar
 
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "19"
+ASSET_V = "20"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -88,7 +88,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <meta property="og:url" content="{ORIGIN}{path}">
 {og_meta}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#efebe1">
+<meta name="theme-color" content="#F3F5F4">
 <script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t!=="koyu"&&t!=="acik")t=matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";document.documentElement.dataset.tema=t}})()</script>
 <link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/simge-180.png">
@@ -100,8 +100,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
-<link rel="stylesheet" href="/assets/gazete.css?v={ASSET_V}">
-<link rel="stylesheet" href="/assets/tema.css?v={ASSET_V}">
+<link rel="stylesheet" href="/assets/zaman.css?v={ASSET_V}">
 {ek_bas}
 </head>
 <body class="{cls}">
@@ -110,10 +109,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
   <div class="ust-ic">
     <div class="ust-araclar"><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button></div>
-    <p class="lamba" aria-hidden="true"><i></i>Karanlık oda · ışığı açmayın<i></i></p>
-    <div class="kunye-kutu" aria-hidden="true"><span>Sayı<br>{nokta(len(TEKIL))}</span><span data-bugun>Denizli’nin<br>hafıza gazetesi</span><span>Fiyatı<br>Ücretsiz</span></div>
-    <a class="marka" href="/"><span class="mast">Eski Denizli</span></a>
-    <p class="mast-alt"><span class="g">Denizli’nin Hafıza Gazetesi · Tesisi 2014 · 50.000 okur</span><span class="k">{nokta(len(TEKIL))} fotoğraf · banyo ediliyor</span></p>
+    <a class="marka" href="/">Eski Denizli</a>
     <nav class="menu" aria-label="Ana menü">{nav}</nav>
   </div>
 </header>
@@ -175,7 +171,7 @@ def baski(f, i, cls="", yukle="lazy"):
 def gonder_kutusu():
     return f"""<section class="gonder" id="gonder" aria-labelledby="gonder-b">
   <div class="zarf">
-    <p class="dosya">Dosya 04 · Katkı</p>
+    <p class="dosya">Katkı</p>
     <h2 id="gonder-b">Çekmecede bir fotoğraf mı var?</h2>
     <p>Eski bir aile albümü, bir düğün, bir okul fotoğrafı, bir dükkân önü… Telefonla çekip gönderin; şehrin hafızasına sizin adınızla ekleyelim.</p>
     <ol class="adim">
@@ -224,72 +220,77 @@ def manset_foto():
 
 
 def build_home():
-    sayilar = "".join(f'<li><b>{E(nokta(len(TEKIL)) if "arşiv" in b else a)}</b><span>{E(b)}</span></li>' for a, b in S["sayilar"])
-    yigin = "".join(kapak_baski(fid, i) for i, fid in enumerate(KAPAK))
-    neden = "".join(f'<li><span class="sira">{i + 1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p></li>'
-                    for i, (a, b) in enumerate(S["neden"]))
+    """Ana sayfa: 'zaman cetveli'. Dev yıl rakamının içinde o yılın fotoğrafı; altında onyıllara göre fotoğraf sayısı."""
+    import hashlib
+    say, aday = {}, {}
+    for f, a in TEKIL:
+        y = mekan.yil(f["a"])
+        if not y or y < 1880 or y > 1999:
+            continue
+        d = y // 10 * 10
+        say[d] = say.get(d, 0) + 1
+        if 12 <= len(f["a"]) <= 150 and f["w"] >= 800 and 1.15 <= f["w"] / f["h"] <= 1.9:
+            aday.setdefault(d, []).append([f["no"], f["id"], f["a"].split("\n")[0].strip(), y, a["ad"]])
+    for d in aday:
+        aday[d].sort(key=lambda x: hashlib.md5(x[1].encode()).hexdigest())
+    (OUT / "veri").mkdir(parents=True, exist_ok=True)
+    (OUT / "veri" / "onyillar.json").write_text(json.dumps(aday, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    ilk_d = 1950 if 1950 in aday else max(aday, key=lambda d: len(aday[d]))
+    ilk = next((x for x in aday[ilk_d] if "Delikliçınar" in x[2]), aday[ilk_d][0])
+    enbuyuk = max(say.values())
+    cetvel = "".join(
+        f'<li><button type="button" data-d="{d}" aria-pressed="{str(d == ilk_d).lower()}"{"" if d in aday else " disabled"}'
+        f' aria-label="{d}’ler: {say[d]} fotoğraf"><span class="cubuk" style="--h:{max(6, round(100 * say[d] / enbuyuk))}%"></span>'
+        f'<span class="yil">{d}</span><span class="adet">{say[d]}</span></button></li>' for d in sorted(say))
+    kap = lambda a: next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])["id"]  # noqa: E731
+    dizin = "".join(f'<li><a href="/fotograflar/{a["slug"]}/"><img src="{MEDYA}/k/{kap(a)}.webp" alt="" loading="lazy" width="56" height="56">'
+                    f'<span class="ad">{E(a["ad"])}</span><span class="n">{len(a["foto"])}</span></a></li>' for a in ALB if a["slug"] in VITRIN)
+    sayfali, _ = mekan.topla(ALB, json.loads((DATA / "mekanlar.json").read_text(encoding="utf-8")))
+    yerler = ", ".join(f'<a href="/mekan/{m["slug"]}/">{E(m["ad"])}</a>' for m, F in sayfali if m["tur"] != "ilce")
     sh = S["sehit"]
-    body = f"""<section class="kapak gazete-kapak">
-  <div class="ip" aria-hidden="true">{ip_baskilari()}</div>
-  <p class="manset-k"><span>Son baskı</span></p>
-  <h1><span class="g">Şehrin hafızası <em>sayfa sayfa</em> açılıyor!</span><span class="k">Bir şehrin <em>sepya</em> hafızası</span></h1>
-  <p class="spot"><span class="g">Binlerce eski fotoğraf, elli bin okurun çekmecelerinden çıkıp bu sayfalarda buluştu.</span><span class="k">Elli bin kişinin çekmecesinden çıkan fotoğraflar burada yeniden banyo ediliyor.</span></p>
-  {manset_foto()}
-  <div class="serit" aria-label="Arşivden fotoğraflar"><span class="kenar">KODAK SAFETY FILM 5063 ▸ 14 ▸ 14A ▸ 15 ▸ 15A ▸ ESKİ DENİZLİ</span><div>{yigin}</div></div>
-  <div class="sutun">
-    <p class="ilk-harf">{E(S['giris'])} {E(S['ust'])}, {nokta(len(TEKIL))} fotoğraf.</p>
-    <div class="ilan"><b>İlân</b>Çekmecenizde eski fotoğraf mı var? Gönderin, adınızla yayımlayalım. <a href="#gonder">Nasıl?</a></div>
-    <blockquote class="el">“{E(S['soz'])}”</blockquote>
-    <p class="dugmeler">
-      <a class="dugme" href="/fotograflar/">Albümü açın{IC['ok']}</a>
-      <a class="dugme dugme-cizgi" href="#gonder">Fotoğraf gönderin</a>
-    </p>
+    body = f"""<section class="zaman" aria-labelledby="z-baslik" data-zaman>
+  <p class="yil-buyuk" aria-hidden="true" data-z-yil style="--foto:url({MEDYA}/b/{ilk[1]}.jpg)">{ilk[3]}</p>
+  <div class="zaman-kare">
+    <a href="/foto/{ilk[0]}/" data-z-link><img src="{MEDYA}/b/{ilk[1]}.jpg" alt="{E(ilk[2])}" data-z-img></a>
+    <div>
+      <h1 id="z-baslik" data-z-baslik>{E(ilk[2])}</h1>
+      <p class="zaman-bilgi"><span data-z-bilgi>Fotoğraf {ilk[0]}, {E(ilk[4])}.</span> Denizli’nin {nokta(len(TEKIL))} eski fotoğrafından biri; yerini ya da içindekileri tanıyorsanız bize yazın.</p>
+      <p class="dugmeler"><a class="dugme" href="/foto/{ilk[0]}/" data-z-link>Fotoğrafa git</a><button class="dugme dugme-cizgi" type="button" data-z-baska>Aynı yıllardan başka</button></p>
+    </div>
   </div>
 </section>
-<ul class="sayilar" aria-label="Topluluk sayıları">{sayilar}</ul>
-{sayfalar.gunun_kutusu(yardim(), GUNUN) if GUNUN else ""}
-
-<section class="bolum" id="hakkinda" aria-labelledby="hak-b">
-  <div class="bolum-bas"><p class="dosya">Dosya 01 · Neden buradayız</p>
-  <h2 id="hak-b">Bir şehrin hafızasını kaybetmeden saklamak</h2>
-  <p>Eski Denizli, yıllar içinde binlerce kişinin paylaştığı fotoğraflardan oluşan, şehrin sokaklarını ve insanlarını belgeleyen bir topluluk arşividir.</p></div>
-  <ol class="neden">{neden}</ol>
+<section class="cetvel" aria-labelledby="c-baslik">
+  <h2 id="c-baslik" class="gizli">Onyıllar</h2>
+  <p>Bir onyıl seçin. Çubuklar o yıllardan kaç fotoğraf olduğunu gösteriyor. <a href="/yillar/" data-z-onyil>Bütün yıllar</a></p>
+  <ol>{cetvel}</ol>
 </section>
-
-<section class="bolum bolum-album" aria-labelledby="alb-b">
-  <div class="bolum-bas"><p class="dosya">Dosya 02 · Albüm</p>
-  <h2 id="alb-b">Burası neresi, bu kim, hangi yıl?</h2>
-  <p>{len(ALB)} albüm: sokaklar, okullar, sinemalar, Pamukkale, ilçeler, Milli Mücadele ve ailelerin özel arşivleri. Her fotoğrafın bir numarası var; tanıdığınız bir yer ya da yüz görürseniz numarasıyla bize yazın.</p>
-  <p><a class="ok-link" href="/fotograflar/">Bütün albüm{IC['ok']}</a></p></div>
+<section class="ana-blok" aria-labelledby="a-baslik">
+  <h2 id="a-baslik">Albümler</h2>
+  <ul class="dizin">{dizin}</ul>
+  <p><a class="ok-link" href="/fotograflar/">{len(ALB)} albümün hepsi</a></p>
 </section>
-
-<section class="bolum anma" id="sehitler" aria-labelledby="seh-b">
-  <a class="anma-kapak" href="/sehit-bilgi-kapisi/" aria-label="Denizli Şehit Bilgi Kapısı"><img src="/img/kapak-sehit-450.jpg" alt="" width="450" height="600" loading="lazy"></a>
+<section class="ana-blok" aria-labelledby="m-baslik">
+  <h2 id="m-baslik">Mekânlar</h2>
+  <p class="yer-liste">{yerler}. Ve <a href="/mekanlar/#ilceler">ilçeler</a>, <a href="/mekanlar/">haritada</a>.</p>
+</section>
+<section class="ana-blok ana-iki" aria-labelledby="s-baslik">
   <div>
-    <p class="dosya">Dosya 03 · {E(sh['ust'])}</p>
-    <h2 id="seh-b">{E(sh['baslik'])}</h2>
+    <h2 id="s-baslik">{E(sh['baslik'])}</h2>
     <p>{E(sh['lead'])}</p>
-    <form class="anma-ara" action="/sehit-bilgi-kapisi/" role="search">
-      <label for="ana-q">Ad, köy ya da ilçe</label>
-      <div><input id="ana-q" name="q" type="search" placeholder="Örn. Tavas, Kızılhisar, Mehmet" autocomplete="off"><button class="dugme" type="submit">{IC['ara']}<span>Ara</span></button></div>
-    </form>
   </div>
+  <form class="anma-ara" action="/sehit-bilgi-kapisi/" role="search">
+    <label for="ana-q">Ad, köy ya da ilçe</label>
+    <div><input id="ana-q" name="q" type="search" placeholder="Örneğin Tavas ya da Kızılhisar" autocomplete="off"><button class="dugme" type="submit">Ara</button></div>
+  </form>
 </section>
-
-<section class="bolum" id="topluluk" aria-labelledby="top-b">
-  <div class="bolum-bas"><p class="dosya">Dosya 05 · Topluluk</p>
-  <h2 id="top-b">Her gün yeni bir fotoğraf</h2>
-  <p>En yeni paylaşımlar, yorumlar ve hatıralar Facebook’ta. Bize katılın, siz de anlatın.</p></div>
-  <div class="kartpostal">
-    <a href="{L['facebook']}" rel="noopener">{IC['fb']}<b>Facebook sayfası</b><span>50.000+ takipçi · günlük paylaşım</span><em>Takip edin</em></a>
-    <a href="{L['grup']}" rel="noopener">{IC['grup']}<b>Eski Denizli grubu</b><span>41.000+ üye · herkese açık</span><em>Gruba katılın</em></a>
-    <a href="{L['instagram']}" rel="noopener">{IC['ig']}<b>Instagram</b><span>@eskidenizlim</span><em>Takip edin</em></a>
+<section class="ana-blok ana-iki" id="gonder" aria-labelledby="g-baslik">
+  <div>
+    <h2 id="g-baslik">Çekmecede bir fotoğraf mı var?</h2>
+    <p>Eski bir aile albümü, bir okul ya da düğün fotoğrafı… Telefonla çekip gönderin; bildiklerinizle birlikte adınızla arşive ekleyelim. Fotoğrafları tanıyorsanız <a href="/taniyor-musunuz/">açıklama bekleyenlere</a> bakın.</p>
   </div>
-</section>
-{gonder_kutusu()}"""
-    vitrin = "".join(album_kart(a) for a in ALB if a["slug"] in VITRIN)
-    body = body.replace('Bütün albüm' + IC['ok'] + '</a></p></div>\n</section>',
-                        f'{nokta(len(TEKIL))} fotoğrafın hepsi' + IC['ok'] + f'</a></p></div>\n  <div class="alb-kartlar">{vitrin}</div>\n</section>', 1)
+  <p class="dugmeler"><a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{IC['wa']}<span>WhatsApp’tan gönderin</span></a>
+    <a class="dugme dugme-cizgi" href="{L['grup']}" rel="noopener">Facebook grubu</a></p>
+</section>"""
     write("/", layout("/", S["baslik"], body, cls="ana"))
 
 
@@ -387,7 +388,7 @@ def build_album():
         if kartlar:
             bolumler += f'<section class="bolum alb-grup" id="{g}"><div class="bolum-bas"><h2>{E(baslik)}</h2><p>{E(alt)}</p></div><div class="alb-kartlar">{kartlar}</div></section>'
     body = f"""<header class="sayfa-bas">
-  <p class="dosya">Dosya 02 · Albüm</p>
+  <p class="dosya">Albüm</p>
   <h1>Fotoğraf albümü</h1>
   <p class="giris">{len(ALB)} albümde {nokta(toplam)} eski fotoğraf. {nokta(aciklamali)} tanesinin altında açıklaması var; geri kalanını birlikte tamamlayacağız. Tanıdığınız bir yer ya da yüz görürseniz fotoğrafın numarasıyla bize yazın.</p>
   <form class="foto-ara" role="search" onsubmit="return false"><label for="fq">Albümlerde ara</label>
@@ -445,7 +446,7 @@ def build_sehit():
                       for k, v in sorted(say.items(), key=lambda x: -x[1]))
     body = f"""<header class="sayfa-bas anma-bas">
   <blockquote>{"<br>".join(E(s) for s in sh['soz'])}<cite>Mehmet Âkif Ersoy</cite></blockquote>
-  <p class="dosya">Dosya 03 · {E(sh['ust'])}</p>
+  <p class="dosya">{E(sh['ust'])}</p>
   <h1>{E(sh['baslik'])}</h1>
   <p class="giris">{E(sh['lead'])}</p>
 </header>

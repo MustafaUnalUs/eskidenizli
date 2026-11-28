@@ -157,7 +157,7 @@ def build_eski_yeni(H, ciftler):
   <figcaption><b>{E(c['baslik'])}</b><a href="/foto/{f['no']}/">Fotoğraf No. {f['no']}</a></figcaption>
 </figure>""")
     body = f"""<header class="sayfa-bas">
-  <p class="dosya">Dosya 06 · Eski ve yeni</p>
+  <p class="dosya">Eski ve yeni</p>
   <h1>Aynı yer, <em>iki zaman</em></h1>
   <p class="giris">Ortadaki çizgiyi parmağınızla ya da farenizle sağa sola kaydırın: bir yanda eski Denizli, öbür yanda bugünü. Takipçilerimizin hazırladığı karşılaştırmalardan {len(kartlar)} tanesi.</p>
 </header>
