@@ -13,6 +13,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+import ingilizce
 import katki
 import kitaplik
 import mekan
@@ -53,26 +54,29 @@ def foto_ad(f):
     return f["baslik"] or "Burası neresi?"
 
 
-def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_bas=""):
+def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_bas="", lang="tr"):
     full = title if title == S["baslik"] else f"{title} · {S['baslik']}"
     desc = desc or S["aciklama"]
     nav = "".join(f'<a href="{h}"{" aria-current=page" if path == h else ""}>{t}</a>' for h, t in NAV)
     PAGES.append(path)
+    hreflang = (f'<link rel="alternate" hreflang="tr" href="{ORIGIN}/">\n<link rel="alternate" hreflang="en" href="{ORIGIN}/en/">'
+                if path in ("/", "/en/") else "")
     if og.startswith("http"):  # fotoğraf sayfası: fotoğrafın kendisi
         og_meta = f'<meta property="og:image" content="{E(og)}">'
     else:
         og_meta = (f'<meta property="og:image" content="{ORIGIN}/img/{og}">\n'
                    '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
     return f"""<!doctype html>
-<html lang="tr">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(full)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{ORIGIN}{path}">
+{hreflang}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="tr_TR">
+<meta property="og:locale" content="{"en_GB" if lang == "en" else "tr_TR"}">
 <meta property="og:site_name" content="Eski Denizli">
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
@@ -116,7 +120,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     </div>
     <div>
       <p class="kucuk-baslik">Sayfalar</p>
-      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
+      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
     </div>
     <div>
       <p class="kucuk-baslik">Kardeş siteler</p>
@@ -450,6 +454,7 @@ def main():
     katki.build_taniyor(H)
     katki.build_vekiller(H)
     kitaplik.build(H)
+    ingilizce.build(H)
     sayfalar.build_foto_sayfalari(H)
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

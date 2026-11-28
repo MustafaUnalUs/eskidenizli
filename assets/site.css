@@ -421,3 +421,4 @@ mark { background: #f3d48a; color: inherit; padding: 0 .1em; }
 .kt-metin { background: var(--kagit-2); padding: .6rem 1rem; margin-top: .6rem; }
 .kt-metin summary { cursor: pointer; font: 500 .8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--soluk); }
 .kt-metin p { font: 400 1.02rem/1.7 var(--serif); }
+.en-liste { padding-left: 1.1rem; display: grid; gap: .5rem; }
