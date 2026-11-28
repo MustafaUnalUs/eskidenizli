@@ -63,7 +63,10 @@ def build_foto_sayfalari(H):
   {f'<section class="komsu"><h2>Aynı albümden</h2><div>{komsu_html}</div></section>' if komsu_html else ''}
 </article>"""
             ms = H.get("foto_mekan", {}).get(f["id"], [])
-            body = body.replace("{mekan_html}", ('<p class="mekan-cip">' + "".join(f'<a href="/mekan/{m["slug"]}/">{E(m["ad"])}</a>' for m in ms) + '</p>') if ms else "")
+            koy = H.get("ACP_KOY", {}).get(f["no"], [])
+            cipler = "".join(f'<a href="/mekan/{m["slug"]}/">{E(m["ad"])}</a>' for m in ms)
+            cipler += "".join(f'<a class="cip-dis" href="{E(u)}" rel="noopener">{E(k)} · acipayam.com</a>' for k, u in koy)
+            body = body.replace("{mekan_html}", f'<p class="mekan-cip">{cipler}</p>' if cipler else "")
             desc = kisalt(f["a"], 150) if f["a"] else f"{a['ad']} albümünden eski bir Denizli fotoğrafı. Tanıyorsanız yazın."
             ld = {"@context": "https://schema.org", "@type": "ImageObject",
                   "contentUrl": f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", "thumbnailUrl": f"{ORIGIN}{MEDYA}/k/{f['id']}.webp",

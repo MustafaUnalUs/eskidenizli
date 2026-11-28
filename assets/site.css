@@ -447,3 +447,5 @@ a.tema { text-decoration: none; color: inherit; }
 .ara-cip a small { font-family: var(--mono); color: var(--soluk); }
 .ara-liste { padding-left: 1.1rem; display: grid; gap: .6rem; }
 @media (max-width: 860px) { .ust-ic > a.tema { margin-left: auto; } }
+.mekan-cip a.cip-dis { background: transparent; color: inherit; border: 1px solid var(--cizgi); }
+.mekan-cip a.cip-dis::before { content: "↗ "; }
