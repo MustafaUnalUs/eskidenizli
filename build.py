@@ -14,13 +14,14 @@ from datetime import date
 from pathlib import Path
 
 import katki
+import kitaplik
 import mekan
 import sayfalar
 
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "6"
+ASSET_V = "7"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -41,7 +42,7 @@ IC = {
 }
 
 NAV = [("/fotograflar/", "Albüm"), ("/mekanlar/", "Mekânlar"), ("/yillar/", "Yıllar"),
-       ("/eski-ve-yeni/", "Eski ve yeni"), ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı")]
+       ("/eski-ve-yeni/", "Eski ve yeni"), ("/kitaplik/", "Kitaplık"), ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı")]
 
 
 def foto_no(i):
@@ -115,7 +116,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     </div>
     <div>
       <p class="kucuk-baslik">Sayfalar</p>
-      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
+      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
     </div>
     <div>
       <p class="kucuk-baslik">Kardeş siteler</p>
@@ -448,6 +449,7 @@ def main():
             H["foto_mekan"].setdefault(f["id"], []).append(m)
     katki.build_taniyor(H)
     katki.build_vekiller(H)
+    kitaplik.build(H)
     sayfalar.build_foto_sayfalari(H)
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
