@@ -196,3 +196,25 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
 .kare .baski-ac { border: 0; }
 .paylas-sat > span { font: 500 .92rem "Archivo", sans-serif; letter-spacing: 0; text-transform: none; color: var(--soluk); }
 .zum-ipucu { font-family: "Archivo", sans-serif; }
+
+/* --- logo ve giriş (Facebook rozetinin yeni çizimi) --- */
+.marka { display: inline-flex; align-items: center; gap: .6rem; }
+.marka img { display: block; width: 40px; height: 40px; }
+.giris { position: relative; max-width: 1240px; margin: 1rem auto 0; padding: 0 1.25rem; }
+.kolaj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-radius: 12px; overflow: hidden; }
+.kolaj a { display: block; }
+.kolaj img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; transition: filter .3s; }
+.kolaj a:hover img { filter: brightness(1.08); }
+.rozet { position: absolute; left: 50%; top: 50%; width: min(46%, 290px); margin: 0; transform: translate(-50%, -50%); pointer-events: none;
+  filter: drop-shadow(0 12px 32px rgba(22, 36, 58, .45)); }
+.rozet img { display: block; width: 100%; height: auto; }
+.giris-alti { max-width: 1240px; margin: 1.4rem auto 0; padding: 0 1.25rem; }
+.giris-alti > p:first-child { font-size: clamp(1.1rem, 2.4vw, 1.3rem); max-width: 46ch; margin: 0; }
+@media (min-width: 900px) { .kolaj { grid-template-columns: repeat(6, 1fr); } .kolaj img { aspect-ratio: 3 / 4; } }
+.cetvel h2 { margin: 0 0 .3rem; }
+.cetvel a { display: grid; grid-template-rows: 96px auto auto; text-align: center; text-decoration: none; color: var(--murekkep); border-radius: 6px; }
+.cetvel a:hover .cubuk { background: var(--vurgu); }
+.cetvel a:hover .yil { color: var(--vurgu); }
+.kolaj img { height: auto; }
+.rozet { width: min(48%, 300px); }
+@media (min-width: 900px) { .kolaj img { aspect-ratio: 2 / 3; } .rozet { width: 270px; } }

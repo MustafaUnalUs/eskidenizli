@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "20"
+ASSET_V = "22"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -109,7 +109,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
   <div class="ust-ic">
     <div class="ust-araclar"><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button></div>
-    <a class="marka" href="/">Eski Denizli</a>
+    <a class="marka" href="/"><img src="/img/logo-kucuk.svg" alt="" width="40" height="40"><span>Eski Denizli</span></a>
     <nav class="menu" aria-label="Ana menü">{nav}</nav>
   </div>
 </header>
@@ -219,6 +219,13 @@ def manset_foto():
     return ""
 
 
+GIRIS = ["0310", "0157", "0325", "0537", "0439", "0266"]  # Meserret, Hükümet Konağı, Delikliçınar 1952, Candoğan, horoz, eski ev
+
+
+def onyil_yolu(d):
+    return "1900-oncesi" if d < 1900 else "1990-sonrasi" if d >= 1990 else f"{d}ler"
+
+
 def build_home():
     """Ana sayfa: 'zaman cetveli'. Dev yıl rakamının içinde o yılın fotoğrafı; altında onyıllara göre fotoğraf sayısı."""
     import hashlib
@@ -235,33 +242,29 @@ def build_home():
         aday[d].sort(key=lambda x: hashlib.md5(x[1].encode()).hexdigest())
     (OUT / "veri").mkdir(parents=True, exist_ok=True)
     (OUT / "veri" / "onyillar.json").write_text(json.dumps(aday, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    ilk_d = 1950 if 1950 in aday else max(aday, key=lambda d: len(aday[d]))
-    ilk = next((x for x in aday[ilk_d] if "Delikliçınar" in x[2]), aday[ilk_d][0])
     enbuyuk = max(say.values())
-    cetvel = "".join(
-        f'<li><button type="button" data-d="{d}" aria-pressed="{str(d == ilk_d).lower()}"{"" if d in aday else " disabled"}'
-        f' aria-label="{d}’ler: {say[d]} fotoğraf"><span class="cubuk" style="--h:{max(6, round(100 * say[d] / enbuyuk))}%"></span>'
-        f'<span class="yil">{d}</span><span class="adet">{say[d]}</span></button></li>' for d in sorted(say))
     kap = lambda a: next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])["id"]  # noqa: E731
     dizin = "".join(f'<li><a href="/fotograflar/{a["slug"]}/"><img src="{MEDYA}/k/{kap(a)}.webp" alt="" loading="lazy" width="56" height="56">'
                     f'<span class="ad">{E(a["ad"])}</span><span class="n">{len(a["foto"])}</span></a></li>' for a in ALB if a["slug"] in VITRIN)
     sayfali, _ = mekan.topla(ALB, json.loads((DATA / "mekanlar.json").read_text(encoding="utf-8")))
     yerler = ", ".join(f'<a href="/mekan/{m["slug"]}/">{E(m["ad"])}</a>' for m, F in sayfali if m["tur"] != "ilce")
     sh = S["sehit"]
-    body = f"""<section class="zaman" aria-labelledby="z-baslik" data-zaman>
-  <p class="yil-buyuk" aria-hidden="true" data-z-yil style="--foto:url({MEDYA}/b/{ilk[1]}.jpg)">{ilk[3]}</p>
-  <div class="zaman-kare">
-    <a href="/foto/{ilk[0]}/" data-z-link><img src="{MEDYA}/b/{ilk[1]}.jpg" alt="{E(ilk[2])}" data-z-img></a>
-    <div>
-      <h1 id="z-baslik" data-z-baslik>{E(ilk[2])}</h1>
-      <p class="zaman-bilgi"><span data-z-bilgi>Fotoğraf {ilk[0]}, {E(ilk[4])}.</span> Denizli’nin {nokta(len(TEKIL))} eski fotoğrafından biri; yerini ya da içindekileri tanıyorsanız bize yazın.</p>
-      <p class="dugmeler"><a class="dugme" href="/foto/{ilk[0]}/" data-z-link>Fotoğrafa git</a><button class="dugme dugme-cizgi" type="button" data-z-baska>Aynı yıllardan başka</button></p>
-    </div>
-  </div>
+    kolaj = "".join(f'<a href="/foto/{f["no"]}/" tabindex="-1"><img src="{MEDYA}/b/{f["id"]}.jpg" alt="{E(kisalt(f["a"], 80))}" width="{f["w"]}" height="{f["h"]}"></a>'
+                    for f in [next(f for f, _ in TEKIL if f["no"] == n) for n in GIRIS])
+    cetvel = "".join(
+        f'<li><a href="/yillar/{onyil_yolu(d)}/" aria-label="{d}’ler: {say[d]} fotoğraf"><span class="cubuk" style="--h:{max(6, round(100 * say[d] / enbuyuk))}%"></span>'
+        f'<span class="yil">{d}</span><span class="adet">{say[d]}</span></a></li>' for d in sorted(say))
+    body = f"""<section class="giris" aria-labelledby="g-ad">
+  <div class="kolaj">{kolaj}</div>
+  <h1 id="g-ad" class="rozet"><img src="/img/logo-yazi.svg" alt="Eski Denizli · www.eskidenizli.com" width="200" height="200"></h1>
 </section>
+<div class="giris-alti">
+  <p>Denizli’nin {nokta(len(TEKIL))} eski fotoğrafı; sokaklar, okullar, düğünler, Pamukkale. Hepsi 2014’ten beri 50.000 kişilik topluluğumuzun aile albümlerinden.</p>
+  <p class="dugmeler"><a class="dugme" href="/fotograflar/">Albümü açın</a><a class="dugme dugme-cizgi" href="#gonder">Fotoğraf gönderin</a></p>
+</div>
 <section class="cetvel" aria-labelledby="c-baslik">
-  <h2 id="c-baslik" class="gizli">Onyıllar</h2>
-  <p>Bir onyıl seçin. Çubuklar o yıllardan kaç fotoğraf olduğunu gösteriyor. <a href="/yillar/" data-z-onyil>Bütün yıllar</a></p>
+  <h2 id="c-baslik">Yıllara göre</h2>
+  <p>Çubuklar her onyıldan kaç fotoğraf olduğunu gösteriyor. Bir onyıla dokunun.</p>
   <ol>{cetvel}</ol>
 </section>
 <section class="ana-blok" aria-labelledby="a-baslik">
