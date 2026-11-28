@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "17"
+ASSET_V = "18"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -88,7 +88,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <meta property="og:url" content="{ORIGIN}{path}">
 {og_meta}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#efe6d4">
+<meta name="theme-color" content="#efebe1">
 <script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t==="koyu"||t==="acik")document.documentElement.dataset.tema=t}})()</script>
 <link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/simge-180.png">
@@ -98,18 +98,20 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <meta name="apple-mobile-web-app-title" content="Eski Denizli">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Work+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Arimo:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
+<link rel="stylesheet" href="/assets/gazete.css?v={ASSET_V}">
 {ek_bas}
 </head>
 <body class="{cls}">
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust">
   <div class="ust-ic">
-    <a class="marka" href="/"><img src="/img/simge-180.png" alt="" width="40" height="40"><span>Eski <i>Denizli</i></span></a>
+    <div class="ust-araclar"><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
+    <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button></div>
+    <a class="marka" href="/"><span class="mast">Eski Denizli</span></a>
+    <p class="mast-alt">Topluluk Fotoğraf Arşivi · 2014’ten beri · {nokta(len(TEKIL))} fotoğraf</p>
     <nav class="menu" aria-label="Ana menü">{nav}</nav>
-    <a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
-    <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button>
   </div>
 </header>
 <main id="icerik">
@@ -193,12 +195,18 @@ VITRIN = ("manzara-ve-mimari", "gundelik-hayat", "okul-hatiralari", "pamukkale-v
 
 
 def kapak_baski(fid, i):
-    for a in ALB:
-        for f in a["foto"]:
-            if f["id"] == fid:
-                return (f'<figure class="baski y{i}" style="--e:{(-2.2, 1.6, -1, 2.4, -1.8, 1.1)[i % 6]}deg">'
-                        f'<a class="baski-ac" href="/fotograflar/{a["slug"]}/#f{f["no"]}"><img src="{MEDYA}/k/{fid}.webp" alt="{E(f["a"])}" loading="{"eager" if i < 3 else "lazy"}"></a>'
-                        f'<figcaption><span class="no">No. {f["no"]}</span>{E(kisalt(f["a"], 40))}</figcaption></figure>')
+    """Film şeridindeki bir kare (ilk fotoğraf manşette büyük gösterildiği için şeritte atlanır)."""
+    for f, a in TEKIL:
+        if f["id"] == fid and i > 0:
+            return f'<a href="/foto/{f["no"]}/" title="{E(kisalt(f["a"], 80))}"><img src="{MEDYA}/k/{fid}.webp" alt="{E(kisalt(f["a"], 80))}" loading="eager"></a>'
+    return ""
+
+
+def manset_foto():
+    for f, a in TEKIL:
+        if f["id"] == KAPAK[0]:
+            return (f'<figure class="manset-foto"><a href="/foto/{f["no"]}/"><img src="{MEDYA}/b/{f["id"]}.jpg" alt="{E(f["a"])}" width="{f["w"]}" height="{f["h"]}"></a>'
+                    f'<figcaption>{E(f["a"])}. Fotoğraf No. {f["no"]}</figcaption></figure>')
     return ""
 
 
@@ -208,18 +216,19 @@ def build_home():
     neden = "".join(f'<li><span class="sira">{i + 1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p></li>'
                     for i, (a, b) in enumerate(S["neden"]))
     sh = S["sehit"]
-    body = f"""<section class="kapak">
-  <div class="kapak-yazi">
-    <p class="etiket">{E(S['ust'])}</p>
-    <h1>Eski Denizli’nin <em>hafızasını</em> birlikte yaşatıyoruz</h1>
-    <p class="giris">{E(S['giris'])}</p>
+    body = f"""<section class="kapak gazete-kapak">
+  <p class="manset-k">Manşet</p>
+  <h1>Şehrin hafızası <em>sayfa sayfa</em> açılıyor</h1>
+  <div class="serit" aria-label="Arşivden fotoğraflar">{yigin}</div>
+  {manset_foto()}
+  <div class="sutun">
+    <p class="ilk-harf">{E(S['giris'])} {E(S['ust'])}, {nokta(len(TEKIL))} fotoğraf.</p>
     <blockquote class="el">“{E(S['soz'])}”</blockquote>
     <p class="dugmeler">
       <a class="dugme" href="/fotograflar/">Albümü açın{IC['ok']}</a>
       <a class="dugme dugme-cizgi" href="#gonder">Fotoğraf gönderin</a>
     </p>
   </div>
-  <div class="yigin" aria-label="Arşivden fotoğraflar">{yigin}</div>
 </section>
 <ul class="sayilar" aria-label="Topluluk sayıları">{sayilar}</ul>
 {sayfalar.gunun_kutusu(yardim(), GUNUN) if GUNUN else ""}
