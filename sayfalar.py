@@ -34,7 +34,7 @@ def build_foto_sayfalari(H):
             metin = quote(f"Eski Denizli · {baslik}")
             komsu = [x for x in F[max(0, i - 4):i + 5] if x is not f][:8]
             komsu_html = "".join(
-                f'<a href="/foto/{x["no"]}/"><img src="{MEDYA}/k/{x["id"]}.jpg" alt="{E(kisalt(x["a"], 80) or "Fotoğraf No. " + x["no"])}" loading="lazy"></a>'
+                f'<a href="/foto/{x["no"]}/"><img src="{MEDYA}/k/{x["id"]}.webp" alt="{E(kisalt(x["a"], 80) or "Fotoğraf No. " + x["no"])}" loading="lazy"></a>'
                 for x in komsu)
             sol = f'<a href="/foto/{onceki["no"]}/" rel="prev">← Önceki</a>' if onceki else "<span></span>"
             sag = f'<a href="/foto/{sonraki["no"]}/" rel="next">Sonraki →</a>' if sonraki else "<span></span>"
@@ -65,8 +65,17 @@ def build_foto_sayfalari(H):
             ms = H.get("foto_mekan", {}).get(f["id"], [])
             body = body.replace("{mekan_html}", ('<p class="mekan-cip">' + "".join(f'<a href="/mekan/{m["slug"]}/">{E(m["ad"])}</a>' for m in ms) + '</p>') if ms else "")
             desc = kisalt(f["a"], 150) if f["a"] else f"{a['ad']} albümünden eski bir Denizli fotoğrafı. Tanıyorsanız yazın."
+            ld = {"@context": "https://schema.org", "@type": "ImageObject",
+                  "contentUrl": f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", "thumbnailUrl": f"{ORIGIN}{MEDYA}/k/{f['id']}.webp",
+                  "name": baslik, "description": f["a"] or f"{a['ad']}: eski bir Denizli fotoğrafı",
+                  "width": f["w"], "height": f["h"], "inLanguage": "tr",
+                  "creditText": "Eski Denizli", "copyrightNotice": "Fotoğrafın hakları sahibine aittir; Eski Denizli topluluk arşivi.",
+                  "acquireLicensePage": f"{ORIGIN}/kunye/", "isPartOf": {"@type": "Collection", "name": a["ad"], "url": f"{ORIGIN}/fotograflar/{a['slug']}/"},
+                  "contentLocation": {"@type": "Place", "name": ", ".join([m["ad"] for m in ms] + ["Denizli"])}}
+            ek = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
             H["write"](yol, H["layout"](yol, f"{baslik} · No. {f['no']}", body, desc=desc,
-                                        og=f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", cls="foto-s"))
+                                        og=f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", cls="foto-s", ek_bas=ek))
+            H["GORSEL"].append((yol, f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", baslik))
 
 
 def gunun_listesi(ALB):

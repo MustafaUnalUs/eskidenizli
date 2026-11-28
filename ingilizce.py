@@ -11,7 +11,7 @@ def build(H):
         if not a:
             return ""
         kapak = next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])
-        return (f'<a class="alb-kart" href="/fotograflar/{slug}/"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.jpg" alt="" loading="lazy"></span>'
+        return (f'<a class="alb-kart" href="/fotograflar/{slug}/"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.webp" alt="" loading="lazy"></span>'
                 f'<b>{E(baslik)}</b><small>{E(alt)} · {len(a["foto"])} photos</small></a>')
 
     kartlar = "".join([

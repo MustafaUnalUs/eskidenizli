@@ -103,7 +103,7 @@ def build(H):
             if m["tur"] != tur:
                 continue
             kapak = next((f for f, a, y in F if f["w"] >= f["h"]), F[0][0])
-            out.append(f'<a class="alb-kart" href="/mekan/{m["slug"]}/"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.jpg" alt="" loading="lazy"></span>'
+            out.append(f'<a class="alb-kart" href="/mekan/{m["slug"]}/"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.webp" alt="" loading="lazy"></span>'
                        f'<b>{E(m["ad"])}</b><small>{len(F)} fotoğraf</small></a>')
         return "".join(out)
     pinler = [{"ad": m["ad"], "u": f"/mekan/{m['slug']}/", "n": len(F), "k": m["konum"], "t": m["tur"]}
@@ -146,7 +146,7 @@ def build(H):
         write(f"/yillar/{k[0]}/", layout(f"/yillar/{k[0]}/", f"{k[1]} Denizli", body,
                                          desc=f"{k[1]} Denizli’sinden {nokta(len(F))} eski fotoğraf. Eski Denizli arşivi.", cls="yillar-s"))
     serit = "".join(
-        f'<a class="yil-kart" href="/yillar/{k[0]}/"><img src="{MEDYA}/k/{next((f for f, a, y in sorted(gruplar[k], key=lambda x: x[2]) if f["w"] >= f["h"]), gruplar[k][0][0])["id"]}.jpg" alt="" loading="lazy">'
+        f'<a class="yil-kart" href="/yillar/{k[0]}/"><img src="{MEDYA}/k/{next((f for f, a, y in sorted(gruplar[k], key=lambda x: x[2]) if f["w"] >= f["h"]), gruplar[k][0][0])["id"]}.webp" alt="" loading="lazy">'
         f'<b>{E(k[1])}</b><small>{len(gruplar[k])} fotoğraf</small></a>' for k in sira)
     body = f"""<header class="sayfa-bas">
   <p class="dosya">Dosya 08 · Yıllar</p>

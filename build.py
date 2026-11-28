@@ -189,7 +189,7 @@ def kapak_baski(fid, i):
         for f in a["foto"]:
             if f["id"] == fid:
                 return (f'<figure class="baski y{i}" style="--e:{(-2.2, 1.6, -1, 2.4, -1.8, 1.1)[i % 6]}deg">'
-                        f'<a class="baski-ac" href="/fotograflar/{a["slug"]}/#f{f["no"]}"><img src="{MEDYA}/k/{fid}.jpg" alt="{E(f["a"])}" loading="{"eager" if i < 3 else "lazy"}"></a>'
+                        f'<a class="baski-ac" href="/fotograflar/{a["slug"]}/#f{f["no"]}"><img src="{MEDYA}/k/{fid}.webp" alt="{E(f["a"])}" loading="{"eager" if i < 3 else "lazy"}"></a>'
                         f'<figcaption><span class="no">No. {f["no"]}</span>{E(kisalt(f["a"], 40))}</figcaption></figure>')
     return ""
 
@@ -330,14 +330,14 @@ def kare(f, a, yukle="lazy"):
     alt = kisalt(f["a"], 140) or f"{a['ad']}: açıklaması olmayan eski bir fotoğraf"
     return (f'<figure class="kare" id="f{f["no"]}"><button type="button" class="baski-ac" data-buyut="{MEDYA}/b/{f["id"]}.jpg" '
             f'data-no="Fotoğraf No. {f["no"]}" data-sayfa="/foto/{f["no"]}/" data-ad="{E(f["a"] or a["ad"])}" data-bilgi="{E(paylasim(f["t"]))}" aria-label="Büyüt: {E(alt)}">'
-            f'<img src="{MEDYA}/k/{f["id"]}.jpg" alt="{E(alt)}" width="{min(420, f["w"]) if f["w"] >= f["h"] else round(420 * f["w"] / f["h"])}" '
+            f'<img src="{MEDYA}/k/{f["id"]}.webp" alt="{E(alt)}" width="{min(420, f["w"]) if f["w"] >= f["h"] else round(420 * f["w"] / f["h"])}" '
             f'height="{round(420 * f["h"] / f["w"]) if f["w"] >= f["h"] else 420}" loading="{yukle}" decoding="async"></button>'
             f'<figcaption><span class="no">No. {f["no"]}</span>{E(kisalt(f["a"])) if f["a"] else "<em>Tanıyor musunuz?</em>"}</figcaption></figure>')
 
 
 def album_kart(a):
     kapak = next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])
-    return (f'<a class="alb-kart" href="/fotograflar/{a["slug"]}/"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.jpg" alt="" loading="lazy"></span>'
+    return (f'<a class="alb-kart" href="/fotograflar/{a["slug"]}/"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.webp" alt="" loading="lazy"></span>'
             f'<b>{E(a["ad"])}</b><small>{len(a["foto"])} fotoğraf</small></a>')
 
 
@@ -443,12 +443,13 @@ def build_404():
 
 
 GUNUN = []
+GORSEL = []  # görsel site haritası: (sayfa, görsel adresi, başlık)
 
 
 def yardim():
     return {"E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
             "paylasim": paylasim, "nokta": nokta, "layout": layout, "write": write, "gonder_kutusu": gonder_kutusu,
-            "kare": kare, "TEKIL": TEKIL, "DATA": DATA, "OUT": OUT, "WA_IC": sayfalar.WA_IC}
+            "kare": kare, "TEKIL": TEKIL, "GORSEL": GORSEL, "DATA": DATA, "OUT": OUT, "WA_IC": sayfalar.WA_IC}
 
 
 def write(path, text):
@@ -487,7 +488,11 @@ def main():
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                      "".join(f"  <url><loc>{ORIGIN}{p}</loc><lastmod>{today}</lastmod></url>\n" for p in PAGES) + "</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "sitemap-gorseller.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + "".join(f"  <url><loc>{ORIGIN}{y}</loc><image:image><image:loc>{E(g)}</image:loc></image:image></url>\n" for y, g, b in GORSEL)
+        + "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\nSitemap: {ORIGIN}/sitemap-gorseller.xml\n", encoding="utf-8")
     (OUT / "site.webmanifest").write_text(json.dumps({
         "name": "Eski Denizli", "short_name": "Eski Denizli", "lang": "tr", "start_url": "/", "display": "standalone",
         "background_color": "#efe6d4", "theme_color": "#1d3349",

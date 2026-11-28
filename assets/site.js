@@ -57,7 +57,7 @@
     let V = null, zaman;
     const yukle = () => V ? Promise.resolve(V) : fetch("/veri/fotolar.json").then((r) => r.json()).then((d) => {
       V = d; V.ara = d.f.map((f) => kucuk(f[3] + " " + d.a[f[1]][1])); return V; });
-    const kart = (d, f) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${d.m}/b/${f[2]}.jpg" data-no="Fotoğraf No. ${f[0]}" data-sayfa="/foto/${f[0]}/" data-ad="${esc(f[3])}" data-bilgi="${esc(d.a[f[1]][1])}"><img src="${d.m}/k/${f[2]}.jpg" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></button><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`;
+    const kart = (d, f) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${d.m}/b/${f[2]}.jpg" data-no="Fotoğraf No. ${f[0]}" data-sayfa="/foto/${f[0]}/" data-ad="${esc(f[3])}" data-bilgi="${esc(d.a[f[1]][1])}"><img src="${d.m}/k/${f[2]}.webp" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></button><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`;
     const ara = () => {
       const t = kucuk(fq.value.trim());
       if (t.length < 2) { sonuc.hidden = true; sayac.textContent = ""; return; }
@@ -219,7 +219,7 @@ window.addEventListener("load", () => {
   const ciz = () => {
     const parca = [];
     for (let i = 0; i < 12 && L.length; i++) parca.push(L[(bas + i) % L.length]);
-    yer.innerHTML = parca.map(([no, id, alb]) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${M}/b/${id}.jpg" data-no="Fotoğraf No. ${no}" data-sayfa="/foto/${no}/" data-ad="${esc(alb)}" data-bilgi="Bu fotoğrafın açıklaması yok. Tanıyorsanız yazın."><img src="${M}/k/${id}.jpg" alt="Açıklaması olmayan fotoğraf, ${esc(alb)}" loading="lazy"></button><figcaption><span class="no">No. ${no}</span><em>Tanıyor musunuz?</em><br><small>${esc(alb)}</small></figcaption></figure>`).join("");
+    yer.innerHTML = parca.map(([no, id, alb]) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${M}/b/${id}.jpg" data-no="Fotoğraf No. ${no}" data-sayfa="/foto/${no}/" data-ad="${esc(alb)}" data-bilgi="Bu fotoğrafın açıklaması yok. Tanıyorsanız yazın."><img src="${M}/k/${id}.webp" alt="Açıklaması olmayan fotoğraf, ${esc(alb)}" loading="lazy"></button><figcaption><span class="no">No. ${no}</span><em>Tanıyor musunuz?</em><br><small>${esc(alb)}</small></figcaption></figure>`).join("");
   };
   fetch("/veri/taniyor.json").then((r) => r.json()).then((d) => {
     // her gün aynı karışık sıra, gün gün ilerler

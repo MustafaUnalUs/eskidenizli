@@ -42,7 +42,7 @@ def build(H):
     belge = [(a, n) for a in H["ALB"] for s, n in (("istiklal-harbi-gazetesi", "Gazete sayfaları"), ("l-illustration-1950", "Dergi sayısı"),
                                                     ("gazete-kupurleri", "Küpür ve ilanlar"), ("abdulhamid-albumleri", "Fotoğraf albümü"))
              if a["slug"] == s]
-    belge_html = "".join(f'<a class="kt-kart" href="/fotograflar/{a["slug"]}/"><img src="{MEDYA}/k/{a["foto"][0]["id"]}.jpg" alt="" loading="lazy">'
+    belge_html = "".join(f'<a class="kt-kart" href="/fotograflar/{a["slug"]}/"><img src="{MEDYA}/k/{a["foto"][0]["id"]}.webp" alt="" loading="lazy">'
                          f'<span><b>{E(a["ad"])}</b><small>{E(n)} · {len(a["foto"])} görsel</small></span></a>' for a, n in belge)
     vp = H["DATA"] / "vekiller.json"
     if vp.exists():
