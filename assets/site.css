@@ -479,3 +479,14 @@ a.tema { text-decoration: none; color: inherit; }
 .kayitlar summary .kno, .kayitlar dt { color: #5c5447; font-size: .75rem; }
 .kayitlar summary .savas { font-size: .75rem; }
 #asonuc { min-height: 60vh; }
+
+/* yeni eklenenler ve topluluktan bilgiler */
+.yn { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px dashed var(--cizgi); }
+.yn img { width: 120px; aspect-ratio: 1; object-fit: cover; border: 4px solid var(--baski); box-shadow: var(--golge); }
+.yn.yn-duyuru { grid-template-columns: 1fr; }
+.yn h3 { font-size: 1.2rem; margin: 0 0 .3rem; } .yn h3 a { text-decoration: none; }
+.yn p { margin: 0 0 .3rem; } .yn .dosya { margin-bottom: .4rem; }
+.ek-bilgi { background: var(--kagit-2); padding: 1rem 1.2rem; margin: 1rem 0; border-left: 3px solid var(--vurgu); }
+.ek-bilgi h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
+.ek-bilgi ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.ek-bilgi li p { margin: 0; } .ek-bilgi li p:first-child { font: italic 1.02rem/1.45 var(--serif); }

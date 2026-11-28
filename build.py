@@ -16,6 +16,7 @@ from pathlib import Path
 import ingilizce
 import arama
 import katki
+import yeni
 import paylasim as paylasim_plani
 import videolar
 import kitaplik
@@ -25,7 +26,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "14"
+ASSET_V = "15"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -91,6 +92,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/simge-180.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Eski Denizli · Yeni eklenenler" href="/rss.xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Eski Denizli">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,7 +128,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     </div>
     <div>
       <p class="kucuk-baslik">Sayfalar</p>
-      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
+      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
     </div>
     <div>
       <p class="kucuk-baslik">Kardeş siteler</p>
@@ -299,6 +301,8 @@ def albumler():
             if not f.get("no"):
                 n += 1; f["no"] = f"{n:04d}"
             f["a"] = re.sub(r"@\[\d+:\d+:([^\]]+)\]", r"\1", f["a"])
+            if not f["a"] and f.get("ek"):  # açıklaması olmayan fotoğrafa topluluktan gelen ilk bilgi açıklama olur
+                f["a"] = f["ek"][0]["metin"]
     return A
 
 
@@ -503,6 +507,7 @@ def main():
     ingilizce.build(H)
     videolar.build(H)
     paylasim_plani.build(H)
+    yeni.build(H)
     sayfalar.build_foto_sayfalari(H)
     today = date.today().isoformat()
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

@@ -52,6 +52,7 @@ def build_foto_sayfalari(H):
     <h1>{E(f['a']) if f['a'] else '<em>Bu fotoğrafı tanıyor musunuz?</em>'}</h1>
     <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t'])) if f['t'] else ''}</p>
     {{mekan_html}}
+    {{ek_html}}
     <div class="katki">
       <p><b>{'Bildiğiniz bir şey var mı?' if f['a'] else 'Yeri, yılı, içindekiler…'}</b> {'Fotoğraftaki kişileri, yeri ya da yılı biliyorsanız yazın; adınızla ekleyelim.' if f['a'] else 'Bu fotoğrafın açıklaması yok. Bildiğiniz bir şey varsa yazın; adınızla ekleyelim.'}</p>
       <a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{WA_IC}<span>WhatsApp’tan yazın</span></a>
@@ -65,6 +66,9 @@ def build_foto_sayfalari(H):
   {gez}
   {f'<section class="komsu"><h2>Aynı albümden</h2><div>{komsu_html}</div></section>' if komsu_html else ''}
 </article>"""
+            ek = f.get("ek", [])
+            body = body.replace("{ek_html}", ('<section class="ek-bilgi"><h2>Topluluktan bilgiler</h2><ul>' + "".join(
+                f'<li><p>“{E(x["metin"])}”</p><p class="kucuk">{E(x.get("gonderen") or "Bir okurumuz")} · {E(x["tarih"])}</p></li>' for x in ek) + "</ul></section>") if ek else "")
             ms = H.get("foto_mekan", {}).get(f["id"], [])
             koy = H.get("ACP_KOY", {}).get(f["no"], [])
             cipler = "".join(f'<a href="/mekan/{m["slug"]}/">{E(m["ad"])}</a>' for m in ms)
@@ -177,6 +181,13 @@ def katkilar(ALB):
                 k = ad.replace("I", "ı").replace("İ", "i").lower()
                 guzel = " ".join(("İ" if w[0] == "i" else w[0].upper()) + w[1:] for w in k.split())
                 say.setdefault(k, [guzel, 0])[1] += 1
+    for a in ALB:
+        for f in a["foto"]:
+            for x in f.get("ek", []):
+                ad = (x.get("gonderen") or "").strip()
+                if len(ad.split()) >= 2:
+                    k = ad.replace("I", "ı").replace("İ", "i").lower()
+                    say.setdefault(k, [ad, 0])[1] += 1
     return sorted(say.values(), key=lambda x: (-x[1], x[0]))
 
 
