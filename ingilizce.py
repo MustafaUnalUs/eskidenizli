@@ -4,7 +4,7 @@
 def build(H):
     E, MEDYA, L, nokta = H["E"], H["MEDYA"], H["L"], H["nokta"]
     ALB = {a["slug"]: a for a in H["ALB"]}
-    toplam = sum(len(a["foto"]) for a in H["ALB"])
+    toplam = len(H["TEKIL"])
 
     def kart(slug, baslik, alt):
         a = ALB.get(slug)

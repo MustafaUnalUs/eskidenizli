@@ -195,7 +195,7 @@ def kapak_baski(fid, i):
 
 
 def build_home():
-    sayilar = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in S["sayilar"])
+    sayilar = "".join(f'<li><b>{E(nokta(len(TEKIL)) if "arşiv" in b else a)}</b><span>{E(b)}</span></li>' for a, b in S["sayilar"])
     yigin = "".join(kapak_baski(fid, i) for i, fid in enumerate(KAPAK))
     neden = "".join(f'<li><span class="sira">{i + 1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p></li>'
                     for i, (a, b) in enumerate(S["neden"]))
@@ -256,7 +256,7 @@ def build_home():
 {gonder_kutusu()}"""
     vitrin = "".join(album_kart(a) for a in ALB if a["slug"] in VITRIN)
     body = body.replace('Bütün albüm' + IC['ok'] + '</a></p></div>\n</section>',
-                        f'{nokta(sum(len(a["foto"]) for a in ALB))} fotoğrafın hepsi' + IC['ok'] + f'</a></p></div>\n  <div class="alb-kartlar">{vitrin}</div>\n</section>', 1)
+                        f'{nokta(len(TEKIL))} fotoğrafın hepsi' + IC['ok'] + f'</a></p></div>\n  <div class="alb-kartlar">{vitrin}</div>\n</section>', 1)
     write("/", layout("/", S["baslik"], body, cls="ana"))
 
 
@@ -277,14 +277,40 @@ def albumler():
         a = ham.get(o["eski"])
         if not a: continue
         A.append(dict(a, slug=o["slug"], ad=o["ad"], grup=o["grup"]))
+    # numaralar data/albumler.json içinde kalıcıdır; yeni eklenen fotoğraf en büyük numaradan devam eder
+    n = max((int(f["no"]) for a in A for f in a["foto"] if f.get("no")), default=0)
+    # görsel olarak aynı olan tekrarlar (data/tekrarlar.json: kaldırılan no -> tutulan no) albümden çıkar
+    tekrar = J("tekrarlar.json") if (DATA / "tekrarlar.json").exists() else {}
+    no_foto = {f["no"]: f for a in A for f in a["foto"] if f.get("no")}
+    for a in A:
+        yeni, gorulen = [], set()
+        for f in a["foto"]:
+            f = no_foto[tekrar[f["no"]]] if f.get("no") in tekrar else f  # aynı fotoğraf: tek sayfa, tek numara
+            if f.get("no") not in gorulen:
+                gorulen.add(f.get("no")); yeni.append(f)
+        a["foto"] = yeni
     for a in A:
         for f in a["foto"]:
-            n += 1; f["no"] = f"{n:04d}"
+            if not f.get("no"):
+                n += 1; f["no"] = f"{n:04d}"
             f["a"] = re.sub(r"@\[\d+:\d+:([^\]]+)\]", r"\1", f["a"])
     return A
 
 
 ALB = albumler()
+
+
+def tekil(albumler_):
+    """Her fotoğraf bir kez: (fotoğraf, ilk göründüğü albüm)."""
+    gorulen, out = set(), []
+    for a in albumler_:
+        for f in a["foto"]:
+            if f["no"] not in gorulen:
+                gorulen.add(f["no"]); out.append((f, a))
+    return out
+
+
+TEKIL = tekil(ALB)
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 
@@ -318,8 +344,8 @@ def album_kart(a):
 def build_album():
     if not ALB:
         return
-    toplam = sum(len(a["foto"]) for a in ALB)
-    aciklamali = sum(1 for a in ALB for f in a["foto"] if f["a"])
+    toplam = len(TEKIL)
+    aciklamali = sum(1 for f, a in TEKIL if f["a"])
     bolumler = ""
     for g, baslik, alt in GRUPLAR:
         kartlar = "".join(album_kart(a) for a in ALB if a["grup"] == g)
@@ -345,7 +371,7 @@ def build_album():
     (OUT / "veri").mkdir(parents=True, exist_ok=True)
     (OUT / "veri" / "fotolar.json").write_text(json.dumps(
         {"m": MEDYA, "a": [[a["slug"], a["ad"]] for a in ALB],
-         "f": [[f["no"], i, f["id"], f["a"]] for i, a in enumerate(ALB) for f in a["foto"] if f["a"]]},
+         "f": [[f["no"], ALB.index(a), f["id"], f["a"]] for f, a in TEKIL if f["a"]]},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for i, a in enumerate(ALB):
         onceki, sonraki = ALB[i - 1] if i else None, ALB[i + 1] if i + 1 < len(ALB) else None
@@ -422,7 +448,7 @@ GUNUN = []
 def yardim():
     return {"E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
             "paylasim": paylasim, "nokta": nokta, "layout": layout, "write": write, "gonder_kutusu": gonder_kutusu,
-            "kare": kare, "DATA": DATA, "OUT": OUT, "WA_IC": sayfalar.WA_IC}
+            "kare": kare, "TEKIL": TEKIL, "DATA": DATA, "OUT": OUT, "WA_IC": sayfalar.WA_IC}
 
 
 def write(path, text):
@@ -467,6 +493,8 @@ def main():
         "background_color": "#efe6d4", "theme_color": "#1d3349",
         "icons": [{"src": "/img/simge-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/img/simge-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
+    tekrar = J("tekrarlar.json") if (DATA / "tekrarlar.json").exists() else {}
+    (OUT / "_redirects").write_text("".join(f"/foto/{k}/ /foto/{v}/ 301\n" for k, v in tekrar.items()), encoding="utf-8")
     (OUT / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n/veri/*\n  Cache-Control: public, max-age=86400\n/medya/*\n  Cache-Control: public, max-age=2592000\n", encoding="utf-8")
     print("tamam:", len(PAGES), "sayfa")
 

@@ -4,7 +4,7 @@ import json
 
 def build_taniyor(H):
     E, kare, MEDYA, nokta, L = H["E"], H["kare"], H["MEDYA"], H["nokta"], H["L"]
-    bos = [(f, a) for a in H["ALB"] for f in a["foto"] if not f["a"]]
+    bos = [(f, a) for f, a in H["TEKIL"] if not f["a"]]
     (H["OUT"] / "veri" / "taniyor.json").write_text(
         json.dumps([[f["no"], f["id"], a["ad"]] for f, a in bos], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     gruplar = {}

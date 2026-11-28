@@ -20,9 +20,13 @@ def foto_baslik(f, a, kisalt):
 def build_foto_sayfalari(H):
     """Her fotoğrafa kalıcı bir sayfa: /foto/0169/"""
     E, kisalt, MEDYA, ORIGIN, L = H["E"], H["kisalt"], H["MEDYA"], H["ORIGIN"], H["L"]
+    yazilan = set()
     for a in H["ALB"]:
         F = a["foto"]
         for i, f in enumerate(F):
+            if f["no"] in yazilan:
+                continue  # başka albümde de olan fotoğrafın sayfası ilk albümüyle yazılır
+            yazilan.add(f["no"])
             onceki, sonraki = (F[i - 1] if i else None), (F[i + 1] if i + 1 < len(F) else None)
             yol = f"/foto/{f['no']}/"
             baslik = foto_baslik(f, a, kisalt)
@@ -67,7 +71,8 @@ def build_foto_sayfalari(H):
 
 def gunun_listesi(ALB):
     """Ana sayfadaki 'Bugün arşivden' için 366 fotoğraf: açıklamalı, yatay, karışık sırada."""
-    aday = [(f, a) for a in ALB for f in a["foto"]
+    gorulen = set()
+    aday = [(f, a) for a in ALB for f in a["foto"] if not (f["no"] in gorulen or gorulen.add(f["no"]))
             if f["a"] and 20 <= len(f["a"]) <= 220 and 1.15 <= f["w"] / f["h"] <= 1.9 and f["w"] >= 700]
     aday.sort(key=lambda x: hashlib.md5(x[0]["id"].encode()).hexdigest())
     return [[f["no"], f["id"], f["a"], a["ad"]] for f, a in aday[:366]]
@@ -182,7 +187,7 @@ def build_kunye(H):
                   for a in H["ALB"] if a["grup"] == "koleksiyon")
     kisiler = katkilar(H["ALB"])
     kisi_html = "".join(f"<li>{E(ad)}</li>" for ad, _ in kisiler)
-    toplam = sum(len(a["foto"]) for a in H["ALB"])
+    toplam = len(H["TEKIL"])
     body = f"""<header class="sayfa-bas">
   <p class="dosya">Künye</p>
   <h1>Bu arşiv kimin?</h1>

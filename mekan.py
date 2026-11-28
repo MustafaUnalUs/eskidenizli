@@ -41,7 +41,8 @@ def onyil(y):
 
 def topla(ALB, M):
     """Her mekân için fotoğraf listesi (fotoğraf, albüm, yıl)."""
-    tum = [(f, a, yil(f["a"])) for a in ALB for f in a["foto"]]
+    gorulen = set()
+    tum = [(f, a, yil(f["a"])) for a in ALB for f in a["foto"] if not (f["no"] in gorulen or gorulen.add(f["no"]))]
     sonuc = []
     for m in M:
         secili = []
