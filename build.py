@@ -261,7 +261,7 @@ def build_home():
     <h1 id="g-ad" class="gorunmez">Eski Denizli</h1>
     <p class="profil-soz">{E(S['soz'])}</p>
     <p class="profil-sayi"><b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm · <b>50 B</b> takipçi</p>
-    <p class="profil-alt">Denizli’nin eski fotoğrafları; sokaklar, okullar, düğünler, Pamukkale. 2014’ten beri topluluğumuzun aile albümlerinden.</p>
+    <p class="profil-alt">Aile albümlerinden, kartpostallardan ve belgelerden Denizli’nin hafızası. 2014’ten beri sizlerle birlikte biriktiriyoruz.</p>
     <p class="dugmeler"><a class="dugme" href="/fotograflar/">Albümü açın</a><a class="dugme dugme-cizgi" href="#gonder">Fotoğraf gönderin</a></p>
     <nav class="profil-sekme" aria-label="Arşiv bölümleri"><a href="/fotograflar/">Fotoğraflar</a><a href="/mekanlar/">Mekânlar</a><a href="/yillar/">Yıllar</a><a href="/eski-ve-yeni/">Eski ve yeni</a><a href="/videolar/">Videolar</a><a href="/kitaplik/">Kitaplık</a></nav>
   </div>
