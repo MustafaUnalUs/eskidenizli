@@ -258,6 +258,6 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
   .profil-sekme a { white-space: nowrap; }
 }
 @media (min-width: 701px) {
-  .kapak-foto img { aspect-ratio: 200 / 77; }
+  .kapak-foto img { aspect-ratio: 2047 / 807; }
   .profil-ic { --rz: 240px; }
 }
