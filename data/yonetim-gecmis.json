@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-11-29T20:27:04.240Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0005 silindi",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0005",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-29T20:26:24.200Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 0052 silindi; No. 0080 silindi; No. 0084 silindi",
