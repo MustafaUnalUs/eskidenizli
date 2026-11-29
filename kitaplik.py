@@ -54,10 +54,10 @@ def build(H):
   <h1>Eski Denizli <em>kitaplığı</em></h1>
   <p class="giris">Denizli üzerine eski kitaplar, gazeteler ve belgeler; sayfa sayfa, okunur ve aranabilir halde. Elinizde Denizli’yi anlatan eski bir kitap, dergi ya da gazete varsa taratıp ekleyelim.</p>
 </header>
-<section class="bolum ust-yok kitabimiz" id="kitabimiz"><a class="kitabimiz-kapak" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf?v=5" download><img src="/img/kitap-kapak.jpg?v=5" alt="Bir Şehrin Albümü kitabının kapağı" width="579" height="819" loading="lazy"></a>
-<div><p class="dosya">Bizim kitabımız</p><h2>Bir Şehrin Albümü</h2><p>Arşivden seçilmiş 178 eski Denizli fotoğrafı; yedi bölümde, yıllarıyla ve yerleriyle, eski-yeni karşılaştırmaları ve mekân diziniyle; A4 baskıya hazır, 131 sayfa. Derleyen: Mustafa Ünal. Her fotoğrafın altındaki numarayla sitedeki sayfasını bulabilirsiniz.</p>
-<p class="kucuk">Taslak sürüm. Basılı dağıtımdan önce fotoğraf sahiplerinden izin alınacak.</p>
-<p class="dugmeler"><a class="dugme" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf?v=5" download>PDF’i indirin (22 MB)</a><a class="dugme dugme-cizgi" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf?v=5" target="_blank" rel="noopener">Tarayıcıda açın</a></p></div></section>
+<section class="bolum ust-yok kitabimiz" id="kitabimiz"><span class="kitabimiz-kapak"><img src="/img/kitap-kapak.jpg?v=5" alt="Bir Şehrin Albümü kitabının kapak taslağı" width="579" height="819" loading="lazy"></span>
+<div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2>Bir Şehrin Albümü</h2><p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler ve tarihin tanıkları; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Derleyen: Mustafa Ünal.</p>
+<p class="hazirlaniyor">Kitap üzerinde çalışma sürüyor; şimdilik yalnız tanıtımı yayımlanıyor. Çıktığında burada ve Eski Denizli sayfasında duyuracağız.</p>
+<p class="dugmeler"><a class="dugme" href="/gonder/">Kitaba fotoğrafınızla katkıda bulunun</a></p></div></section>
 <section class="bolum"><h2>Kitaplar</h2><div class="kt-liste">{"".join(kartlar)}</div></section>
 <section class="bolum"><h2>Gazete, dergi ve belgeler</h2><div class="kt-liste">{belge_html}</div></section>"""
     write("/kitaplik/", layout("/kitaplik/", "Kitaplık", body,

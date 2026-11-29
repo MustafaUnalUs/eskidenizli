@@ -23,6 +23,11 @@ Her yeni çalışmada önce buraya bakılır.
 - [ ] Aynı panel acipayam.com ve mustafaunal.tr için.
 - [ ] Sesli hatıralar: okurdan gelen ses kayıtları fotoğraf sayfasına.
 
+## "Bir Şehrin Albümü" kitabı
+- [ ] Kitap henüz yayımlanmayacak (sahibinin kararı, 29 Kasım 2026): sitede yalnız tanıtım ("hazırlanıyor") var, PDF siteye konmuyor
+      (build.py medya/kitap-pdf'i çıkarır). Yayın kararı gelince: build.py'deki rmtree satırı kaldırılır, kitaplik.py'ye indirme düğmesi geri konur.
+- [ ] Matbaa: sırt kalınlığı matbaadan öğrenilince `python3 tools/kapak_baski.py <klasör> <sırt_mm>`; ISBN gerekiyorsa barkod alanı.
+
 ## Takvime bağlı
 - [ ] Aralık 2026 ortası: eski Worker `autumn-wood-87ce` (yedek) silinebilir; sahibinden onay alınacak.
 - [ ] mustafaunal.tr: Facebook profil arşivi gelince içe aktarılacak.

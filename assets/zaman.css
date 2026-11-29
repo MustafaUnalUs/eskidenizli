@@ -473,3 +473,4 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 .bilgi-form .dugmeler { margin: 0; }
 .bilgi-durum { margin: 0; min-height: 1.2em; color: var(--tk); font-weight: 600; }
 .bilgi-tamam { background: var(--vurgu-ac); padding: .9rem 1rem; border-radius: 10px; margin: .5rem 0 0; }
+.kitabimiz .hazirlaniyor { border-left: 4px solid var(--vurgu); background: var(--vurgu-ac); padding: .7rem 1rem; border-radius: 0 10px 10px 0; color: var(--murekkep); }

@@ -2,6 +2,7 @@
 """'Eski Denizli · Bir Şehrin Albümü' fotoğraf kitabı taslağı (A4, baskıya hazır PDF).
 
 Kullanım: python3 tools/kitap_pdf.py  →  medya/kitap-pdf/eski-denizli-albumu-taslak.pdf (site için, 25 MB altı)
+          NOT: Kasım 2026 itibarıyla kitap henüz YAYIMLANMIYOR; build.py bu klasörü siteye koymaz, Kitaplık'ta yalnız tanıtım var.
           python3 tools/kitap_pdf.py --baski <klasör>  →  matbaa sürümü: filigransız asıllar, 3 mm taşma payı,
           eğik ve gölgeli baskılar, yüksek kalite (siteye konmaz).
 Seçim: açıklamalı, çözünürlüğü yeterli, soru olmayan fotoğraflar; bölümlere göre, yıla göre sıralı.
