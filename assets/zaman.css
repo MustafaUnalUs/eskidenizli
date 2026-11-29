@@ -273,3 +273,13 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
   .profil .dugmeler { grid-area: dg; align-self: end; margin: 0; flex-wrap: nowrap; }
   .profil-sekme { grid-area: sk; justify-content: flex-start; margin-top: 1.2rem; padding: .5rem 0; border-top: 1px solid var(--cizgi); border-bottom: 1px solid var(--cizgi); }
 }
+/* ad logoda yazılı: başlık yalnız ekran okuyucular için; söz öne çıkar */
+.gorunmez { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.profil-soz { margin: .2rem auto 0; font-weight: 700; font-size: clamp(1.3rem, 4.6vw, 1.6rem); line-height: 1.3; letter-spacing: -.01em; max-width: 26ch; }
+.profil-sayi { margin-top: .7rem; }
+@media (min-width: 1000px) {
+  .profil-ic { grid-template-areas: "r sz dg" "r sy dg" "r al dg" "sk sk sk"; padding-top: 1.4rem; }
+  .profil-soz { margin: 0; max-width: 40ch; font-size: 1.75rem; }
+  .profil-sayi { margin-top: .55rem; }
+  .profil-alt { margin-top: .3rem; }
+}
