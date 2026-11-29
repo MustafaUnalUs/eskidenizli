@@ -12,6 +12,12 @@ Her yeni çalışmada önce buraya bakılır.
       (bunları Claude ekleyebilir; Pages Write izni var). O zamana kadar giriş geçici şifreyle (`YONETICI_SIFRE`).
 - [x] **ntfy bildirimleri** (29 Kasım 2026 denendi, çalışıyor): telefonda ntfy uygulaması, konu adı Pages gizli değişkeni `NTFY_KONU` (sahibine söylendi). Bir deneme gönderimiyle doğrulanacak.
 
+## YouTube
+- [ ] 29 Kasım 2026'da kanala 6 video yüklendi; siteye eklenmesi sahibinin isteğiyle durduruldu ("bırak").
+      Kimliği bilinenler: s-BNoZzQNms (1969 TCDD gezisi), lrf1HooncYk (Milli Mücadelede Denizli hareketi, videolar.json'da var),
+      _K-4EGgsEcU (Denizlispor–Fenerbahçe 1986-87). Bilinmeyenler: IU2VDG65hBE (1321008388931904), IxSLb0Yij6I, ySEzk3JOJUg (başlık ve açıklama yok).
+      YouTube'da başlıkları sayı olarak duruyor; sahip başlık verirse eklenir.
+
 ## Sonraya bırakılan geliştirmeler
 - [ ] Cloudflare Turnstile (forma görünmez robot denetimi): Turnstile'da site anahtarı oluşturulmalı (sahip).
 - [ ] İstatistik sekmesi: Cloudflare Web Analytics açılmalı (sahip), sonra panelde en çok bakılan fotoğraflar.

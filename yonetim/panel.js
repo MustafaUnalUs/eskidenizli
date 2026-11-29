@@ -127,6 +127,7 @@
     $("#d-aciklama").value = f.a;
     $("#d-album").innerHTML = albumSecenek(f.album);
     $("#d-sayfa").href = `/foto/${f.no}/`;
+    sesCiz(f);
     $("#d-yil").value = f.yil || "";
     DZ_DONDUR = f.dondur || 0; DZ_KIRP = f.kirp || null; $("#d-kirp").textContent = DZ_KIRP ? "Kırpıldı ✓" : "Kırp"; $("#d-resim").style.transform = DZ_DONDUR ? `rotate(${DZ_DONDUR}deg)` : "";
     $("#d-mekan").innerHTML = MEKAN.map(([slug, ad]) => `<label><input type="checkbox" value="${slug}"${f.mekan.includes(slug) ? " checked" : ""}> ${esc(ad)}</label>`).join("");
@@ -337,6 +338,33 @@
   $("#k-uygula").addEventListener("click", () => { DZ_KIRP = KR; $("#d-kirp").textContent = DZ_KIRP ? "Kırpıldı ✓" : "Kırp"; $("#kirpici").close(); });
   $("#k-kaldir").addEventListener("click", () => { DZ_KIRP = null; KR = null; $("#d-kirp").textContent = "Kırp"; $("#kirpici").close(); });
 
+  /* ---------- sesli hatıra ---------- */
+  function sesCiz(f) {
+    const L = (V.sesler || []).filter((x) => x.no === f.no);
+    $("#d-ses-ozet").textContent = L.length ? `${L.length} kayıt` : "yok";
+    $("#d-sesler").innerHTML = L.map((x) => `<p><audio controls preload="none" src="/${esc(x.dosya)}"></audio><br><small>${esc(x.kisi || "")} ${esc(x.not || "")}</small> <button type="button" class="tehlike" data-ses-sil="${esc(x.dosya)}">Kaldır</button></p>`).join("");
+    $("#d-ses").value = ""; $("#d-ses-durum").textContent = "";
+  }
+  $("#d-ses-yukle").addEventListener("click", async () => {
+    const dosya = $("#d-ses").files[0], d = $("#d-ses-durum");
+    if (!dosya) { d.textContent = "Önce bir ses dosyası seçin."; return; }
+    const v = new FormData(); v.append("no", DZ.no); v.append("ses", dosya); v.append("kisi", $("#d-ses-kisi").value); v.append("not", $("#d-ses-not").value);
+    $("#d-ses-yukle").disabled = true; d.textContent = "Yükleniyor…";
+    try {
+      const r = await fetch("/yonetim/api/ses", { method: "POST", headers: { "x-gelen": "1" }, body: v });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.hata || `Sunucu ${r.status}`);
+      (V.sesler ||= []).push({ no: DZ.no, dosya: j.dosya, kisi: $("#d-ses-kisi").value, not: $("#d-ses-not").value });
+      d.textContent = "Yüklendi; 1–2 dakika içinde fotoğrafın sayfasında çalınabilir olacak.";
+    } catch (e) { d.textContent = "Yüklenemedi: " + e.message; }
+    $("#d-ses-yukle").disabled = false;
+  });
+  $("#d-sesler").addEventListener("click", async (e) => {
+    const dosya = e.target.dataset.sesSil; if (!dosya || !confirm("Bu sesli hatıra kaldırılsın mı?")) return;
+    const r = await fetch("/yonetim/api/ses", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "sil", dosya }) });
+    if (r.ok) { V.sesler = V.sesler.filter((x) => x.dosya !== dosya); sesCiz(DZ); bildir("Kaldırıldı; site 1–2 dakika içinde güncellenir."); }
+  });
+
   /* ---------- paylaşım hazırlama ---------- */
   async function paylas(f) {
     const metin = `${f.a ? f.a + "\n\n" : ""}Eski Denizli arşivi, Fotoğraf No. ${f.no}`, url = `https://eskidenizli.com/foto/${f.no}/`;
@@ -351,7 +379,12 @@
   }
 
   /* ---------- hızlı açıklama modu: liste sabittir; önceki/sonraki ile gezilir, yazılan geri dönünce görünür ---------- */
-  let HZ = [], HI = 0;
+  let HZ = [], HI = 0, HM = new Set();
+  $("#h-mekan").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-m]"); if (!b) return;
+    HM.has(b.dataset.m) ? HM.delete(b.dataset.m) : HM.add(b.dataset.m);
+    b.setAttribute("aria-pressed", String(HM.has(b.dataset.m))); $("#h-aciklama").focus();
+  });
   function hizliGoster() {
     if (HI < 0) HI = 0;
     if (HI >= HZ.length) { $("#hizli").close(); bildir("Listenin sonuna geldiniz. Kaydetmeyi unutmayın."); return; }
@@ -362,6 +395,8 @@
     const kalan = HZ.slice(HI).filter((x) => !x.a.trim() && !x.sil).length;
     $("#h-say").textContent = `${HI + 1} / ${HZ.length} · ${kalan} fotoğraf açıklama bekliyor`;
     $("#h-aciklama").value = f.a || ""; $("#h-yil").value = f.yil || ""; $("#h-aciklama").focus();
+    HM = new Set(f.mekan || []);
+    $("#h-mekan").innerHTML = MEKAN.map(([slug, ad]) => `<button type="button" data-m="${slug}" aria-pressed="${HM.has(slug)}">${esc(ad)}</button>`).join("");
     $("#h-onceki").disabled = HI === 0; $("#h-sil").textContent = f.sil ? "Silmeyi geri al" : "Sil";
     const sonraki = HZ[HI + 1]; if (sonraki) new Image().src = `${M}/b/${sonraki.id}.jpg`;
   }
@@ -375,6 +410,8 @@
     const a = $("#h-aciklama").value.trim(), y = $("#h-yil").value.trim();
     if (a !== f.a.trim()) { ekle({ tur: "foto", no: f.no, alan: "a", deger: a, once: f.a }, `No. ${f.no} açıklaması`); f.a = a; f.degisti = true; }
     if (y !== String(f.yil || "")) { ekle({ tur: "foto", no: f.no, alan: "yil", deger: y, once: f.yil || "" }, `No. ${f.no} yılı: ${y || "silindi"}`); f.yil = y; f.degisti = true; }
+    const mk = [...HM].sort(), eski = [...(f.mekan || [])].sort();
+    if (JSON.stringify(mk) !== JSON.stringify(eski)) { ekle({ tur: "foto", no: f.no, alan: "mekan", deger: mk, once: f.elleMekan ? f.mekan : null }, `No. ${f.no} yer: ${mk.join(", ") || "yok"}`); f.mekan = mk; f.elleMekan = true; f.degisti = true; }
   };
   const git = (d) => { hizliYaz(); HI += d; hizliGoster(); };
   $("#h-kaydet").addEventListener("click", () => git(1));

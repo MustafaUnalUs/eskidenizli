@@ -200,7 +200,19 @@ document.querySelectorAll("[data-kopyala]").forEach((b) => b.addEventListener("c
     const img = k.querySelector("[data-gunun-img]");
     img.src = img.src.replace(/[^/]+\.jpg$/, id + ".jpg"); img.alt = a;
     k.querySelectorAll("[data-gunun-link]").forEach((l) => (l.href = "/foto/" + no + "/"));
+    const f = k.querySelector(".gunun-form");
+    if (f) { f.dataset.no = no; f.metin.value = ""; f.querySelector(".hb-durum").textContent = "";
+      k.querySelector("[data-gunun-soru]").textContent = x.tanima ? "Bu fotoğraf hakkında ne biliyorsunuz?" : "Bu fotoğrafa ekleyeceğiniz bir bilgi var mı?"; }
   };
+  const gf = k.querySelector(".gunun-form"); if (gf) adDoldur(gf);
+  let T = null;
+  const tanima = k.querySelector("[data-gunun-tanima]");
+  if (tanima) tanima.addEventListener("click", () => (T ? Promise.resolve(T) : fetch("/veri/taniyor.json").then((r) => r.json()).then((d) => (T = d))).then((d) => {
+    const [no, id, alb] = d[Math.floor(Math.random() * d.length)];
+    const x = [no, id, "Bu fotoğrafı tanıyor musunuz?", alb]; x.tanima = true; goster(x);
+    k.querySelector("[data-gunun-img]").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => k.querySelector("#gn-metin").focus({ preventScroll: true }), 500);
+  }));
   const yukle = () => L ? Promise.resolve(L) : fetch("/veri/gunun.json").then((r) => r.json()).then((d) => (L = d));
   const bugun = new Date();
   const gun = Math.floor((bugun - new Date(bugun.getFullYear(), 0, 0)) / 864e5);

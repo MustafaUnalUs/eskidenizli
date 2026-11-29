@@ -497,3 +497,22 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 :root[data-tema="koyu"] .kt-kart small { color: var(--soluk); }
 .gf-izin input { width: 24px; height: 24px; }
 .foto-bilgi .no { color: var(--tk); }
+/* katkıda bulunanlar */
+.katki-ilk { list-style: none; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.katki-ilk li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .2rem .8rem; padding: .8rem 1rem; border-radius: 12px; background: var(--vurgu-ac); }
+.katki-ilk .sira { grid-row: span 2; font: 800 1.8rem/1 "Archivo", sans-serif; font-stretch: 75%; color: var(--tk); min-width: 2ch; }
+.katki-ilk small { color: var(--soluk); }
+.katki-liste { list-style: none; padding: 0; columns: 3 240px; column-gap: 2rem; }
+.katki-liste li { break-inside: avoid; display: flex; justify-content: space-between; gap: .8rem; padding: .45rem 0; border-bottom: 1px solid var(--cizgi-ince); }
+.katki-liste a { text-decoration: none; color: var(--murekkep); }
+.katki-liste span { color: var(--tk); font-size: .88rem; white-space: nowrap; }
+.gunun-form { margin-top: 1.2rem; padding: 1rem; background: var(--baski); border-radius: 12px; }
+
+/* sesli hatıra */
+.ses-bilgi { margin-top: 1.2rem; padding: 1rem; border-radius: 12px; background: var(--vurgu-ac); }
+.ses-bilgi h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
+.ses-bilgi h2::before { display: none !important; }
+.ses-bilgi figure { margin: 0 0 .8rem; }
+.ses-bilgi audio { width: 100%; }
+.ses-bilgi figcaption { font-size: .92rem; margin-top: .3rem; }
+.ses-bilgi small { display: block; color: var(--soluk); }

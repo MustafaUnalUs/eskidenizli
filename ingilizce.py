@@ -34,19 +34,22 @@ def build(H):
     <div>
       <h2>Ways to explore</h2>
       <ul class="en-liste">
-        <li><a href="/fotograflar/">Albüm</a>: all 44 albums, with a search box (try “Pamukkale” or “1960”).</li>
+        <li><a href="/fotograflar/">Albüm</a>: all {len(H["ALB"])} albums, with a search box (try “Pamukkale”, “1960” or “postcard” – “kartpostal”).</li>
+        <li><a href="/ara/">Ara</a>: one search across photos, places, books, deputies and the memorial.</li>
         <li><a href="/mekanlar/">Mekânlar</a>: places on a map, from Pamukkale and Hierapolis to the town squares.</li>
-        <li><a href="/yillar/">Yıllar</a>: photographs by decade, from the 1890s to the 1980s.</li>
+        <li><a href="/yillar/">Yıllar</a>: a timeline of photographs by decade, from the 1890s to the 1990s.</li>
         <li><a href="/eski-ve-yeni/">Eski ve yeni</a>: then-and-now comparisons with a slider.</li>
-        <li><a href="/kitaplik/">Kitaplık</a>: old books and newspapers, page by page.</li>
+        <li><a href="/kitaplik/">Kitaplık</a>: old books and newspapers, page by page; our own photo book “Bir Şehrin Albümü” is in preparation.</li>
+        <li><a href="/videolar/">Videolar</a>: old films and footage of Denizli and Pamukkale from the 1950s onwards.</li>
+        <li><a href="/vekiller/">Vekiller</a>: every member of parliament for Denizli since 1920, with biographies.</li>
+        <li><a href="/katkilar/">Katkılar</a>: the people who built this archive together.</li>
         <li><a href="/sehit-bilgi-kapisi/">Şehit Bilgi Kapısı</a>: a searchable memorial of 3,290 soldiers from Denizli who died between 1853 and 1928.</li>
       </ul>
     </div>
     <div>
       <h2>Do you recognise a photo?</h2>
-      <p>Every photograph has a number. If you know a place, a person or a year, or if you have old photographs of Denizli or Pamukkale yourself, write to us in English or Turkish and mention the photo number.</p>
-      <p class="dugmeler"><a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{H['WA_IC']}<span>Write on WhatsApp</span></a>
-        <a class="dugme dugme-cizgi" href="{L['facebook']}" rel="noopener">Facebook page</a></p>
+      <p>Tap any photograph to enlarge it: under it there is a small box where you can write what you know, in English or Turkish. On <a href="/taniyor-musunuz/">Tanıyor musunuz?</a> (“Do you recognise it?”) the unidentified photos come one by one. If you have old photographs of Denizli or Pamukkale yourself, send them on <a href="/gonder/">Gönder</a> (send).</p>
+      <p class="dugmeler"><a class="dugme" href="/taniyor-musunuz/">Identify photos</a><a class="dugme dugme-cizgi" href="/gonder/">Send a photo</a></p>
       <p class="kucuk">Photographs belong to their owners and are shared here for non-commercial, educational use. To request removal or to reuse a photo, please contact us first. See <a href="/kunye/">Künye</a> (credits).</p>
     </div>
   </div>

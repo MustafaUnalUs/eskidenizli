@@ -118,6 +118,12 @@
         <label>Döndür ve kırp<span class="dondur"><button type="button" class="ince" id="d-sol" aria-label="Sola çevir">↺</button><button type="button" class="ince" id="d-sag" aria-label="Sağa çevir">↻</button><button type="button" class="ince" id="d-kirp">Kırp</button></span></label></div>
       <details id="d-mekan-kutu"><summary>Mekânlar: <span id="d-mekan-ozet"></span></summary><div id="d-mekan" class="mekan-sec"></div>
         <p><button type="button" class="ince" id="d-mekan-oto">Otomatiğe döndür</button></p></details>
+      <details id="d-ses-kutu"><summary>Sesli hatıra: <span id="d-ses-ozet"></span></summary>
+        <div id="d-sesler"></div>
+        <label>Ses dosyası <small>(WhatsApp sesli mesajı, mp3, m4a; en fazla 20 MB)</small><input type="file" id="d-ses" accept="audio/*,.opus,.ogg,.m4a,.mp3"></label>
+        <div class="ikili"><label>Anlatan<input id="d-ses-kisi" maxlength="120" placeholder="Örn. Ahmet Yılmaz (82)"></label><label>Kısa not<input id="d-ses-not" maxlength="600" placeholder="Örn. 1950’lerde bu çarşıda çıraklık"></label></div>
+        <p class="dugmeler"><button type="button" id="d-ses-yukle" class="ince">Sesi yükle ve yayınla</button></p><p class="durum" id="d-ses-durum"></p>
+      </details>
       <p class="dugmeler">
         <button value="kapak" id="d-kapak" class="ince">Albümün kapağı yap</button>
         <a id="d-sayfa" class="ince dugme" target="_blank">Sitede aç</a>
@@ -138,6 +144,7 @@
     <p class="no" id="h-no"></p><p class="say" id="h-say"></p>
     <label>Açıklama<textarea id="h-aciklama" rows="5" placeholder="Yer, yıl, kimler… Enter: kaydet ve sonraki · Shift+Enter: yeni satır"></textarea></label>
     <label>Yıl<input id="h-yil" inputmode="numeric" maxlength="4"></label>
+    <div class="h-mekan"><span>Yer <small>(dokunarak seçin)</small></span><div id="h-mekan" class="cipler"></div></div>
     <p class="dugmeler"><button type="button" id="h-kaydet">Ekle ve sonraki</button><button type="button" id="h-gec" class="ince">Bilmiyorum, geç</button></p>
     <p class="dugmeler h-gez"><button type="button" id="h-onceki" class="ince" title="Önceki fotoğraf (Ctrl+←)">← Önceki</button><button type="button" id="h-sonraki" class="ince" title="Sonraki fotoğraf (Ctrl+→)">Sonraki →</button><button type="button" id="h-sil" class="tehlike">Sil</button><button value="kapat" class="ince">Bitir</button></p>
   </div></form></dialog>

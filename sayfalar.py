@@ -54,6 +54,7 @@ def build_foto_sayfalari(H):
     <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t']).replace('sayfasında', 'grubunda' if a['slug'] == 'grup-paylasimlarindan' else 'sayfasında')) if f['t'] else ''}</p>
     {{mekan_html}}
     {{ek_html}}
+    {{ses_html}}
     <div class="katki">
       <p><b>{'Bildiğiniz bir şey var mı?' if f['a'] else 'Yeri, yılı, içindekiler…'}</b> {'Fotoğraftaki kişileri, yeri ya da yılı biliyorsanız yazın; adınızla ekleyelim.' if f['a'] else 'Bu fotoğrafın açıklaması yok. Bildiğiniz bir şey varsa yazın; adınızla ekleyelim.'}</p>
       <form class="bilgi-form" data-no="{f['no']}" novalidate>
@@ -80,6 +81,10 @@ def build_foto_sayfalari(H):
             koy = H.get("ACP_KOY", {}).get(f["no"], [])
             cipler = "".join(f'<a href="/mekan/{m["slug"]}/">{E(m["ad"])}</a>' for m in ms)
             cipler += "".join(f'<a class="cip-dis" href="{E(u)}" rel="noopener">{E(k)} · acipayam.com</a>' for k, u in koy)
+            sesler = [x for x in H.get("SES", []) if x["no"] == f["no"]]
+            body = body.replace("{ses_html}", ('<section class="ses-bilgi"><h2>Sesli hatıra</h2>' + "".join(
+                f'<figure><audio controls preload="none" src="/{E(x["dosya"])}"></audio><figcaption>{E(x.get("kisi") or "Bir okurumuz")} anlatıyor'
+                f'{" · " + E(x["not"]) if x.get("not") else ""}<small>{E(x["tarih"])}</small></figcaption></figure>' for x in sesler) + "</section>") if sesler else "")
             body = body.replace("{mekan_html}", f'<p class="mekan-cip">{cipler}</p>' if cipler else "")
             desc = kisalt(f["a"], 150) if f["a"] else f"{a['ad']} albümünden eski bir Denizli fotoğrafı. Tanıyorsanız yazın."
             ld = {"@context": "https://schema.org", "@type": "ImageObject",
@@ -113,7 +118,14 @@ def gunun_kutusu(H, liste):
     <h2 id="gun-b" data-gunun-baslik>{E(aciklama)}</h2>
     <p class="kucuk"><span data-gunun-no>Fotoğraf No. {no}</span> · <span data-gunun-album>{E(album)}</span></p>
     <p class="dugmeler"><a class="dugme" href="/foto/{no}/" data-gunun-link>Fotoğrafın sayfası{IC['ok']}</a>
-      <button type="button" class="dugme dugme-cizgi" data-gunun-baska>Başka bir fotoğraf</button></p>
+      <button type="button" class="dugme dugme-cizgi" data-gunun-baska>Başka bir fotoğraf</button>
+      <button type="button" class="dugme dugme-cizgi" data-gunun-tanima>Tanınmayı bekleyen bir fotoğraf</button></p>
+    <form class="hizli-bilgi gunun-form" data-no="{no}" novalidate>
+      <label for="gn-metin" data-gunun-soru>Bu fotoğrafa ekleyeceğiniz bir bilgi var mı?</label>
+      <textarea id="gn-metin" name="metin" rows="2" maxlength="2000" placeholder="Yer, yıl, içindekiler… Bir cümle yeter."></textarea>
+      <div class="hb-alt"><input name="ad" maxlength="120" autocomplete="name" placeholder="Adınız (isteğe bağlı)" aria-label="Adınız"><button class="dugme" type="submit">Gönder</button></div>
+      <p class="hb-durum" role="status" aria-live="polite"></p>
+    </form>
   </div>
   <a class="gunun-baski" href="/foto/{no}/" data-gunun-link><img src="{MEDYA}/b/{fid}.jpg" alt="{E(aciklama)}" loading="lazy" data-gunun-img></a>
 </section>"""
@@ -214,6 +226,58 @@ KOLEKSIYON_NOT = {
 }
 
 
+def _anahtar(ad):
+    return re.sub(r"\s+", " ", ad.replace("I", "ı").replace("İ", "i").lower()).strip()
+
+
+def katki_tablosu(H):
+    """Kişi başına fotoğraf ve bilgi sayısı: açıklamalardaki 'Gönderen:/Katkı:' adları (fotoğraf) ve onaylanan okur bilgileri (bilgi)."""
+    T = {}
+    def ekle(ad, tur, no):
+        ad = re.sub(r"\s+", " ", ad).strip(" .:-")
+        if len(ad.split()) < 2 or len(ad.split()) > 4 or any(ch.isdigit() for ch in ad) or len(ad) > 40:
+            return
+        k = _anahtar(ad)
+        g = " ".join(("İ" if w[0] == "i" else w[0].upper()) + w[1:] for w in k.split())
+        t = T.setdefault(k, {"ad": g, "foto": set(), "bilgi": set(), "son": ""})
+        t[tur].add(no)
+    for f, a in H["TEKIL"]:
+        for m in re.finditer(r"(?:Gönderen|Katkı|Fotoğrafı gönderen)\s*:\s*([^\n.,;(]{3,40})", f["a"]):
+            ekle(re.sub(r"^(Torunu|torunu)\s+", "", m.group(1)), "foto", f["no"])
+        for x in f.get("ek", []):
+            if x.get("gonderen"): ekle(x["gonderen"], "bilgi", f["no"])
+    return sorted(T.values(), key=lambda t: (-(len(t["foto"]) + len(t["bilgi"])), t["ad"]))
+
+
+def build_katkilar(H):
+    """/katkilar/: fotoğraf gönderen ve fotoğrafları tanıyan herkes, katkı sayısıyla."""
+    E, nokta = H["E"], H["nokta"]
+    T = katki_tablosu(H)
+    if not T:
+        return
+    from urllib.parse import quote
+    satir = "".join(
+        f'<li><a href="/ara/?q={quote(t["ad"])}"><b>{E(t["ad"])}</b></a>'
+        f'<span>{" · ".join(x for x in [f"{len(t["foto"])} fotoğraf" if t["foto"] else "", f"{len(t["bilgi"])} bilgi" if t["bilgi"] else ""] if x)}</span></li>'
+        for t in T)
+    ilk = "".join(f'<li><span class="sira">{i}</span><b>{E(t["ad"])}</b><small>{len(t["foto"]) + len(t["bilgi"])} katkı</small></li>' for i, t in enumerate(T[:10], 1))
+    toplam = sum(len(t["foto"]) + len(t["bilgi"]) for t in T)
+    body = f"""<header class="sayfa-bas">
+  <p class="dosya">Katkı</p>
+  <h1>Bu arşivi <em>birlikte</em> kuranlar</h1>
+  <p class="giris">Fotoğraf gönderen ve fotoğrafları tanıyıp bilgi yazan {nokta(len(T))} kişi, toplam {nokta(toplam)} katkı. Adınıza dokunursanız katkıda bulunduğunuz fotoğrafları görürsünüz. Siz de <a href="/taniyor-musunuz/">bir fotoğrafı tanıyın</a> ya da <a href="/gonder/">fotoğraf gönderin</a>; adınız burada görünsün.</p>
+</header>
+<section class="bolum ust-yok katki-s">
+  <h2>En çok katkı verenler</h2>
+  <ol class="katki-ilk">{ilk}</ol>
+  <h2>Herkes</h2>
+  <ul class="katki-liste">{satir}</ul>
+  <p class="kucuk">Adlar fotoğraf açıklamalarından ve onaylanan okur bilgilerinden derlenir. Adınız eksik ya da yanlışsa <a href="/kunye/">bize yazın</a>.</p>
+</section>"""
+    H["write"]("/katkilar/", H["layout"]("/katkilar/", "Katkıda bulunanlar", body,
+                                         desc=f"Eski Denizli arşivine fotoğraf ve bilgi katan {nokta(len(T))} kişi.", cls="katkilar-s"))
+
+
 def build_kunye(H):
     E, L, S = H["E"], H["L"], H["S"]
     kol = "".join(f'<li><a href="/fotograflar/{a["slug"]}/">{E(a["ad"])}</a><small>{E(KOLEKSIYON_NOT.get(a["slug"], ""))}</small></li>'
@@ -246,7 +310,7 @@ def build_kunye(H):
   </div>
   <h2>Koleksiyonlar</h2>
   <ul class="kunye-liste">{kol}</ul>
-  {f'<h2>Fotoğraf gönderen ve bilgi katan dostlarımız</h2><p class="kucuk">Açıklamalarda adı geçenler. Adınız eksikse yazın, ekleyelim.</p><ul class="kunye-kisiler">{kisi_html}</ul>' if kisi_html else ''}
+  {f'<h2>Fotoğraf gönderen ve bilgi katan dostlarımız</h2><p class="kucuk">Kimin kaç katkısı olduğunu <a href="/katkilar/">Katkıda bulunanlar</a> sayfasında görebilirsiniz. Adınız eksikse yazın, ekleyelim.</p><ul class="kunye-kisiler">{kisi_html}</ul>' if kisi_html else ''}
   <p>Ve fotoğrafların altına yorum yazan, “burası bizim sokak”, “bu benim dedem” diyen on binlerce takipçimiz. Bu arşiv sizinle büyüdü.</p>
 </section>"""
     H["write"]("/kunye/", H["layout"]("/kunye/", "Künye", body,
