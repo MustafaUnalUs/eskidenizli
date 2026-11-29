@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "41"
+ASSET_V = "42"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -48,7 +48,7 @@ IC = {
 }
 
 NAV = [("/fotograflar/", "Albüm"), ("/mekanlar/", "Mekânlar"), ("/yillar/", "Yıllar"),
-       ("/eski-ve-yeni/", "Eski ve yeni"), ("/kitaplik/", "Kitaplık"), ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı")]
+       ("/eski-ve-yeni/", "Eski ve yeni"), ("/kitaplik/", "Kitaplık"), ("/videolar/", "Videolar"), ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı")]
 
 
 def foto_no(i):
@@ -108,9 +108,17 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <header class="ust">
   <div class="ust-ic">
     <div class="ust-araclar"><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
-    <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button></div>
+    <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button>
+    <button type="button" class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="tum-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button></div>
     <a class="marka" href="/"><img src="/img/logo-kucuk.svg?v={ASSET_V}" alt="" width="40" height="40"><span>Eski Denizli</span></a>
     <nav class="menu" aria-label="Ana menü">{nav}</nav>
+  </div>
+  <div class="tum-menu" id="tum-menu" hidden>
+    <nav class="tum-menu-ic" aria-label="Bütün sayfalar">
+      <div><p class="kucuk-baslik">Arşiv</p><ul><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/ara/">Arşivde ara</a></li></ul></div>
+      <div><p class="kucuk-baslik">Okuyun, izleyin</p><ul><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li></ul></div>
+      <div><p class="kucuk-baslik">Katılın</p><ul><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="{L['facebook']}" rel="noopener">Facebook sayfası</a></li><li><a href="{L['grup']}" rel="noopener">Facebook grubu</a></li><li><a href="/kunye/">Künye ve haklar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li></ul></div>
+    </nav>
   </div>
 </header>
 <main id="icerik">

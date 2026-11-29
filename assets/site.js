@@ -445,3 +445,19 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   const sec = dugmeler.find((b) => b.getAttribute("aria-pressed") === "true");
   if (sec) sec.parentElement.parentElement.scrollLeft = sec.offsetLeft - 120;
 })();
+
+/* tam menü: Menü düğmesi bütün sayfaları açar */
+(function () {
+  const d = document.getElementById("menu-dugme"), m = document.getElementById("tum-menu");
+  if (!d || !m) return;
+  const kapat = () => { m.hidden = true; d.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("menu-acik"); };
+  d.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const ac = m.hidden;
+    m.hidden = !ac; d.setAttribute("aria-expanded", String(ac)); document.documentElement.classList.toggle("menu-acik", ac);
+    if (ac) { const ilk = m.querySelector("a"); if (ilk) ilk.focus({ preventScroll: true }); }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !m.hidden) { kapat(); d.focus(); } });
+  document.addEventListener("click", (e) => { if (!m.hidden && !m.contains(e.target)) kapat(); });
+  m.addEventListener("click", (e) => { if (e.target.closest("a")) kapat(); });
+})();
