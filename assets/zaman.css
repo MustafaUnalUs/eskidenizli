@@ -464,3 +464,12 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 .gf-durum { min-height: 1.5em; color: var(--tk); font-weight: 600; }
 .gf-tamam { max-width: 640px; padding: 1.6rem; border-radius: 14px; background: var(--vurgu-ac); }
 .gf-tamam h2::before { display: none !important; }
+/* fotoğraf sayfası bilgi formu */
+.bilgi-form { display: grid; gap: .7rem; margin-top: .8rem; }
+.bilgi-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .92rem; }
+.bilgi-form label small { font-weight: 400; color: var(--soluk); }
+.bilgi-form textarea, .bilgi-form input { font: 400 1rem/1.4 "Archivo", sans-serif; padding: .65rem .8rem; border: 1px solid var(--cizgi); border-radius: 10px; background: var(--baski); color: var(--murekkep); }
+.bilgi-form textarea:focus, .bilgi-form input:focus { outline: none; border-color: var(--vurgu); box-shadow: 0 0 0 3px var(--vurgu-ac); }
+.bilgi-form .dugmeler { margin: 0; }
+.bilgi-durum { margin: 0; min-height: 1.2em; color: var(--tk); font-weight: 600; }
+.bilgi-tamam { background: var(--vurgu-ac); padding: .9rem 1rem; border-radius: 10px; margin: .5rem 0 0; }

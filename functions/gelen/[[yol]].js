@@ -36,7 +36,7 @@ async function onayla(request, env) {
     const liste = await jsonOku(env, "data/gelen-onay.json", []);
     let son = 0;
     try { son = (await (await env.ASSETS.fetch(new URL("/veri/son.json", request.url))).json()).no; } catch { /* yoksa listeden */ }
-    let no = Math.max(son, ...liste.map((r) => +r.no), 0);
+    let no = Math.max(son || 0, ...liste.map((r) => +r.no).filter(Number.isFinite), 0);
     const yeni = hazir.map((h) => ({ id: h.id, kaynak: `gelen/${h.id}.${h.uz}`, album, a: h.a, t: Math.floor(Date.parse(kayit.tarih) / 1000),
       no: String(++no).padStart(4, "0"), tarih: bugun(), gonderen }));
     return { mesaj: `Okurdan ${yeni.length} fotoğraf yayına alındı (No. ${yeni.map((r) => r.no).join(", ")})`, sonuc: yeni,

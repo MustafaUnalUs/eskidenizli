@@ -4,7 +4,7 @@ import json
 import shutil
 
 
-def build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM=()):
+def build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM=(), mekan=None):
     ALB, TEKIL, OUT, DATA = H["ALB"], H["TEKIL"], H["OUT"], H["DATA"]
     hedef = OUT / "yonetim"
     hedef.mkdir(parents=True, exist_ok=True)
@@ -15,7 +15,13 @@ def build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM=()):
         "m": H["MEDYA"],
         "gruplar": [[g, b] for g, b, _ in GRUPLAR],
         "albumler": [[a["slug"], a["ad"], a.get("grup", ""), a.get("aciklama", ""), len(a["foto"]), a.get("kapak", "")] for a in list(ALB) + list(BOS_ALBUM)],
-        "foto": [[f["no"], f["id"], a["slug"], f["a"], f["w"], f["h"]] for f, a in TEKIL],
+        # no, id, albüm, açıklama, en, boy, yıl (elle ya da açıklamadan), mekânlar, elle mi (yıl, mekân), döndürme
+        "foto": [[f["no"], f["id"], a["slug"], f["a"], f["w"], f["h"],
+                  (int(f["_yil"]) if str(f.get("_yil") or "").isdigit() else mekan.yil(f["a"])) or "",
+                  [m["slug"] for m in H.get("foto_mekan", {}).get(f["id"], [])],
+                  [int("_yil" in f), int("_mekan" in f)], f.get("_dondur", 0)] for f, a in TEKIL],
+        "mekanlar": [[m["slug"], m["ad"]] for m in json.loads((DATA / "mekanlar.json").read_text(encoding="utf-8"))],
+        "benzer": json.loads((DATA / "benzer.json").read_text(encoding="utf-8")) if (DATA / "benzer.json").exists() else [],
         "cop": [list(x) for x in YONETIM_SILINEN],
         "gecmis": (json.loads(gp.read_text(encoding="utf-8")) if gp.exists() else [])[:150],
     }

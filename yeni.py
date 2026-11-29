@@ -11,6 +11,11 @@ def build(H):
     E, MEDYA, ORIGIN, kisalt = H["E"], H["MEDYA"], H["ORIGIN"], H["kisalt"]
     p = H["DATA"] / "degisiklikler.json"
     G = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    bp = H["DATA"] / "bilgiler-onay.json"  # panelden onaylanan okur bilgileri
+    if bp.exists():
+        G = G + [{"tarih": b["tarih"], "tur": "bilgi", "no": b["no"], "id": b["id"], "metin": b["metin"], "gonderen": b.get("gonderen", "")}
+                 for b in json.loads(bp.read_text(encoding="utf-8"))]
+        G.sort(key=lambda g: g["tarih"], reverse=True)
     gp = H["DATA"] / "gelen-onay.json"  # panelden yayına alınan okur fotoğrafları
     if gp.exists():
         G = G + [{"tarih": r["tarih"], "tur": "foto", "no": r["no"], "id": r["id"], "metin": r["a"], "gonderen": r.get("gonderen", "")}

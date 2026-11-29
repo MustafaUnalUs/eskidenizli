@@ -532,3 +532,19 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     dugme.disabled = false;
   });
 })();
+
+/* fotoğraf sayfası: "Bildiğiniz bir şey var mı?" formu → /api/bilgi (yönetici onayından sonra yayımlanır) */
+document.querySelectorAll(".bilgi-form").forEach((form) => form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const d = form.querySelector(".bilgi-durum"), b = form.querySelector("button[type=submit]"), v = new FormData(form);
+  if ((v.get("metin") || "").trim().length < 3) { d.textContent = "Lütfen bildiklerinizi yazın."; form.querySelector("textarea").focus(); return; }
+  b.disabled = true; d.textContent = "Gönderiliyor…";
+  try {
+    const r = await fetch("/api/bilgi", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ no: form.dataset.no, metin: v.get("metin"), ad: v.get("ad"), web_sitesi: v.get("web_sitesi") }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) { form.innerHTML = "<p class=\"bilgi-tamam\"><b>Teşekkürler!</b> Bilginiz bize ulaştı; incelendikten sonra bu fotoğrafın altında adınızla görünecek.</p>"; return; }
+    d.textContent = j.neden === "sinir" ? "Bugün çok sayıda gönderim yapıldı; yarın yeniden deneyin." : "Gönderilemedi; WhatsApp’tan yazabilirsiniz.";
+  } catch { d.textContent = "Bağlantı koptu; yeniden deneyin."; }
+  b.disabled = false;
+}));

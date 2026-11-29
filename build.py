@@ -28,7 +28,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "48"
+ASSET_V = "49"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -351,6 +351,7 @@ GRUPLAR = [
     ("koleksiyon", "Özel koleksiyonlar", "Ailelerin, fotoğrafçıların ve araştırmacıların arşivlerinden."),
 ]
 BOS_ALBUM = []  # yönetim panelinde açılmış ama henüz fotoğrafı olmayan albümler
+DONDUR = {}  # panelden döndürülen fotoğraflar: id → derece (saat yönünde)
 SILINEN = set()  # yönetim panelinden silinen fotoğrafların dosya kimlikleri: sitede yayımlanmaz
 YONETIM_SILINEN = []  # panelin çöp kutusu için: (no, id, açıklama, eski albüm)
 
@@ -374,6 +375,14 @@ def yonetim_uygula(A):
         f = yer[0][1]
         if "a" in d:
             for _, g in yer: g["a"] = d["a"]
+        for alan in ("yil", "mekan"):
+            if alan in d:
+                for _, g in yer: g["_" + alan] = d[alan]
+        if d.get("dondur") in (90, 180, 270):
+            for _, g in yer: g["_dondur"] = d["dondur"]
+            if d["dondur"] in (90, 270) and not f.get("_dondu"):
+                for _, g in yer: g["w"], g["h"], g["_dondu"] = g["h"], g["w"], True
+            DONDUR[f["id"]] = d["dondur"]
         if d.get("sil"):
             for x, g in yer: x["foto"].remove(g)
             SILINEN.add(f["id"]); YONETIM_SILINEN.append((no, f["id"], f["a"], yer[0][0]["slug"]))
@@ -429,6 +438,13 @@ def albumler():
     yonetim_uygula(A)
     BOS_ALBUM[:] = [x for x in A if not x["foto"]]  # panelde görünsün, sitede görünmesin
     A = [x for x in A if x["foto"]]
+    bp = DATA / "bilgiler-onay.json"  # yönetim panelinden onaylanan okur bilgileri
+    if bp.exists():
+        no_f = {f.get("no"): f for x in A for f in x["foto"]}
+        for b in json.loads(bp.read_text(encoding="utf-8")):
+            f = no_f.get(b["no"])
+            if f is not None and not any(e.get("metin") == b["metin"] for e in f.get("ek", [])):
+                f.setdefault("ek", []).append({"metin": b["metin"], "gonderen": b.get("gonderen", ""), "tarih": b["tarih"]})
     for a in A:
         for f in a["foto"]:
             if not f.get("no"):
@@ -623,6 +639,12 @@ def main():
     shutil.copytree(ASSETS, OUT / "assets")
     if (ROOT / "medya").exists():
         shutil.copytree(ROOT / "medya", OUT / "medya")
+        if DONDUR:
+            from PIL import Image
+            for fid, derece in DONDUR.items():  # panelden döndürülenler: yayımlanan kopyalar saat yönünde çevrilir
+                for q in [x for alt in ("b", "k", "t") for x in (OUT / "medya" / alt).glob(f"{fid}.*")]:
+                    im = Image.open(q); im.load()
+                    im.rotate(-derece, expand=True).save(q, **({"quality": 82} if q.suffix == ".jpg" else {"quality": 78}))
         for fid in SILINEN:  # panelden silinen fotoğraf: hiçbir boyutu yayımlanmaz (aslı GitHub geçmişinde durur)
             for alt in ("b", "k", "t"):
                 for q in (OUT / "medya" / alt).glob(f"{fid}.*"): q.unlink()
@@ -633,7 +655,6 @@ def main():
     (OUT / "veri" / "gunun.json").write_text(json.dumps(GUNUN, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     build_home(); build_gonder(); build_album(); build_sehit(); build_404(); build_cevrimdisi()
     H = yardim()
-    yonetim.build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM)
     sayfalar.build_eski_yeni(H, J("eski-yeni.json"))
     sayfalar.build_kunye(H)
     mekanlar = mekan.build(H)
@@ -642,6 +663,7 @@ def main():
     for m, F in mekanlar:
         for f, a, y in F:
             H["foto_mekan"].setdefault(f["id"], []).append(m)
+    yonetim.build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM, mekan)
     katki.build_taniyor(H)
     katki.build_vekiller(H)
     kitaplik.build(H)

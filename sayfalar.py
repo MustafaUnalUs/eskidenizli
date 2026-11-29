@@ -56,8 +56,14 @@ def build_foto_sayfalari(H):
     {{ek_html}}
     <div class="katki">
       <p><b>{'Bildiğiniz bir şey var mı?' if f['a'] else 'Yeri, yılı, içindekiler…'}</b> {'Fotoğraftaki kişileri, yeri ya da yılı biliyorsanız yazın; adınızla ekleyelim.' if f['a'] else 'Bu fotoğrafın açıklaması yok. Bildiğiniz bir şey varsa yazın; adınızla ekleyelim.'}</p>
-      <a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{WA_IC}<span>WhatsApp’tan yazın</span></a>
-      <p class="ipucu">Mesajın başına <b>Fotoğraf No. {f['no']}</b> yazmanız yeterli.</p>
+      <form class="bilgi-form" data-no="{f['no']}" novalidate>
+        <label>Bildikleriniz<textarea name="metin" rows="3" maxlength="2000" required placeholder="Örn. Soldan ikinci benim dedem Ahmet Yılmaz; 1962’de Delikliçınar’da çekildi."></textarea></label>
+        <label>Adınız <small>(bilginin altında görünür)</small><input name="ad" maxlength="120" autocomplete="name"></label>
+        <label class="gf-tuzak" aria-hidden="true">Web siteniz<input name="web_sitesi" tabindex="-1" autocomplete="off"></label>
+        <p class="dugmeler"><button class="dugme" type="submit">Gönder</button>
+          <a class="dugme dugme-cizgi" href="{L['whatsapp']}" rel="noopener" target="_blank">{WA_IC}<span>WhatsApp’tan yazın</span></a></p>
+        <p class="bilgi-durum" role="status" aria-live="polite"></p>
+      </form>
     </div>
     <p class="paylas-sat"><span>Paylaşın:</span>
       <a href="https://wa.me/?text={metin}%20{url}" rel="noopener" target="_blank">{WA_IC}WhatsApp</a>

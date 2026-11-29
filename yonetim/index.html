@@ -8,6 +8,11 @@
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="panel.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16243A">
+<link rel="apple-touch-icon" href="/img/simge-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ED Yönetim">
 </head>
 <body>
 <header class="ust">
@@ -15,7 +20,9 @@
   <nav class="sekmeler" role="tablist">
     <button role="tab" data-sekme="foto" aria-selected="true">Fotoğraflar</button>
     <button role="tab" data-sekme="album">Albümler</button>
+    <button role="tab" data-sekme="bilgi">Bilgiler <span id="bilgi-sayi"></span></button>
     <button role="tab" data-sekme="gelen">Gelen kutusu</button>
+    <button role="tab" data-sekme="yukle">Yükle</button>
     <button role="tab" data-sekme="cop">Çöp kutusu <span id="cop-sayi"></span></button>
     <button role="tab" data-sekme="gecmis">Geçmiş</button>
   </nav>
@@ -28,6 +35,7 @@
       <label class="kutu"><input id="f-bos" type="checkbox"> Yalnız açıklaması olmayanlar</label>
       <button id="f-hepsi" class="ince">Görünenlerin hepsini seç</button>
     </div>
+    <p class="araclar"><button id="ac-hizli">Hızlı açıklama modu</button> <button id="ac-bul" class="ince">Bul ve değiştir</button> <button id="ac-kopya" class="ince">Olası kopyalar <span id="kopya-sayi"></span></button></p>
     <p class="say" id="f-say"></p>
     <div class="izgara" id="f-izgara"></div>
     <p class="orta"><button id="f-daha" class="ince" hidden>Daha fazla göster</button></p>
@@ -42,6 +50,26 @@
     </div>
     <h2>Albümler <small>sırasıyla; okla yerini değiştirin</small></h2>
     <ol class="albumler" id="a-liste"></ol>
+  </section>
+
+  <section id="s-bilgi" class="sekme" hidden>
+    <h2>Okurlardan gelen bilgiler</h2>
+    <p>Fotoğraf sayfalarındaki “Bildiğiniz bir şey var mı?” formundan gelenler. Onaylanan bilgi fotoğrafın altında “Topluluktan bilgiler” bölümünde, gönderenin adıyla görünür.</p>
+    <div id="b-liste" class="bilgiler"><p>Yükleniyor…</p></div>
+  </section>
+
+  <section id="s-yukle" class="sekme" hidden>
+    <h2>Fotoğraf yükle</h2>
+    <p>Bilgisayarınızdan ya da telefonunuzdan fotoğrafları seçin; her birinin açıklamasını yazın, albümünü seçin. Fotoğraflar filigranlanıp numara alır, 1–2 dakika içinde yayında olur.</p>
+    <label class="birak" id="y-birak" for="y-dosya"><b>Fotoğrafları seçin ya da buraya sürükleyin</b><span>En fazla 20 fotoğraf; büyükler otomatik küçültülür.</span></label>
+    <input id="y-dosya" type="file" accept="image/*" multiple hidden>
+    <div class="alanlar2">
+      <label>Albüm<select id="y-album"></select></label>
+      <label>Gönderen / kaynak <small>(isteğe bağlı; açıklamanın sonuna eklenir)</small><input id="y-gonderen" maxlength="120"></label>
+    </div>
+    <div id="y-liste" class="yukle-liste"></div>
+    <p class="dugmeler"><button id="y-gonder" disabled>Yükle ve yayınla</button></p>
+    <p class="durum" id="y-durum" role="status" aria-live="polite"></p>
   </section>
 
   <section id="s-gelen" class="sekme" hidden>
@@ -85,9 +113,14 @@
       <p class="no" id="d-no"></p>
       <label>Açıklama<textarea id="d-aciklama" rows="6"></textarea></label>
       <label>Albüm<select id="d-album"></select></label>
+      <div class="ikili"><label>Yıl<input id="d-yil" inputmode="numeric" maxlength="4" placeholder="Örn. 1958"></label>
+        <label>Döndür<span class="dondur"><button type="button" class="ince" id="d-sol" aria-label="Sola çevir">↺</button><button type="button" class="ince" id="d-sag" aria-label="Sağa çevir">↻</button></span></label></div>
+      <details id="d-mekan-kutu"><summary>Mekânlar: <span id="d-mekan-ozet"></span></summary><div id="d-mekan" class="mekan-sec"></div>
+        <p><button type="button" class="ince" id="d-mekan-oto">Otomatiğe döndür</button></p></details>
       <p class="dugmeler">
         <button value="kapak" id="d-kapak" class="ince">Albümün kapağı yap</button>
         <a id="d-sayfa" class="ince dugme" target="_blank">Sitede aç</a>
+        <button type="button" id="d-paylas" class="ince">Paylaş</button>
       </p>
       <p class="dugmeler">
         <button value="tamam" id="d-tamam">Değişikliği ekle</button>
@@ -97,6 +130,30 @@
     </div>
   </form>
 </dialog>
+
+<dialog id="hizli"><form method="dialog" class="duzenle-ic">
+  <img id="h-resim" alt="">
+  <div>
+    <p class="no" id="h-no"></p><p class="say" id="h-say"></p>
+    <label>Açıklama<textarea id="h-aciklama" rows="5" placeholder="Yer, yıl, kimler… Enter: kaydet ve sonraki · Shift+Enter: yeni satır"></textarea></label>
+    <label>Yıl<input id="h-yil" inputmode="numeric" maxlength="4"></label>
+    <p class="dugmeler"><button type="button" id="h-kaydet">Ekle ve sonraki</button><button type="button" id="h-gec" class="ince">Bilmiyorum, geç</button><button value="kapat" class="ince">Bitir</button></p>
+  </div></form></dialog>
+
+<dialog id="bul"><form method="dialog" class="pencere">
+  <h2>Bul ve değiştir</h2>
+  <p>Bütün açıklamalarda bir yazımı topluca düzeltin. Büyük-küçük harfe dikkat edilir.</p>
+  <div class="alanlar2"><label>Bul<input id="b-bul"></label><label>Yerine<input id="b-yerine"></label></div>
+  <p class="say" id="b-say"></p><ol id="b-ornek" class="ornek"></ol>
+  <p class="dugmeler"><button type="button" id="b-uygula">Hepsini değiştir</button><button class="ince">Kapat</button></p>
+</form></dialog>
+
+<dialog id="kopya"><form method="dialog" class="pencere">
+  <h2>Olası kopyalar</h2>
+  <p>Birbirine çok benzeyen fotoğraflar. Aynıysa silinecek olanı seçin; farklıysa “Farklı” deyin, bir daha sorulmaz.</p>
+  <div id="k-liste"></div>
+  <p class="dugmeler"><button class="ince">Kapat</button></p>
+</form></dialog>
 
 <dialog id="bekleyen"><form method="dialog"><h2>Kaydedilecek değişiklikler</h2><ol id="bekleyen-liste"></ol><p class="dugmeler"><button class="ince">Kapat</button></p></form></dialog>
 <div class="bildiri" id="bildiri" role="status" aria-live="polite" hidden></div>

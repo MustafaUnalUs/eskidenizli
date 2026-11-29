@@ -42,15 +42,17 @@ def onyil(y):
 def topla(ALB, M):
     """Her mekân için fotoğraf listesi (fotoğraf, albüm, yıl)."""
     gorulen = set()
-    tum = [(f, a, yil(f["a"])) for a in ALB for f in a["foto"] if not (f["no"] in gorulen or gorulen.add(f["no"]))]
+    # panelde elle girilen yıl ve mekânlar (f["_yil"], f["_mekan"]) açıklamadan çıkarılandan önce gelir
+    tum = [(f, a, int(f["_yil"]) if str(f.get("_yil") or "").isdigit() else yil(f["a"])) for a in ALB for f in a["foto"] if not (f["no"] in gorulen or gorulen.add(f["no"]))]
     sonuc = []
     for m in M:
         secili = []
         for f, a, y in tum:
             c = kucuk(f["a"]) + " "
-            if any(h in c for h in HARIC) and m["slug"] == "pamukkale":
-                continue
-            if any(k in c for k in m["ara"]) or (m.get("album") and a["slug"] == m["album"]):
+            elle = f.get("_mekan")
+            if elle is None and any(h in c for h in HARIC) and m["slug"] == "pamukkale":
+                continue  # panelde mekânları elle seçilmişse yalnız onlar geçerli
+            if (m["slug"] in elle) if elle is not None else (any(k in c for k in m["ara"]) or (m.get("album") and a["slug"] == m["album"])):
                 secili.append((f, a, y))
         secili.sort(key=lambda x: (x[2] is None, x[2] or 0, x[1]["slug"] != m.get("album"), x[0]["no"]))
         if len(secili) >= ESIK:
