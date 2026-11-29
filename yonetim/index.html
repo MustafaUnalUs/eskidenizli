@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yönetim · Eski Denizli</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="/" target="_blank"><img src="/img/logo-kucuk.svg" alt="" width="34" height="34"><span>Yönetim</span></a>
+  <nav class="sekmeler" role="tablist">
+    <button role="tab" data-sekme="foto" aria-selected="true">Fotoğraflar</button>
+    <button role="tab" data-sekme="album">Albümler</button>
+    <button role="tab" data-sekme="gelen">Gelen kutusu</button>
+    <button role="tab" data-sekme="cop">Çöp kutusu <span id="cop-sayi"></span></button>
+    <button role="tab" data-sekme="gecmis">Geçmiş</button>
+  </nav>
+</header>
+<main>
+  <section id="s-foto" class="sekme">
+    <div class="arac">
+      <label>Albüm<select id="f-album"><option value="">Bütün albümler</option></select></label>
+      <label class="genis">Ara<input id="f-ara" type="search" placeholder="Açıklamada ya da numarada ara"></label>
+      <label class="kutu"><input id="f-bos" type="checkbox"> Yalnız açıklaması olmayanlar</label>
+      <button id="f-hepsi" class="ince">Görünenlerin hepsini seç</button>
+    </div>
+    <p class="say" id="f-say"></p>
+    <div class="izgara" id="f-izgara"></div>
+    <p class="orta"><button id="f-daha" class="ince" hidden>Daha fazla göster</button></p>
+  </section>
+
+  <section id="s-album" class="sekme" hidden>
+    <div class="yeni-album">
+      <h2>Yeni albüm</h2>
+      <label>Ad<input id="ya-ad" maxlength="120" placeholder="Örn. Okul hatıraları 2"></label>
+      <label>Grup<select id="ya-grup"></select></label>
+      <button id="ya-ekle">Albümü ekle</button>
+    </div>
+    <h2>Albümler <small>sırasıyla; okla yerini değiştirin</small></h2>
+    <ol class="albumler" id="a-liste"></ol>
+  </section>
+
+  <section id="s-gelen" class="sekme" hidden>
+    <h2>Gelen kutusu</h2>
+    <p>Okurların <a href="/gonder/" target="_blank">eskidenizli.com/gonder/</a> sayfasından gönderdiği fotoğraflar. Fotoğrafı seçip açıklamasını düzeltin, albümünü seçin ve onaylayın.</p>
+    <p><a class="dugme" href="/gelen/">Gelen kutusunu açın</a></p>
+  </section>
+
+  <section id="s-cop" class="sekme" hidden>
+    <h2>Çöp kutusu</h2>
+    <p>Silinen fotoğraflar sitede görünmez ama kaybolmaz. “Geri al” ile eski yerine döner.</p>
+    <div class="izgara" id="c-izgara"></div>
+  </section>
+
+  <section id="s-gecmis" class="sekme" hidden>
+    <h2>Geçmiş</h2>
+    <p>Panelden yapılan bütün değişiklikler. “Geri al” o kaydı tersine çevirir (kaydettiğinizde uygulanır).</p>
+    <ol class="gecmis" id="g-liste"></ol>
+  </section>
+</main>
+
+<div class="secim-cubugu" id="secim" hidden>
+  <b id="secim-say"></b>
+  <label>Albüme taşı<select id="secim-album"></select></label>
+  <button id="secim-tasi">Taşı</button>
+  <button id="secim-sil" class="tehlike">Sil</button>
+  <button id="secim-birak" class="ince">Seçimi bırak</button>
+</div>
+
+<div class="kayit-cubugu" id="kayit" hidden>
+  <span id="kayit-say"></span>
+  <button id="kayit-goster" class="ince">Listeyi gör</button>
+  <button id="kayit-vazgec" class="ince">Vazgeç</button>
+  <button id="kayit-yap">Kaydet ve yayınla</button>
+</div>
+
+<dialog id="duzenle">
+  <form method="dialog" class="duzenle-ic">
+    <img id="d-resim" alt="">
+    <div>
+      <p class="no" id="d-no"></p>
+      <label>Açıklama<textarea id="d-aciklama" rows="6"></textarea></label>
+      <label>Albüm<select id="d-album"></select></label>
+      <p class="dugmeler">
+        <button value="kapak" id="d-kapak" class="ince">Albümün kapağı yap</button>
+        <a id="d-sayfa" class="ince dugme" target="_blank">Sitede aç</a>
+      </p>
+      <p class="dugmeler">
+        <button value="tamam" id="d-tamam">Değişikliği ekle</button>
+        <button value="sil" class="tehlike">Sil</button>
+        <button value="iptal" class="ince">Kapat</button>
+      </p>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="bekleyen"><form method="dialog"><h2>Kaydedilecek değişiklikler</h2><ol id="bekleyen-liste"></ol><p class="dugmeler"><button class="ince">Kapat</button></p></form></dialog>
+<div class="bildiri" id="bildiri" role="status" aria-live="polite" hidden></div>
+<script src="panel.js"></script>
+</body>
+</html>

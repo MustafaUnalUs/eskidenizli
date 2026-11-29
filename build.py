@@ -18,6 +18,7 @@ import arama
 import katki
 import yt_yardim
 import yeni
+import yonetim
 import paylasim as paylasim_plani
 import videolar
 import kitaplik
@@ -349,6 +350,49 @@ GRUPLAR = [
     ("tarih", "Tarih, belge ve basın", "Milli Mücadele, Atatürk, gazete küpürleri, gravürler, kartpostallar."),
     ("koleksiyon", "Özel koleksiyonlar", "Ailelerin, fotoğrafçıların ve araştırmacıların arşivlerinden."),
 ]
+BOS_ALBUM = []  # yönetim panelinde açılmış ama henüz fotoğrafı olmayan albümler
+SILINEN = set()  # yönetim panelinden silinen fotoğrafların dosya kimlikleri: sitede yayımlanmaz
+YONETIM_SILINEN = []  # panelin çöp kutusu için: (no, id, açıklama, eski albüm)
+
+
+def yonetim_uygula(A):
+    """data/yonetim.json: yönetim panelinde yapılan değişiklikler. Asıl veriye dokunmadan üstüne uygulanır;
+    böylece her değişiklik geri alınabilir. foto: {no: {a, album, sil}}, album: {slug: {ad, grup, aciklama, kapak, sira}},
+    yeni_album: {slug: {ad, grup, aciklama}}, album_sil: [slug] (yalnız boş albüm silinir)."""
+    p = DATA / "yonetim.json"
+    if not p.exists():
+        return
+    Y = json.loads(p.read_text(encoding="utf-8"))
+    for slug, v in Y.get("yeni_album", {}).items():
+        if not any(x["slug"] == slug for x in A):
+            A.append({"slug": slug, "ad": v.get("ad", slug), "grup": v.get("grup", "sehir"), "aciklama": v.get("aciklama", ""), "foto": []})
+    bul = lambda slug: next((x for x in A if x["slug"] == slug), None)  # noqa: E731
+    for no, d in Y.get("foto", {}).items():
+        yer = [(x, f) for x in A for f in x["foto"] if f.get("no") == no]
+        if not yer:
+            continue
+        f = yer[0][1]
+        if "a" in d:
+            for _, g in yer: g["a"] = d["a"]
+        if d.get("sil"):
+            for x, g in yer: x["foto"].remove(g)
+            SILINEN.add(f["id"]); YONETIM_SILINEN.append((no, f["id"], f["a"], yer[0][0]["slug"]))
+        elif d.get("album") and bul(d["album"]) and bul(d["album"]) is not yer[0][0]:
+            for x, g in yer: x["foto"].remove(g)
+            bul(d["album"])["foto"].append(f)
+    sira0 = {id(x): i for i, x in enumerate(A)}
+    for slug, v in Y.get("album", {}).items():
+        x = bul(slug)
+        if x:
+            for k in ("ad", "grup", "aciklama", "kapak"):
+                if v.get(k) not in (None, ""): x[k] = v[k]
+            if "sira" in v: x["sira"] = v["sira"]
+    for slug in Y.get("album_sil", []):
+        x = bul(slug)
+        if x and not x["foto"]: A.remove(x)
+    A.sort(key=lambda x: x.get("sira", sira0[id(x)]))
+
+
 def albumler():
     """data/albumler.json + data/album-adlari.json: sıra, ad, grup; her fotoğrafa kalıcı bir numara."""
     p = DATA / "albumler.json"
@@ -382,6 +426,9 @@ def albumler():
             if f.get("no") not in gorulen:
                 gorulen.add(f.get("no")); yeni.append(f)
         a["foto"] = yeni
+    yonetim_uygula(A)
+    BOS_ALBUM[:] = [x for x in A if not x["foto"]]  # panelde görünsün, sitede görünmesin
+    A = [x for x in A if x["foto"]]
     for a in A:
         for f in a["foto"]:
             if not f.get("no"):
@@ -432,7 +479,7 @@ def kare(f, a, yukle="lazy"):
 
 
 def album_kart(a):
-    kapak = next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])
+    kapak = next((f for f in a["foto"] if f["no"] == a.get("kapak")), None) or next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])
     return (f'<a class="alb-kart" href="/fotograflar/{a["slug"]}/"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.webp" alt="" loading="lazy"></span>'
             f'<b>{E(a["ad"])}</b><small>{len(a["foto"])} fotoğraf</small></a>')
 
@@ -553,7 +600,7 @@ GORSEL = []  # görsel site haritası: (sayfa, görsel adresi, başlık)
 
 
 def yardim():
-    return {"ETIKET": ETIKET, "E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
+    return {"ROOT": ROOT, "TEKIL": TEKIL, "ETIKET": ETIKET, "E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
             "paylasim": paylasim, "nokta": nokta, "layout": layout, "write": write, "gonder_kutusu": gonder_kutusu,
             "kare": kare, "PAGES": PAGES, "TEKIL": TEKIL, "TAM": J("tam-boy.json") if (DATA / "tam-boy.json").exists() else {}, "ACP_KOY": J("acipayam-koyler.json") if (DATA / "acipayam-koyler.json").exists() else {}, "GORSEL": GORSEL, "DATA": DATA, "OUT": OUT, "WA_IC": sayfalar.WA_IC}
 
@@ -576,6 +623,9 @@ def main():
     shutil.copytree(ASSETS, OUT / "assets")
     if (ROOT / "medya").exists():
         shutil.copytree(ROOT / "medya", OUT / "medya")
+        for fid in SILINEN:  # panelden silinen fotoğraf: hiçbir boyutu yayımlanmaz (aslı GitHub geçmişinde durur)
+            for alt in ("b", "k", "t"):
+                for q in (OUT / "medya" / alt).glob(f"{fid}.*"): q.unlink()
     global GUNUN
     GUNUN = sayfalar.gunun_listesi(ALB)
     (OUT / "veri").mkdir(parents=True, exist_ok=True)
@@ -583,6 +633,7 @@ def main():
     (OUT / "veri" / "gunun.json").write_text(json.dumps(GUNUN, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     build_home(); build_gonder(); build_album(); build_sehit(); build_404(); build_cevrimdisi()
     H = yardim()
+    yonetim.build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM)
     sayfalar.build_eski_yeni(H, J("eski-yeni.json"))
     sayfalar.build_kunye(H)
     mekanlar = mekan.build(H)
@@ -607,7 +658,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         + "".join(f"  <url><loc>{ORIGIN}{y}</loc><image:image><image:loc>{E(g)}</image:loc></image:image></url>\n" for y, g, b in GORSEL)
         + "</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\nSitemap: {ORIGIN}/sitemap-gorseller.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /yonetim/\nDisallow: /gelen/\n\nSitemap: {ORIGIN}/sitemap.xml\nSitemap: {ORIGIN}/sitemap-gorseller.xml\n", encoding="utf-8")
     (OUT / "site.webmanifest").write_text(json.dumps({
         "name": "Eski Denizli", "short_name": "Eski Denizli", "lang": "tr", "start_url": "/", "display": "standalone",
         "background_color": "#efe6d4", "theme_color": "#1d3349",

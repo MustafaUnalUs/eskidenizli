@@ -4,37 +4,10 @@
 //   POST /gelen/onay          → seçilen fotoğrafları açıklamasıyla GitHub'a işler; Cloudflare siteyi yeniden kurar, 1-2 dk'da yayında
 //   POST /gelen/sil           → gönderiyi ve fotoğraflarını siler
 // Gerekenler (Pages ayarları): GELEN (KV bağlaması), YONETICI_SIFRE (gizli), GITHUB_TOKEN (gizli; yalnız bu depoya "Contents: yazma" izni).
-// Giriş: kullanıcı adı "eskidenizli" + YONETICI_SIFRE. POST'lar ayrıca X-Gelen başlığı ister (başka sitelerden tetiklenemesin).
-const DEPO = "MustafaUnalUs/eskidenizli", DAL = "main";
+// Giriş denetimi: functions/gelen/_middleware.js (lib/yetki.js; e-posta koduyla Cloudflare Access ya da geçici şifre).
+import { gh, b64, jsonOku, kaydet } from "../../lib/github.js";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const json = (v, durum = 200) => new Response(JSON.stringify(v), { status: durum, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
-
-function yetkili(request, env) {
-  if (!env.YONETICI_SIFRE) return false;
-  const h = request.headers.get("authorization") || "";
-  if (!h.startsWith("Basic ")) return false;
-  let c = ""; try { c = new TextDecoder().decode(Uint8Array.from(atob(h.slice(6)), (x) => x.charCodeAt(0))); } catch { return false; }
-  const i = c.indexOf(":");
-  const a = new TextEncoder().encode(c.slice(i + 1)), b = new TextEncoder().encode(env.YONETICI_SIFRE);
-  if (c.slice(0, i) !== "eskidenizli" || a.length !== b.length) return false;
-  let fark = 0; for (let j = 0; j < a.length; j++) fark |= a[j] ^ b[j];
-  return fark === 0;
-}
-const giris = () => new Response("Giriş gerekli", { status: 401, headers: { "www-authenticate": 'Basic realm="Eski Denizli gelen kutusu", charset="UTF-8"', "cache-control": "no-store" } });
-
-function b64(buf) {
-  const u = new Uint8Array(buf); let s = "";
-  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
-  return btoa(s);
-}
-async function gh(env, yol, init = {}) {
-  const r = await fetch(`${env.GITHUB_API || "https://api.github.com"}/repos/${DEPO}${yol}`, { ...init, headers: {
-    authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "eskidenizli-panel",
-    "x-github-api-version": "2022-11-28", "content-type": "application/json", ...(init.headers || {}) } });
-  if (r.status === 404 && init.bos404) return null;
-  if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 200)}`);
-  return r.json();
-}
 const bugun = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye saati
 
 async function onayla(request, env) {
@@ -46,41 +19,33 @@ async function onayla(request, env) {
   if (!secim.length) return json({ ok: false, hata: "En az bir fotoğraf seçin ve açıklamasını yazın." }, 400);
   const album = String(g.album || "okurlardan").replace(/[^a-z0-9-]/g, "").slice(0, 60) || "okurlardan";
   const gonderen = String(g.gonderen || "").trim().slice(0, 120);
-  for (let deneme = 0; deneme < 2; deneme++) {
-    const ref = await gh(env, `/git/ref/heads/${DAL}`);
-    const ana = await gh(env, `/git/commits/${ref.object.sha}`);
-    const dosya = await gh(env, `/contents/data/gelen-onay.json?ref=${DAL}`, { bos404: true });
-    const liste = dosya ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(dosya.content.replace(/\n/g, "")), (c) => c.charCodeAt(0)))) : [];
+  // fotoğrafları bir kez GitHub'a yükle (blob); sonra gelen-onay.json ile birlikte tek değişiklikte kaydet
+  const hazir = [];
+  for (const s of secim) {
+    const f = kayit.foto[s.n];
+    const veri = await env.GELEN.get(f.k, "arrayBuffer");
+    if (!veri) continue;
+    const uz = /png/.test(f.tur) ? "png" : /webp/.test(f.tur) ? "webp" : "jpg";
+    const id = `okur-${kayit.id}-${s.n}`;
+    const blob = await gh(env, "/git/blobs", { method: "POST", body: JSON.stringify({ content: b64(veri), encoding: "base64" }) });
+    const a = String(s.a).trim().slice(0, 1500) + (gonderen && !String(s.a).includes(gonderen) ? ` Gönderen: ${gonderen}` : "");
+    hazir.push({ id, uz, sha: blob.sha, a });
+  }
+  if (!hazir.length) return json({ ok: false, hata: "Fotoğraflar kutuda bulunamadı." }, 404);
+  const nolar = await kaydet(env, async () => {
+    const liste = await jsonOku(env, "data/gelen-onay.json", []);
     let son = 0;
     try { son = (await (await env.ASSETS.fetch(new URL("/veri/son.json", request.url))).json()).no; } catch { /* yoksa listeden */ }
     let no = Math.max(son, ...liste.map((r) => +r.no), 0);
-    const agac = [], yeni = [];
-    for (const s of secim) {
-      const f = kayit.foto[s.n];
-      const veri = await env.GELEN.get(f.k, "arrayBuffer");
-      if (!veri) continue;
-      const uz = /png/.test(f.tur) ? "png" : /webp/.test(f.tur) ? "webp" : "jpg";
-      const id = `okur-${kayit.id}-${s.n}`;
-      const blob = await gh(env, "/git/blobs", { method: "POST", body: JSON.stringify({ content: b64(veri), encoding: "base64" }) });
-      agac.push({ path: `gelen/${id}.${uz}`, mode: "100644", type: "blob", sha: blob.sha });
-      const a = String(s.a).trim().slice(0, 1500) + (gonderen && !String(s.a).includes(gonderen) ? ` Gönderen: ${gonderen}` : "");
-      yeni.push({ id, kaynak: `gelen/${id}.${uz}`, album, a, t: Math.floor(Date.parse(kayit.tarih) / 1000), no: String(++no).padStart(4, "0"), tarih: bugun(), gonderen });
-    }
-    if (!yeni.length) return json({ ok: false, hata: "Fotoğraflar kutuda bulunamadı." }, 404);
-    agac.push({ path: "data/gelen-onay.json", mode: "100644", type: "blob", content: JSON.stringify(liste.concat(yeni), null, 1) + "\n" });
-    const tree = await gh(env, "/git/trees", { method: "POST", body: JSON.stringify({ base_tree: ana.tree.sha, tree: agac }) });
-    const commit = await gh(env, "/git/commits", { method: "POST", body: JSON.stringify({
-      message: `Okurdan ${yeni.length} fotoğraf yayına alındı (No. ${yeni.map((r) => r.no).join(", ")})`, tree: tree.sha, parents: [ref.object.sha],
-      author: { name: "Eski Denizli paneli", email: "MustafaUnalUs@users.noreply.github.com" } }) });
-    try {
-      await gh(env, `/git/refs/heads/${DAL}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
-    } catch (e) { if (deneme === 0 && /422/.test(e.message)) continue; throw e; } // arada başka bir değişiklik geldiyse bir kez daha dene
-    for (const f of kayit.foto) await env.GELEN.delete(f.k); // seçilenlerin aslı artık depoda; seçilmeyenler atılır
-    kayit.durum = "yayinda"; kayit.yayin = yeni.map((r) => ({ no: r.no, a: r.a })); kayit.foto = [];
-    await env.GELEN.put(`g:${kayit.id}`, JSON.stringify(kayit), { metadata: { ad: kayit.ad, durum: "yayinda" } });
-    return json({ ok: true, nolar: yeni.map((r) => r.no) });
-  }
-  return json({ ok: false, hata: "Aynı anda başka bir değişiklik vardı; birazdan yeniden deneyin." }, 409);
+    const yeni = hazir.map((h) => ({ id: h.id, kaynak: `gelen/${h.id}.${h.uz}`, album, a: h.a, t: Math.floor(Date.parse(kayit.tarih) / 1000),
+      no: String(++no).padStart(4, "0"), tarih: bugun(), gonderen }));
+    return { mesaj: `Okurdan ${yeni.length} fotoğraf yayına alındı (No. ${yeni.map((r) => r.no).join(", ")})`, sonuc: yeni,
+      dosyalar: hazir.map((h) => ({ yol: `gelen/${h.id}.${h.uz}`, sha: h.sha })).concat([{ yol: "data/gelen-onay.json", icerik: JSON.stringify(liste.concat(yeni), null, 1) + "\n" }]) };
+  });
+  for (const f of kayit.foto) await env.GELEN.delete(f.k); // seçilenlerin aslı artık depoda; seçilmeyenler atılır
+  kayit.durum = "yayinda"; kayit.yayin = nolar.map((r) => ({ no: r.no, a: r.a })); kayit.foto = [];
+  await env.GELEN.put(`g:${kayit.id}`, JSON.stringify(kayit), { metadata: { ad: kayit.ad, durum: "yayinda" } });
+  return json({ ok: true, nolar: nolar.map((r) => r.no) });
 }
 
 function taslak(g) {
@@ -116,7 +81,7 @@ button{font:600 1rem system-ui;border-radius:999px;padding:9px 18px;cursor:point
 ul{padding-left:1.2rem}li{margin:.3rem 0}
 </style><main><h1>Gelen fotoğraflar</h1>
 ${githubVar ? "" : `<p class="uyari">Yayına alma henüz kapalı: Cloudflare'de <b>GITHUB_TOKEN</b> ayarlanmalı. O zamana kadar fotoğrafları buradan görebilir, silebilirsiniz.</p>`}
-<p>Fotoğrafı seçin, açıklamasını düzeltin, albümünü seçip <b>Onayla ve yayınla</b>'ya basın. Fotoğraf filigranlanır, numara alır ve 1–2 dakika içinde sitede yayına girer.</p>
+<p><a href="/yonetim/">← Yönetim paneli</a></p><p>Fotoğrafı seçin, açıklamasını düzeltin, albümünü seçip <b>Onayla ve yayınla</b>'ya basın. Fotoğraf filigranlanır, numara alır ve 1–2 dakika içinde sitede yayına girer.</p>
 <h2>Bekleyenler (${bekleyen.length})</h2>${bekleyen.map(kart).join("") || "<p>Bekleyen gönderi yok.</p>"}
 <h2>Yayına alınanlar (${yayinda.length})</h2><ul>${yayinda.map(biten).join("") || "<li>Henüz yok.</li>"}</ul></main>
 <script>
@@ -136,11 +101,9 @@ document.querySelectorAll("li .sil").forEach(b=>b.addEventListener("click",async
 
 export async function onRequest({ request, env, params }) {
   if (!env.GELEN) return new Response("Gelen kutusu henüz kurulmadı (GELEN bağlaması yok).", { status: 503 });
-  if (!yetkili(request, env)) return giris();
   const yol = (params.yol || []).join("/");
   const ozel = { "cache-control": "private, no-store", "x-robots-tag": "noindex" };
   if (request.method === "POST") {
-    if (request.headers.get("x-gelen") !== "1") return json({ ok: false }, 403);
     try {
       if (yol === "onay") return await onayla(request, env);
       if (yol === "sil") {
