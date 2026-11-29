@@ -293,8 +293,8 @@ def build_home():
 <section class="ana-blok ana-iki" id="gonder" aria-labelledby="g-baslik">
   <div>
     <h2 id="g-baslik">Çekmecede bir fotoğraf mı var?</h2>
-    <p>Eski bir aile albümü, okul ya da düğün fotoğrafı… Telefonunuzla çekip bize gönderin; bildiklerinizle birlikte, adınızla arşive ekleyelim.</p>
-    <p>Arşivdeki fotoğraflarda tanıdık bir yüz ya da yer görürseniz <a href="/taniyor-musunuz/">açıklama bekleyen fotoğraflara</a> da göz atın.</p>
+    <p>Evinizde eski bir aile, okul ya da düğün fotoğrafı varsa telefonla çekip bize gönderin. Fotoğrafı, bildiklerinizle birlikte adınızla arşive ekleyelim.</p>
+    <p>Fotoğraflarda tanıdığınız biri ya da bir yer varsa <a href="/taniyor-musunuz/">Tanıyor musunuz?</a> sayfasına bakın.</p>
   </div>
   <p class="dugmeler"><a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{IC['wa']}<span>WhatsApp’tan gönderin</span></a>
     <a class="dugme dugme-cizgi" href="{L['grup']}" rel="noopener">Facebook grubu</a></p>
