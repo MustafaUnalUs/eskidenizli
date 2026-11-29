@@ -149,15 +149,40 @@ def build(H):
 <nav class="alb-gez">{sol}<a href="/yillar/">Bütün yıllar</a>{sag}</nav></section>"""
         write(f"/yillar/{k[0]}/", layout(f"/yillar/{k[0]}/", f"{k[1]} Denizli", body,
                                          desc=f"{k[1]} Denizli’sinden {nokta(len(F))} eski fotoğraf. Eski Denizli arşivi.", cls="yillar-s"))
-    serit = "".join(
-        f'<a class="yil-kart" href="/yillar/{k[0]}/"><img src="{MEDYA}/k/{next((f for f, a, y in sorted(gruplar[k], key=lambda x: x[2]) if f["w"] >= f["h"]), gruplar[k][0][0])["id"]}.webp" alt="" loading="lazy">'
-        f'<b>{E(k[1])}</b><small>{len(gruplar[k])} fotoğraf</small></a>' for k in sira)
+    NOT = {"1900-oncesi": "Osmanlı Denizli’si: gravürler, Sultan Abdülhamid albümleri ve 1899 depremi.",
+           "1900ler": "Yüzyılın başında çarşı, hanlar, camiler ve ilk kartpostallar.",
+           "1910ler": "Savaş yılları ve Milli Mücadele; asker hatıraları, belgeler.",
+           "1920ler": "Cumhuriyet’in ilk yılları; yeni okullar, yeni kurumlar.",
+           "1930ler": "Atatürk’ün Denizli’ye gelişi, Halkevi, Denizli Lisesi bandosu.",
+           "1940ler": "Vilayet binası, okul sıraları, aile albümleri.",
+           "1950ler": "Belediye Parkı, Delikliçınar, otobüs garajı; şehir büyüyor.",
+           "1960ler": "Renkli kartpostallar; Pamukkale turizmle tanışıyor.",
+           "1970ler": "Okul, düğün ve sokak fotoğraflarıyla kalabalık bir onyıl.",
+           "1980ler": "Değişen meydanlar, yeni yapılar, yakın zamanın Denizli’si.",
+           "1990-sonrasi": "Bugüne en yakın kareler."}
+    def secki(F, n=4):
+        """Onyılın başından sonuna yayılan, yatay ve açıklamalı fotoğraflar."""
+        F = sorted(F, key=lambda x: (x[2], x[0]["no"]))
+        aday = [x for x in F if 1.15 <= x[0]["w"] / x[0]["h"] <= 1.9] or [x for x in F if x[0]["w"] >= x[0]["h"]] or F[:2]
+        if len(aday) <= n: return aday
+        return [aday[round(i * (len(aday) - 1) / (n - 1))] for i in range(n)]
+    enbuyuk = max(len(v) for v in gruplar.values())
+    cubuk = "".join(f'<li><a href="#y-{k[0]}" aria-label="{E(k[1])}: {len(gruplar[k])} fotoğraf"><span class="cubuk" style="--h:{max(6, round(100 * len(gruplar[k]) / enbuyuk))}%"></span>'
+                    f'<span class="yil">{E(k[1].replace("’ler", "").replace("’lar", "").replace(" ve sonrası", "+").replace(" öncesi", "↓"))}</span><span class="adet">{len(gruplar[k])}</span></a></li>' for k in sira)
+    satir = ""
+    for k in sira:
+        F = gruplar[k]
+        kareler = "".join(f'<a href="/foto/{f["no"]}/"><img src="{MEDYA}/k/{f["id"]}.webp" alt="{E(f["a"][:90] or "Fotoğraf No. " + f["no"])}" loading="lazy"></a>' for f, a, y in secki(F))
+        satir += (f'<section class="yil-satir" id="y-{k[0]}"><div class="yil-yazi"><h2><a href="/yillar/{k[0]}/">{E(k[1])}</a></h2>'
+                  f'<p>{E(NOT.get(k[0], ""))}</p><p class="yil-n"><a class="ok-link" href="/yillar/{k[0]}/">{nokta(len(F))} fotoğrafın hepsi →</a></p></div>'
+                  f'<div class="yil-kareler">{kareler}</div></section>')
     body = f"""<header class="sayfa-bas">
   <p class="dosya">Yıllar</p>
   <h1>Onyıl onyıl <em>Denizli</em></h1>
-  <p class="giris">Açıklamasında yıl geçen {nokta(sum(len(v) for v in gruplar.values()))} fotoğraf, dönemlerine göre. 1890’ların gravürlerinden 1970’lerin okul hatıralarına.</p>
+  <p class="giris">Açıklamasında yıl geçen {nokta(sum(len(v) for v in gruplar.values()))} fotoğraf, dönemlerine göre. Bir onyıla dokunun ya da aşağı doğru zamanda yürüyün.</p>
 </header>
-<section class="bolum ust-yok"><div class="yil-serit">{serit}</div></section>"""
+<section class="cetvel yil-cetvel" aria-label="Onyıllara göre fotoğraf sayısı"><ol>{cubuk}</ol></section>
+<div class="yil-akis">{satir}</div>"""
     write("/yillar/", layout("/yillar/", "Yıllara göre", body,
                              desc="Eski Denizli fotoğrafları onyıllara göre: 1900 öncesinden 1980’lere.", cls="yillar-s"))
     return mekanlar
