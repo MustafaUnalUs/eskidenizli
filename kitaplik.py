@@ -54,10 +54,10 @@ def build(H):
   <h1>Eski Denizli <em>kitaplığı</em></h1>
   <p class="giris">Denizli üzerine eski kitaplar, gazeteler ve belgeler; sayfa sayfa, okunur ve aranabilir halde. Elinizde Denizli’yi anlatan eski bir kitap, dergi ya da gazete varsa taratıp ekleyelim.</p>
 </header>
-<section class="bolum ust-yok kitabimiz" id="kitabimiz"><a class="kitabimiz-kapak" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf?v=3" download><img src="/img/kitap-kapak.jpg?v=3" alt="Bir Şehrin Albümü kitabının kapağı" width="579" height="819" loading="lazy"></a>
-<div><p class="dosya">Bizim kitabımız</p><h2>Bir Şehrin Albümü</h2><p>Arşivden seçilmiş 178 eski Denizli fotoğrafı; yedi bölümde, yıllarıyla ve yerleriyle, eski-yeni karşılaştırmaları ve mekân diziniyle; A4 baskıya hazır, 132 sayfa. Her fotoğrafın altındaki numarayla sitedeki sayfasını bulabilirsiniz.</p>
+<section class="bolum ust-yok kitabimiz" id="kitabimiz"><a class="kitabimiz-kapak" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf?v=4" download><img src="/img/kitap-kapak.jpg?v=4" alt="Bir Şehrin Albümü kitabının kapağı" width="579" height="819" loading="lazy"></a>
+<div><p class="dosya">Bizim kitabımız</p><h2>Bir Şehrin Albümü</h2><p>Arşivden seçilmiş 178 eski Denizli fotoğrafı; yedi bölümde, yıllarıyla ve yerleriyle, eski-yeni karşılaştırmaları ve mekân diziniyle; A4 baskıya hazır, 130 sayfa. Her fotoğrafın altındaki numarayla sitedeki sayfasını bulabilirsiniz.</p>
 <p class="kucuk">Taslak sürüm. Basılı dağıtımdan önce fotoğraf sahiplerinden izin alınacak.</p>
-<p class="dugmeler"><a class="dugme" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf?v=3" download>PDF’i indirin (22 MB)</a><a class="dugme dugme-cizgi" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf?v=3" target="_blank" rel="noopener">Tarayıcıda açın</a></p></div></section>
+<p class="dugmeler"><a class="dugme" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf?v=4" download>PDF’i indirin (22 MB)</a><a class="dugme dugme-cizgi" href="{MEDYA}/kitap-pdf/eski-denizli-albumu-taslak.pdf?v=4" target="_blank" rel="noopener">Tarayıcıda açın</a></p></div></section>
 <section class="bolum"><h2>Kitaplar</h2><div class="kt-liste">{"".join(kartlar)}</div></section>
 <section class="bolum"><h2>Gazete, dergi ve belgeler</h2><div class="kt-liste">{belge_html}</div></section>"""
     write("/kitaplik/", layout("/kitaplik/", "Kitaplık", body,

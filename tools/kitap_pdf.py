@@ -46,8 +46,8 @@ def baski_jpg(yol):
     from PIL import Image
     hedef = GECICI / (yol.stem + ".jpg")
     if not hedef.exists():
-        im = Image.open(yol).convert("RGB"); im.thumbnail((1300, 1300), Image.LANCZOS)
-        im.save(hedef, quality=60, optimize=True, progressive=True)
+        im = Image.open(yol).convert("RGB"); im.thumbnail((1250, 1250), Image.LANCZOS)
+        im.save(hedef, quality=55, optimize=True, progressive=True)
     return hedef
 
 
@@ -98,15 +98,20 @@ def main():
             yerler = [m["ad"] for m in FOTO_MEKAN.get(f["id"], [])]
             for m in yerler: DIZIN.setdefault(m, []).append(f["no"])
             if y: YILLAR.append(y)
-            fig.append(f'<figure class="{"yatay" if yatay else "dikey"}"><img src="file://{kaynak}"><figcaption>{f"<b class=yil>{y}</b> " if y else ""}{E(f["a"].strip())}'
-                       f'<span>No. {f["no"]} · {E(a["ad"])}{" · " + E(", ".join(yerler)) if yerler else ""}</span></figcaption></figure>')
-        bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span>{bi:02d}</span><h2>{E(baslik)}</h2><p>{E(alt)}</p></div>{"".join(fig)}</section>')
+            egim = ("-4", "3", "-2", "5")[len(fig) % 4]
+            kunye = " · ".join([f"No. {f['no']}"] + ([str(y)] if y else []) + yerler[:2])
+            fig.append(f'<figure class="{"yatay" if yatay else "dikey"}"><div class="baski"><i class="bant" style="transform:rotate({egim}deg)"></i><img src="file://{kaynak}"></div>'
+                       f'<figcaption><span class="kunye">{E(kunye)}</span>{E(" ".join(f["a"].split()))}</figcaption></figure>')
+        kapak_f = next((f for f, a in secim if f["w"] >= f["h"] * 1.2), secim[0][0])
+        kp = baski_jpg(ROOT / "medya" / ("t" if kapak_f["id"] in TAM else "b") / f"{kapak_f['id']}.{'webp' if kapak_f['id'] in TAM else 'jpg'}")
+        bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span class="bno">{bi:02d}</span><h2>{E(baslik)}</h2><p>{E(alt)}</p>'
+                          f'<div class="baski kb"><i class="bant"></i><img src="file://{kp}"></div><small>{len(secim)} fotoğraf</small></div>{"".join(fig)}</section>')
     # eski ve yeni: aynı yerin dünü ve bugünü
     EY = __import__("json").loads((ROOT / "data" / "eski-yeni.json").read_text(encoding="utf-8"))
-    ey_html = "".join(f'<figure class="ey"><div><img src="file://{baski_jpg(ROOT / "medya" / "ey" / (e["id"] + "-e.jpg"))}"><small>Dün</small></div>'
-                      f'<div><img src="file://{baski_jpg(ROOT / "medya" / "ey" / (e["id"] + "-y.jpg"))}"><small>Bugün</small></div><figcaption>{E(e["baslik"])}</figcaption></figure>'
+    ey_html = "".join(f'<figure class="ey"><div class="baski"><img src="file://{baski_jpg(ROOT / "medya" / "ey" / (e["id"] + "-e.jpg"))}"><small>DÜN</small></div>'
+                      f'<div class="baski"><img src="file://{baski_jpg(ROOT / "medya" / "ey" / (e["id"] + "-y.jpg"))}"><small>BUGÜN</small></div><figcaption>{E(e["baslik"])}</figcaption></figure>'
                       for e in EY if (ROOT / "medya" / "ey" / (e["id"] + "-e.jpg")).exists())
-    bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span>{len(BOLUMLER) + 1:02d}</span><h2>Eski ve yeni</h2><p>Aynı yerin dünü ve bugünü: değişen meydanlar, kaybolan yapılar, yerinde duranlar.</p></div>{ey_html}</section>')
+    bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span class="bno">{len(BOLUMLER) + 1:02d}</span><h2>Eski ve yeni</h2><p>Aynı yerin dünü ve bugünü: değişen meydanlar, kaybolan yapılar, yerinde duranlar.</p><small>{len(EY)} karşılaştırma</small></div>{ey_html}</section>')
     # onyıl şeridi: arşivin tamamında hangi döneme ait kaç fotoğraf var
     say = {}
     for f, a in b.TEKIL:
@@ -124,71 +129,93 @@ def main():
     katki = __import__("sayfalar").katkilar(b.ALB)
     kisiler = ", ".join(ad for ad, _ in katki)
     page = f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="file://{ROOT / "assets" / "fonts" / "fonts.css"}"><style>
-@page {{ size: A4; margin: 16mm 16mm 18mm; @bottom-center {{ content: counter(page); font: 600 9pt Archivo; color: #2F8F8B; }} }}
-@page :first {{ margin: 0; }}
-body {{ font: 10.5pt/1.5 Archivo; color: #16243A; margin: 0; }}
-.kapak {{ height: 297mm; background: #16243A; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 22mm; box-sizing: border-box; page-break-after: always;
-  background-image: linear-gradient(to bottom, rgba(22,36,58,0) 0, rgba(22,36,58,.1) 40%, #16243A 61%), url(file://{ROOT / "static" / "img" / "giris-catalcesme.jpg"}); background-size: 100% 100%, auto 62%; background-repeat: no-repeat; background-position: center top; }}
-.kapak img {{ width: 46mm; height: 46mm; margin-bottom: 8mm; }}
-.kapak small {{ font: 700 10pt Archivo; letter-spacing: .14em; color: #6FD0C9; text-transform: uppercase; }}
-.kapak h1 {{ font: 800 54pt/1 Archivo; font-stretch: 75%; margin: 4mm 0 4mm; letter-spacing: -.01em; }}
-.kapak p {{ font: 500 16pt Archivo; margin: 0; color: #C3D0DA; }}
-.giris {{ page-break-after: always; padding-top: 30mm; }}
-.giris h2 {{ font: 800 26pt Archivo; font-stretch: 75%; }}
-.giris h2::before, .son h2::before {{ content: ""; display: block; width: 16mm; height: 1.6mm; background: #2F8F8B; border-radius: 1mm; margin-bottom: 4mm; }}
-.giris p {{ font: 11.5pt/1.65 Archivo; max-width: 150mm; }}
-.taslak {{ border-left: 1.6mm solid #2F8F8B; background: #E3EDEB; padding: 4mm 5mm; color: #16243A; font-size: 10pt; margin-top: 10mm; }}
-.bolum-kapak {{ page-break-before: always; height: 235mm; display: flex; flex-direction: column; justify-content: center; }}
-.bolum-kapak span {{ font: 800 78pt/1 Archivo; font-stretch: 75%; color: #2F8F8B; }}
-.bolum-kapak h2 {{ font: 800 34pt/1.05 Archivo; font-stretch: 75%; margin: 3mm 0 4mm; }}
-.bolum-kapak p {{ font: 500 14pt/1.4 Archivo; color: #5C6B78; max-width: 140mm; }}
-figure {{ margin: 0 0 8mm; break-inside: avoid; }}
-figure img {{ display: block; width: 100%; object-fit: contain; background: #E8EDEC; }}
-figure.yatay img {{ max-height: 112mm; }}
-figure.dikey {{ page-break-before: always; }} figure.dikey img {{ max-height: 225mm; }}
-figcaption {{ font: 500 10.5pt/1.45 Archivo; margin-top: 2.5mm; }}
-figcaption b.yil {{ display: inline-block; background: #2F8F8B; color: #fff; font: 700 8.5pt/1 Archivo; padding: 1mm 2mm; border-radius: 1mm; margin-right: 1.5mm; vertical-align: 1px; }}
-.icindekiler {{ page-break-after: always; padding-top: 30mm; }}
-.icindekiler h2 {{ font: 800 26pt Archivo; font-stretch: 75%; }}
-.icindekiler ol {{ list-style: none; padding: 0; margin: 8mm 0 0; }}
-.icindekiler li {{ font: 600 15pt/1.3 Archivo; padding: 3.5mm 0; border-bottom: .4pt solid #D5DDDC; display: flex; gap: 6mm; }}
-.icindekiler li span {{ color: #2F8F8B; font-weight: 800; width: 12mm; }}
-.zaman {{ page-break-after: always; padding-top: 24mm; }}
-.zaman h2 {{ font: 800 24pt Archivo; font-stretch: 75%; }}
-.zaman h2::before {{ content: ""; display: block; width: 16mm; height: 1.6mm; background: #2F8F8B; border-radius: 1mm; margin-bottom: 4mm; }}
-.serit {{ display: flex; align-items: flex-end; gap: 2mm; height: 80mm; margin-top: 10mm; border-bottom: .8pt solid #16243A; }}
+/* Karma tasarım: A müze kataloğu (krem kâğıt, serif anlatı) + B dergi (Oswald başlıklar, turkuaz) + C aile albümü (koyu karton, beyaz kenarlı baskılar, daktilo künye) */
+@page {{ size: A4; margin: 18mm 18mm 20mm; background: #F4EEE2;
+  @bottom-center {{ content: counter(page); font: 9pt Daktilo; color: #2F8F8B; }} }}
+@page :first {{ margin: 0; background: #2E2A26; @bottom-center {{ content: none; }} }}
+@page koyu {{ margin: 0; background: #2E2A26; @bottom-center {{ content: none; }} }}
+body {{ font: 11pt/1.6 "Old Standard", serif; color: #2B2620; margin: 0; }}
+.doku {{ background: #2E2A26 radial-gradient(#3b3631 1px, transparent 1.2px) 0 0 / 2.2mm 2.2mm; }}
+/* kapak */
+.kapak {{ height: 297mm; color: #EDE6D6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9mm; page-break-after: always; text-align: center; }}
+.kapak img.logo {{ width: 26mm; height: 26mm; }}
+.etiket {{ background: #EDE6D6; color: #2B2620; padding: 9mm 14mm 7mm; transform: rotate(-1.4deg); box-shadow: 0 3mm 7mm rgba(0,0,0,.45); }}
+.etiket small {{ font: 9pt Daktilo; letter-spacing: .18em; color: #2F8F8B; }}
+.etiket h1 {{ font: 700 40pt/1 "Old Standard", serif; margin: 3mm 0 2mm; }}
+.etiket p {{ font: 10.5pt Daktilo; margin: 0; }}
+.kapak .baski {{ width: 125mm; transform: rotate(2.2deg); }}
+.kapak .alt {{ font: 700 10pt Oswald; letter-spacing: .3em; color: #6FD0C9; text-transform: uppercase; }}
+/* albüm baskısı (beyaz kenarlı fotoğraf) ve bant */
+.baski {{ position: relative; display: inline-block; background: #fff; padding: 3mm 3mm 3.4mm; border: .3mm solid #D9CFBB; border-bottom-width: .9mm; border-right-width: .6mm; max-width: 100%; box-sizing: border-box; }}
+.baski img {{ display: block; max-width: 100%; }}
+.bant {{ position: absolute; top: -3mm; left: 50%; width: 26mm; height: 7mm; margin-left: -13mm; background: #A8DDD8; transform: rotate(-3deg); }}
+figure {{ margin: 0 0 6mm; padding-top: 4mm; break-inside: avoid; text-align: center; }}
+figure.yatay .baski img {{ max-height: 94mm; }}
+figure.dikey {{ page-break-before: always; }} figure.dikey .baski img {{ max-height: 196mm; }}
+figcaption {{ text-align: left; font: italic 11pt/1.5 "Old Standard", serif; margin: 4mm 2mm 0; }}
+.kunye {{ display: block; font: normal 8.5pt Daktilo; color: #2F8F8B; margin-bottom: 1mm; letter-spacing: .02em; }}
+/* bölüm açılışı: koyu karton, dergi başlığı */
+.bolum-kapak {{ page: koyu; page-break-before: always; page-break-after: always; height: 297mm; box-sizing: border-box; padding: 34mm 22mm 0; color: #EDE6D6;
+  background: #2E2A26 radial-gradient(#3b3631 1px, transparent 1.2px) 0 0 / 2.2mm 2.2mm; }}
+.bno {{ display: block; font: 700 92pt/.9 Oswald; color: #6FD0C9; }}
+.bolum-kapak h2 {{ font: 700 36pt/1.02 Oswald; text-transform: uppercase; margin: 5mm 0 5mm; letter-spacing: .01em; }}
+.bolum-kapak p {{ font: italic 14pt/1.5 "Old Standard", serif; color: #CFC6B2; max-width: 135mm; margin: 0; }}
+.bolum-kapak .kb {{ margin-top: 14mm; width: 120mm; transform: rotate(-1.6deg); }}
+.bolum-kapak small {{ display: block; margin-top: 8mm; font: 10pt Daktilo; color: #9C9381; }}
+/* giriş, içindekiler, zaman */
+h2.bas {{ font: 700 26pt/1.05 Oswald; text-transform: uppercase; margin: 0 0 6mm; }}
+h2.bas::before {{ content: ""; display: block; width: 16mm; height: 1.6mm; background: #2F8F8B; margin-bottom: 4mm; }}
+.giris {{ page-break-after: always; padding-top: 22mm; }}
+.giris p {{ font-size: 12pt; line-height: 1.75; text-align: justify; hyphens: auto; max-width: 150mm; }}
+.giris p.ilk::first-letter {{ float: left; font: 700 40pt/.85 "Old Standard", serif; margin: 1.5mm 2.5mm 0 0; color: #2F8F8B; }}
+.taslak {{ border-left: 1.6mm solid #2F8F8B; background: #EAE2D1; padding: 4mm 5mm; font: 9pt/1.5 Daktilo; margin-top: 10mm; }}
+.icindekiler {{ page-break-after: always; padding-top: 22mm; }}
+.icindekiler ol {{ list-style: none; padding: 0; margin: 6mm 0 0; }}
+.icindekiler li {{ display: flex; align-items: baseline; gap: 6mm; padding: 3.5mm 0; border-bottom: .4pt dashed #B8AD97; font: 15pt "Old Standard", serif; }}
+.icindekiler li span {{ font: 700 20pt Oswald; color: #2F8F8B; width: 14mm; }}
+.zaman {{ page-break-after: always; padding-top: 22mm; }}
+.zaman p {{ font-size: 12pt; max-width: 150mm; }}
+.serit {{ display: flex; align-items: flex-end; gap: 2mm; height: 85mm; margin-top: 10mm; border-bottom: .8pt solid #2B2620; }}
 .cubuk {{ flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1mm; }}
-.cubuk i {{ display: block; width: 100%; background: #2F8F8B; border-radius: 1mm 1mm 0 0; }}
-.cubuk b {{ font: 700 8pt Archivo; }} .cubuk small {{ font: 500 7.5pt Archivo; color: #5C6B78; }}
-figure.ey {{ display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }}
-figure.ey div {{ position: relative; }}
-figure.ey img {{ max-height: 80mm; }}
-figure.ey small {{ position: absolute; top: 2mm; left: 2mm; background: #16243A; color: #fff; font: 700 8pt Archivo; padding: .8mm 2mm; border-radius: 1mm; }}
+.cubuk i {{ display: block; width: 100%; background: #2F8F8B; }}
+.cubuk b {{ font: 700 9pt Oswald; }} .cubuk small {{ font: 7.5pt Daktilo; color: #8A7B63; }}
+/* eski ve yeni */
+figure.ey {{ display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }}
+figure.ey .baski img {{ max-height: 78mm; width: 100%; object-fit: cover; }}
+figure.ey small {{ position: absolute; top: 5mm; left: 5mm; background: #2E2A26; color: #EDE6D6; font: 700 8pt Oswald; letter-spacing: .15em; padding: .8mm 2.4mm; }}
 figure.ey figcaption {{ grid-column: 1 / -1; }}
-.dizin {{ page-break-before: always; columns: 2; column-gap: 8mm; font-size: 9.5pt; }}
-.dizin h2 {{ column-span: all; font: 800 22pt Archivo; font-stretch: 75%; }}
-.dizin p {{ margin: 0 0 1.8mm; break-inside: avoid; color: #5C6B78; }} .dizin p b {{ color: #16243A; margin-right: 1.5mm; }}
-.arka {{ page-break-before: always; display: grid; grid-template-columns: 1fr 42mm; gap: 8mm; align-items: center; margin-top: 12mm; padding: 8mm; background: #E3EDEB; border-radius: 3mm; }}
-.arka img {{ width: 42mm; height: 42mm; }}
-figcaption span {{ display: block; font: 700 8pt Archivo; color: #2F8F8B; margin-top: 1mm; letter-spacing: .04em; }}
-.son {{ page-break-before: always; padding-top: 20mm; }}
-.son h2 {{ font: 800 22pt Archivo; font-stretch: 75%; }}
-.son p {{ font-size: 10pt; }}
+/* dizin ve son */
+.dizin {{ page-break-before: always; columns: 2; column-gap: 9mm; font-size: 10pt; }}
+.dizin h2 {{ column-span: all; }}
+.dizin p {{ margin: 0 0 2mm; break-inside: avoid; font: 8.5pt/1.5 Daktilo; color: #6D624F; }}
+.dizin p b {{ font: 700 11pt "Old Standard", serif; color: #2B2620; margin-right: 2mm; }}
+.son {{ page-break-before: always; padding-top: 22mm; }}
+.son p {{ font-size: 11.5pt; text-align: justify; }}
+.arka {{ page: koyu; page-break-before: always; height: 297mm; box-sizing: border-box; padding: 60mm 24mm 0; color: #EDE6D6; text-align: center;
+  background: #2E2A26 radial-gradient(#3b3631 1px, transparent 1.2px) 0 0 / 2.2mm 2.2mm; }}
+.arka h2 {{ font: 700 30pt/1.05 Oswald; text-transform: uppercase; margin: 0 0 6mm; }}
+.arka p {{ font: italic 13pt/1.6 "Old Standard", serif; color: #CFC6B2; max-width: 130mm; margin: 0 auto; }}
+.arka .baski {{ margin-top: 14mm; padding: 4mm 4mm 9mm; transform: rotate(-2deg); }}
+.arka .baski img {{ width: 48mm; height: 48mm; }}
+.arka .baski span {{ position: absolute; left: 0; right: 0; bottom: 2.5mm; font: 8.5pt Daktilo; color: #333; }}
+.arka .imza {{ margin-top: 18mm; font: 700 11pt Oswald; letter-spacing: .3em; color: #6FD0C9; }}
 </style></head><body>
-<div class="kapak"><img src="file://{ROOT / "static" / "img" / "logo.svg"}"><small>Eski Denizli · Denizli’nin ortak hafızası</small><h1>Bir Şehrin<br>Albümü</h1><p>Denizli’nin eski fotoğraflarından {toplam} kare</p></div>
-<div class="giris"><h2>Bu kitap hakkında</h2>
-<p>Eski Denizli, 2014’ten beri Facebook’ta büyüyen, 50.000’i aşkın takipçinin aile albümlerinden, çekmecelerinden çıkan fotoğraflarla oluşmuş bir topluluk arşividir. Bugün {b.nokta(len(b.TEKIL))} fotoğrafın tamamı eskidenizli.com’da numaralı, aranabilir ve ücretsiz olarak duruyor.</p>
+<div class="kapak doku"><img class="logo" src="file://{ROOT / "static" / "img" / "logo.svg"}"><div class="etiket"><small>ESKİ DENİZLİ ARŞİVİ</small><h1>Bir Şehrin Albümü</h1><p>Denizli’nin ortak hafızasından {toplam} kare</p></div>
+<div class="baski"><i class="bant"></i><img src="file://{ROOT / "static" / "img" / "giris-catalcesme.jpg"}"></div><div class="alt">eskidenizli.com</div></div>
+<div class="giris"><h2 class="bas">Bu kitap hakkında</h2>
+<p class="ilk">Eski Denizli, 2014’ten beri Facebook’ta büyüyen, 50.000’i aşkın takipçinin aile albümlerinden, çekmecelerinden çıkan fotoğraflarla oluşmuş bir topluluk arşividir. Bugün {b.nokta(len(b.TEKIL))} fotoğrafın tamamı eskidenizli.com’da numaralı, aranabilir ve ücretsiz olarak duruyor.</p>
 <p>Bu kitap o arşivden seçilmiş {toplam} kareyi altı bölümde bir araya getiriyor. Her fotoğrafın altındaki numara, sitedeki sayfasının numarasıdır: eskidenizli.com/foto/<i>numara</i> adresinde büyüğünü görebilir, bildiğiniz bir şeyi ekleyebilirsiniz.</p>
-<p>Fotoğrafların yanındaki turkuaz rozet, açıklamada geçen yılı gösterir; altındaki küçük satırda albüm ve fotoğrafın çekildiği yer yazar. Kitabın sonunda mekânlara göre bir dizin var.</p>
+<p>Her fotoğrafın üstündeki daktilo satırı künyesidir: numarası, bilinen yılı ve çekildiği yer. Altındaki yazı, fotoğrafı paylaşanların ve tanıyanların anlattıklarıdır. Kitabın sonunda mekânlara göre bir dizin var.</p>
 <div class="taslak"><b>Taslak.</b> Basılı dağıtımdan önce fotoğraf sahiplerinden ve koleksiyonlardan (II. Abdülhamid Yıldız Albümleri, Josephine Powell, Cengiz Bektaş, Albert Eckstein vb.) izin alınmalı; açıklamalar gözden geçirilmelidir.</div></div>
-<div class="icindekiler"><h2>İçindekiler</h2><ol>{icerik}</ol></div>
-<div class="zaman"><h2>Arşivde onyıl onyıl Denizli</h2><p>Eski Denizli arşivinde açıklamasında yıl geçen fotoğrafların dönemlere göre dağılımı. En kalabalık onyıllar okul, düğün ve kartpostal fotoğraflarının çoğaldığı 1960’lar ve 1970’ler.</p><div class="serit">{serit}</div></div>
+<div class="icindekiler"><h2 class="bas">İçindekiler</h2><ol>{icerik}</ol></div>
+<div class="zaman"><h2 class="bas">Onyıl onyıl Denizli</h2><p>Eski Denizli arşivinde açıklamasında yıl geçen fotoğrafların dönemlere göre dağılımı. En kalabalık onyıllar okul, düğün ve kartpostal fotoğraflarının çoğaldığı 1960’lar ve 1970’ler.</p><div class="serit">{serit}</div></div>
 {"".join(bolum_html)}
-<section class="dizin"><h2>Mekân dizini</h2><p style="column-span:all;color:#16243A">Kitaptaki fotoğrafların numaraları, çekildikleri yere göre.</p>{dizin}</section>
-<div class="son"><h2>Teşekkür</h2><p>Fotoğraflarını ve bildiklerini paylaşan herkese, özellikle: {E(kisiler)}.</p>
+<section class="dizin"><h2 class="bas">Mekân dizini</h2><p style="column-span:all;font:italic 11pt 'Old Standard',serif;color:#2B2620">Kitaptaki fotoğrafların numaraları, çekildikleri yere göre.</p>{dizin}</section>
+<div class="son"><h2 class="bas">Teşekkür</h2><p>Fotoğraflarını ve bildiklerini paylaşan herkese, özellikle: {E(kisiler)}.</p>
 <p>Ve fotoğrafların altına “burası bizim sokak”, “bu benim dedem” diye yazan on binlerce takipçimize.</p>
-<p><b>eskidenizli.com</b> · facebook.com/eskidenizli</p>
-<div class="arka"><div><h2 style="margin-top:0">Çekmecenizde bir fotoğraf mı var?</h2><p>Telefonla çekip <b>eskidenizli.com/gonder</b> adresinden gönderin; bildiklerinizle birlikte, adınızla arşive ekleyelim. Karekodu telefonunuzun kamerasıyla okutabilirsiniz.</p></div><img src="{qr}" alt=""></div></div>
+<p><b>eskidenizli.com</b> · facebook.com/eskidenizli</p></div>
+<div class="arka"><h2>Çekmecenizde bir fotoğraf mı var?</h2><p>Telefonla çekip eskidenizli.com/gonder adresinden gönderin; bildiklerinizle birlikte, adınızla bu albüme ekleyelim. Karekodu telefonunuzun kamerasıyla okutun.</p>
+<div class="baski"><img src="{qr}" alt=""><span>eskidenizli.com/gonder</span></div><div class="imza">Denizli’nin ortak hafızası</div></div>
 </body></html>"""
     out = ROOT / "medya" / "kitap-pdf"; out.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as t:
