@@ -227,3 +227,8 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
 @media (max-width: 700px) { .giris .rozet { width: 42%; } .giris-foto img { aspect-ratio: 5 / 4; } }
 .giris .rozet { width: 150px; opacity: .72; filter: drop-shadow(0 6px 16px rgba(22, 36, 58, .35)); }
 @media (max-width: 700px) { .giris .rozet { width: 25%; } }
+/* giriş: kırpılmış fotoğraf, rozet üst kenarda (yarısı dışarıda), tam görünür */
+.giris { --rz: 200px; margin-top: calc(var(--rz) / 2 + .8rem); }
+.giris-foto img, .giris-foto img[src] { aspect-ratio: 2 / 1; object-fit: cover; object-position: center; }
+.giris .rozet { top: 0; width: var(--rz); opacity: 1; transform: translate(-50%, -50%); filter: drop-shadow(0 8px 22px rgba(22, 36, 58, .35)); }
+@media (max-width: 700px) { .giris { --rz: 128px; } .giris .rozet { width: var(--rz); } .giris-foto img { aspect-ratio: 2 / 1; } }
