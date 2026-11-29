@@ -1,5 +1,61 @@
 [
  {
+  "zaman": "2026-11-29T19:20:09.528Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0006 açıklaması; No. 0008 açıklaması; No. 0009 açıklaması",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0006",
+    "alan": "a",
+    "deger": "İstasyon caddesi- Hükümet caddesi",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0008",
+    "alan": "a",
+    "deger": "Eski vilayet",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0009",
+    "alan": "a",
+    "deger": "incilipınar",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0013",
+    "alan": "a",
+    "deger": "Bayramyeri",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0015",
+    "alan": "a",
+    "deger": "Çınar meydanı",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0015",
+    "alan": "yil",
+    "deger": "1950",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0035",
+    "alan": "a",
+    "deger": "Candoğan parkı",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-29T15:54:31.612Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 1961: “kelekçi” → “Kelekçi”; No. 1977: “kelekçi” → “Kelekçi”; No. 1994: “kelekçi” → “Kelekçi”",

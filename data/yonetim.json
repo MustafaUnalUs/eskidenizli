@@ -158,6 +158,25 @@
   },
   "0592": {
    "sil": true
+  },
+  "0006": {
+   "a": "İstasyon caddesi- Hükümet caddesi"
+  },
+  "0008": {
+   "a": "Eski vilayet"
+  },
+  "0009": {
+   "a": "incilipınar"
+  },
+  "0013": {
+   "a": "Bayramyeri"
+  },
+  "0015": {
+   "a": "Çınar meydanı",
+   "yil": 1950
+  },
+  "0035": {
+   "a": "Candoğan parkı"
   }
  },
  "album": {},
