@@ -4,10 +4,10 @@ Bu liste, yapılabilmesi için site sahibinin bir şey yapması (izin, hesap, ay
 Her yeni çalışmada önce buraya bakılır.
 
 ## Site sahibinin yapması gerekenler (bunlar olmadan çalışmaz)
-- [ ] **GITHUB_TOKEN**: github.com → Settings → Developer settings → Fine-grained tokens; yalnız `eskidenizli` deposu, Contents: Read and write.
+- [x] **GITHUB_TOKEN** (29 Kasım 2026 eklendi, panel kaydı denendi): github.com → Settings → Developer settings → Fine-grained tokens; yalnız `eskidenizli` deposu, Contents: Read and write.
       Cloudflare Pages → eskidenizli → Settings → Variables and secrets → Secret `GITHUB_TOKEN`.
       Bu olmadan panelde "Kaydet ve yayınla", gelen kutusunda "Onayla", Bilgiler'de "Onayla" ve "Yükle" çalışmaz.
-- [ ] **Cloudflare Access (e-posta koduyla giriş)**: Zero Trust → Access → Applications → Self-hosted; eskidenizli.com/yonetim ve eskidenizli.com/gelen;
+- [x] **Cloudflare Access (e-posta koduyla giriş)** (29 Kasım 2026; takım throbbing-glitter-8a6f, uygulama "Eski Denizli yönetim"): Zero Trust → Access → Applications → Self-hosted; eskidenizli.com/yonetim ve eskidenizli.com/gelen;
       Allow → Emails → sahibin e-postası; One-time PIN. Takım adı ve AUD kodu alınıp Pages'e `ACCESS_TAKIM`, `ACCESS_AUD` olarak eklenecek
       (bunları Claude ekleyebilir; Pages Write izni var). O zamana kadar giriş geçici şifreyle (`YONETICI_SIFRE`).
 - [ ] **ntfy bildirimleri**: telefonda ntfy uygulaması, konu adı Pages gizli değişkeni `NTFY_KONU` (sahibine söylendi). Bir deneme gönderimiyle doğrulanacak.
