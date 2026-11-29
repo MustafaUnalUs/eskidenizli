@@ -283,3 +283,19 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
   .profil-sayi { margin-top: .55rem; }
   .profil-alt { margin-top: .3rem; }
 }
+/* bölümler: kenardan kenara renk bantları, birbirinden ayırt edilsin */
+:root { --bant-1: #FFFFFF; --bant-2: #E3EDEB; --bant-3: #16243A; }
+:root[data-tema="koyu"] { --bant-1: #142235; --bant-2: #0B1522; --bant-3: #1B3A44; }
+.cetvel, .ana-blok { position: relative; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 3rem !important; padding-bottom: 3rem !important;
+  box-shadow: 0 0 0 100vmax var(--bant); clip-path: inset(0 -100vmax); background: var(--bant); }
+.profil { margin-bottom: 2.4rem; }
+.cetvel { --bant: var(--bant-1); }
+.ana-blok { --bant: var(--bant-2); }
+.ana-blok + .ana-blok { --bant: var(--bant-1); }
+.ana-blok + .ana-blok + .ana-blok { --bant: var(--bant-2); }
+.ana-blok + .ana-blok + .ana-blok + .ana-blok { --bant: var(--bant-3); }
+.cetvel .cubuk { background: color-mix(in srgb, var(--vurgu) 45%, transparent); }
+.cetvel a:hover .cubuk { background: var(--vurgu); }
+.ana-blok.ana-iki { border-top: 0; }
+#gonder { --murekkep: #F3F5F4; --soluk: #C3D0DA; --vurgu: #6FD0C9; --cizgi: rgba(255,255,255,.25); color: var(--murekkep); }
+#gonder a:not(.dugme) { color: #8FE0DA; }
