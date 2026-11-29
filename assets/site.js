@@ -237,7 +237,8 @@ window.addEventListener("load", () => {
 (() => {
   const q = document.getElementById("vq");
   if (!q) return;
-  const lis = [...document.querySelectorAll("#vliste > li")];
+  const lis = [...document.querySelectorAll("#vliste li.vk")];
+  const bol = [...document.querySelectorAll("#vliste .vk-devir")];
   const say = document.getElementById("vsayac");
   const k = (s) => (s || "").toLocaleLowerCase("tr-TR");
   const ara = lis.map((li) => k(li.dataset.ara));
@@ -245,7 +246,8 @@ window.addEventListener("load", () => {
     const ts = k(q.value.trim()).split(/\s+/).filter(Boolean);
     let n = 0;
     lis.forEach((li, i) => { const g = ts.every((t) => ara[i].includes(t)); li.hidden = !g; if (g) n++; });
-    say.textContent = ts.length ? `${n} kart bulundu` : `${lis.length} kart`;
+    bol.forEach((b) => { b.hidden = !b.querySelector("li.vk:not([hidden])"); });
+    say.textContent = ts.length ? `${n} vekil bulundu` : `${lis.length} vekil`;
   });
 })();
 

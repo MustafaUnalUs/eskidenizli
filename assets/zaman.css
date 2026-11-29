@@ -413,3 +413,16 @@ main:has(> #gonder:last-child) + .alt { margin-top: 0; border-top: 0; }
 .kitabimiz h2::before { display: none !important; }
 .kitabimiz p { max-width: 52ch; }
 @media (min-width: 760px) { .kitabimiz { grid-template-columns: 240px 1fr; } }
+/* vekiller: dönemlere göre, her vekil bir kez */
+.vk-devir h2 small { display: block; font: 700 .95rem/1.4 "Archivo", sans-serif; font-stretch: 100%; color: var(--tk); letter-spacing: .04em; margin-top: .3rem; }
+.vk-devir:nth-of-type(even) { background: var(--bant-1); box-shadow: 0 0 0 100vmax var(--bant-1); clip-path: inset(0 -100vmax); }
+.vk details { border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; background: var(--baski); }
+.vk summary { display: block; }
+.vk summary img { display: block; border-bottom: 1px solid var(--cizgi-ince); }
+.vk-bas { display: block; padding: .7rem .8rem 0; font-size: 1.05rem; }
+.vk-bas i { font-style: normal; font-size: .8rem; font-weight: 700; color: var(--tk); margin-left: .3rem; }
+.vk-donemler { display: flex; flex-wrap: wrap; gap: .35rem; padding: .55rem .8rem .8rem; }
+.vk-d { font: 700 .78rem/1 "Archivo", sans-serif; padding: .38rem .55rem; border-radius: 999px; background: var(--vurgu-ac); color: var(--tk); white-space: nowrap; }
+.vk-d small { font-weight: 500; opacity: .8; }
+.vk-d-ozel { background: transparent; box-shadow: inset 0 0 0 1px var(--tk); }
+.vk-metin { padding: 0 .8rem .8rem; color: var(--murekkep); }

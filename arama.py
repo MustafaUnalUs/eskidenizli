@@ -14,8 +14,12 @@ def build(H, mekanlar):
     }
     vp = D / "vekiller.json"
     if vp.exists():
-        veri["vekil"] = [[v["ad"], v["parti"], v["donem"], v["dogum_yeri"], v["ozgecmis"][:400]]
-                         for v in json.loads(vp.read_text(encoding="utf-8")) if v["ad"]]
+        kisi = {o["sira"]: o["kisi"] for o in json.loads((D / "vekil-duzen.json").read_text(encoding="utf-8"))["kartlar"]}
+        gorulen = {}
+        for v in json.loads(vp.read_text(encoding="utf-8")):  # aynı vekilin her dönem kartı: aramada bir kez, en son kartıyla
+            ad = kisi.get(v["sira"]) or v["ad"]
+            if ad: gorulen[ad] = [ad, v["parti"], v["donem"], v["dogum_yeri"], v["ozgecmis"][:400]]
+        veri["vekil"] = list(gorulen.values())
     kp = D / "kitap-kucuk-denizli-tarihi.json"
     if kp.exists():
         veri["kitap"] = [["kucuk-denizli-tarihi", "Küçük Denizli Tarihi", s["no"], " ".join(s["metin"])]

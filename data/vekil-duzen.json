@@ -1,0 +1,1035 @@
+{
+"not": "Facebook albümünde her vekilin kartı seçildiği her dönem için yeniden konmuş. Burada her kart (sira) bir kişiye ve albümdeki yerine göre bir döneme bağlanır; sayfa kişileri birleştirir. ek_donem: kartlarda yazıp albümde ayrı kartı olmayan dönemler.",
+"ek_donem": {
+"Yusuf Başkaya": [
+3
+]
+},
+"kartlar": [
+{
+"sira": 0,
+"kisi": "Hüsnü Akşit",
+"donem": 9
+},
+{
+"sira": 1,
+"kisi": "Fikret Başaran",
+"donem": 9
+},
+{
+"sira": 2,
+"kisi": "Baha Akşit",
+"donem": 9
+},
+{
+"sira": 3,
+"kisi": "Ali Çobanoğlu",
+"donem": 9
+},
+{
+"sira": 4,
+"kisi": "Mustafa Gülcügil",
+"donem": 9
+},
+{
+"sira": 5,
+"kisi": "Fikret Karabudak",
+"donem": 9
+},
+{
+"sira": 6,
+"kisi": "Kemal Terzioğlu",
+"donem": 10
+},
+{
+"sira": 7,
+"kisi": "Baha Akşit",
+"donem": 10
+},
+{
+"sira": 8,
+"kisi": "Ali Çobanoğlu",
+"donem": 10
+},
+{
+"sira": 9,
+"kisi": "Mustafa Gülcügil",
+"donem": 10
+},
+{
+"sira": 10,
+"kisi": "İsmail Hadımlıoğlu",
+"donem": 10
+},
+{
+"sira": 11,
+"kisi": "Ali Rıza Karaca",
+"donem": 10
+},
+{
+"sira": 12,
+"kisi": "Mehmet Karasan",
+"donem": 10
+},
+{
+"sira": 13,
+"kisi": "Osman Ongan",
+"donem": 10
+},
+{
+"sira": 14,
+"kisi": "A. Hamdi Sancar",
+"donem": 10
+},
+{
+"sira": 15,
+"kisi": "Refet Tavaslıoğlu",
+"donem": 10
+},
+{
+"sira": 16,
+"kisi": "Kemal Terzioğlu",
+"donem": 11
+},
+{
+"sira": 17,
+"kisi": "Baha Akşit",
+"donem": 11
+},
+{
+"sira": 18,
+"kisi": "Turan Bahadır",
+"donem": 11
+},
+{
+"sira": 19,
+"kisi": "Ali Çobanoğlu",
+"donem": 11
+},
+{
+"sira": 20,
+"kisi": "İsmail Hadımlıoğlu",
+"donem": 11
+},
+{
+"sira": 21,
+"kisi": "Ali Rıza Karaca",
+"donem": 11
+},
+{
+"sira": 22,
+"kisi": "Mehmet Karasan",
+"donem": 11
+},
+{
+"sira": 23,
+"kisi": "Osman Ongan",
+"donem": 11
+},
+{
+"sira": 24,
+"kisi": "A. Hamdi Sancar",
+"donem": 11
+},
+{
+"sira": 25,
+"kisi": "Refet Tavaslıoğlu",
+"donem": 11
+},
+{
+"sira": 26,
+"kisi": "Sinan Bosna",
+"donem": 12
+},
+{
+"sira": 27,
+"kisi": "Mehmet Çobanoğlu",
+"donem": 12
+},
+{
+"sira": 28,
+"kisi": "İsmail Ertan",
+"donem": 12
+},
+{
+"sira": 29,
+"kisi": "İbrahim Kocatürk",
+"donem": 12
+},
+{
+"sira": 30,
+"kisi": "Hüdai Oral",
+"donem": 12
+},
+{
+"sira": 31,
+"kisi": "Remzi Şenel",
+"donem": 12
+},
+{
+"sira": 32,
+"kisi": "Atıf Şohoğlu",
+"donem": 12
+},
+{
+"sira": 33,
+"kisi": "Fuat Avcı",
+"donem": 13
+},
+{
+"sira": 34,
+"kisi": "Mehmet Salih Baydil",
+"donem": 13
+},
+{
+"sira": 35,
+"kisi": "Muzaffer Karan",
+"donem": 13
+},
+{
+"sira": 36,
+"kisi": "Hüdai Oral",
+"donem": 13
+},
+{
+"sira": 37,
+"kisi": "Zafer Nihat Özel",
+"donem": 13
+},
+{
+"sira": 38,
+"kisi": "Remzi Şenel",
+"donem": 13
+},
+{
+"sira": 39,
+"kisi": "Atıf Şohoğlu",
+"donem": 13
+},
+{
+"sira": 40,
+"kisi": "Aydın Turgut Artuç",
+"donem": 13
+},
+{
+"sira": 41,
+"kisi": "İlhan Açıkalın",
+"donem": 14
+},
+{
+"sira": 42,
+"kisi": "Sami Arslan",
+"donem": 14
+},
+{
+"sira": 43,
+"kisi": "Fuat Avcı",
+"donem": 14
+},
+{
+"sira": 44,
+"kisi": "Mehmet Emin Durul",
+"donem": 14
+},
+{
+"sira": 45,
+"kisi": "Hasan Korkmazcan",
+"donem": 14
+},
+{
+"sira": 46,
+"kisi": "Hüdai Oral",
+"donem": 14
+},
+{
+"sira": 47,
+"kisi": "Ali Uslu",
+"donem": 14
+},
+{
+"sira": 48,
+"kisi": "Sami Arslan",
+"donem": 15
+},
+{
+"sira": 49,
+"kisi": "Fuat Avcı",
+"donem": 15
+},
+{
+"sira": 50,
+"kisi": "Hüseyin Erçelik",
+"donem": 15
+},
+{
+"sira": 51,
+"kisi": "Rıza Gençoğlu",
+"donem": 15
+},
+{
+"sira": 52,
+"kisi": "Hasan Korkmazcan",
+"donem": 15
+},
+{
+"sira": 53,
+"kisi": "Hüdai Oral",
+"donem": 15
+},
+{
+"sira": 54,
+"kisi": "Hakkı Behiç Bayiç",
+"donem": 1
+},
+{
+"sira": 55,
+"kisi": "Hasan Efendi (Tokcan)",
+"donem": 1
+},
+{
+"sira": 56,
+"kisi": "Mazlum Baba Efendi (Hacı Hüseyin Bababalım)",
+"donem": 1
+},
+{
+"sira": 57,
+"kisi": "Mustafa Bey (Tavaslıoğlu)",
+"donem": 1
+},
+{
+"sira": 58,
+"kisi": "Necip Bey (Buldanlıoğlu)",
+"donem": 1
+},
+{
+"sira": 59,
+"kisi": "Yusuf Başkaya",
+"donem": 1
+},
+{
+"sira": 60,
+"kisi": "Haydar Rüştü Öktem",
+"donem": 3
+},
+{
+"sira": 61,
+"kisi": "Emin Aslan Tokat",
+"donem": 3
+},
+{
+"sira": 62,
+"kisi": "Kâzım Samanlı",
+"donem": 3
+},
+{
+"sira": 63,
+"kisi": "Necip Ali Küçüka",
+"donem": 3
+},
+{
+"sira": 64,
+"kisi": "Necip Ali Küçüka",
+"donem": 3
+},
+{
+"sira": 65,
+"kisi": "Mazhar Müfit Kansu",
+"donem": 4
+},
+{
+"sira": 66,
+"kisi": "Emin Aslan Tokat",
+"donem": 4
+},
+{
+"sira": 67,
+"kisi": "Haydar Rüştü Öktem",
+"donem": 4
+},
+{
+"sira": 68,
+"kisi": "Kâzım Samanlı",
+"donem": 4
+},
+{
+"sira": 69,
+"kisi": "Mazhar Müfit Kansu",
+"donem": 4
+},
+{
+"sira": 70,
+"kisi": "Necip Ali Küçüka",
+"donem": 4
+},
+{
+"sira": 71,
+"kisi": "Yusuf Başkaya",
+"donem": 4
+},
+{
+"sira": 72,
+"kisi": "Yusuf Başkaya",
+"donem": 5
+},
+{
+"sira": 73,
+"kisi": "Hamdi Berkman",
+"donem": 5
+},
+{
+"sira": 74,
+"kisi": "Mazhar Müfit Kansu",
+"donem": 5
+},
+{
+"sira": 75,
+"kisi": "Necip Ali Küçüka",
+"donem": 5
+},
+{
+"sira": 76,
+"kisi": "Haydar Rüştü Öktem",
+"donem": 5
+},
+{
+"sira": 77,
+"kisi": "Kâzım Samanlı",
+"donem": 5
+},
+{
+"sira": 78,
+"kisi": "Emin Aslan Tokat",
+"donem": 5
+},
+{
+"sira": 79,
+"kisi": "Şefik Türsan",
+"donem": 5
+},
+{
+"sira": 80,
+"kisi": "Fahri Akçakoca Akça",
+"donem": 6
+},
+{
+"sira": 81,
+"kisi": "Yusuf Başkaya",
+"donem": 6
+},
+{
+"sira": 82,
+"kisi": "Tahir Berkay",
+"donem": 6
+},
+{
+"sira": 83,
+"kisi": "Hamdi Berkman",
+"donem": 6
+},
+{
+"sira": 84,
+"kisi": "Haydar Günver",
+"donem": 6
+},
+{
+"sira": 85,
+"kisi": "Kâzım Samanlı",
+"donem": 6
+},
+{
+"sira": 86,
+"kisi": "Necip Ali Küçüka",
+"donem": 6
+},
+{
+"sira": 87,
+"kisi": "Emin Aslan Tokat",
+"donem": 6
+},
+{
+"sira": 88,
+"kisi": "Behçet Uz",
+"donem": 6
+},
+{
+"sira": 89,
+"kisi": "Faik Asal",
+"donem": 7
+},
+{
+"sira": 90,
+"kisi": "Yusuf Başkaya",
+"donem": 7
+},
+{
+"sira": 91,
+"kisi": "Hamdi Berkman",
+"donem": 7
+},
+{
+"sira": 92,
+"kisi": "Cemil Çalgüner",
+"donem": 7
+},
+{
+"sira": 93,
+"kisi": "Abidin Ege",
+"donem": 7
+},
+{
+"sira": 94,
+"kisi": "Haydar Günver",
+"donem": 7
+},
+{
+"sira": 95,
+"kisi": "Naili Küçüka",
+"donem": 7
+},
+{
+"sira": 96,
+"kisi": "Emin Aslan Tokat",
+"donem": 7
+},
+{
+"sira": 97,
+"kisi": "Server Kâmil Tokgöz",
+"donem": 7
+},
+{
+"sira": 98,
+"kisi": "Behçet Uz",
+"donem": 7
+},
+{
+"sira": 99,
+"kisi": "Reşat Aydınlı",
+"donem": 8
+},
+{
+"sira": 100,
+"kisi": "Hamdi Berkman",
+"donem": 8
+},
+{
+"sira": 101,
+"kisi": "Cemil Çalgüner",
+"donem": 8
+},
+{
+"sira": 102,
+"kisi": "Abidin Ege",
+"donem": 8
+},
+{
+"sira": 103,
+"kisi": "Naili Küçüka",
+"donem": 8
+},
+{
+"sira": 104,
+"kisi": "Hulusi Oral",
+"donem": 6
+},
+{
+"sira": 105,
+"kisi": "Kemal Cemal Öncel",
+"donem": 8
+},
+{
+"sira": 106,
+"kisi": "Behçet Uz",
+"donem": 8
+},
+{
+"sira": 107,
+"kisi": "Muzaffer Arıcı",
+"donem": 17
+},
+{
+"sira": 108,
+"kisi": "Mustafa Kâni Bürke",
+"donem": 17
+},
+{
+"sira": 109,
+"kisi": "Aycan Çakıroğulları",
+"donem": 17
+},
+{
+"sira": 110,
+"kisi": "Halil İbrahim Şahin",
+"donem": 17
+},
+{
+"sira": 111,
+"kisi": "İsmail Şengün",
+"donem": 17
+},
+{
+"sira": 112,
+"kisi": "Muzaffer Arıcı",
+"donem": 18
+},
+{
+"sira": 113,
+"kisi": "Esat Yıldırım Avcı",
+"donem": 18
+},
+{
+"sira": 114,
+"kisi": "Aycan Çakıroğulları",
+"donem": 18
+},
+{
+"sira": 115,
+"kisi": "Adnan Keskin",
+"donem": 18
+},
+{
+"sira": 116,
+"kisi": "Hüdai Oral",
+"donem": 18
+},
+{
+"sira": 117,
+"kisi": "İsmail Şengün",
+"donem": 18
+},
+{
+"sira": 118,
+"kisi": "Mehmet Gözlükaya",
+"donem": 19
+},
+{
+"sira": 119,
+"kisi": "Muzaffer Arıcı",
+"donem": 19
+},
+{
+"sira": 120,
+"kisi": "Adnan Keskin",
+"donem": 19
+},
+{
+"sira": 121,
+"kisi": "Hasan Korkmazcan",
+"donem": 19
+},
+{
+"sira": 122,
+"kisi": "Haluk Müftüler",
+"donem": 19
+},
+{
+"sira": 123,
+"kisi": "Nabi Sabuncu",
+"donem": 19
+},
+{
+"sira": 124,
+"kisi": "Mustafa Kemal Aykurt",
+"donem": 20
+},
+{
+"sira": 125,
+"kisi": "Mehmet Gözlükaya",
+"donem": 20
+},
+{
+"sira": 126,
+"kisi": "Hilmi Develi",
+"donem": 20
+},
+{
+"sira": 127,
+"kisi": "Adnan Keskin",
+"donem": 20
+},
+{
+"sira": 128,
+"kisi": "Hasan Korkmazcan",
+"donem": 20
+},
+{
+"sira": 129,
+"kisi": "Haluk Müftüler",
+"donem": 20
+},
+{
+"sira": 130,
+"kisi": "Ramazan Yenidede",
+"donem": 20
+},
+{
+"sira": 131,
+"kisi": "Beyhan Aslan",
+"donem": 21
+},
+{
+"sira": 132,
+"kisi": "Mustafa Kemal Aykurt",
+"donem": 21
+},
+{
+"sira": 133,
+"kisi": "Salih Erbeyin",
+"donem": 21
+},
+{
+"sira": 134,
+"kisi": "Hasan Erçelebi",
+"donem": 21
+},
+{
+"sira": 135,
+"kisi": "Mehmet Gözlükaya",
+"donem": 21
+},
+{
+"sira": 136,
+"kisi": "Ali Keskin",
+"donem": 21
+},
+{
+"sira": 137,
+"kisi": "Mehmet Kocabatmaz",
+"donem": 21
+},
+{
+"sira": 138,
+"kisi": "Mehmet Salih Erdoğan",
+"donem": 22
+},
+{
+"sira": 139,
+"kisi": "Osman Nuri Filiz",
+"donem": 22
+},
+{
+"sira": 140,
+"kisi": "Mustafa Gazalcı",
+"donem": 22
+},
+{
+"sira": 141,
+"kisi": "Ümmet Kandoğan",
+"donem": 22
+},
+{
+"sira": 142,
+"kisi": "Mehmet Uğur Neşşar",
+"donem": 22
+},
+{
+"sira": 143,
+"kisi": "V. Haşim Oral",
+"donem": 22
+},
+{
+"sira": 144,
+"kisi": "Mehmet Yüksektepe",
+"donem": 22
+},
+{
+"sira": 145,
+"kisi": "Emin Haluk Ayhan",
+"donem": 23
+},
+{
+"sira": 146,
+"kisi": "Mithat Ekici",
+"donem": 23
+},
+{
+"sira": 147,
+"kisi": "Hasan Erçelebi",
+"donem": 23
+},
+{
+"sira": 148,
+"kisi": "Mehmet Salih Erdoğan",
+"donem": 23
+},
+{
+"sira": 149,
+"kisi": "Ali Rıza Ertemür",
+"donem": 23
+},
+{
+"sira": 150,
+"kisi": "Selma Aliye Kavaf",
+"donem": 23
+},
+{
+"sira": 151,
+"kisi": "Mehmet Yüksel",
+"donem": 23
+},
+{
+"sira": 152,
+"kisi": "Hızır Cengiz",
+"donem": "kurucu"
+},
+{
+"sira": 153,
+"kisi": "Mustafa Cahit Akyar",
+"donem": "senato"
+},
+{
+"sira": 154,
+"kisi": "Mustafa Cahit Akyar",
+"donem": "senato"
+},
+{
+"sira": 155,
+"kisi": "Mehmet Emin Durul",
+"donem": "senato"
+},
+{
+"sira": 156,
+"kisi": "Esat Yıldırım Avcı",
+"donem": "danisma"
+},
+{
+"sira": 157,
+"kisi": "İsmail Şengün",
+"donem": "danisma"
+},
+{
+"sira": 158,
+"kisi": "Emin Haluk Ayhan",
+"donem": 24
+},
+{
+"sira": 159,
+"kisi": "İlhan Cihaner",
+"donem": 24
+},
+{
+"sira": 160,
+"kisi": "İlhan Cihaner",
+"donem": 24
+},
+{
+"sira": 161,
+"kisi": "Nurcan Dalbudak",
+"donem": 24
+},
+{
+"sira": 162,
+"kisi": "Nurcan Dalbudak",
+"donem": 24
+},
+{
+"sira": 163,
+"kisi": "Adnan Keskin",
+"donem": 24
+},
+{
+"sira": 164,
+"kisi": "Adnan Keskin",
+"donem": 24
+},
+{
+"sira": 165,
+"kisi": "Bilal Uçar",
+"donem": 24
+},
+{
+"sira": 166,
+"kisi": "Bilal Uçar",
+"donem": 24
+},
+{
+"sira": 167,
+"kisi": "Mehmet Yüksel",
+"donem": 24
+},
+{
+"sira": 168,
+"kisi": "Nihat Zeybekci",
+"donem": 24
+},
+{
+"sira": 169,
+"kisi": "Kâzım Samanlı",
+"donem": 2
+},
+{
+"sira": 170,
+"kisi": "Haydar Rüştü Öktem",
+"donem": 2
+},
+{
+"sira": 171,
+"kisi": "Mazhar Müfit Kansu",
+"donem": 2
+},
+{
+"sira": 172,
+"kisi": "Necip Ali Küçüka",
+"donem": 2
+},
+{
+"sira": 173,
+"kisi": "Yusuf Başkaya",
+"donem": 2
+},
+{
+"sira": 174,
+"kisi": "Eyüp Şahin",
+"donem": 9
+},
+{
+"sira": 175,
+"kisi": "Refet Tavaslıoğlu",
+"donem": 9
+},
+{
+"sira": 176,
+"kisi": "Mustafa Kemal Aykurt",
+"donem": 16
+},
+{
+"sira": 177,
+"kisi": "Mustafa Gazalcı",
+"donem": 16
+},
+{
+"sira": 178,
+"kisi": "Adnan Keskin",
+"donem": 16
+},
+{
+"sira": 179,
+"kisi": "Ömer İhsan Paköz",
+"donem": 16
+},
+{
+"sira": 180,
+"kisi": "A. Hamdi Sancar",
+"donem": 16
+},
+{
+"sira": 181,
+"kisi": "Atıf Şohoğlu",
+"donem": 16
+},
+{
+"sira": 182,
+"kisi": "Hüseyin Atmaca",
+"donem": "senato"
+},
+{
+"sira": 183,
+"kisi": "Ali Kemal Turgut",
+"donem": "senato"
+},
+{
+"sira": 184,
+"kisi": "Baha Akşit",
+"donem": 11
+},
+{
+"sira": 185,
+"kisi": "Kazım Arslan",
+"donem": 25
+},
+{
+"sira": 186,
+"kisi": "Melike Basmacı",
+"donem": 25
+},
+{
+"sira": 187,
+"kisi": "Emin Haluk Ayhan",
+"donem": 25
+},
+{
+"sira": 188,
+"kisi": "Gülizar Biçer Karaca",
+"donem": 25
+},
+{
+"sira": 189,
+"kisi": "Bilal Uçar",
+"donem": 25
+},
+{
+"sira": 190,
+"kisi": "Mehmet Yüksel",
+"donem": 25
+},
+{
+"sira": 191,
+"kisi": "Nihat Zeybekci",
+"donem": 25
+},
+{
+"sira": 192,
+"kisi": "Kazım Arslan",
+"donem": 26
+},
+{
+"sira": 193,
+"kisi": "Emin Haluk Ayhan",
+"donem": 26
+},
+{
+"sira": 194,
+"kisi": "Melike Basmacı",
+"donem": 26
+},
+{
+"sira": 195,
+"kisi": "Cahit Özkan",
+"donem": 26
+},
+{
+"sira": 196,
+"kisi": "Sema Ramazanoğlu",
+"donem": 26
+},
+{
+"sira": 197,
+"kisi": "Şahin Tin",
+"donem": 26
+},
+{
+"sira": 198,
+"kisi": "Nihat Zeybekci",
+"donem": 26
+},
+{
+"sira": 199,
+"kisi": "Kazım Arslan",
+"donem": 27
+},
+{
+"sira": 200,
+"kisi": "Gülizar Biçer Karaca",
+"donem": 27
+},
+{
+"sira": 201,
+"kisi": "Yasin Öztürk",
+"donem": 27
+},
+{
+"sira": 202,
+"kisi": "Haşim Teoman Sancar",
+"donem": 27
+},
+{
+"sira": 203,
+"kisi": "Şahin Tin",
+"donem": 27
+},
+{
+"sira": 204,
+"kisi": "Ahmet Yıldız",
+"donem": 27
+}
+]
+}
