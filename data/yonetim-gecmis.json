@@ -1,5 +1,47 @@
 [
  {
+  "zaman": "2026-11-29T20:26:24.200Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0052 silindi; No. 0080 silindi; No. 0084 silindi",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0052",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0080",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0084",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0086",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0088",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-29T20:17:58.634Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 0059 açıklaması; No. 0066 açıklaması; No. 0069 açıklaması",
