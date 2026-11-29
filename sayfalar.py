@@ -50,7 +50,7 @@ def build_foto_sayfalari(H):
   <div class="foto-bilgi">
     <p class="no">Fotoğraf No. {f['no']}</p>
     <h1>{E(f['a']) if f['a'] else '<em>Bu fotoğrafı tanıyor musunuz?</em>'}</h1>
-    <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t'])) if f['t'] else ''}</p>
+    <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t']).replace('sayfasında', 'grubunda' if a['slug'] == 'grup-paylasimlarindan' else 'sayfasında')) if f['t'] else ''}</p>
     {{mekan_html}}
     {{ek_html}}
     <div class="katki">

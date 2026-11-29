@@ -12,6 +12,12 @@
   "grup": "sehir"
  },
  {
+  "eski": "grup-paylasimlarindan",
+  "slug": "grup-paylasimlarindan",
+  "ad": "Grup paylaşımlarından",
+  "grup": "sehir"
+ },
+ {
   "eski": "cemiyet-ve-ticari-hayat-eski-fotograflari",
   "slug": "cemiyet-ve-ticaret",
   "ad": "Cemiyet ve ticaret hayatı",
