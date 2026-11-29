@@ -56,15 +56,16 @@
     const sonuc = $("#fsonuc"), sayac = $("#fsayac");
     let V = null, zaman;
     const yukle = () => V ? Promise.resolve(V) : fetch("/veri/fotolar.json").then((r) => r.json()).then((d) => {
-      V = d; V.ara = d.f.map((f) => kucuk(f[3] + " " + d.a[f[1]][1])); return V; });
-    const kart = (d, f) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${d.m}/b/${f[2]}.jpg" data-no="Fotoğraf No. ${f[0]}" data-sayfa="/foto/${f[0]}/" data-ad="${esc(f[3])}" data-bilgi="${esc(d.a[f[1]][1])}"><img src="${d.m}/k/${f[2]}.webp" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></button><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`;
+      V = d; V.ara = d.f.map((f) => kucuk(f[3] + " " + (f[4] || "") + " " + d.a[f[1]][1])); return V; });
+    const yazi = (f) => f[3] || ("Tanıyor musunuz? (" + f[4] + ")");
+    const kart = (d, f0) => { const f = [f0[0], f0[1], f0[2], yazi(f0)]; return `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${d.m}/b/${f[2]}.jpg" data-no="Fotoğraf No. ${f[0]}" data-sayfa="/foto/${f[0]}/" data-ad="${esc(f[3])}" data-bilgi="${esc(d.a[f[1]][1])}"><img src="${d.m}/k/${f[2]}.webp" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></button><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`; };
     const ara = () => {
       const t = kucuk(fq.value.trim());
       if (t.length < 2) { sonuc.hidden = true; sayac.textContent = ""; return; }
       yukle().then((d) => {
         const ts = t.split(/\s+/);
         const b = d.f.filter((f, k) => ts.every((x) => d.ara[k].includes(x)));
-        sayac.textContent = b.length ? `${b.length.toLocaleString("tr-TR")} fotoğraf bulundu` + (b.length > 60 ? " · ilk 60 tanesi" : "") : "Bu sözcükle açıklaması olan fotoğraf yok. Başka bir yazımla deneyin.";
+        sayac.textContent = b.length ? `${b.length.toLocaleString("tr-TR")} fotoğraf bulundu` + (b.length > 60 ? " · ilk 60 tanesi" : "") : "Bu sözcükle fotoğraf bulunamadı. Başka bir yazımla deneyin.";
         sonuc.innerHTML = b.slice(0, 60).map((f) => kart(d, f)).join("");
         sonuc.hidden = !b.length;
       });
@@ -271,7 +272,7 @@ document.querySelectorAll(".vd-oynat").forEach((b) => b.addEventListener("click"
   let A = null, F = null, S = null;
   const yukle = () => Promise.all([
     A || fetch("/veri/ara.json").then((r) => r.json()).then((d) => (A = d)),
-    F || fetch("/veri/fotolar.json").then((r) => r.json()).then((d) => { F = d; F.ara = d.f.map((f) => k(f[3] + " " + d.a[f[1]][1])); }),
+    F || fetch("/veri/fotolar.json").then((r) => r.json()).then((d) => { F = d; F.ara = d.f.map((f) => k(f[3] + " " + (f[4] || "") + " " + d.a[f[1]][1])); d.f.forEach((f) => { if (!f[3]) f[3] = "Tanıyor musunuz? (" + f[4] + ")"; }); }),
     S || fetch("/veri/sehitler.json").then((r) => r.json()).then((d) => { S = d; S.ara = d.r.map((r) => k(r.join(" "))); }),
   ]);
   const kes = (metin, t) => {
@@ -462,4 +463,18 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !m.hidden) { kapat(); d.focus(); } });
   document.addEventListener("click", (e) => { if (!m.hidden && !m.contains(e.target)) kapat(); });
   m.addEventListener("click", (e) => { if (e.target.closest("a")) kapat(); });
+})();
+
+/* büyük yazı: tek dokunuşla bütün yazılar büyür; tercih hatırlanır */
+(function () {
+  const d = document.getElementById("yazi-dugme");
+  if (!d) return;
+  const h = document.documentElement;
+  const yaz = () => { const b = h.dataset.yazi === "buyuk"; d.setAttribute("aria-pressed", String(b)); d.setAttribute("aria-label", b ? "Yazıları normale döndür" : "Yazıları büyüt"); d.title = d.getAttribute("aria-label"); };
+  yaz();
+  d.addEventListener("click", () => {
+    if (h.dataset.yazi === "buyuk") delete h.dataset.yazi; else h.dataset.yazi = "buyuk";
+    try { localStorage.setItem("yazi", h.dataset.yazi || "normal"); } catch (e) { /* özel pencere */ }
+    yaz();
+  });
 })();

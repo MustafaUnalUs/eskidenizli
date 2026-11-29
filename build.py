@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "45"
+ASSET_V = "47"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -89,7 +89,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 {og_meta}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F3F5F4">
-<script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t!=="koyu"&&t!=="acik")t=matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";document.documentElement.dataset.tema=t}})()</script>
+<script>(function(){{var t,y;try{{t=localStorage.getItem("tema");y=localStorage.getItem("yazi")}}catch(e){{}}if(t!=="koyu"&&t!=="acik")t=matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";document.documentElement.dataset.tema=t;if(y==="buyuk")document.documentElement.dataset.yazi="buyuk"}})()</script>
 <link rel="icon" href="/img/favicon.png?v={ASSET_V}" type="image/png">
 <link rel="apple-touch-icon" href="/img/simge-180.png?v={ASSET_V}">
 <link rel="manifest" href="/site.webmanifest">
@@ -97,7 +97,6 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Eski Denizli">
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/zaman.css?v={ASSET_V}">
@@ -107,7 +106,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust">
   <div class="ust-ic">
-    <div class="ust-araclar"><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
+    <div class="ust-araclar"><button type="button" class="tema yazi-dugme" id="yazi-dugme" aria-pressed="false" aria-label="Yazıları büyüt" title="Yazıları büyüt"><span aria-hidden="true">A<small>A</small></span></button><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button>
     <button type="button" class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="tum-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button></div>
     <a class="marka" href="/"><img src="/img/logo-kucuk.svg?v={ASSET_V}" alt="" width="40" height="40"><span>Eski Denizli</span></a>
@@ -364,6 +363,7 @@ def tekil(albumler_):
 
 
 TEKIL = tekil(ALB)
+ETIKET = J("etiketler.json") if (DATA / "etiketler.json").exists() else {}
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 
@@ -424,7 +424,9 @@ def build_album():
     (OUT / "veri").mkdir(parents=True, exist_ok=True)
     (OUT / "veri" / "fotolar.json").write_text(json.dumps(
         {"m": MEDYA, "a": [[a["slug"], a["ad"]] for a in ALB],
-         "f": [[f["no"], ALB.index(a), f["id"], f["a"]] for f, a in TEKIL if f["a"]]},
+         # açıklaması olmayan fotoğraflar da aranır: görünene göre otomatik etiketleriyle (data/etiketler.json)
+         "f": [[f["no"], ALB.index(a), f["id"], f["a"]] + ([] if f["a"] else [", ".join(ETIKET.get(f["id"], []))]) for f, a in TEKIL
+               if f["a"] or f["id"] in ETIKET]},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for i, a in enumerate(ALB):
         onceki, sonraki = ALB[i - 1] if i else None, ALB[i + 1] if i + 1 < len(ALB) else None
@@ -508,7 +510,7 @@ GORSEL = []  # görsel site haritası: (sayfa, görsel adresi, başlık)
 
 
 def yardim():
-    return {"E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
+    return {"ETIKET": ETIKET, "E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
             "paylasim": paylasim, "nokta": nokta, "layout": layout, "write": write, "gonder_kutusu": gonder_kutusu,
             "kare": kare, "PAGES": PAGES, "TEKIL": TEKIL, "TAM": J("tam-boy.json") if (DATA / "tam-boy.json").exists() else {}, "ACP_KOY": J("acipayam-koyler.json") if (DATA / "acipayam-koyler.json").exists() else {}, "GORSEL": GORSEL, "DATA": DATA, "OUT": OUT, "WA_IC": sayfalar.WA_IC}
 

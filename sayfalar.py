@@ -43,13 +43,14 @@ def build_foto_sayfalari(H):
   <p class="dosya"><a href="/fotograflar/">Albüm</a> · <a href="/fotograflar/{a['slug']}/">{E(a['ad'])}</a></p>
   <figure class="foto-buyuk">
     <button type="button" class="zum-ac" data-zum="{MEDYA}/{'t' if f['id'] in H['TAM'] else 'b'}/{f['id']}.{'webp' if f['id'] in H['TAM'] else 'jpg'}" aria-label="Yakınlaştır: fotoğrafı tam ekran açın">
-      <img src="{MEDYA}/b/{f['id']}.jpg" alt="{E(kisalt(f['a'], 160) or a['ad'] + ': açıklaması olmayan eski bir fotoğraf')}" width="{f['w']}" height="{f['h']}">
+      <img src="{MEDYA}/b/{f['id']}.jpg" alt="{E(kisalt(f['a'], 160) or a['ad'] + ': açıklaması olmayan eski bir fotoğraf' + (' (' + ', '.join(H.get('ETIKET', {}).get(f['id'], [])) + ')' if f['id'] in H.get('ETIKET', {}) else ''))}" width="{f['w']}" height="{f['h']}">
       <span class="zum-ipucu" aria-hidden="true">⤢ Yakınlaştır</span>
     </button>
   </figure>
   <div class="foto-bilgi">
     <p class="no">Fotoğraf No. {f['no']}</p>
     <h1>{E(f['a']) if f['a'] else '<em>Bu fotoğrafı tanıyor musunuz?</em>'}</h1>
+    {f'<p class="etiket">Görünenler: {E(", ".join(H["ETIKET"][f["id"]]))} <small>(otomatik etiket)</small></p>' if not f['a'] and f['id'] in H.get('ETIKET', {}) else ''}
     <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t']).replace('sayfasında', 'grubunda' if a['slug'] == 'grup-paylasimlarindan' else 'sayfasında')) if f['t'] else ''}</p>
     {{mekan_html}}
     {{ek_html}}

@@ -426,3 +426,20 @@ main:has(> #gonder:last-child) + .alt { margin-top: 0; border-top: 0; }
 .vk-d small { font-weight: 500; opacity: .8; }
 .vk-d-ozel { background: transparent; box-shadow: inset 0 0 0 1px var(--tk); }
 .vk-metin { padding: 0 .8rem .8rem; color: var(--murekkep); }
+/* büyük yazı düğmesi ve büyük yazı görünümü */
+.yazi-dugme span { font: 800 1rem/1 "Archivo", sans-serif; letter-spacing: -.02em; color: var(--tk); }
+.yazi-dugme small { font-size: .7em; }
+.yazi-dugme[aria-pressed="true"] { background: var(--tk); border-color: var(--tk); }
+.yazi-dugme[aria-pressed="true"] span { color: var(--tk-yazi); }
+html[data-yazi="buyuk"] { font-size: 120%; }
+html[data-yazi="buyuk"] .kare .no, html[data-yazi="buyuk"] .kucuk, html[data-yazi="buyuk"] .vk-d { font-size: .95rem; }
+@media (max-width: 420px) { .ust-araclar { gap: .3rem; } .ust-araclar .tema { width: 38px; height: 38px; } .marka span { font-size: 1.15rem; } }
+/* başlık büyük yazıda da aynı boyda kalsın; dar telefonda Menü düğmesi yalnız simge */
+html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8334; }
+@media (max-width: 440px) {
+  .menu-dugme { width: 38px; height: 38px; padding: 0; justify-content: center; }
+  .menu-dugme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .marka img { width: 34px; height: 34px; }
+}
+.foto-bilgi .etiket { margin: .6rem 0 0; color: var(--tk); font-weight: 600; }
+.foto-bilgi .etiket small { color: var(--soluk); font-weight: 400; }
