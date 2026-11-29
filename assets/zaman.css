@@ -261,3 +261,15 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
   .kapak-foto img { aspect-ratio: 2047 / 807; }
   .profil-ic { --rz: 240px; }
 }
+/* bilgisayar: Facebook'un geniş ekran düzeni — rozet solda, ad yanında, düğmeler sağda, sekmeler altta */
+@media (min-width: 1000px) {
+  .profil-ic { --rz: 190px; display: grid; grid-template-columns: var(--rz) 1fr auto; column-gap: 1.6rem;
+    grid-template-areas: "r ad dg" "r sy dg" "r sz dg" "r al dg" "sk sk sk"; text-align: left; padding: .9rem 2.2rem 0; border-bottom: 0; }
+  .profil-rozet { grid-area: r; position: static; transform: none; align-self: start; margin-top: calc(var(--rz) * -.55); }
+  .profil h1 { grid-area: ad; margin: 0; font-size: 2.6rem; line-height: 1.1; }
+  .profil-sayi { grid-area: sy; margin-top: .25rem; color: var(--soluk); }
+  .profil-soz { grid-area: sz; margin: .6rem 0 0; max-width: 60ch; font-size: 1.08rem; }
+  .profil-alt { grid-area: al; margin: .25rem 0 0; max-width: 70ch; font-size: .95rem; }
+  .profil .dugmeler { grid-area: dg; align-self: end; margin: 0; flex-wrap: nowrap; }
+  .profil-sekme { grid-area: sk; justify-content: flex-start; margin-top: 1.2rem; padding: .5rem 0; border-top: 1px solid var(--cizgi); border-bottom: 1px solid var(--cizgi); }
+}
