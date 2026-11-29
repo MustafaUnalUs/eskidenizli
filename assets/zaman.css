@@ -257,3 +257,7 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
   .profil-sekme { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; margin-left: -1.25rem; margin-right: -1.25rem; padding: 0 1.25rem; }
   .profil-sekme a { white-space: nowrap; }
 }
+@media (min-width: 701px) {
+  .kapak-foto img { aspect-ratio: 200 / 77; }
+  .profil-ic { --rz: 240px; }
+}
