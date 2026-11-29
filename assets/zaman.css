@@ -336,3 +336,5 @@ main a:not(.dugme):not([class]) { color: var(--tk); }
 .profil-sekme a:hover { background: var(--vurgu-ac); }
 .profil-sekme a:first-child, .profil-sekme a:first-child:hover { background: var(--tk); color: var(--tk-yazi); }
 main nav.profil-sekme a:first-child { color: var(--tk-yazi); }
+.profil-soz { font-size: clamp(1.7rem, 6vw, 2.1rem); font-weight: 800; letter-spacing: -.015em; }
+@media (min-width: 1000px) { .profil-soz { font-size: 2.5rem; line-height: 1.1; } }
