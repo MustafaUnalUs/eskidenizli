@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "40"
+ASSET_V = "41"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -271,6 +271,7 @@ def build_home():
   <p>Çubuklar her onyıldan kaç fotoğraf olduğunu gösteriyor. Bir onyıla dokunun.</p>
   <ol>{cetvel}</ol>
 </section>
+{sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
 <section class="ana-blok" aria-labelledby="a-baslik">
   <h2 id="a-baslik">Albümler</h2>
   <ul class="dizin">{dizin}</ul>

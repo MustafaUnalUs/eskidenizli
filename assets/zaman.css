@@ -350,3 +350,16 @@ main:has(> #gonder:last-child) + .alt { margin-top: 0; border-top: 0; }
 @media (max-width: 999px) { .alt-ic { grid-template-columns: 1fr 1fr; } .alt-ic > div:first-child { grid-column: 1 / -1; } .alt-ic > div:nth-child(2) ul { grid-template-columns: repeat(2, auto); } }
 @media (max-width: 560px) { .alt-ic { grid-template-columns: 1fr; } }
 @media (min-width: 1000px) { .alt-ic > div:nth-child(2) ul a { white-space: nowrap; font-size: .95rem; } .alt-ic { grid-template-columns: 1fr 2.2fr 1fr; } }
+/* Bugün arşivden: kenardan kenara turkuaz şerit, fotoğraf + hikâye */
+.gunun { position: relative; max-width: 1240px; margin: 0 auto !important; padding: 3rem 1.25rem !important; display: grid; gap: 1.6rem 3rem; align-items: center;
+  background: var(--bant-g); box-shadow: 0 0 0 100vmax var(--bant-g); clip-path: inset(0 -100vmax); border: 0; }
+:root, :root[data-tema="acik"] { --bant-g: #D6EBE8; }
+:root[data-tema="koyu"] { --bant-g: #133038; }
+.gunun .dosya { color: var(--tk); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0 0 .5rem; }
+.gunun h2 { font-stretch: 100%; font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.3; letter-spacing: -.01em; margin: 0; }
+.gunun h2::before { display: none !important; }
+.gunun .kucuk { color: var(--soluk); margin: .7rem 0 0; }
+.gunun-baski { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 34px rgba(22, 36, 58, .22); }
+.gunun-baski img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 900px) { .gunun { grid-template-columns: 1fr 1.25fr; } }
+.gunun-baski img { aspect-ratio: auto; object-fit: contain; }
