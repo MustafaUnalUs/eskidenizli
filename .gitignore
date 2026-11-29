@@ -1,2 +1,4 @@
-docs/
+.wrangler/
 __pycache__/
+docs/
+node_modules/

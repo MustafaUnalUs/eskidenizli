@@ -478,3 +478,57 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     yaz();
   });
 })();
+
+/* fotoğraf gönderme formu: fotoğraflar tarayıcıda küçültülür (en uzun kenar 2400 px), sonra /api/gonder'e yüklenir */
+(function () {
+  const form = document.getElementById("gform");
+  if (!form) return;
+  const dosya = document.getElementById("gf-dosya"), onizle = document.getElementById("gf-onizleme"),
+    durum = document.getElementById("gf-durum"), dugme = document.getElementById("gf-gonder"), tamam = document.getElementById("gf-tamam");
+  let secilen = [];
+  const goster = () => {
+    onizle.innerHTML = "";
+    secilen.forEach((f, i) => {
+      const k = document.createElement("figure"), im = document.createElement("img"), x = document.createElement("button");
+      im.src = URL.createObjectURL(f); im.alt = ""; x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Bu fotoğrafı çıkar");
+      x.addEventListener("click", () => { secilen.splice(i, 1); goster(); });
+      k.append(im, x); onizle.append(k);
+    });
+    form.classList.toggle("secildi", secilen.length > 0);
+  };
+  dosya.addEventListener("change", () => {
+    secilen = secilen.concat([...dosya.files].filter((f) => f.type.startsWith("image/"))).slice(0, 6);
+    dosya.value = ""; goster(); durum.textContent = "";
+  });
+  const kucult = (f) => new Promise((coz) => {
+    const im = new Image();
+    im.onload = () => {
+      const o = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight));
+      if (o === 1 && f.type === "image/jpeg" && f.size < 4e6) return coz(f);
+      const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * o); c.height = Math.round(im.naturalHeight * o);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob((b) => coz(b ? new File([b], (f.name || "foto").replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f), "image/jpeg", 0.88);
+    };
+    im.onerror = () => coz(f);
+    im.src = URL.createObjectURL(f);
+  });
+  const NEDEN = { "kurulmadi": "Siteden gönderme henüz açılmadı.", "foto-yok": "Lütfen en az bir fotoğraf seçin.", "cok-foto": "En fazla 6 fotoğraf gönderebilirsiniz.",
+    "tur": "Bu dosya türü desteklenmiyor; JPEG ya da PNG fotoğraf seçin.", "buyuk": "Fotoğraflardan biri çok büyük.", "sinir": "Bugün çok sayıda gönderim yapıldı; yarın yeniden deneyin." };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!secilen.length) { durum.textContent = NEDEN["foto-yok"]; return; }
+    dugme.disabled = true; durum.textContent = "Fotoğraflar hazırlanıyor…";
+    const v = new FormData(form); v.delete("foto");
+    for (const f of await Promise.all(secilen.map(kucult))) v.append("foto", f);
+    durum.textContent = "Gönderiliyor… Bağlantınıza göre biraz sürebilir.";
+    try {
+      const r = await fetch("/api/gonder", { method: "POST", body: v });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { form.hidden = true; tamam.hidden = false; tamam.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      durum.innerHTML = (NEDEN[j.neden] || "Gönderilemedi.") + " İsterseniz <a href=\"https://wa.me/mustafaunal_tr\" target=\"_blank\" rel=\"noopener\">WhatsApp’tan</a> gönderin.";
+    } catch (err) {
+      durum.textContent = "Bağlantı koptu; internetinizi kontrol edip yeniden deneyin.";
+    }
+    dugme.disabled = false;
+  });
+})();

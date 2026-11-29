@@ -443,3 +443,24 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 }
 .foto-bilgi .etiket { margin: .6rem 0 0; color: var(--tk); font-weight: 600; }
 .foto-bilgi .etiket small { color: var(--soluk); font-weight: 400; }
+/* fotoğraf gönderme formu */
+.gonder-form { display: grid; gap: 1rem; max-width: 640px; }
+.gonder-form label { display: grid; gap: .35rem; font-weight: 600; }
+.gonder-form label small { font-weight: 400; color: var(--soluk); }
+.gonder-form input:not([type=checkbox]):not([type=file]), .gonder-form textarea { font: 400 1rem/1.4 "Archivo", sans-serif; padding: .75rem .9rem; border: 1px solid var(--cizgi); border-radius: 10px; background: var(--baski); color: var(--murekkep); }
+.gonder-form input:focus, .gonder-form textarea:focus { outline: none; border-color: var(--vurgu); box-shadow: 0 0 0 3px var(--vurgu-ac); }
+.gf-foto input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.gf-sec { display: grid; gap: .3rem; place-items: center; text-align: center; padding: 2rem 1rem; border: 2px dashed var(--vurgu); border-radius: 14px; background: var(--vurgu-ac); color: var(--tk); cursor: pointer; }
+.gf-sec b { font-size: 1.2rem; }
+.gf-sec span { font-weight: 400; color: var(--soluk); max-width: 36ch; }
+.gf-foto input:focus-visible + .gf-onizleme, .gf-sec:hover { filter: brightness(1.02); }
+.gf-onizleme { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .6rem; }
+.gf-onizleme figure { position: relative; margin: 0; }
+.gf-onizleme img { display: block; height: 110px; border-radius: 8px; }
+.gf-onizleme button { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(22,36,58,.8); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.gf-tuzak { position: absolute !important; left: -9999px; }
+.gf-izin { grid-template-columns: auto 1fr; align-items: start; font-weight: 400 !important; }
+.gf-izin input { width: 20px; height: 20px; margin-top: .15rem; accent-color: var(--tk); }
+.gf-durum { min-height: 1.5em; color: var(--tk); font-weight: 600; }
+.gf-tamam { max-width: 640px; padding: 1.6rem; border-radius: 14px; background: var(--vurgu-ac); }
+.gf-tamam h2::before { display: none !important; }

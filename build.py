@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "47"
+ASSET_V = "48"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -116,7 +116,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     <nav class="tum-menu-ic" aria-label="Bütün sayfalar">
       <div><p class="kucuk-baslik">Arşiv</p><ul><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/ara/">Arşivde ara</a></li></ul></div>
       <div><p class="kucuk-baslik">Okuyun, izleyin</p><ul><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/kitaplik/#kitabimiz">Fotoğraf kitabımız</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li></ul></div>
-      <div><p class="kucuk-baslik">Katılın</p><ul><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="{L['facebook']}" rel="noopener">Facebook sayfası</a></li><li><a href="{L['grup']}" rel="noopener">Facebook grubu</a></li><li><a href="/kunye/">Künye ve haklar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li></ul></div>
+      <div><p class="kucuk-baslik">Katılın</p><ul><li><a href="/gonder/">Fotoğraf gönderin</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="{L['facebook']}" rel="noopener">Facebook sayfası</a></li><li><a href="{L['grup']}" rel="noopener">Facebook grubu</a></li><li><a href="/kunye/">Künye ve haklar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li></ul></div>
     </nav>
   </div>
 </header>
@@ -137,7 +137,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     </div>
     <div>
       <p class="kucuk-baslik">Sayfalar</p>
-      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/#gonder">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
+      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/gonder/">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
     </div>
     <div>
       <p class="kucuk-baslik">Kardeş siteler</p>
@@ -187,8 +187,8 @@ def gonder_kutusu():
       <li><b>Gönderin</b><span>WhatsApp’tan ya da Facebook grubumuza.</span></li>
     </ol>
     <p class="dugmeler">
+      <a class="dugme" href="/gonder/">Siteden gönderin</a>
       <a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{IC['wa']}<span>WhatsApp’tan gönderin</span></a>
-      <a class="dugme dugme-cizgi" href="{L['grup']}" rel="noopener">{IC['grup']}<span>Gruba paylaşın</span></a>
     </p>
     <span class="pul" aria-hidden="true">Denizli<br><b>Hatıra</b></span>
   </div>
@@ -233,6 +233,38 @@ def onyil_yolu(d):
     return "1900-oncesi" if d < 1900 else "1990-sonrasi" if d >= 1990 else f"{d}ler"
 
 
+def build_gonder():
+    """/gonder/: siteden fotoğraf gönderme formu (functions/api/gonder.js'e yükler)."""
+    body = f"""<header class="sayfa-bas">
+  <p class="dosya">Katkı</p>
+  <h1>Fotoğraf <em>gönderin</em></h1>
+  <p class="giris">Evinizdeki eski bir fotoğrafı telefonla çekip buradan gönderin. Bildiklerinizi de yazın; fotoğrafı adınızla arşive ekleyelim.</p>
+</header>
+<section class="bolum ust-yok">
+<form class="gonder-form" id="gform" novalidate>
+  <div class="gf-foto">
+    <label class="gf-sec" for="gf-dosya"><b>Fotoğraf seçin</b><span>En fazla 6 fotoğraf. Telefonda “Fotoğraf Arşivi” ya da “Fotoğraf Çek” seçebilirsiniz.</span></label>
+    <input id="gf-dosya" name="foto" type="file" accept="image/*" multiple required>
+    <div class="gf-onizleme" id="gf-onizleme" aria-live="polite"></div>
+  </div>
+  <label>Adınız soyadınız<input name="ad" autocomplete="name" maxlength="120" placeholder="Fotoğrafın altına bu adla yazılır"></label>
+  <label>Telefon ya da e-posta <small>(isteğe bağlı; yalnız size soru sormak için, yayımlanmaz)</small><input name="iletisim" maxlength="120" inputmode="email"></label>
+  <label>Fotoğraf nerede çekilmiş?<input name="yer" maxlength="300" placeholder="Örn. Delikliçınar, Acıpayam’da bir düğün"></label>
+  <label>Hangi yıl ya da yıllar?<input name="yil" maxlength="80" placeholder="Örn. 1965 ya da 1960’lar"></label>
+  <label>Fotoğrafta kimler var?<textarea name="kisiler" rows="3" maxlength="1500" placeholder="Soldan sağa bildiğiniz kadarıyla"></textarea></label>
+  <label>Eklemek istedikleriniz<textarea name="not" rows="3" maxlength="3000"></textarea></label>
+  <label class="gf-tuzak" aria-hidden="true">Web siteniz<input name="web_sitesi" tabindex="-1" autocomplete="off"></label>
+  <label class="gf-izin"><input type="checkbox" name="izin" value="evet" checked> Fotoğrafın adımla Eski Denizli arşivinde ve sayfalarında yayımlanmasına izin veriyorum.</label>
+  <p class="dugmeler"><button class="dugme" type="submit" id="gf-gonder">Gönder</button></p>
+  <p class="gf-durum" id="gf-durum" role="status" aria-live="polite"></p>
+</form>
+<div class="gf-tamam" id="gf-tamam" hidden><h2>Teşekkürler!</h2><p>Fotoğrafınız bize ulaştı. İnceleyip açıklamasıyla birlikte arşive ekleyeceğiz; eklenince <a href="/yeni/">Yeni eklenenler</a> sayfasında görünür.</p>
+  <p class="dugmeler"><a class="dugme dugme-cizgi" href="/gonder/">Bir fotoğraf daha gönderin</a></p></div>
+<p class="kucuk">Göndermekte zorlanırsanız <a href="{L['whatsapp']}" rel="noopener" target="_blank">WhatsApp’tan</a> da gönderebilirsiniz.</p>
+</section>"""
+    write("/gonder/", layout("/gonder/", "Fotoğraf gönderin", body, desc="Eski Denizli arşivine fotoğraf gönderin: telefonla çekin, bildiklerinizi yazın, adınızla ekleyelim.", cls="gonder-s"))
+
+
 def build_home():
     """Ana sayfa: 'zaman cetveli'. Dev yıl rakamının içinde o yılın fotoğrafı; altında onyıllara göre fotoğraf sayısı."""
     import hashlib
@@ -269,7 +301,7 @@ def build_home():
     <p class="profil-soz">Denizli’nin ortak hafızası.</p>
     <p class="profil-sayi"><b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm · <b>50 B</b> takipçi</p>
     <p class="profil-alt">Aile albümlerinden, kartpostallardan ve belgelerden binlerce fotoğraf. 2014’ten beri sizlerle birlikte biriktiriyoruz.</p>
-    <p class="dugmeler"><a class="dugme" href="/fotograflar/">Albümü açın</a><a class="dugme dugme-cizgi" href="#gonder">Fotoğraf gönderin</a></p>
+    <p class="dugmeler"><a class="dugme" href="/fotograflar/">Albümü açın</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf gönderin</a></p>
     <nav class="profil-sekme" aria-label="Arşiv bölümleri"><a href="/fotograflar/">Fotoğraflar</a><a href="/mekanlar/">Mekânlar</a><a href="/yillar/">Yıllar</a><a href="/eski-ve-yeni/">Eski ve yeni</a><a href="/videolar/">Videolar</a><a href="/kitaplik/">Kitaplık</a></nav>
   </div>
 </section>
@@ -304,7 +336,7 @@ def build_home():
     <p>Evinizde eski bir aile, okul ya da düğün fotoğrafı varsa telefonla çekip bize gönderin. Fotoğrafı, bildiklerinizle birlikte adınızla arşive ekleyelim.</p>
     <p>Fotoğraflarda tanıdığınız biri ya da bir yer varsa <a href="/taniyor-musunuz/">Tanıyor musunuz?</a> sayfasına bakın.</p>
   </div>
-  <p class="dugmeler"><a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{IC['wa']}<span>WhatsApp’tan gönderin</span></a>
+  <p class="dugmeler"><a class="dugme" href="/gonder/">Siteden gönderin</a><a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{IC['wa']}<span>WhatsApp’tan gönderin</span></a>
     <a class="dugme dugme-cizgi" href="{L['grup']}" rel="noopener">Facebook grubu</a></p>
 </section>"""
     write("/", layout("/", S["baslik"], body, cls="ana"))
@@ -537,7 +569,7 @@ def main():
     GUNUN = sayfalar.gunun_listesi(ALB)
     (OUT / "veri").mkdir(parents=True, exist_ok=True)
     (OUT / "veri" / "gunun.json").write_text(json.dumps(GUNUN, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    build_home(); build_album(); build_sehit(); build_404(); build_cevrimdisi()
+    build_home(); build_gonder(); build_album(); build_sehit(); build_404(); build_cevrimdisi()
     H = yardim()
     sayfalar.build_eski_yeni(H, J("eski-yeni.json"))
     sayfalar.build_kunye(H)
