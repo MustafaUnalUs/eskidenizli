@@ -28,7 +28,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "50"
+ASSET_V = "53"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -152,10 +152,13 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
   <button type="button" class="ok ok-g" aria-label="Önceki fotoğraf" hidden>‹</button><button type="button" class="ok ok-i" aria-label="Sonraki fotoğraf" hidden>›</button>
   <figure><img alt=""><figcaption><span class="no"></span><b></b><span class="bilgi"></span></figcaption></figure>
   <div class="buyut-alt">
-    <p>Bu fotoğrafı tanıyor musunuz? Yeri, yılı, içindekileri biliyorsanız yazın; adınızla ekleyelim.</p>
-    <a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{IC['wa']}<span>WhatsApp’tan yazın</span></a>
-    <p class="ipucu">Mesajın başına <b class="no"></b> yazmanız yeterli.</p>
-    <p><a class="sayfa-link" href="/" hidden>Fotoğrafın sayfası ve paylaşım →</a></p>
+    <form class="hizli-bilgi" novalidate>
+      <label for="hb-metin">Bu fotoğraf hakkında ne biliyorsunuz?</label>
+      <textarea id="hb-metin" name="metin" rows="2" maxlength="2000" placeholder="Yer, yıl, içindekiler… Bir cümle yeter."></textarea>
+      <div class="hb-alt"><input name="ad" maxlength="120" autocomplete="name" placeholder="Adınız (isteğe bağlı)" aria-label="Adınız"><button class="dugme" type="submit">Gönder</button></div>
+      <p class="hb-durum" role="status" aria-live="polite"></p>
+    </form>
+    <p class="kucuk"><a class="sayfa-link" href="/" hidden>Fotoğrafın sayfası ve paylaşım →</a></p>
   </div>
 </dialog>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
@@ -185,7 +188,7 @@ def gonder_kutusu():
     <ol class="adim">
       <li><b>Fotoğrafı çekin</b><span>Düz bir yere koyup gölgesiz, tam karşıdan.</span></li>
       <li><b>Bildiklerinizi yazın</b><span>Yer, yıl, içindekiler. Bilmediğiniz yer kalsın, topluluk tamamlar.</span></li>
-      <li><b>Gönderin</b><span>WhatsApp’tan ya da Facebook grubumuza.</span></li>
+      <li><b>Gönderin</b><span>Buradan “Siteden gönderin” düğmesiyle; isterseniz WhatsApp’tan.</span></li>
     </ol>
     <p class="dugmeler">
       <a class="dugme" href="/gonder/">Siteden gönderin</a>
@@ -351,6 +354,7 @@ GRUPLAR = [
     ("koleksiyon", "Özel koleksiyonlar", "Ailelerin, fotoğrafçıların ve araştırmacıların arşivlerinden."),
 ]
 BOS_ALBUM = []  # yönetim panelinde açılmış ama henüz fotoğrafı olmayan albümler
+KIRP = {}  # panelden kırpılan fotoğraflar: id → [x, y, en, boy] (döndürülmüş görüntüye göre 0–1 oranları)
 DONDUR = {}  # panelden döndürülen fotoğraflar: id → derece (saat yönünde)
 SILINEN = set()  # yönetim panelinden silinen fotoğrafların dosya kimlikleri: sitede yayımlanmaz
 YONETIM_SILINEN = []  # panelin çöp kutusu için: (no, id, açıklama, eski albüm)
@@ -383,6 +387,12 @@ def yonetim_uygula(A):
             if d["dondur"] in (90, 270) and not f.get("_dondu"):
                 for _, g in yer: g["w"], g["h"], g["_dondu"] = g["h"], g["w"], True
             DONDUR[f["id"]] = d["dondur"]
+        k = d.get("kirp")
+        if isinstance(k, list) and len(k) == 4 and all(isinstance(v, (int, float)) for v in k) and 0 < k[2] <= 1 and 0 < k[3] <= 1:
+            for _, g in yer:
+                g["_kirp"] = k
+                if not g.get("_kirpildi"): g["w"], g["h"], g["_kirpildi"] = max(1, round(g["w"] * k[2])), max(1, round(g["h"] * k[3])), True
+            KIRP[f["id"]] = k
         if d.get("sil"):
             for x, g in yer: x["foto"].remove(g)
             SILINEN.add(f["id"]); YONETIM_SILINEN.append((no, f["id"], f["a"], yer[0][0]["slug"]))
@@ -639,12 +649,18 @@ def main():
     shutil.copytree(ASSETS, OUT / "assets")
     if (ROOT / "medya").exists():
         shutil.copytree(ROOT / "medya", OUT / "medya")
-        if DONDUR:
+        if DONDUR or KIRP:
             from PIL import Image
-            for fid, derece in DONDUR.items():  # panelden döndürülenler: yayımlanan kopyalar saat yönünde çevrilir
+            for fid in set(DONDUR) | set(KIRP):  # panelden döndürülen/kırpılanlar: önce saat yönünde çevrilir, sonra kırpılır
+                derece, k = DONDUR.get(fid, 0), KIRP.get(fid)
                 for q in [x for alt in ("b", "k", "t") for x in (OUT / "medya" / alt).glob(f"{fid}.*")]:
                     im = Image.open(q); im.load()
-                    im.rotate(-derece, expand=True).save(q, **({"quality": 82} if q.suffix == ".jpg" else {"quality": 78}))
+                    if derece: im = im.rotate(-derece, expand=True)
+                    if k:
+                        W, Hh = im.size
+                        x0, y0 = round(k[0] * W), round(k[1] * Hh)
+                        im = im.crop((x0, y0, min(W, x0 + max(8, round(k[2] * W))), min(Hh, y0 + max(8, round(k[3] * Hh)))))
+                    im.save(q, **({"quality": 82} if q.suffix == ".jpg" else {"quality": 78}))
         shutil.rmtree(OUT / "medya" / "kitap-pdf", ignore_errors=True)  # "Bir Şehrin Albümü" henüz yayımlanmıyor: PDF siteye konmaz
         for fid in SILINEN:  # panelden silinen fotoğraf: hiçbir boyutu yayımlanmaz (aslı GitHub geçmişinde durur)
             for alt in ("b", "k", "t"):

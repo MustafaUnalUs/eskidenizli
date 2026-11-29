@@ -112,11 +112,11 @@
   }
 
   /* ---------- düzenleme penceresi ---------- */
-  let DZ = null, DZ_DONDUR = 0, DZ_MEKAN_OTO = false;
+  let DZ = null, DZ_DONDUR = 0, DZ_MEKAN_OTO = false, DZ_KIRP = null;
   const mekanOzet = () => { const s = $$("#d-mekan input:checked").map((c) => c.parentNode.textContent.trim()); $("#d-mekan-ozet").textContent = DZ_MEKAN_OTO ? "otomatik" : (s.join(", ") || "yok"); };
   $("#d-mekan").addEventListener("change", () => { DZ_MEKAN_OTO = false; mekanOzet(); });
   $("#d-mekan-oto").addEventListener("click", () => { DZ_MEKAN_OTO = true; mekanOzet(); });
-  const cevir = (d) => { DZ_DONDUR = ((DZ_DONDUR + d) % 360 + 360) % 360; $("#d-resim").style.transform = DZ_DONDUR ? `rotate(${DZ_DONDUR}deg)` : ""; };
+  const cevir = (d) => { if (DZ_KIRP) { DZ_KIRP = null; $("#d-kirp").textContent = "Kırp"; bildir("Döndürünce kırpma sıfırlandı; gerekirse yeniden kırpın."); } DZ_DONDUR = ((DZ_DONDUR + d) % 360 + 360) % 360; $("#d-resim").style.transform = DZ_DONDUR ? `rotate(${DZ_DONDUR}deg)` : ""; };
   $("#d-sol").addEventListener("click", () => cevir(-90));
   $("#d-sag").addEventListener("click", () => cevir(90));
   $("#d-paylas").addEventListener("click", () => paylas(DZ));
@@ -128,7 +128,7 @@
     $("#d-album").innerHTML = albumSecenek(f.album);
     $("#d-sayfa").href = `/foto/${f.no}/`;
     $("#d-yil").value = f.yil || "";
-    DZ_DONDUR = f.dondur || 0; $("#d-resim").style.transform = DZ_DONDUR ? `rotate(${DZ_DONDUR}deg)` : "";
+    DZ_DONDUR = f.dondur || 0; DZ_KIRP = f.kirp || null; $("#d-kirp").textContent = DZ_KIRP ? "Kırpıldı ✓" : "Kırp"; $("#d-resim").style.transform = DZ_DONDUR ? `rotate(${DZ_DONDUR}deg)` : "";
     $("#d-mekan").innerHTML = MEKAN.map(([slug, ad]) => `<label><input type="checkbox" value="${slug}"${f.mekan.includes(slug) ? " checked" : ""}> ${esc(ad)}</label>`).join("");
     DZ_MEKAN_OTO = false; mekanOzet();
     $("#duzenle").showModal();
@@ -148,6 +148,7 @@
         ekle({ tur: "foto", no: f.no, alan: "mekan", deger: mk, once: f.elleMekan ? f.mekan : null }, `No. ${f.no} mekânları: ${mk ? mk.join(", ") || "yok" : "otomatik"}`);
         if (mk) f.mekan = mk; f.elleMekan = !!mk; f.degisti = true;
       }
+      if (JSON.stringify(DZ_KIRP) !== JSON.stringify(f.kirp || null)) { ekle({ tur: "foto", no: f.no, alan: "kirp", deger: DZ_KIRP, once: f.kirp || null }, `No. ${f.no} ${DZ_KIRP ? "kırpıldı" : "kırpması kaldırıldı"}`); f.kirp = DZ_KIRP; f.degisti = true; }
       if (DZ_DONDUR !== (f.dondur || 0)) { ekle({ tur: "foto", no: f.no, alan: "dondur", deger: DZ_DONDUR, once: f.dondur || 0 }, `No. ${f.no} ${DZ_DONDUR}° döndürüldü`); f.dondur = DZ_DONDUR; f.degisti = true; }
       if (n === "kapak") {
         const al = ALB.find((x) => x.slug === f.album);
@@ -240,6 +241,7 @@
     if (i.tur === "foto" && i.alan === "yil") return `No. ${i.no} yılı: ${i.deger || "silindi"}`;
     if (i.tur === "foto" && i.alan === "mekan") return `No. ${i.no} mekânları: ${Array.isArray(i.deger) ? i.deger.join(", ") || "yok" : "otomatik"}`;
     if (i.tur === "foto" && i.alan === "dondur") return `No. ${i.no} ${i.deger}° döndürüldü`;
+    if (i.tur === "foto" && i.alan === "kirp") return `No. ${i.no} ${i.deger ? "kırpıldı" : "kırpması kaldırıldı"}`;
     if (i.tur === "album" && i.alan === "sira") return null;
     if (i.tur === "album") return `${albumAd(i.slug)}: ${{ ad: "ad", grup: "grup", aciklama: "açıklama", kapak: "kapak" }[i.alan]} → “${String(i.deger).slice(0, 60)}”`;
     if (i.tur === "yeni_album") return `Yeni albüm: ${i.ad}`;
@@ -308,6 +310,32 @@
     $("#bekleyen-liste").innerHTML = Q.map((i) => `<li>${esc(i._metin)}</li>`).join("") + (SIRA_DEGISTI ? "<li>Albüm sırası</li>" : "");
     $("#bekleyen").showModal();
   });
+
+  /* ---------- kırpma: döndürülmüş görüntü üzerinde dikdörtgen çizilir, oranlar (0–1) saklanır ---------- */
+  let KR = null, K0 = null;
+  function kirpAc() {
+    const f = DZ, tv = $("#k-tuval"), im = new Image();
+    im.onload = () => {
+      const d = DZ_DONDUR, yan = d === 90 || d === 270, W = yan ? im.naturalHeight : im.naturalWidth, H = yan ? im.naturalWidth : im.naturalHeight;
+      tv.width = W; tv.height = H;
+      const c = tv.getContext("2d"); c.save(); c.translate(W / 2, H / 2); c.rotate(d * Math.PI / 180); c.drawImage(im, -im.naturalWidth / 2, -im.naturalHeight / 2); c.restore();
+      KR = DZ_KIRP ? [...DZ_KIRP] : null; kutuCiz(); $("#kirpici").showModal();
+    };
+    im.src = `${M}/b/${f.id}.jpg`;
+  }
+  function kutuCiz() {
+    const k = $("#k-kutu"), tv = $("#k-tuval");
+    if (!KR) { k.hidden = true; return; }
+    k.hidden = false;
+    Object.assign(k.style, { left: KR[0] * tv.clientWidth + "px", top: KR[1] * tv.clientHeight + "px", width: KR[2] * tv.clientWidth + "px", height: KR[3] * tv.clientHeight + "px" });
+  }
+  const oran = (e) => { const r = $("#k-tuval").getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
+  $("#k-tuval").addEventListener("pointerdown", (e) => { K0 = oran(e); KR = null; e.target.setPointerCapture(e.pointerId); });
+  $("#k-tuval").addEventListener("pointermove", (e) => { if (!K0) return; const [x, y] = oran(e); KR = [Math.min(K0[0], x), Math.min(K0[1], y), Math.abs(x - K0[0]), Math.abs(y - K0[1])]; kutuCiz(); });
+  $("#k-tuval").addEventListener("pointerup", () => { K0 = null; if (KR && (KR[2] < 0.03 || KR[3] < 0.03)) { KR = null; kutuCiz(); } });
+  $("#d-kirp").addEventListener("click", kirpAc);
+  $("#k-uygula").addEventListener("click", () => { DZ_KIRP = KR; $("#d-kirp").textContent = DZ_KIRP ? "Kırpıldı ✓" : "Kırp"; $("#kirpici").close(); });
+  $("#k-kaldir").addEventListener("click", () => { DZ_KIRP = null; KR = null; $("#d-kirp").textContent = "Kırp"; $("#kirpici").close(); });
 
   /* ---------- paylaşım hazırlama ---------- */
   async function paylas(f) {
@@ -413,6 +441,18 @@
     else { d.textContent = j.hata || "Olmadı."; e.target.disabled = false; }
   });
 
+  $("#b-hepsi").addEventListener("click", async (e) => {
+    const kartlar = $$("#b-liste .bilgi-kart"); if (!kartlar.length) return;
+    if (!confirm(`${kartlar.length} bilgi olduğu gibi onaylansın mı? (İstediklerinizi önce düzeltebilir ya da silebilirsiniz.)`)) return;
+    const liste = kartlar.map((k) => { const b = BILGI.find((x) => x.id === k.dataset.id), f = FOTO.get(b.no) || {};
+      return { id: b.id, fid: f.id, metin: k.querySelector("[data-metin]").value, gonderen: k.querySelector("[data-gonderen]").value, aciklamaYap: !!(k.querySelector("[data-aciklama]") || {}).checked }; });
+    e.target.disabled = true; e.target.textContent = "Onaylanıyor…";
+    const r = await fetch("/yonetim/api/bilgiler", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "onay_toplu", liste }) });
+    const j = await r.json().catch(() => ({}));
+    e.target.disabled = false; e.target.textContent = "Görünenlerin hepsini onayla";
+    if (r.ok && j.ok) { bildir(`${j.sayi} bilgi onaylandı; 1–2 dakika içinde sitede.`); bilgiYukle(); } else bildir(j.hata || "Onaylanamadı.", true);
+  });
+
   /* ---------- panelden yükleme ---------- */
   let YUK = [];
   const kucult = (f) => new Promise((coz) => {
@@ -455,7 +495,7 @@
 
   function yukle(d) {
     V = d; M = d.m; FOTO = new Map(); SECILI.clear();
-    for (const [no, id, album, a, w, h, yil, mekan, elle, dondur] of d.foto) FOTO.set(no, { no, id, album, a: a || "", w, h, yil: yil || "", mekan: mekan || [], elleMekan: !!(elle && elle[1]), dondur: dondur || 0 });
+    for (const [no, id, album, a, w, h, yil, mekan, elle, dondur, kirp] of d.foto) FOTO.set(no, { no, id, album, a: a || "", w, h, yil: yil || "", mekan: mekan || [], elleMekan: !!(elle && elle[1]), dondur: dondur || 0, kirp: kirp || null });
     MEKAN = d.mekanlar || []; BENZER = (d.benzer || []).filter(([x, y]) => !farkli().includes(x + "-" + y));
     $("#kopya-sayi").textContent = BENZER.length ? `(${BENZER.length})` : "";
     ALB = d.albumler.map(([slug, ad, grup, aciklama, n, kapak]) => ({ slug, ad, grup, aciklama, n, kapak }));

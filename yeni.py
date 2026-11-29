@@ -32,7 +32,7 @@ def build(H):
             yol = f"/foto/{g['no']}/"
             baslik = f"Fotoğraf No. {g['no']}: okurdan yeni fotoğraf"
             kim = f'<p class="kucuk">Gönderen: {E(g["gonderen"])}</p>' if g.get("gonderen") else ""
-            satirlar.append(f'<article class="yn"><a href="{yol}"><img src="{MEDYA}/k/{E(g["id"])}.webp" alt="" loading="lazy"></a>'
+            satirlar.append(f'<article class="yn"><a href="{yol}" aria-label="Fotoğraf No. {E(g['no'])}"><img src="{MEDYA}/k/{E(g["id"])}.webp" alt="" loading="lazy"></a>'
                             f'<div><p class="dosya">Okurdan yeni fotoğraf</p><h3><a href="{yol}">Fotoğraf No. {g["no"]}</a></h3><p>{E(g["metin"])}</p>{kim}</div></article>')
             aciklama = g["metin"]
         elif g["tur"] == "bilgi":
@@ -40,7 +40,7 @@ def build(H):
             yol = f"/foto/{no}/"
             baslik = f"Fotoğraf No. {no}: yeni bilgi"
             kim = f'<p class="kucuk">Gönderen: {E(g["gonderen"])}</p>' if g.get("gonderen") else ""
-            satirlar.append(f'<article class="yn"><a href="{yol}"><img src="{MEDYA}/k/{E(g["id"])}.webp" alt="" loading="lazy"></a>'
+            satirlar.append(f'<article class="yn"><a href="{yol}" aria-label="Fotoğraf No. {E(g['no'])}"><img src="{MEDYA}/k/{E(g["id"])}.webp" alt="" loading="lazy"></a>'
                             f'<div><p class="dosya">Topluluktan bilgi</p><h3><a href="{yol}">Fotoğraf No. {no}</a></h3><p>“{E(g["metin"])}”</p>{kim}</div></article>')
             aciklama = g["metin"] + (f" (Gönderen: {g['gonderen']})" if g.get("gonderen") else "")
         else:

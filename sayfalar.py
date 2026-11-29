@@ -61,7 +61,7 @@ def build_foto_sayfalari(H):
         <label>Adınız <small>(bilginin altında görünür)</small><input name="ad" maxlength="120" autocomplete="name"></label>
         <label class="gf-tuzak" aria-hidden="true">Web siteniz<input name="web_sitesi" tabindex="-1" autocomplete="off"></label>
         <p class="dugmeler"><button class="dugme" type="submit">Gönder</button>
-          <a class="dugme dugme-cizgi" href="{L['whatsapp']}" rel="noopener" target="_blank">{WA_IC}<span>WhatsApp’tan yazın</span></a></p>
+</p>
         <p class="bilgi-durum" role="status" aria-live="polite"></p>
       </form>
     </div>

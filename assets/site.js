@@ -1,3 +1,24 @@
+/* okur bilgisi: ortak gönderici. Ad bir kez yazılır, sonra hatırlanır. Bilgi yönetici onayından sonra fotoğrafın altında yayımlanır. */
+function adDoldur(form) { try { const a = localStorage.getItem("okur-ad"); if (a && form.ad && !form.ad.value) form.ad.value = a; } catch (e) { /* yok */ } }
+async function bilgiGonder(no, metin, ad, tuzak) {
+  try { if (ad) localStorage.setItem("okur-ad", ad); } catch (e) { /* yok */ }
+  const r = await fetch("/api/bilgi", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ no, metin, ad, web_sitesi: tuzak || "" }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.ok && j.ok) return null;
+  return j.neden === "sinir" ? "Bugün çok sayıda gönderim yapıldı; yarın yeniden deneyin." : "Gönderilemedi; biraz sonra yeniden deneyin.";
+}
+document.addEventListener("submit", async (e) => {
+  const f = e.target.closest(".hizli-bilgi"); if (!f) return;
+  e.preventDefault();
+  const d = f.querySelector(".hb-durum"), b = f.querySelector("button[type=submit]"), metin = f.metin.value.trim();
+  if (metin.length < 3) { d.textContent = "Bildiğinizi kısaca yazın."; f.metin.focus(); return; }
+  b.disabled = true; d.textContent = "Gönderiliyor…";
+  const hata = await bilgiGonder(f.dataset.no, metin, f.ad.value.trim());
+  b.disabled = false;
+  if (hata) { d.textContent = hata; return; }
+  f.metin.value = ""; d.textContent = "Teşekkürler! Onaylanınca fotoğrafın altında adınızla görünecek.";
+  if (f.dataset.sonraki !== undefined) f.dispatchEvent(new CustomEvent("gonderildi"));
+});
 /* Eski Denizli — küçük yardımcılar */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -31,6 +52,8 @@
       g.hidden = sira <= 0; i.hidden = sira >= grup.length - 1;
       const fig = b.closest("figure[id]");
       if (fig) history.replaceState(null, "", "#" + fig.id);
+      const hb = $(".hizli-bilgi", dlg);
+      if (hb) { const no = (b.dataset.sayfa || "").match(/\d{4,5}/); hb.dataset.no = no ? no[0] : ""; hb.hidden = !no; hb.reset(); adDoldur(hb); $(".hb-durum", hb).textContent = ""; }
     };
     const git = (d) => { const y = sira + d; if (y >= 0 && y < grup.length) { sira = y; goster(grup[sira]); } };
     document.addEventListener("click", (e) => {
@@ -533,18 +556,45 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   });
 })();
 
-/* fotoğraf sayfası: "Bildiğiniz bir şey var mı?" formu → /api/bilgi (yönetici onayından sonra yayımlanır) */
+/* fotoğraf sayfası formu (aşağıdaki ortak gönderici kullanılır) */
+document.querySelectorAll(".bilgi-form").forEach(adDoldur);
 document.querySelectorAll(".bilgi-form").forEach((form) => form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const d = form.querySelector(".bilgi-durum"), b = form.querySelector("button[type=submit]"), v = new FormData(form);
   if ((v.get("metin") || "").trim().length < 3) { d.textContent = "Lütfen bildiklerinizi yazın."; form.querySelector("textarea").focus(); return; }
   b.disabled = true; d.textContent = "Gönderiliyor…";
   try {
-    const r = await fetch("/api/bilgi", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ no: form.dataset.no, metin: v.get("metin"), ad: v.get("ad"), web_sitesi: v.get("web_sitesi") }) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok && j.ok) { form.innerHTML = "<p class=\"bilgi-tamam\"><b>Teşekkürler!</b> Bilginiz bize ulaştı; incelendikten sonra bu fotoğrafın altında adınızla görünecek.</p>"; return; }
-    d.textContent = j.neden === "sinir" ? "Bugün çok sayıda gönderim yapıldı; yarın yeniden deneyin." : "Gönderilemedi; WhatsApp’tan yazabilirsiniz.";
+    const hata = await bilgiGonder(form.dataset.no, v.get("metin"), (v.get("ad") || "").trim(), v.get("web_sitesi"));
+    if (!hata) { form.innerHTML = "<p class=\"bilgi-tamam\"><b>Teşekkürler!</b> Bilginiz bize ulaştı; onaylanınca bu fotoğrafın altında adınızla görünecek.</p>"; return; }
+    d.textContent = hata;
   } catch { d.textContent = "Bağlantı koptu; yeniden deneyin."; }
   b.disabled = false;
 }));
+
+/* Tanıyor musunuz?: açıklamasız fotoğraflar tek tek; yaz-gönder ya da geç. Görülenler hatırlanır. */
+(function () {
+  const k = document.getElementById("tanima");
+  if (!k) return;
+  const M = k.dataset.medya, form = k.querySelector(".tn-form"), resim = document.getElementById("tn-resim");
+  let L = [], i = 0, gorulen = [];
+  try { gorulen = JSON.parse(localStorage.getItem("tn-gorulen") || "[]"); } catch (e) { /* yok */ }
+  const kaydet = (no) => { gorulen.push(no); gorulen = gorulen.slice(-3000); try { localStorage.setItem("tn-gorulen", JSON.stringify(gorulen)); } catch (e) { /* yok */ } };
+  const goster = () => {
+    if (i >= L.length) { k.querySelector(".tn-foto").innerHTML = "<p class=\"bilgi-tamam\">Bütün fotoğraflara baktınız, çok teşekkürler! Aşağıdaki albümlerden de göz atabilirsiniz.</p>"; form.hidden = true; return; }
+    const [no, id, alb] = L[i];
+    resim.src = `${M}/b/${id}.jpg`; k.querySelector(".tn-link").href = `/foto/${no}/`;
+    document.getElementById("tn-no").textContent = `Fotoğraf No. ${no} · ${alb}`;
+    form.dataset.no = no; form.metin.value = "";
+    document.getElementById("tn-sayac").textContent = `${(L.length - i).toLocaleString("tr-TR")} fotoğraf bekliyor`;
+    if (L[i + 1]) new Image().src = `${M}/b/${L[i + 1][1]}.jpg`;
+  };
+  const sonraki = () => { kaydet(L[i][0]); i++; goster(); };
+  fetch("/veri/taniyor.json").then((r) => r.json()).then((d) => {
+    const g = new Set(gorulen);
+    L = d.filter((x) => !g.has(x[0]));
+    for (let j = L.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [L[j], L[r]] = [L[r], L[j]]; }
+    adDoldur(form); goster();
+  });
+  document.getElementById("tn-gec").addEventListener("click", () => { form.querySelector(".hb-durum").textContent = ""; sonraki(); });
+  form.addEventListener("gonderildi", () => setTimeout(sonraki, 900));
+})();

@@ -19,7 +19,7 @@ def build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM=(), mekan=None):
         "foto": [[f["no"], f["id"], a["slug"], f["a"], f["w"], f["h"],
                   (int(f["_yil"]) if str(f.get("_yil") or "").isdigit() else mekan.yil(f["a"])) or "",
                   [m["slug"] for m in H.get("foto_mekan", {}).get(f["id"], [])],
-                  [int("_yil" in f), int("_mekan" in f)], f.get("_dondur", 0)] for f, a in TEKIL],
+                  [int("_yil" in f), int("_mekan" in f)], f.get("_dondur", 0), f.get("_kirp")] for f, a in TEKIL],
         "mekanlar": [[m["slug"], m["ad"]] for m in json.loads((DATA / "mekanlar.json").read_text(encoding="utf-8"))],
         "benzer": json.loads((DATA / "benzer.json").read_text(encoding="utf-8")) if (DATA / "benzer.json").exists() else [],
         "cop": [list(x) for x in YONETIM_SILINEN],

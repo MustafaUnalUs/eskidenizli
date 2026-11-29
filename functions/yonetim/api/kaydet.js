@@ -1,6 +1,6 @@
 // POST /yonetim/api/kaydet  {islemler: [...]} → data/yonetim.json ve data/yonetim-gecmis.json'u tek değişiklikte GitHub'a yazar.
 // Site 1-2 dakika içinde yeniden kurulur. İşlem türleri:
-//   {tur:"foto", no, alan:"a"|"album"|"sil"|"yil"|"mekan"|"dondur", deger, once}
+//   {tur:"foto", no, alan:"a"|"album"|"sil"|"yil"|"mekan"|"dondur"|"kirp", deger, once}
 //   {tur:"album", slug, alan:"ad"|"grup"|"aciklama"|"kapak"|"sira", deger, once}
 //   {tur:"yeni_album", slug, ad, grup}   {tur:"album_sil", slug}   {tur:"album_geri", slug}
 import { jsonOku, kaydet } from "../../../lib/github.js";
@@ -17,6 +17,11 @@ function uygula(Y, i) {
     else if (i.alan === "sil") { if (i.deger) d.sil = true; else delete d.sil; }
     else if (i.alan === "yil") { const y = parseInt(i.deger, 10); if (y >= 1800 && y <= 2100) d.yil = y; else delete d.yil; }
     else if (i.alan === "mekan") { if (Array.isArray(i.deger)) d.mekan = i.deger.filter(slugmu).slice(0, 20); else delete d.mekan; }
+    else if (i.alan === "kirp") {
+      const k = Array.isArray(i.deger) && i.deger.length === 4 ? i.deger.map(Number) : null;
+      if (k && k.every((v) => v >= 0 && v <= 1) && k[2] > 0.02 && k[3] > 0.02 && k[0] + k[2] <= 1.001 && k[1] + k[3] <= 1.001) d.kirp = k.map((v) => Math.round(v * 10000) / 10000);
+      else delete d.kirp;
+    }
     else if (i.alan === "dondur") { const r = ((parseInt(i.deger, 10) || 0) % 360 + 360) % 360; if (r) d.dondur = r; else delete d.dondur; }
     else return false;
     if (!Object.keys(d).length) delete Y.foto[i.no];

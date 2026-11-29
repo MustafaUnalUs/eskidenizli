@@ -15,29 +15,35 @@ export async function onRequestGet({ env }) {
 
 export async function onRequestPost({ request, env, data }) {
   const g = await request.json();
-  const k = await env.GELEN.get(`b:${g.id}`, "json");
-  if (!k) return json({ ok: false, hata: "Bulunamadı" }, 404);
   if (g.islem === "sil") { await env.GELEN.delete(`b:${g.id}`); return json({ ok: true }); }
-  if (g.islem !== "onay") return json({ ok: false }, 400);
+  // tek onay ya da toplu onay: hepsi tek değişiklikte GitHub'a yazılır
+  const liste = g.islem === "onay_toplu" ? (g.liste || []) : g.islem === "onay" ? [g] : [];
+  if (!liste.length) return json({ ok: false, hata: "Onaylanacak bilgi yok." }, 400);
   if (!env.GITHUB_TOKEN) return json({ ok: false, hata: "GITHUB_TOKEN ayarlı değil; onay kapalı." }, 503);
-  const metin = kirp(g.metin, 2000), gonderen = kirp(g.gonderen, 120);
-  if (!metin) return json({ ok: false, hata: "Metin boş olamaz." }, 400);
+  const hazir = [];
+  for (const x of liste.slice(0, 200)) {
+    const k = await env.GELEN.get(`b:${x.id}`, "json");
+    const metin = kirp(x.metin, 2000);
+    if (k && metin) hazir.push({ k, id: x.id, fid: kirp(x.fid, 80), metin, gonderen: kirp(x.gonderen, 120), aciklamaYap: !!x.aciklamaYap });
+  }
+  if (!hazir.length) return json({ ok: false, hata: "Bilgiler bulunamadı (başka bir pencerede onaylanmış olabilir)." }, 404);
   try {
     await kaydet(env, async () => {
       const B = await jsonOku(env, "data/bilgiler-onay.json", []);
-      B.push({ no: k.no, id: kirp(g.fid, 80), metin, gonderen, tarih: bugun() });
+      for (const h of hazir) B.push({ no: h.k.no, id: h.fid, metin: h.metin, gonderen: h.gonderen, tarih: bugun() });
       const dosyalar = [{ yol: "data/bilgiler-onay.json", icerik: JSON.stringify(B, null, 1) + "\n" }];
-      if (g.aciklamaYap) {  // açıklaması olmayan fotoğrafta bilgi açıklama olarak da yazılsın
+      const acik = hazir.filter((h) => h.aciklamaYap);
+      if (acik.length) {  // açıklaması olmayan fotoğrafta bilgi açıklama olarak da yazılır
         const Y = await jsonOku(env, "data/yonetim.json", {});
         const G = await jsonOku(env, "data/yonetim-gecmis.json", []);
-        Y.foto ||= {}; const once = (Y.foto[k.no] || {}).a ?? "";
-        (Y.foto[k.no] ||= {}).a = metin;
-        G.unshift({ zaman: new Date().toISOString(), kim: data.kim, aciklama: "okur bilgisi açıklama yapıldı", islemler: [{ tur: "foto", no: k.no, alan: "a", deger: metin, once }] });
+        Y.foto ||= {};
+        const islemler = acik.map((h) => { const once = (Y.foto[h.k.no] || {}).a ?? ""; (Y.foto[h.k.no] ||= {}).a = h.metin; return { tur: "foto", no: h.k.no, alan: "a", deger: h.metin, once }; });
+        G.unshift({ zaman: new Date().toISOString(), kim: data.kim, aciklama: `${acik.length} okur bilgisi açıklama yapıldı`, islemler });
         dosyalar.push({ yol: "data/yonetim.json", icerik: JSON.stringify(Y, null, 1) + "\n" }, { yol: "data/yonetim-gecmis.json", icerik: JSON.stringify(G.slice(0, 300), null, 1) + "\n" });
       }
-      return { mesaj: `Okur bilgisi eklendi: No. ${k.no}${gonderen ? " (" + gonderen + ")" : ""}`, dosyalar, sonuc: true };
+      return { mesaj: `Okur bilgisi onaylandı: ${hazir.length} bilgi (No. ${[...new Set(hazir.map((h) => h.k.no))].slice(0, 8).join(", ")})`, dosyalar, sonuc: true };
     });
-    await env.GELEN.delete(`b:${g.id}`);
-    return json({ ok: true });
+    for (const h of hazir) await env.GELEN.delete(`b:${h.id}`);
+    return json({ ok: true, sayi: hazir.length });
   } catch (e) { return json({ ok: false, hata: "Kaydedilemedi: " + e.message }, 500); }
 }

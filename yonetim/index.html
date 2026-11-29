@@ -55,6 +55,7 @@
   <section id="s-bilgi" class="sekme" hidden>
     <h2>Okurlardan gelen bilgiler</h2>
     <p>Fotoğraf sayfalarındaki “Bildiğiniz bir şey var mı?” formundan gelenler. Onaylanan bilgi fotoğrafın altında “Topluluktan bilgiler” bölümünde, gönderenin adıyla görünür.</p>
+    <p class="dugmeler"><button type="button" id="b-hepsi">Görünenlerin hepsini onayla</button></p>
     <div id="b-liste" class="bilgiler"><p>Yükleniyor…</p></div>
   </section>
 
@@ -114,7 +115,7 @@
       <label>Açıklama<textarea id="d-aciklama" rows="6"></textarea></label>
       <label>Albüm<select id="d-album"></select></label>
       <div class="ikili"><label>Yıl<input id="d-yil" inputmode="numeric" maxlength="4" placeholder="Örn. 1958"></label>
-        <label>Döndür<span class="dondur"><button type="button" class="ince" id="d-sol" aria-label="Sola çevir">↺</button><button type="button" class="ince" id="d-sag" aria-label="Sağa çevir">↻</button></span></label></div>
+        <label>Döndür ve kırp<span class="dondur"><button type="button" class="ince" id="d-sol" aria-label="Sola çevir">↺</button><button type="button" class="ince" id="d-sag" aria-label="Sağa çevir">↻</button><button type="button" class="ince" id="d-kirp">Kırp</button></span></label></div>
       <details id="d-mekan-kutu"><summary>Mekânlar: <span id="d-mekan-ozet"></span></summary><div id="d-mekan" class="mekan-sec"></div>
         <p><button type="button" class="ince" id="d-mekan-oto">Otomatiğe döndür</button></p></details>
       <p class="dugmeler">
@@ -153,6 +154,13 @@
   <p>Birbirine çok benzeyen fotoğraflar. Aynıysa silinecek olanı seçin; farklıysa “Farklı” deyin, bir daha sorulmaz.</p>
   <div id="k-liste"></div>
   <p class="dugmeler"><button class="ince">Kapat</button></p>
+</form></dialog>
+
+<dialog id="kirpici"><form method="dialog" class="pencere">
+  <h2>Kırp</h2>
+  <p>Fotoğrafın üzerinde parmağınızla ya da fareyle sürükleyerek kalacak alanı çizin. Kenarları yeniden çizerek düzeltebilirsiniz.</p>
+  <div class="kirp-alan"><canvas id="k-tuval"></canvas><div id="k-kutu" hidden></div></div>
+  <p class="dugmeler"><button type="button" id="k-uygula">Kırpmayı uygula</button><button type="button" class="ince" id="k-kaldir">Kırpmayı kaldır</button><button class="ince">Vazgeç</button></p>
 </form></dialog>
 
 <dialog id="bekleyen"><form method="dialog"><h2>Kaydedilecek değişiklikler</h2><ol id="bekleyen-liste"></ol><p class="dugmeler"><button class="ince">Kapat</button></p></form></dialog>

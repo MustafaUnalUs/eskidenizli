@@ -17,10 +17,20 @@ def build_taniyor(H):
     body = f"""<header class="sayfa-bas">
   <p class="dosya">Katkı</p>
   <h1>Bunları <em>tanıyor musunuz?</em></h1>
-  <p class="giris">Arşivdeki {nokta(len(bos))} fotoğrafın henüz açıklaması yok: yeri, yılı, içindekiler bilinmiyor. Birini tanırsanız fotoğrafa dokunun, numarasıyla bize yazın. Bilgiyi adınızla fotoğrafın altına ekleriz.</p>
-  <p class="dugmeler"><a class="dugme dugme-wa" href="{L['whatsapp']}" rel="noopener" target="_blank">{H['WA_IC']}<span>WhatsApp’tan yazın</span></a></p>
+  <p class="giris">Arşivdeki {nokta(len(bos))} fotoğrafın henüz açıklaması yok. Fotoğraflar tek tek gelir: tanıdığınız bir yer, yıl ya da yüz varsa bir cümleyle yazın, tanımıyorsanız geçin. Yazdıklarınız onaylanınca fotoğrafın altında adınızla görünür.</p>
 </header>
-<section class="bolum ust-yok">
+<section class="bolum ust-yok tanima" id="tanima" data-medya="{MEDYA}" aria-label="Hızlı tanıma">
+  <div class="tn-foto"><a class="tn-link" href="/" target="_blank" title="Büyük halini açın"><img alt="Açıklaması olmayan fotoğraf" id="tn-resim"></a><p class="tn-no" id="tn-no"></p></div>
+  <form class="hizli-bilgi tn-form" data-sonraki novalidate>
+    <label for="tn-metin">Bu fotoğraf hakkında ne biliyorsunuz?</label>
+    <textarea id="tn-metin" name="metin" rows="4" maxlength="2000" placeholder="Örn. Delikliçınar, 1960’lar. Soldaki dükkân dedemin berber dükkânıydı."></textarea>
+    <input name="ad" maxlength="120" autocomplete="name" placeholder="Adınız (isteğe bağlı, bilginin altında görünür)" aria-label="Adınız">
+    <p class="dugmeler"><button class="dugme" type="submit">Gönder, sonrakine geç</button><button class="dugme dugme-cizgi" type="button" id="tn-gec">Tanımıyorum, sonraki</button></p>
+    <p class="hb-durum" role="status" aria-live="polite"></p>
+    <p class="kucuk" id="tn-sayac"></p>
+  </form>
+</section>
+<section class="bolum">
   <h2 class="onyil-bas">Bugünün soruları</h2>
   <p class="kucuk">Her gün 12 yeni fotoğraf. Başka fotoğraflar için düğmeye basın.</p>
   <div class="album-sayfa" id="tn-gun" data-medya="{MEDYA}"></div>
