@@ -299,3 +299,9 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
 .ana-blok.ana-iki { border-top: 0; }
 #gonder { --murekkep: #F3F5F4; --soluk: #C3D0DA; --vurgu: #6FD0C9; --cizgi: rgba(255,255,255,.25); color: var(--murekkep); }
 #gonder a:not(.dugme) { color: #8FE0DA; }
+/* iç sayfa başlığı: kenardan kenara renkli şerit (eski giriş kuralları .giris paragrafına karışmasın) */
+.sayfa-bas { position: relative; margin: 0 auto 2.2rem; padding: 1.8rem 1.25rem 1.9rem;
+  background: var(--bant-2); box-shadow: 0 0 0 100vmax var(--bant-2); clip-path: inset(0 -100vmax); }
+.sayfa-bas h1 { margin: .2rem 0 0; }
+.sayfa-bas .giris { position: static; max-width: 46em; margin: .7rem 0 0; padding: 0; transform: none; color: var(--soluk); font-size: 1.1rem; }
+.sayfa-bas + .bolum.ust-yok { padding-top: 0; }
