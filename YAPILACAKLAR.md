@@ -12,8 +12,18 @@ Her yeni çalışmada önce buraya bakılır.
       (bunları Claude ekleyebilir; Pages Write izni var). O zamana kadar giriş geçici şifreyle (`YONETICI_SIFRE`).
 - [x] **ntfy bildirimleri** (29 Kasım 2026 denendi, çalışıyor): telefonda ntfy uygulaması, konu adı Pages gizli değişkeni `NTFY_KONU` (sahibine söylendi). Bir deneme gönderimiyle doğrulanacak.
 
+## Facebook yorumları → panel (YARIM, 30 Kasım 2026)
+- Amaç: sitedeki fotoğrafların Facebook'taki takipçi yorumlarını çekip panelin Bilgiler sekmesine "Facebook yorumu" olarak düşürmek;
+  sahip onaylayınca fotoğrafın altında "Facebook'ta bir takipçimiz" adıyla (yazar adı olmadan) yayınlanır. Hiçbir yorum onaysız yayınlanmaz.
+- Fotoğraf kimlikleri (data/albumler.json "id") Facebook fotoğraf kimlikleridir: GET /{id}/comments?fields=message,created_time&limit=100.
+- Meta uygulaması hazır: "Eski Denizli Arşiv" (App ID 4773396832895267, Development modunda kalacak). İzinler: pages_show_list,
+  pages_read_engagement, pages_read_user_content, business_management. Sayfa "Eski Denizli işletmesi" portföyüne bağlı; sahip tam erişimli.
+- Anahtar: sahip, süresiz SAYFA anahtarını ortamın Network secrets bölümüne ekleyecek (host graph.facebook.com, Authorization: Bearer).
+  Eklendikten sonra YENİ oturumda çekilecek. Yorumlar KV'ye "b:" kaydı olarak (kaynak: facebook) yazılabilir ya da data/fb-yorumlar.json'dan
+  panele beslenebilir; çöp yorumlar ("çok güzel", emoji) baştan elenmeli.
+
 ## YouTube
-- [ ] 29 Kasım 2026'da kanala 6 video yüklendi; siteye eklenmesi sahibinin isteğiyle durduruldu ("bırak").
+- [x] 29 Kasım 2026'da kanala 6 video yüklendi; 3'ü 30 Kasım'da eklendi.
       Kimliği bilinenler: s-BNoZzQNms (1969 TCDD gezisi), lrf1HooncYk (Milli Mücadelede Denizli hareketi, videolar.json'da var),
       _K-4EGgsEcU (Denizlispor–Fenerbahçe 1986-87). Bilinmeyenler: IU2VDG65hBE (1321008388931904), IxSLb0Yij6I, ySEzk3JOJUg (başlık ve açıklama yok).
       YouTube'da başlıkları sayı olarak duruyor; sahip başlık verirse eklenir.
