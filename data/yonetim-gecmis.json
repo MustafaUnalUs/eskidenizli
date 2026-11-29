@@ -1,5 +1,110 @@
 [
  {
+  "zaman": "2026-11-29T20:17:58.634Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0059 açıklaması; No. 0066 açıklaması; No. 0069 açıklaması",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0059",
+    "alan": "a",
+    "deger": "Çamlık caddesi",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0066",
+    "alan": "a",
+    "deger": "Yeni cami",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0069",
+    "alan": "a",
+    "deger": "Candoğan parkı",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0071",
+    "alan": "a",
+    "deger": "Fırka bahçesi",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0073",
+    "alan": "a",
+    "deger": "Delikliçınar meydanı seksenler",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0075",
+    "alan": "a",
+    "deger": "eski Vilayet Hükümet konağı",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0078",
+    "alan": "a",
+    "deger": "bayramyeri",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0078",
+    "alan": "yil",
+    "deger": "1935",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0079",
+    "alan": "a",
+    "deger": "Delikliçınardan Lise caddesine doğru",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0079",
+    "alan": "yil",
+    "deger": "1935",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0082",
+    "alan": "a",
+    "deger": "Selçuk caddesi",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0082",
+    "alan": "yil",
+    "deger": "1935",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0085",
+    "alan": "a",
+    "deger": "Enverpaşa caddesi",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0085",
+    "alan": "yil",
+    "deger": "1935",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-29T19:20:09.528Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 0006 açıklaması; No. 0008 açıklaması; No. 0009 açıklaması",
