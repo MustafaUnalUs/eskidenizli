@@ -4,7 +4,7 @@ const EN_FAZLA_FOTO = 6, EN_FAZLA_BOYUT = 15 * 1024 * 1024, GUNLUK_SINIR = 15;
 const yanit = (veri, durum = 200) => new Response(JSON.stringify(veri), { status: durum, headers: { "content-type": "application/json; charset=utf-8" } });
 const kirp = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n);
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.GELEN) return yanit({ ok: false, neden: "kurulmadi" }, 503);
   let form;
   try { form = await request.formData(); } catch { return yanit({ ok: false, neden: "bicim" }, 400); }
@@ -37,6 +37,11 @@ export async function onRequestPost({ request, env }) {
   }
   await env.GELEN.put(`g:${id}`, JSON.stringify(kayit), { metadata: { ad: kayit.ad, yer: kayit.yer, n: kayit.foto.length } });
   await env.GELEN.put(sayKey, String(say + 1), { expirationTtl: 60 * 60 * 26 });
+  if (env.NTFY_KONU) { // telefona anlık bildirim (ntfy uygulaması); içerikte yalnız ad, yer ve fotoğraf sayısı
+    waitUntil(fetch("https://ntfy.sh/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      topic: env.NTFY_KONU, title: "Eski Denizli: yeni fotoğraf geldi", tags: ["camera"], click: "https://eskidenizli.com/gelen/",
+      message: `${kayit.ad || "Adsız biri"} ${kayit.foto.length} fotoğraf gönderdi${kayit.yer ? " · " + kayit.yer : ""}${kayit.yil ? " · " + kayit.yil : ""}` }) }).catch(() => {}));
+  }
   return yanit({ ok: true, id });
 }
 

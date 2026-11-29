@@ -11,6 +11,11 @@ def build(H):
     E, MEDYA, ORIGIN, kisalt = H["E"], H["MEDYA"], H["ORIGIN"], H["kisalt"]
     p = H["DATA"] / "degisiklikler.json"
     G = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    gp = H["DATA"] / "gelen-onay.json"  # panelden yayına alınan okur fotoğrafları
+    if gp.exists():
+        G = G + [{"tarih": r["tarih"], "tur": "foto", "no": r["no"], "id": r["id"], "metin": r["a"], "gonderen": r.get("gonderen", "")}
+                 for r in json.loads(gp.read_text(encoding="utf-8"))]
+        G.sort(key=lambda g: g["tarih"], reverse=True)
     tekrar = json.loads((H["DATA"] / "tekrarlar.json").read_text(encoding="utf-8")) if (H["DATA"] / "tekrarlar.json").exists() else {}
     satirlar, ogeler, son = [], [], None
     for g in G[:200]:
@@ -18,7 +23,14 @@ def build(H):
         gun = f"{d.day} {AY[d.month - 1]} {d.year}"
         if gun != son:
             satirlar.append(f'<h2 class="onyil-bas">{gun}</h2>'); son = gun
-        if g["tur"] == "bilgi":
+        if g["tur"] == "foto":
+            yol = f"/foto/{g['no']}/"
+            baslik = f"Fotoğraf No. {g['no']}: okurdan yeni fotoğraf"
+            kim = f'<p class="kucuk">Gönderen: {E(g["gonderen"])}</p>' if g.get("gonderen") else ""
+            satirlar.append(f'<article class="yn"><a href="{yol}"><img src="{MEDYA}/k/{E(g["id"])}.webp" alt="" loading="lazy"></a>'
+                            f'<div><p class="dosya">Okurdan yeni fotoğraf</p><h3><a href="{yol}">Fotoğraf No. {g["no"]}</a></h3><p>{E(g["metin"])}</p>{kim}</div></article>')
+            aciklama = g["metin"]
+        elif g["tur"] == "bilgi":
             no = tekrar.get(g["no"], g["no"])
             yol = f"/foto/{no}/"
             baslik = f"Fotoğraf No. {no}: yeni bilgi"

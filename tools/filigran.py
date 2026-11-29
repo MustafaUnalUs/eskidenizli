@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 ROZET = ROOT / "tools" / "logo" / "filigran-rozet.png"
-FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+FONT = str(ROOT / "tools" / "logo" / "Inter-SemiBold.otf")  # depoda: Cloudflare kurulumunda da bulunsun (OFL lisanslı)
 LACI = (29, 43, 62)
 SAYDAMLIK = 0.58  # 1 = tam görünür
 

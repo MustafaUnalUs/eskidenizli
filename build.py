@@ -6,7 +6,7 @@ data/ ve static/ klasörlerinden docs/ altına statik site üretir:
 Görseller (logo, simgeler, paylaşım kartları) için: python3 tools/gorseller.py
 """
 import html
-import json
+import json, sys
 import re
 import os
 import shutil
@@ -359,6 +359,17 @@ def albumler():
         a = ham.get(o["eski"])
         if not a: continue
         A.append(dict(a, slug=o["slug"], ad=o["ad"], grup=o["grup"]))
+    # panelden onaylanan okur fotoğrafları (data/gelen-onay.json): seçilen albüme, verilmiş numarasıyla eklenir
+    sys.path.insert(0, str(ROOT / "tools"))
+    import gelen_isle
+    okur = {"slug": "okurlardan", "ad": "Okurlardan gelenler", "grup": "sehir", "foto": [],
+            "aciklama": "eskidenizli.com/gonder/ sayfasından gönderilen, incelenip yayına alınan fotoğraflar."}
+    A.insert(2, okur)
+    for r in gelen_isle.kayitlar():
+        a = next((x for x in A if x["slug"] == r["album"]), okur)
+        w, h = gelen_isle.isle(r)
+        a["foto"].append({"id": r["id"], "w": w, "h": h, "t": r["t"], "a": r["a"], "no": r["no"]})
+    A = [x for x in A if x["foto"]]
     # numaralar data/albumler.json içinde kalıcıdır; yeni eklenen fotoğraf en büyük numaradan devam eder
     n = max((int(f["no"]) for a in A for f in a["foto"] if f.get("no")), default=0)
     # görsel olarak aynı olan tekrarlar (data/tekrarlar.json: kaldırılan no -> tutulan no) albümden çıkar
@@ -568,6 +579,7 @@ def main():
     global GUNUN
     GUNUN = sayfalar.gunun_listesi(ALB)
     (OUT / "veri").mkdir(parents=True, exist_ok=True)
+    (OUT / "veri" / "son.json").write_text(json.dumps({"no": max(int(f["no"]) for a in ALB for f in a["foto"])}), encoding="utf-8")
     (OUT / "veri" / "gunun.json").write_text(json.dumps(GUNUN, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     build_home(); build_gonder(); build_album(); build_sehit(); build_404(); build_cevrimdisi()
     H = yardim()

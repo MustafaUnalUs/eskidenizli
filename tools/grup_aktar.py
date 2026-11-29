@@ -17,6 +17,8 @@ def main():
     secim = json.load(open(sys.argv[1], encoding="utf-8"))
     albumler = json.loads((D / "albumler.json").read_text(encoding="utf-8"))
     n = max(int(f["no"]) for a in albumler for f in a["foto"] if f.get("no"))
+    go = D / "gelen-onay.json"  # panelden yayına alınanların numaraları da dolu sayılır
+    if go.exists(): n = max([n] + [int(r["no"]) for r in json.loads(go.read_text(encoding="utf-8"))])
     alb = next((a for a in albumler if a["slug"] == SLUG_ESKI), None)
     if not alb:
         alb = {"slug": SLUG_ESKI, "ad": AD, "aciklama": "Eski Denizli ve Eski Pamukkale Facebook gruplarında paylaşılan, sayfanın albümlerinde olmayan fotoğraflar.", "foto": []}
