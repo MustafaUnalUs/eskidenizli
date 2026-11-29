@@ -403,3 +403,13 @@ main:has(> #gonder:last-child) + .alt { margin-top: 0; border-top: 0; }
 .yil-kareler a:hover img { transform: scale(1.04); }
 @media (min-width: 900px) { .yil-satir { grid-template-columns: 260px 1fr; align-items: center; } .yil-kareler { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 900px) { .yil-cetvel a { grid-template-rows: 40px auto auto; } }
+/* Kitaplık: bizim kitabımız */
+.kitabimiz { display: grid; gap: 1.6rem 3rem; align-items: center; }
+.kitabimiz-kapak { display: block; max-width: 240px; }
+.kitabimiz-kapak img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 18px 40px rgba(22, 36, 58, .3); transition: transform .3s; }
+.kitabimiz-kapak:hover img { transform: translateY(-4px) rotate(-1deg); }
+.kitabimiz .dosya { color: var(--tk); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0; }
+.kitabimiz h2 { margin: .3rem 0 .6rem; }
+.kitabimiz h2::before { display: none !important; }
+.kitabimiz p { max-width: 52ch; }
+@media (min-width: 760px) { .kitabimiz { grid-template-columns: 240px 1fr; } }

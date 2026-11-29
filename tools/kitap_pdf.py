@@ -13,7 +13,7 @@ BOLUMLER = [
     ("Meydanlar, sokaklar, yapılar", "Delikliçınar’dan Bayramyeri’ne, Kaleiçi’nden istasyona: bir şehrin değişen yüzü.",
      ["manzara-ve-mimari", "deliklicinar-yeni-cami", "kartpostallar"], 22),
     ("Çarşı, dükkân, gündelik hayat", "Esnaf, pazar, sinema, düğün, piknik: sıradan günlerin kıymetli kareleri.",
-     ["gundelik-hayat", "cemiyet-ve-ticaret", "otomobil-otobus-kamyon", "dunya-hep-renkliydi"], 20),
+     ["gundelik-hayat", "cemiyet-ve-ticaret", "otomobil-otobus-kamyon", "dunya-hep-renkliydi", "grup-paylasimlarindan"], 22),
     ("Okullar, bayramlar, törenler", "Sınıf fotoğrafları, 19 Mayıslar, 29 Ekimler, seçimler.",
      ["okul-hatiralari", "denizli-lisesi-19-mayis", "bayram-toren-secim", "denizlispor-ve-spor"], 20),
     ("Pamukkale ve antik kentler", "Travertenlerin herkese açık olduğu yıllardan Hierapolis ve Laodikeia’ya.",
@@ -95,39 +95,36 @@ def main():
         bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span>{bi:02d}</span><h2>{E(baslik)}</h2><p>{E(alt)}</p></div>{"".join(fig)}</section>')
     katki = __import__("sayfalar").katkilar(b.ALB)
     kisiler = ", ".join(ad for ad, _ in katki)
-    page = f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
-@font-face {{ font-family: S; src: url(file:///usr/share/fonts/truetype/crosextra/Caladea-Regular.ttf); }}
-@font-face {{ font-family: S; src: url(file:///usr/share/fonts/truetype/crosextra/Caladea-Bold.ttf); font-weight: 700; }}
-@font-face {{ font-family: S; src: url(file:///usr/share/fonts/truetype/crosextra/Caladea-Italic.ttf); font-style: italic; }}
-@font-face {{ font-family: I; src: url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf); }}
-@font-face {{ font-family: I; src: url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf); font-weight: 700; }}
-@page {{ size: A4; margin: 16mm 16mm 18mm; @bottom-center {{ content: counter(page); font: 9pt I; color: #8b8272; }} }}
+    page = f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="file://{ROOT / "assets" / "fonts" / "fonts.css"}"><style>
+@page {{ size: A4; margin: 16mm 16mm 18mm; @bottom-center {{ content: counter(page); font: 600 9pt Archivo; color: #2F8F8B; }} }}
 @page :first {{ margin: 0; }}
-body {{ font: 10.5pt/1.5 I; color: #1f2630; margin: 0; }}
-.kapak {{ height: 297mm; background: #1d3349; color: #f3ecdf; display: flex; flex-direction: column; justify-content: flex-end; padding: 22mm; box-sizing: border-box; page-break-after: always;
-  background-image: linear-gradient(to top, rgba(29,51,73,1) 38%, rgba(29,51,73,.15)), url(file://{baski_jpg(ROOT / "medya" / "b" / "515344380599703.jpg")}); background-size: cover; background-position: center top; }}
-.kapak small {{ font: 700 10pt I; letter-spacing: .14em; color: #e9c478; text-transform: uppercase; }}
-.kapak h1 {{ font: 700 54pt/1 S; margin: 5mm 0 4mm; }}
-.kapak p {{ font: italic 16pt S; margin: 0; color: #d5dde6; }}
+body {{ font: 10.5pt/1.5 Archivo; color: #16243A; margin: 0; }}
+.kapak {{ height: 297mm; background: #16243A; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 22mm; box-sizing: border-box; page-break-after: always;
+  background-image: linear-gradient(to bottom, rgba(22,36,58,0) 0, rgba(22,36,58,.1) 40%, #16243A 61%), url(file://{ROOT / "static" / "img" / "giris-catalcesme.jpg"}); background-size: 100% 100%, auto 62%; background-repeat: no-repeat; background-position: center top; }}
+.kapak img {{ width: 46mm; height: 46mm; margin-bottom: 8mm; }}
+.kapak small {{ font: 700 10pt Archivo; letter-spacing: .14em; color: #6FD0C9; text-transform: uppercase; }}
+.kapak h1 {{ font: 800 54pt/1 Archivo; font-stretch: 75%; margin: 4mm 0 4mm; letter-spacing: -.01em; }}
+.kapak p {{ font: 500 16pt Archivo; margin: 0; color: #C3D0DA; }}
 .giris {{ page-break-after: always; padding-top: 30mm; }}
-.giris h2 {{ font: 700 24pt S; }}
-.giris p {{ font: 11.5pt/1.65 I; max-width: 150mm; }}
-.taslak {{ border: 1.5pt solid #a8432a; padding: 4mm 5mm; color: #8a3220; font-size: 10pt; margin-top: 10mm; }}
+.giris h2 {{ font: 800 26pt Archivo; font-stretch: 75%; }}
+.giris h2::before, .son h2::before {{ content: ""; display: block; width: 16mm; height: 1.6mm; background: #2F8F8B; border-radius: 1mm; margin-bottom: 4mm; }}
+.giris p {{ font: 11.5pt/1.65 Archivo; max-width: 150mm; }}
+.taslak {{ border-left: 1.6mm solid #2F8F8B; background: #E3EDEB; padding: 4mm 5mm; color: #16243A; font-size: 10pt; margin-top: 10mm; }}
 .bolum-kapak {{ page-break-before: always; height: 235mm; display: flex; flex-direction: column; justify-content: center; }}
-.bolum-kapak span {{ font: 700 64pt S; color: #a8432a; }}
-.bolum-kapak h2 {{ font: 700 32pt/1.1 S; margin: 2mm 0 4mm; }}
-.bolum-kapak p {{ font: italic 14pt S; color: #5f594d; max-width: 140mm; }}
+.bolum-kapak span {{ font: 800 78pt/1 Archivo; font-stretch: 75%; color: #2F8F8B; }}
+.bolum-kapak h2 {{ font: 800 34pt/1.05 Archivo; font-stretch: 75%; margin: 3mm 0 4mm; }}
+.bolum-kapak p {{ font: 500 14pt/1.4 Archivo; color: #5C6B78; max-width: 140mm; }}
 figure {{ margin: 0 0 8mm; break-inside: avoid; }}
-figure img {{ display: block; width: 100%; object-fit: contain; background: #f4efe4; }}
+figure img {{ display: block; width: 100%; object-fit: contain; background: #E8EDEC; }}
 figure.yatay img {{ max-height: 112mm; }}
 figure.dikey {{ page-break-before: always; }} figure.dikey img {{ max-height: 225mm; }}
-figcaption {{ font: italic 11pt/1.45 S; margin-top: 2.5mm; }}
-figcaption span {{ display: block; font: 8pt I; color: #8b8272; font-style: normal; margin-top: 1mm; letter-spacing: .04em; }}
+figcaption {{ font: 500 10.5pt/1.45 Archivo; margin-top: 2.5mm; }}
+figcaption span {{ display: block; font: 700 8pt Archivo; color: #2F8F8B; margin-top: 1mm; letter-spacing: .04em; }}
 .son {{ page-break-before: always; padding-top: 20mm; }}
-.son h2 {{ font: 700 20pt S; }}
+.son h2 {{ font: 800 22pt Archivo; font-stretch: 75%; }}
 .son p {{ font-size: 10pt; }}
 </style></head><body>
-<div class="kapak"><small>Eski Denizli · topluluk fotoğraf arşivi</small><h1>Bir Şehrin<br>Albümü</h1><p>Denizli’nin eski fotoğraflarından {toplam} kare</p></div>
+<div class="kapak"><img src="file://{ROOT / "static" / "img" / "logo.svg"}"><small>Eski Denizli · Denizli’nin ortak hafızası</small><h1>Bir Şehrin<br>Albümü</h1><p>Denizli’nin eski fotoğraflarından {toplam} kare</p></div>
 <div class="giris"><h2>Bu kitap hakkında</h2>
 <p>Eski Denizli, 2014’ten beri Facebook’ta büyüyen, 50.000’i aşkın takipçinin aile albümlerinden, çekmecelerinden çıkan fotoğraflarla oluşmuş bir topluluk arşividir. Bugün {b.nokta(len(b.TEKIL))} fotoğrafın tamamı eskidenizli.com’da numaralı, aranabilir ve ücretsiz olarak duruyor.</p>
 <p>Bu kitap o arşivden seçilmiş {toplam} kareyi altı bölümde bir araya getiriyor. Her fotoğrafın altındaki numara, sitedeki sayfasının numarasıdır: eskidenizli.com/foto/<i>numara</i> adresinde büyüğünü görebilir, bildiğiniz bir şeyi ekleyebilirsiniz.</p>
