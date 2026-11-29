@@ -1,5 +1,24 @@
 [
  {
+  "zaman": "2026-11-29T20:53:13.208Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 1123 kırpıldı",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "1123",
+    "alan": "kirp",
+    "deger": [
+     0.002350596141083346,
+     0.008487508705470086,
+     0.9976494038589167,
+     0.9852718757804624
+    ],
+    "once": null
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-29T20:27:04.240Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 0005 silindi",
