@@ -1,5 +1,33 @@
 [
  {
+  "zaman": "2026-11-29T15:54:31.612Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 1961: “kelekçi” → “Kelekçi”; No. 1977: “kelekçi” → “Kelekçi”; No. 1994: “kelekçi” → “Kelekçi”",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "1961",
+    "alan": "a",
+    "deger": "Acıpayam Kelekçi Dalaman çayı 1940'lar",
+    "once": "Acıpayam kelekçi Dalaman çayı 1940'lar"
+   },
+   {
+    "tur": "foto",
+    "no": "1977",
+    "alan": "a",
+    "deger": "Acıpayam Kelekçi ortaokulu 1970'li yıllar",
+    "once": "Acıpayam kelekçi ortaokulu 1970'li yıllar"
+   },
+   {
+    "tur": "foto",
+    "no": "1994",
+    "alan": "a",
+    "deger": "1979-1980 Kelekçi ilkokulu\nKelekçi \nAlıntı:Biz Keleçiliyiz sayfası",
+    "once": "1979-1980 kelekçi ilkokulu\nKelekçi \nAlıntı:Biz Keleçiliyiz sayfası"
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-29T13:30:30.353Z",
   "kim": "eskidenizli",
   "aciklama": "No. 1225 silindi; No. 2628 silindi; No. 1005 silindi",
