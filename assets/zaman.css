@@ -338,3 +338,15 @@ main a:not(.dugme):not([class]) { color: var(--tk); }
 main nav.profil-sekme a:first-child { color: var(--tk-yazi); }
 .profil-soz { font-size: clamp(1.7rem, 6vw, 2.1rem); font-weight: 800; letter-spacing: -.015em; }
 @media (min-width: 1000px) { .profil-soz { font-size: 2.5rem; line-height: 1.1; } }
+/* alt bilgi: dengeli üç sütun, sayfa listesi kendi içinde sütunlara bölünür */
+.alt { background: var(--bant-2); }
+main:has(> #gonder:last-child) + .alt { margin-top: 0; border-top: 0; }
+.alt-ic { max-width: 1240px; padding: 2.6rem 1.25rem 1.4rem; grid-template-columns: 1.1fr 2fr 1fr; gap: 2.5rem; align-items: start; }
+.alt ul { gap: .45rem 1.5rem; }
+.alt-ic > div:nth-child(2) ul { grid-template-columns: repeat(3, auto); justify-content: start; }
+.alt ul a { text-decoration: none; color: var(--murekkep); }
+.alt ul a:hover { color: var(--tk); text-decoration: underline; }
+.alt-not { max-width: 1240px; padding: 1rem 1.25rem 1.6rem; }
+@media (max-width: 999px) { .alt-ic { grid-template-columns: 1fr 1fr; } .alt-ic > div:first-child { grid-column: 1 / -1; } .alt-ic > div:nth-child(2) ul { grid-template-columns: repeat(2, auto); } }
+@media (max-width: 560px) { .alt-ic { grid-template-columns: 1fr; } }
+@media (min-width: 1000px) { .alt-ic > div:nth-child(2) ul a { white-space: nowrap; font-size: .95rem; } .alt-ic { grid-template-columns: 1fr 2.2fr 1fr; } }
