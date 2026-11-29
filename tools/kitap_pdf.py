@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """'Eski Denizli · Bir Şehrin Albümü' fotoğraf kitabı taslağı (A4, baskıya hazır PDF).
 
-Kullanım: python3 tools/kitap_pdf.py  →  medya/kitap-pdf/eski-denizli-albumu-taslak.pdf
+Kullanım: python3 tools/kitap_pdf.py  →  medya/kitap-pdf/eski-denizli-albumu-taslak.pdf (site için, 25 MB altı)
+          python3 tools/kitap_pdf.py --baski <klasör>  →  matbaa sürümü: filigransız asıllar, 3 mm taşma payı,
+          eğik ve gölgeli baskılar, yüksek kalite (siteye konmaz).
 Seçim: açıklamalı, çözünürlüğü yeterli, soru olmayan fotoğraflar; bölümlere göre, yıla göre sıralı.
 """
 import hashlib, importlib.util, re, subprocess, sys, tempfile, html
@@ -41,13 +43,30 @@ def dhash(fid, n=16):
     return v
 
 
+ARGV = list(sys.argv)
+BASKI = "--baski" in ARGV  # matbaa sürümü
+FILIGRANSIZ = "213b4b6"  # filigran basılmadan önceki son değişiklik: fotoğrafların asılları git geçmişinde bu noktada
+
+
+def asil(yol):
+    """Matbaa sürümü için filigransız asıl: önce git geçmişi, sonra panelden/okurdan gelenlerin gelen/ klasörü; yoksa sitedeki dosya."""
+    import io
+    rel = yol.relative_to(ROOT).as_posix()
+    if rel.startswith("medya/"):
+        r = subprocess.run(["git", "-C", str(ROOT), "show", f"{FILIGRANSIZ}:{rel}"], capture_output=True)
+        if r.returncode == 0 and r.stdout: return io.BytesIO(r.stdout)
+        for g in (ROOT / "gelen").glob(yol.stem + ".*"): return g
+    return yol
+
+
 def baski_jpg(yol):
-    """Baskı boyutuna (en uzun kenar 1300 px; Cloudflare dosya sınırı 25 MB) küçültülmüş JPEG: PDF'i makul boyutta tutar."""
+    """Site sürümünde en uzun kenar 1250 px (Cloudflare dosya sınırı 25 MB); matbaa sürümünde asıl boyut, yüksek kalite, filigransız."""
     from PIL import Image
     hedef = GECICI / (yol.stem + ".jpg")
     if not hedef.exists():
-        im = Image.open(yol).convert("RGB"); im.thumbnail((1250, 1250), Image.LANCZOS)
-        im.save(hedef, quality=55, optimize=True, progressive=True)
+        im = Image.open(asil(yol) if BASKI else yol).convert("RGB")
+        if BASKI: im.save(hedef, quality=92, optimize=True, subsampling=0)
+        else: im.thumbnail((1250, 1250), Image.LANCZOS); im.save(hedef, quality=55, optimize=True, progressive=True)
     return hedef
 
 
@@ -162,6 +181,20 @@ figcaption {{ text-align: left; font: italic 11pt/1.5 "Old Standard", serif; mar
 .bolum-kapak p {{ font: italic 14pt/1.5 "Old Standard", serif; color: #CFC6B2; max-width: 135mm; margin: 0; }}
 .bolum-kapak .kb {{ margin-top: 14mm; width: 120mm; transform: rotate(-1.6deg); }}
 .bolum-kapak small {{ display: block; margin-top: 8mm; font: 10pt Daktilo; color: #9C9381; }}
+.etiket p.haz {{ margin-top: 4mm; font: 700 10pt Oswald; letter-spacing: .22em; text-transform: uppercase; color: #2F8F8B; }}
+.ickapak {{ page-break-after: always; height: 240mm; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 40mm; box-sizing: border-box; }}
+.ickapak small {{ font: 9pt Daktilo; letter-spacing: .3em; color: #2F8F8B; }}
+.ickapak h1 {{ font: 700 38pt/1.05 "Old Standard", serif; margin: 6mm 0 3mm; }}
+.ickapak .alt {{ font: italic 14pt "Old Standard", serif; margin: 0; }}
+.ickapak .yazar {{ margin: 30mm 0 0; font: 9pt Daktilo; letter-spacing: .12em; color: #8A7B63; }}
+.ickapak .yazar b {{ display: block; margin-top: 3mm; font: 700 22pt Oswald; letter-spacing: .06em; text-transform: uppercase; color: #2B2620; }}
+.ickapak img {{ width: 22mm; height: 22mm; margin-top: auto; }}
+.ickapak .yer {{ font: 9pt Daktilo; color: #8A7B63; margin: 4mm 0 0; }}
+.imzali {{ margin-top: 8mm; text-align: right; font: italic 15pt "Old Standard", serif; }}
+.imzali small {{ display: block; font: 8.5pt Daktilo; color: #8A7B63; font-style: normal; }}
+.kunye-blok {{ margin-top: 30mm; padding-top: 4mm; border-top: .4pt solid #B8AD97; font: 8.5pt/1.7 Daktilo; color: #6D624F; }}
+.kunye-blok b {{ font: 700 11pt "Old Standard", serif; color: #2B2620; }}
+.arka .imza2 {{ margin-top: 3mm; font: 9pt Daktilo; color: #9C9381; }}
 /* giriş, içindekiler, zaman */
 h2.bas {{ font: 700 26pt/1.05 Oswald; text-transform: uppercase; margin: 0 0 6mm; }}
 h2.bas::before {{ content: ""; display: block; width: 16mm; height: 1.6mm; background: #2F8F8B; margin-bottom: 4mm; }}
@@ -200,12 +233,15 @@ figure.ey figcaption {{ grid-column: 1 / -1; }}
 .arka .baski span {{ position: absolute; left: 0; right: 0; bottom: 2.5mm; font: 8.5pt Daktilo; color: #333; }}
 .arka .imza {{ margin-top: 18mm; font: 700 11pt Oswald; letter-spacing: .3em; color: #6FD0C9; }}
 </style></head><body>
-<div class="kapak doku"><img class="logo" src="file://{ROOT / "static" / "img" / "logo.svg"}"><div class="etiket"><small>ESKİ DENİZLİ ARŞİVİ</small><h1>Bir Şehrin Albümü</h1><p>Denizli’nin ortak hafızasından {toplam} kare</p></div>
+<div class="kapak doku"><img class="logo" src="file://{ROOT / "static" / "img" / "logo.svg"}"><div class="etiket"><small>ESKİ DENİZLİ ARŞİVİ</small><h1>Bir Şehrin Albümü</h1><p>Denizli’nin ortak hafızasından {toplam} kare</p><p class="haz">Derleyen · Mustafa Ünal</p></div>
 <div class="baski"><i class="bant"></i><img src="file://{ROOT / "static" / "img" / "giris-catalcesme.jpg"}"></div><div class="alt">eskidenizli.com</div></div>
+<div class="ickapak"><small>ESKİ DENİZLİ ARŞİVİ</small><h1>Bir Şehrin Albümü</h1><p class="alt">Denizli’nin eski fotoğrafları</p>
+<p class="yazar">Derleyen ve hazırlayan<b>Mustafa Ünal</b></p><img src="file://{ROOT / "static" / "img" / "logo.svg"}"><p class="yer">Denizli · 2026 · eskidenizli.com</p></div>
 <div class="giris"><h2 class="bas">Bu kitap hakkında</h2>
 <p class="ilk">Eski Denizli, 2014’ten beri Facebook’ta büyüyen, 50.000’i aşkın takipçinin aile albümlerinden, çekmecelerinden çıkan fotoğraflarla oluşmuş bir topluluk arşividir. Bugün {b.nokta(len(b.TEKIL))} fotoğrafın tamamı eskidenizli.com’da numaralı, aranabilir ve ücretsiz olarak duruyor.</p>
 <p>Bu kitap o arşivden seçilmiş {toplam} kareyi altı bölümde bir araya getiriyor. Her fotoğrafın altındaki numara, sitedeki sayfasının numarasıdır: eskidenizli.com/foto/<i>numara</i> adresinde büyüğünü görebilir, bildiğiniz bir şeyi ekleyebilirsiniz.</p>
 <p>Her fotoğrafın üstündeki daktilo satırı künyesidir: numarası, bilinen yılı ve çekildiği yer. Altındaki yazı, fotoğrafı paylaşanların ve tanıyanların anlattıklarıdır. Kitabın sonunda mekânlara göre bir dizin var.</p>
+<p class="imzali">Mustafa Ünal<small>Eski Denizli sayfasının kurucusu</small></p>
 <div class="taslak"><b>Taslak.</b> Basılı dağıtımdan önce fotoğraf sahiplerinden ve koleksiyonlardan (II. Abdülhamid Yıldız Albümleri, Josephine Powell, Cengiz Bektaş, Albert Eckstein vb.) izin alınmalı; açıklamalar gözden geçirilmelidir.</div></div>
 <div class="icindekiler"><h2 class="bas">İçindekiler</h2><ol>{icerik}</ol></div>
 <div class="zaman"><h2 class="bas">Onyıl onyıl Denizli</h2><p>Eski Denizli arşivinde açıklamasında yıl geçen fotoğrafların dönemlere göre dağılımı. En kalabalık onyıllar okul, düğün ve kartpostal fotoğraflarının çoğaldığı 1960’lar ve 1970’ler.</p><div class="serit">{serit}</div></div>
@@ -213,18 +249,27 @@ figure.ey figcaption {{ grid-column: 1 / -1; }}
 <section class="dizin"><h2 class="bas">Mekân dizini</h2><p style="column-span:all;font:italic 11pt 'Old Standard',serif;color:#2B2620">Kitaptaki fotoğrafların numaraları, çekildikleri yere göre.</p>{dizin}</section>
 <div class="son"><h2 class="bas">Teşekkür</h2><p>Fotoğraflarını ve bildiklerini paylaşan herkese, özellikle: {E(kisiler)}.</p>
 <p>Ve fotoğrafların altına “burası bizim sokak”, “bu benim dedem” diye yazan on binlerce takipçimize.</p>
-<p><b>eskidenizli.com</b> · facebook.com/eskidenizli</p></div>
+<p><b>eskidenizli.com</b> · facebook.com/eskidenizli</p>
+<div class="kunye-blok"><b>Bir Şehrin Albümü</b><br>Derleyen ve hazırlayan: Mustafa Ünal<br>Fotoğraflar: Eski Denizli topluluk arşivi ve adları fotoğrafların yanında geçen katkıcılar<br>Tasarım ve dizgi: Eski Denizli · Kasım 2026<br>Fotoğrafların hakları sahiplerine aittir. İzinsiz çoğaltılamaz.</div></div>
 <div class="arka"><h2>Çekmecenizde bir fotoğraf mı var?</h2><p>Telefonla çekip eskidenizli.com/gonder adresinden gönderin; bildiklerinizle birlikte, adınızla bu albüme ekleyelim. Karekodu telefonunuzun kamerasıyla okutun.</p>
-<div class="baski"><img src="{qr}" alt=""><span>eskidenizli.com/gonder</span></div><div class="imza">Denizli’nin ortak hafızası</div></div>
+<div class="baski"><img src="{qr}" alt=""><span>eskidenizli.com/gonder</span></div><div class="imza">Denizli’nin ortak hafızası</div><div class="imza2">Mustafa Ünal · Eski Denizli</div></div>
 </body></html>"""
-    out = ROOT / "medya" / "kitap-pdf"; out.mkdir(parents=True, exist_ok=True)
+    ad = "eski-denizli-albumu-taslak.pdf"
+    out = ROOT / "medya" / "kitap-pdf"
+    if BASKI:  # 3 mm taşma payı (A4 + 2×3 mm), iç sayfalarda da eğik ve gölgeli baskılar
+        out, ad = Path(ARGV[ARGV.index("--baski") + 1]), "eski-denizli-bir-sehrin-albumu-MATBAA.pdf"
+        page = (page.replace("size: A4;", "size: 216mm 303mm;").replace("height: 297mm", "height: 303mm").replace("margin: 18mm 18mm 20mm;", "margin: 21mm 21mm 23mm;")
+                .replace("border: .3mm solid #D9CFBB; border-bottom-width: .9mm; border-right-width: .6mm;", "box-shadow: 0 1.2mm 3.5mm rgba(43,38,32,.28);")
+                .replace('<div class="baski"><i class="bant" style="transform:rotate(', '<div class="baski" style="transform:rotate(').replace("deg)\"></i><img", "deg)\"><i class=\"bant\"></i><img"))
+        page = re.sub(r'(<div class="baski" style="transform:rotate\()(-?\d+)(deg\)">)', lambda m: m.group(1) + str(round(int(m.group(2)) / 4.5, 2)) + m.group(3), page)
+    out.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as t:
         t.write(page); yol = t.name
     js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{yol}',{{waitUntil:'load',timeout:120000}});await p.waitForTimeout(1500);
-await p.pdf({{path:'{out}/eski-denizli-albumu-taslak.pdf',format:'A4',printBackground:true,preferCSSPageSize:true}});await b.close();}})();"""
+await p.pdf({{path:'{out}/{ad}',format:'A4',printBackground:true,preferCSSPageSize:true}});await b.close();}})();"""
     subprocess.run(["node", "-e", js], check=True)
-    print(toplam, "fotoğraf →", out / "eski-denizli-albumu-taslak.pdf")
+    print(toplam, "fotoğraf →", out / ad)
 
 
 if __name__ == "__main__":
