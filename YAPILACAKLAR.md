@@ -10,7 +10,7 @@ Her yeni çalışmada önce buraya bakılır.
 - [x] **Cloudflare Access (e-posta koduyla giriş)** (29 Kasım 2026; takım throbbing-glitter-8a6f, uygulama "Eski Denizli yönetim"): Zero Trust → Access → Applications → Self-hosted; eskidenizli.com/yonetim ve eskidenizli.com/gelen;
       Allow → Emails → sahibin e-postası; One-time PIN. Takım adı ve AUD kodu alınıp Pages'e `ACCESS_TAKIM`, `ACCESS_AUD` olarak eklenecek
       (bunları Claude ekleyebilir; Pages Write izni var). O zamana kadar giriş geçici şifreyle (`YONETICI_SIFRE`).
-- [ ] **ntfy bildirimleri**: telefonda ntfy uygulaması, konu adı Pages gizli değişkeni `NTFY_KONU` (sahibine söylendi). Bir deneme gönderimiyle doğrulanacak.
+- [x] **ntfy bildirimleri** (29 Kasım 2026 denendi, çalışıyor): telefonda ntfy uygulaması, konu adı Pages gizli değişkeni `NTFY_KONU` (sahibine söylendi). Bir deneme gönderimiyle doğrulanacak.
 
 ## Sonraya bırakılan geliştirmeler
 - [ ] Cloudflare Turnstile (forma görünmez robot denetimi): Turnstile'da site anahtarı oluşturulmalı (sahip).
