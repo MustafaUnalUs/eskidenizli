@@ -1,5 +1,159 @@
 [
  {
+  "zaman": "2026-11-29T13:30:30.353Z",
+  "kim": "eskidenizli",
+  "aciklama": "No. 1225 silindi; No. 2628 silindi; No. 1005 silindi",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "1225",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2628",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "1005",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2611",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2587",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2632",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0292",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0851",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2725",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2586",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0484",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0198",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0927",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0687",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2626",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0844",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2726",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2743",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2022",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0592",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2029",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-29T13:28:27.456Z",
   "kim": "eskidenizli",
   "aciklama": "No. 2611 silindi; No. 2029 silindi; No. 0482 silindi",
