@@ -27,7 +27,7 @@ import sayfalar
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "29"
+ASSET_V = "30"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -254,14 +254,18 @@ def build_home():
     cetvel = "".join(
         f'<li><a href="/yillar/{onyil_yolu(d)}/" aria-label="{d}’ler: {say[d]} fotoğraf"><span class="cubuk" style="--h:{max(6, round(100 * say[d] / enbuyuk))}%"></span>'
         f'<span class="yil">{d}</span><span class="adet">{say[d]}</span></a></li>' for d in sorted(say))
-    body = f"""<section class="giris" aria-labelledby="g-ad">
-  <picture class="giris-foto"><source media="(max-width: 700px)" srcset="/img/giris-catalcesme-k.jpg?v={ASSET_V}"><img src="/img/giris-catalcesme.jpg?v={ASSET_V}" alt="Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar" width="2000" height="1000"></picture>
-  <h1 id="g-ad" class="rozet"><img src="/img/logo-yazi.svg?v={ASSET_V}" alt="Eski Denizli · www.eskidenizli.com" width="200" height="200"></h1>
+    body = f"""<section class="profil" aria-labelledby="g-ad">
+  <picture class="kapak-foto"><source media="(max-width: 700px)" srcset="/img/giris-catalcesme-k.jpg?v={ASSET_V}"><img src="/img/giris-catalcesme.jpg?v={ASSET_V}" alt="Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar" width="2000" height="1000"></picture>
+  <div class="profil-ic">
+    <img class="profil-rozet" src="/img/logo-yazi.svg?v={ASSET_V}" alt="" width="200" height="200">
+    <h1 id="g-ad">Eski Denizli</h1>
+    <p class="profil-sayi"><b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm · <b>50 B</b> takipçi</p>
+    <p class="profil-soz">{E(S['soz'])}</p>
+    <p class="profil-alt">Denizli’nin eski fotoğrafları; sokaklar, okullar, düğünler, Pamukkale. 2014’ten beri topluluğumuzun aile albümlerinden.</p>
+    <p class="dugmeler"><a class="dugme" href="/fotograflar/">Albümü açın</a><a class="dugme dugme-cizgi" href="#gonder">Fotoğraf gönderin</a></p>
+    <nav class="profil-sekme" aria-label="Arşiv bölümleri"><a href="/fotograflar/">Fotoğraflar</a><a href="/mekanlar/">Mekânlar</a><a href="/yillar/">Yıllar</a><a href="/eski-ve-yeni/">Eski ve yeni</a><a href="/videolar/">Videolar</a><a href="/kitaplik/">Kitaplık</a></nav>
+  </div>
 </section>
-<div class="giris-alti">
-  <p>Denizli’nin {nokta(len(TEKIL))} eski fotoğrafı; sokaklar, okullar, düğünler, Pamukkale. Hepsi 2014’ten beri 50.000 kişilik topluluğumuzun aile albümlerinden.</p>
-  <p class="dugmeler"><a class="dugme" href="/fotograflar/">Albümü açın</a><a class="dugme dugme-cizgi" href="#gonder">Fotoğraf gönderin</a></p>
-</div>
 <section class="cetvel" aria-labelledby="c-baslik">
   <h2 id="c-baslik">Yıllara göre</h2>
   <p>Çubuklar her onyıldan kaç fotoğraf olduğunu gösteriyor. Bir onyıla dokunun.</p>

@@ -232,3 +232,28 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
 .giris-foto img, .giris-foto img[src] { aspect-ratio: 2 / 1; object-fit: cover; object-position: center; }
 .giris .rozet { top: 0; width: var(--rz); opacity: 1; transform: translate(-50%, -50%); filter: drop-shadow(0 8px 22px rgba(22, 36, 58, .35)); }
 @media (max-width: 700px) { .giris { --rz: 128px; } .giris .rozet { width: var(--rz); } .giris-foto img { aspect-ratio: 2 / 1; } }
+
+/* giriş: Facebook sayfası düzeni (kapak + alt kenarda rozet + ortalanmış ad) */
+.ana main > .profil:first-child { margin-top: 0; }
+.profil { max-width: 1240px; margin: 0 auto; }
+.kapak-foto { display: block; }
+.kapak-foto img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.profil-ic { --rz: 200px; position: relative; text-align: center; padding: calc(var(--rz) / 2 + .4rem) 1.25rem 1.2rem; border-bottom: 1px solid var(--cizgi); }
+.profil-rozet { position: absolute; left: 50%; top: 0; width: var(--rz); height: var(--rz); transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--kagit); padding: 5px; filter: drop-shadow(0 6px 18px rgba(22, 36, 58, .25)); }
+.profil h1 { margin: .2rem 0 .3rem; font-size: clamp(2.2rem, 7vw, 3.4rem); }
+.profil-sayi { margin: 0; color: var(--murekkep); font-size: 1.02rem; }
+.profil-sayi b { font-weight: 700; }
+.profil-soz { margin: .9rem auto 0; max-width: 34ch; font-size: 1.15rem; line-height: 1.45; }
+.profil-alt { margin: .5rem auto 0; max-width: 46ch; color: var(--soluk); font-size: .98rem; }
+.profil .dugmeler { justify-content: center; }
+.profil-sekme { display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.profil-sekme a { padding: .55rem 1rem; border-radius: 999px; text-decoration: none; font-weight: 600; color: var(--murekkep); }
+.profil-sekme a:first-child { background: var(--vurgu-ac); color: var(--vurgu); }
+.profil-sekme a:hover { background: var(--kagit-2); }
+@media (min-width: 701px) { .kapak-foto img { border-radius: 0 0 14px 14px; aspect-ratio: 5 / 2; } }
+@media (max-width: 700px) {
+  .profil-ic { --rz: 150px; }
+  .profil-sekme { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; margin-left: -1.25rem; margin-right: -1.25rem; padding: 0 1.25rem; }
+  .profil-sekme a { white-space: nowrap; }
+}
