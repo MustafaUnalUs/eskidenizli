@@ -350,16 +350,19 @@
     } catch (e) { if (e.name !== "AbortError") bildir("Paylaşım hazırlanamadı: " + e.message, true); }
   }
 
-  /* ---------- hızlı açıklama modu ---------- */
+  /* ---------- hızlı açıklama modu: liste sabittir; önceki/sonraki ile gezilir, yazılan geri dönünce görünür ---------- */
   let HZ = [], HI = 0;
   function hizliGoster() {
-    while (HI < HZ.length && (HZ[HI].a || HZ[HI].sil)) HI++;
-    if (HI >= HZ.length) { $("#hizli").close(); bildir("Bu listede açıklaması olmayan fotoğraf kalmadı. Kaydetmeyi unutmayın."); return; }
+    if (HI < 0) HI = 0;
+    if (HI >= HZ.length) { $("#hizli").close(); bildir("Listenin sonuna geldiniz. Kaydetmeyi unutmayın."); return; }
     const f = HZ[HI];
     $("#h-resim").src = `${M}/b/${f.id}.jpg`; $("#h-resim").style.transform = f.dondur ? `rotate(${f.dondur}deg)` : "";
-    $("#h-no").textContent = `Fotoğraf No. ${f.no} · ${albumAd(f.album)}`;
-    $("#h-say").textContent = `${HZ.length - HI} fotoğraf kaldı`;
-    $("#h-aciklama").value = ""; $("#h-yil").value = f.yil || ""; $("#h-aciklama").focus();
+    $("#h-resim").style.opacity = f.sil ? ".3" : "";
+    $("#h-no").textContent = `Fotoğraf No. ${f.no} · ${albumAd(f.album)}${f.sil ? " · SİLİNDİ" : ""}`;
+    const kalan = HZ.slice(HI).filter((x) => !x.a.trim() && !x.sil).length;
+    $("#h-say").textContent = `${HI + 1} / ${HZ.length} · ${kalan} fotoğraf açıklama bekliyor`;
+    $("#h-aciklama").value = f.a || ""; $("#h-yil").value = f.yil || ""; $("#h-aciklama").focus();
+    $("#h-onceki").disabled = HI === 0; $("#h-sil").textContent = f.sil ? "Silmeyi geri al" : "Sil";
     const sonraki = HZ[HI + 1]; if (sonraki) new Image().src = `${M}/b/${sonraki.id}.jpg`;
   }
   $("#ac-hizli").addEventListener("click", () => {
@@ -367,16 +370,31 @@
     if (!HZ.length) { bildir("Görünen fotoğrafların hepsinin açıklaması var. Süzgeci değiştirin."); return; }
     $("#hizli").showModal(); hizliGoster();
   });
-  const hizliKaydet = () => {
-    const f = HZ[HI], a = $("#h-aciklama").value.trim(), y = $("#h-yil").value.trim();
-    if (a) { ekle({ tur: "foto", no: f.no, alan: "a", deger: a, once: f.a }, `No. ${f.no} açıklaması`); f.a = a; f.degisti = true; }
-    if (y && y !== String(f.yil || "")) { ekle({ tur: "foto", no: f.no, alan: "yil", deger: y, once: f.yil || "" }, `No. ${f.no} yılı: ${y}`); f.yil = y; }
-    HI++; hizliGoster();
+  const hizliYaz = () => {  // ekrandaki açıklama/yıl değiştiyse değişikliğe ekler
+    const f = HZ[HI]; if (!f) return;
+    const a = $("#h-aciklama").value.trim(), y = $("#h-yil").value.trim();
+    if (a !== f.a.trim()) { ekle({ tur: "foto", no: f.no, alan: "a", deger: a, once: f.a }, `No. ${f.no} açıklaması`); f.a = a; f.degisti = true; }
+    if (y !== String(f.yil || "")) { ekle({ tur: "foto", no: f.no, alan: "yil", deger: y, once: f.yil || "" }, `No. ${f.no} yılı: ${y || "silindi"}`); f.yil = y; f.degisti = true; }
   };
-  $("#h-kaydet").addEventListener("click", hizliKaydet);
+  const git = (d) => { hizliYaz(); HI += d; hizliGoster(); };
+  $("#h-kaydet").addEventListener("click", () => git(1));
   $("#h-gec").addEventListener("click", () => { HI++; hizliGoster(); });
-  $("#h-aciklama").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); hizliKaydet(); } });
-  $("#hizli").addEventListener("close", () => fotoCiz());
+  $("#h-sonraki").addEventListener("click", () => git(1));
+  $("#h-onceki").addEventListener("click", () => git(-1));
+  $("#h-sil").addEventListener("click", () => {
+    const f = HZ[HI];
+    if (f.sil) {  // silmeyi geri al
+      ekle({ tur: "foto", no: f.no, alan: "sil", deger: false, once: true }, `No. ${f.no} geri alındı`);
+      f.sil = false; COP = COP.filter((c) => c.no !== f.no); sayilariGuncelle(); copCiz(); hizliGoster(); return;
+    }
+    sil([f.no]); HI++; hizliGoster();
+  });
+  $("#h-aciklama").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); git(1); } });
+  $("#hizli").addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "ArrowRight") { e.preventDefault(); git(1); }
+    if ((e.ctrlKey || e.metaKey) && e.key === "ArrowLeft") { e.preventDefault(); git(-1); }
+  });
+  $("#hizli").addEventListener("close", () => { hizliYaz(); fotoCiz(); });
 
   /* ---------- bul ve değiştir ---------- */
   const bulunan = () => { const b = $("#b-bul").value; return b ? [...FOTO.values()].filter((f) => !f.sil && f.a.includes(b)) : []; };
