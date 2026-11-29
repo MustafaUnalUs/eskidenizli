@@ -1,5 +1,180 @@
 [
  {
+  "zaman": "2026-11-29T13:28:27.456Z",
+  "kim": "eskidenizli",
+  "aciklama": "No. 2611 silindi; No. 2029 silindi; No. 0482 silindi",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "2611",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2029",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0482",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2022",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2743",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2726",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0844",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2626",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0687",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0927",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0198",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0484",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2586",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2725",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0851",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2632",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0292",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2587",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "1005",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "1225",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "2628",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "0413",
+    "alan": "a",
+    "deger": "Üstteki fotoğraf 2000 yılında çekildi bu evin şu anki durumunu yerinde ne var yıkıldı mı yıkılmadı mı bilmiyorum ancak hayal edebiliyorum. (Külahçıoğlu un fabrikasının oradaki yani belediye konservatuar’ın oradaki eski müştemilat binası olduğu ve restore edildiği anlaşıldı)\nFotoğraf: Ziya Yazıcı \nDüzenleme: Yapay zeka",
+    "once": "Üstteki fotoğraf 2000 yılında çekildi bu evin şu anki durumunu yerinde ne var yıkıldı mı yıkılmadı mı bilmiyorum ancak hayal edebiliyorum. (Külahçıoğlu un fabrikasının oradaki yani belediye konservatuar’ın oradaki eski müştemilat binası olduğu ve restore edildiği anlaşıldı)\nFotoğraf: Ziya yazıcı \nDüzenleme: Yapay zeka"
+   },
+   {
+    "tur": "foto",
+    "no": "3232",
+    "alan": "a",
+    "deger": "1930-1931 Selçuk Mektebi mezunları...\nŞimdi yine ayni bina olsa, ayni havuzun önüne ayni bu şekilde öğretmen ve öğrencileri dizsek, fotoğraflarını çeksek, konu bakımından değişen bir şey olmayacak... Ama büyük fark: Bunların daha yeni kurulmuş Cumhuriyet'in ''çiçeği burnunda'' ilk öğretmenleri oluşu. Yeni bir heyecan ve coşkuyla işe başlamış, o kurtuluş yıllarının zafer ve gururunu -daha Atatürk hayatta iken- haaala taşıyor olmaları... İlk özen, ilk heyecan, ilk gurur, yeni fidanları yetiştirmenin ilk tebessümleri... \n(Soldan ikinci, muallim Zehra -Yetimalar-... Daha soyadları bile yok. Soyadı kanunu 21 Haziran 1934 te çıkmış... Bu şartlarda çekilen bir fotoğraf...)\nGönderen:Ziya Yazıcı",
+    "once": "1930-1931 Selçuk Mektebi mezunları...\nŞimdi yine ayni bina olsa, ayni havuzun önüne ayni bu şekilde öğretmen ve öğrencileri dizsek, fotoğraflarını çeksek, konu bakımından değişen bir şey olmayacak... Ama büyük fark: Bunların daha yeni kurulmuş Cumhuriyet'in ''çiçeği burnunda'' ilk öğretmenleri oluşu. Yeni bir heyecan ve coşkuyla işe başlamış, o kurtuluş yıllarının zafer ve gururunu -daha Atatürk hayatta iken- haaala taşıyor olmaları... İlk özen, ilk heyecan, ilk gurur, yeni fidanları yetiştirmenin ilk tebessümleri... \n(Soldan ikinci, muallim Zehra -Yetimalar-... Daha soyadları bile yok. Soyadı kanunu 21 Haziran 1934 te çıkmış... Bu şartlarda çekilen bir fotoğraf...)\nGönderen:Ziya yazıcı"
+   },
+   {
+    "tur": "foto",
+    "no": "3233",
+    "alan": "a",
+    "deger": "Denizli- Selçuk Mektebi.\nGönderen: Ziya Yazıcı",
+    "once": "Denizli- Selçuk Mektebi.\nGönderen: Ziya yazıcı"
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-29T13:21:32.209Z",
   "kim": "eskidenizli",
   "aciklama": "No. 0036: “Denizli lisesi” → “Denizli Lisesi”; No. 0199: “Denizli lisesi” → “Denizli Lisesi”; No. 0251: “Denizli lisesi” → “Denizli Lisesi”",
