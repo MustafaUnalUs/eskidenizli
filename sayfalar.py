@@ -249,10 +249,24 @@ def moderator_kutusu(E):
     M = moderatorler()
     if not M:
         return ""
-    adlar = "".join(f"<li>{E(a)}</li>" for a in M)
+    from pathlib import Path
+    gp = Path(__file__).resolve().parent / "data" / "grup-katki.json"
+    G = json.loads(gp.read_text(encoding="utf-8")) if gp.exists() else {"kisiler": {}}
+    nokta = lambda n: f"{n:,}".replace(",", ".")
+    def kart(a):
+        k = G["kisiler"].get(a)
+        if not k:
+            return f"<li><b>{E(a)}</b></li>"
+        enler = "".join(f'<li><a href="{E(e["url"])}" rel="noopener" target="_blank">{E(e["baslik"])}</a> <small>{nokta(e["goruntu"])} görüntüleme</small></li>' for e in k["enler"])
+        return (f'<li><b>{E(a)}</b><span class="mod-sayi">{k["gonderi"]} gönderi · {nokta(k["goruntu"])} görüntüleme · {nokta(k["yorum"] + k["ifade"])} beğeni ve yorum'
+                f'{" · " + str(k["inceleme"]) + " gönderiyi inceledi" if k.get("inceleme") else ""}</span>'
+                f'<span class="mod-en">Grupta en çok görülen paylaşımları:</span><ol>{enler}</ol></li>')
+    adlar = "".join(kart(a) for a in M)
     return (f'<div class="mod-kutu"><p class="dosya">Teşekkür</p><h2>Grubun yükünü taşıyanlar</h2>'
             f'<p>Eski Denizli Topluluğu’nun moderatörleri. Her gün gelen gönderileri okuyup onaylıyor, grubu düzenli ve güvenli tutuyor, '
-            f'en çok paylaşılan hatıraları da onlar getiriyor. Bu arşiv büyük ölçüde onların emeğiyle büyüdü.</p><ul>{adlar}</ul></div>')
+            f'en çok paylaşılan hatıraları da onlar getiriyor. Bu arşiv büyük ölçüde onların emeğiyle büyüdü.</p><ul>{adlar}</ul>'
+            f'<p class="mod-not">Rakamlar yalnız son iki ayın ({E(G.get("donem", ""))}) grup içgörülerinden; yıllardır süren emeklerinin küçük bir kesiti.'
+            f' <a href="https://www.facebook.com/groups/eskidenizli" rel="noopener" target="_blank">Eski Denizli Topluluğu grubuna katılın →</a></p></div>')
 
 
 def _ek_adlar():

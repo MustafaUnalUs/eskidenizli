@@ -609,3 +609,15 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .mod-kutu .dosya { margin: 0; color: var(--tk); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
 .mod-kutu ul { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 .mod-kutu li { padding: .5rem 1.1rem; border-radius: 999px; background: var(--baski); box-shadow: inset 0 0 0 1.5px var(--tk); font: 700 1.05rem "Archivo", sans-serif; color: var(--murekkep); }
+.mod-kutu > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.mod-kutu > ul > li { padding: 1rem 1.1rem; border-radius: 14px; font: 400 .95rem/1.45 "Archivo", sans-serif; }
+.mod-kutu > ul > li b { display: block; font: 700 1.2rem "Archivo", sans-serif; color: var(--tk); }
+.mod-sayi { display: block; margin: .3rem 0 .6rem; color: var(--murekkep); font-weight: 600; }
+.mod-en { display: block; color: var(--soluk); font-size: .85rem; }
+.mod-kutu ol { margin: .3rem 0 0; padding-left: 1.2rem; }
+.mod-kutu ol li { margin: .25rem 0; }
+.mod-kutu ol a { color: var(--murekkep); }
+.mod-kutu ol small { color: var(--soluk); white-space: nowrap; }
+.mod-not { font-size: .85rem; color: var(--soluk); margin: 1rem 0 0; }
+.mod-not a { color: var(--tk); font-weight: 600; }
+.mod-kutu ol li { padding: 0; background: none; box-shadow: none; border-radius: 0; font: 400 .92rem/1.4 "Archivo", sans-serif; }
