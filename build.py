@@ -30,7 +30,7 @@ import sehir
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "58"
+ASSET_V = "59"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -320,7 +320,7 @@ def build_home():
 {sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
 {sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
 <section class="ana-blok kitap-blok" aria-labelledby="k-baslik">
-  <a class="kb-kapak" href="/kitaplik/#kitabimiz"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></a>
+  <div class="kapak-kutu"><button type="button" class="kb-kapak" data-buyut="/img/kitap-kapak-buyuk.jpg?v=1" data-no="Kitap kapağı" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası" data-bilgi="Derleyen: Mustafa Ünal · Hazırlanıyor" aria-label="Kitap kapağını büyütün"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></button><button type="button" class="arka-kapak-ac" data-buyut="/img/kitap-arka-kapak.jpg?v=1" data-no="Arka kapak" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak" data-bilgi="Derleyen: Mustafa Ünal · Ücretsizdir, satılamaz">Arka kapağı görün</button></div>
   <div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2 id="k-baslik">Eski Denizli: Denizli’nin Ortak Hafızası</h2>
     <p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Derleyen: Mustafa Ünal.</p>
     <p class="dugmeler"><a class="dugme" href="/kitaplik/#kitabimiz">Kitap hakkında</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğrafınızla katkıda bulunun</a></p></div>
