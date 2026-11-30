@@ -30,7 +30,7 @@ import sehir
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "57"
+ASSET_V = "58"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -319,6 +319,12 @@ def build_home():
 </section>
 {sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
 {sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
+<section class="ana-blok kitap-blok" aria-labelledby="k-baslik">
+  <a class="kb-kapak" href="/kitaplik/#kitabimiz"><img src="/img/kitap-kapak.jpg?v=5" alt="Bir Şehrin Albümü kitabının kapak taslağı" width="579" height="819" loading="lazy"></a>
+  <div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2 id="k-baslik">Bir Şehrin Albümü</h2>
+    <p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Derleyen: Mustafa Ünal.</p>
+    <p class="dugmeler"><a class="dugme" href="/kitaplik/#kitabimiz">Kitap hakkında</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğrafınızla katkıda bulunun</a></p></div>
+</section>
 <section class="ana-blok" aria-labelledby="a-baslik">
   <h2 id="a-baslik">Albümler</h2>
   <ul class="dizin">{dizin}</ul>

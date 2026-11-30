@@ -586,3 +586,16 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 /* ana sayfa şeritleri: "Şehrin hafızası" eklenince sıra kaydı; koyu şerit yalnız fotoğraf gönderme bölümünde */
 .ana-blok + .ana-blok + .ana-blok + .ana-blok:not(#gonder) { --bant: var(--bant-1); }
 #gonder.ana-blok { --bant: var(--bant-3); }
+/* ana sayfa: kitap tanıtımı ve şeritlerin sabit sırası */
+.sehir-blok { --bant: var(--bant-2) !important; }
+.kitap-blok { --bant: var(--bant-1) !important; display: grid; gap: 1.2rem 3rem; align-items: center; }
+.ana-blok[aria-labelledby="a-baslik"] { --bant: var(--bant-2) !important; }
+.ana-blok[aria-labelledby="m-baslik"] { --bant: var(--bant-1) !important; }
+.ana-blok[aria-labelledby="s-baslik"] { --bant: var(--bant-2) !important; }
+#gonder.ana-blok { --bant: var(--bant-3) !important; }
+@media (min-width: 760px) { .kitap-blok { grid-template-columns: 240px 1fr; } }
+.kb-kapak { display: block; max-width: 240px; transform: rotate(-2deg); transition: transform .2s; }
+.kb-kapak:hover { transform: rotate(0); }
+.kb-kapak img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 14px 30px rgba(22,36,58,.3); }
+.kitap-blok .dosya { color: var(--tk); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0 0 .4rem; }
+@media (max-width: 759px) { .kb-kapak { max-width: 180px; margin: 0 auto; } }
