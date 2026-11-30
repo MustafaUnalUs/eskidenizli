@@ -73,7 +73,7 @@ body {{ margin: 0; width: {TOPLAM_EN}mm; height: {BOY + 2 * TASMA}mm; display: g
     <div class="baski" style="left:56mm;top:18mm;transform:rotate(3deg)"><i class="bant"></i><img src="{kucuk[1]}"></div>
     <div class="baski" style="left:112mm;top:2mm;transform:rotate(-2deg);"><i class="bant"></i><img src="{kucuk[2]}" style="width:46mm"></div>
   </div>
-  <div class="alt"><div class="qr"><img src="{qr}"><span>eskidenizli.com<br>facebook.com/eskidenizli<br>Derleyen: Mustafa Ünal</span></div><div class="barkod">ISBN / barkod alanı<br>(matbaa yerleştirir)</div></div>
+  <div class="alt"><div class="qr"><img src="{qr}"><span>eskidenizli.com<br>facebook.com/eskidenizli<br>Derleyen: Mustafa Ünal<br><b style="color:#6FD0C9;font-family:Oswald;letter-spacing:.12em">ÜCRETSİZDİR · SATILAMAZ</b></span></div><div class="barkod">ISBN / barkod alanı<br>(matbaa yerleştirir)</div></div>
 </div>
 <div class="sirt"><img src="{logo}"><div class="y"><b>Eski Denizli</b> · Denizli’nin Ortak Hafızası · Mustafa Ünal</div><img src="{logo}" style="opacity:0"></div>
 <div class="on">{__import__("kapak_on").govde(logo, "237 kare", 1400)}</div>
