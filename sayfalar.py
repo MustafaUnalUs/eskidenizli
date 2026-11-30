@@ -233,7 +233,17 @@ def katkilar(ALB):
                 if len(ad.split()) >= 2:
                     k = ad.replace("I", "ı").replace("İ", "i").lower()
                     say.setdefault(k, [ad, 0])[1] += 1
+    for ad in _ek_adlar():
+        k = ad.replace("I", "ı").replace("İ", "i").lower()
+        say.setdefault(k, [ad, 0])
     return sorted(say.values(), key=lambda x: (-x[1], x[0]))
+
+
+def _ek_adlar():
+    """data/katki-ek.json: açıklamalarda adı geçmeyen katkıcılar (sahibin isteğiyle eklenir)."""
+    from pathlib import Path
+    p = Path(__file__).resolve().parent / "data" / "katki-ek.json"
+    return json.loads(p.read_text(encoding="utf-8")).get("adlar", []) if p.exists() else []
 
 
 KOLEKSIYON_NOT = {
@@ -272,6 +282,8 @@ def katki_tablosu(H):
             ekle(re.sub(r"^(Torunu|torunu)\s+", "", m.group(1)), "foto", f["no"])
         for x in f.get("ek", []):
             if x.get("gonderen"): ekle(x["gonderen"], "bilgi", f["no"])
+    for ad in _ek_adlar():
+        T.setdefault(_anahtar(ad), {"ad": ad, "foto": set(), "bilgi": set(), "son": ""})
     return sorted(T.values(), key=lambda t: (-(len(t["foto"]) + len(t["bilgi"])), t["ad"]))
 
 
@@ -284,7 +296,7 @@ def build_katkilar(H):
     from urllib.parse import quote
     satir = "".join(
         f'<li><a href="/ara/?q={quote(t["ad"])}"><b>{E(t["ad"])}</b></a>'
-        f'<span>{" · ".join(x for x in [f"{len(t["foto"])} fotoğraf" if t["foto"] else "", f"{len(t["bilgi"])} bilgi" if t["bilgi"] else ""] if x)}</span></li>'
+        f'<span>{" · ".join(x for x in [f"{len(t["foto"])} fotoğraf" if t["foto"] else "", f"{len(t["bilgi"])} bilgi" if t["bilgi"] else ""] if x) or "arşive katkı"}</span></li>'
         for t in T)
     ilk = "".join(f'<li><span class="sira">{i}</span><b>{E(t["ad"])}</b><small>{len(t["foto"]) + len(t["bilgi"])} katkı</small></li>' for i, t in enumerate(T[:10], 1))
     toplam = sum(len(t["foto"]) + len(t["bilgi"]) for t in T)
