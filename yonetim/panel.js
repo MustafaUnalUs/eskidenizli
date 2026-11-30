@@ -20,6 +20,34 @@
     clearTimeout(bildir.z); bildir.z = setTimeout(() => (b.hidden = true), hata ? 8000 : 4000);
   };
 
+  /* ---------- oturum: e-posta kodu girişinin süresi dolarsa değişiklikler kaybolmadan yeniden giriş ---------- */
+  function yenidenGiris() {
+    return new Promise((tamam) => {
+      const d = $("#oturum"); d.showModal();
+      const bitir = () => { window.removeEventListener("message", mesaj); clearInterval(z); d.close(); tamam(); };
+      const mesaj = (e) => { if (e.origin === location.origin && e.data === "giris-tamam") bitir(); };
+      let z, pen;
+      window.addEventListener("message", mesaj); d.oncancel = (e) => { e.preventDefault(); bitir(); };
+      $("#oturum-ac").onclick = () => {
+        pen = window.open("/yonetim/tamam.html", "giris", "width=520,height=720");
+        if (!pen) { location.href = "/yonetim/tamam.html"; return; }
+        clearInterval(z); z = setInterval(() => { if (pen.closed) bitir(); }, 800);
+      };
+    });
+  }
+  async function yfetch(url, o = {}) {
+    for (let deneme = 0; ; deneme++) {
+      let r, oturum = false;
+      try {
+        r = await fetch(url, Object.assign({}, o, { redirect: "manual" }));
+        oturum = r.type === "opaqueredirect" || r.status === 0;
+      } catch (e) { if (!navigator.onLine || deneme) throw new Error("İnternet bağlantısı yok gibi; bağlantıyı kontrol edip yeniden deneyin."); oturum = true; }
+      if (!oturum) return r;
+      if (deneme) throw new Error("Giriş yapılamadı; sayfayı yenileyip yeniden deneyin.");
+      await yenidenGiris();
+    }
+  }
+
   /* ---------- değişiklik kuyruğu ---------- */
   function ekle(islem, metin) {
     Q.push(Object.assign({ _metin: metin }, islem));
@@ -39,7 +67,7 @@
     if (!islemler.length) return;
     $("#kayit-yap").disabled = true; $("#kayit-yap").textContent = "Kaydediliyor…";
     try {
-      const r = await fetch("/yonetim/api/kaydet", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" },
+      const r = await yfetch("/yonetim/api/kaydet", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" },
         body: JSON.stringify({ islemler: islemler.map(({ _metin, ...i }) => i), aciklama: Q.slice(0, 3).map((i) => i._metin).filter(Boolean).join("; ").slice(0, 190) }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.hata || `Sunucu ${r.status}`);
@@ -351,7 +379,7 @@
     const v = new FormData(); v.append("no", DZ.no); v.append("ses", dosya); v.append("kisi", $("#d-ses-kisi").value); v.append("not", $("#d-ses-not").value);
     $("#d-ses-yukle").disabled = true; d.textContent = "Yükleniyor…";
     try {
-      const r = await fetch("/yonetim/api/ses", { method: "POST", headers: { "x-gelen": "1" }, body: v });
+      const r = await yfetch("/yonetim/api/ses", { method: "POST", headers: { "x-gelen": "1" }, body: v });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.hata || `Sunucu ${r.status}`);
       (V.sesler ||= []).push({ no: DZ.no, dosya: j.dosya, kisi: $("#d-ses-kisi").value, not: $("#d-ses-not").value });
@@ -361,7 +389,7 @@
   });
   $("#d-sesler").addEventListener("click", async (e) => {
     const dosya = e.target.dataset.sesSil; if (!dosya || !confirm("Bu sesli hatıra kaldırılsın mı?")) return;
-    const r = await fetch("/yonetim/api/ses", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "sil", dosya }) });
+    const r = await yfetch("/yonetim/api/ses", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "sil", dosya }) });
     if (r.ok) { V.sesler = V.sesler.filter((x) => x.dosya !== dosya); sesCiz(DZ); bildir("Kaldırıldı; site 1–2 dakika içinde güncellenir."); }
   });
 
@@ -470,7 +498,7 @@
   /* ---------- okur bilgileri ---------- */
   let BILGI = [];
   async function bilgiYukle(sessiz) {
-    try { BILGI = await (await fetch("/yonetim/api/bilgiler", { cache: "no-store" })).json(); } catch { BILGI = []; }
+    try { BILGI = await (await yfetch("/yonetim/api/bilgiler", { cache: "no-store" })).json(); } catch { BILGI = []; }
     $("#bilgi-sayi").textContent = BILGI.length ? `(${BILGI.length})` : "";
     if (sessiz) return;
     $("#b-liste").innerHTML = BILGI.map((b) => { const f = FOTO.get(b.no) || {};
@@ -488,7 +516,7 @@
     const onay = e.target.dataset.onay !== undefined;
     if (!onay && !confirm("Bu bilgi silinsin mi?")) return;
     e.target.disabled = true; d.textContent = onay ? "Yayına alınıyor…" : "";
-    const r = await fetch("/yonetim/api/bilgiler", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify(onay
+    const r = await yfetch("/yonetim/api/bilgiler", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify(onay
       ? { islem: "onay", id, fid: f.id, metin: k.querySelector("[data-metin]").value, gonderen: k.querySelector("[data-gonderen]").value, aciklamaYap: !!(k.querySelector("[data-aciklama]") || {}).checked }
       : { islem: "sil", id }) });
     const j = await r.json().catch(() => ({}));
@@ -502,7 +530,7 @@
     const liste = kartlar.map((k) => { const b = BILGI.find((x) => x.id === k.dataset.id), f = FOTO.get(b.no) || {};
       return { id: b.id, fid: f.id, metin: k.querySelector("[data-metin]").value, gonderen: k.querySelector("[data-gonderen]").value, aciklamaYap: !!(k.querySelector("[data-aciklama]") || {}).checked }; });
     e.target.disabled = true; e.target.textContent = "Onaylanıyor…";
-    const r = await fetch("/yonetim/api/bilgiler", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "onay_toplu", liste }) });
+    const r = await yfetch("/yonetim/api/bilgiler", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "onay_toplu", liste }) });
     const j = await r.json().catch(() => ({}));
     e.target.disabled = false; e.target.textContent = "Görünenlerin hepsini onayla";
     if (r.ok && j.ok) { bildir(`${j.sayi} bilgi onaylandı; 1–2 dakika içinde sitede.`); bilgiYukle(); } else bildir(j.hata || "Onaylanamadı.", true);
@@ -512,7 +540,7 @@
   const YO_AD = { 1920: "1920’ler ve öncesi", 1930: "1930’lar", 1940: "1940’lar", 1950: "1950’ler", 1960: "1960’lar", 1970: "1970’ler", 1980: "1980’ler", 1990: "1990’lar ve sonrası" };
   let TAHMIN = [];
   async function yillarYukle(sessiz) {
-    try { TAHMIN = await (await fetch("/yonetim/api/yillar", { cache: "no-store" })).json(); } catch { TAHMIN = []; }
+    try { TAHMIN = await (await yfetch("/yonetim/api/yillar", { cache: "no-store" })).json(); } catch { TAHMIN = []; }
     TAHMIN = TAHMIN.filter((t) => { const f = FOTO.get(t.no); return f && !f.yil; });
     $("#yt-say").textContent = TAHMIN.length ? `(${TAHMIN.length})` : "";
     if (sessiz) return;
@@ -533,7 +561,7 @@
       ekle({ tur: "foto", no, alan: "yil", deger: y, once: f.yil || "" }, `No. ${no} yılı: ${y} (okur tahmini)`); f.yil = y; f.degisti = true;
     } else if (!confirm("Bu tahminler silinsin mi?")) return;
     e.target.disabled = true;
-    await fetch("/yonetim/api/yillar", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "sil", no }) });
+    await yfetch("/yonetim/api/yillar", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "sil", no }) });
     k.remove(); TAHMIN = TAHMIN.filter((t) => t.no !== no); $("#yt-say").textContent = TAHMIN.length ? `(${TAHMIN.length})` : "";
   });
 
@@ -569,7 +597,7 @@
     kucukler.forEach((f, i) => { v.append("foto", f); v.append(`a_${i}`, YUK[i].a); });
     d.textContent = "Yükleniyor…";
     try {
-      const r = await fetch("/yonetim/api/yukle", { method: "POST", headers: { "x-gelen": "1" }, body: v });
+      const r = await yfetch("/yonetim/api/yukle", { method: "POST", headers: { "x-gelen": "1" }, body: v });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.hata || `Sunucu ${r.status}`);
       d.innerHTML = `Yüklendi: ${j.nolar.map((n) => `<a href="/foto/${n}/" target="_blank">No. ${n}</a>`).join(", ")}. 1–2 dakika içinde sitede.`;
