@@ -1,12 +1,14 @@
 """eskidenizli.com: 'Tanıyor musunuz?' (açıklama bekleyen fotoğraflar) ve Denizli vekilleri sayfaları."""
 import json
 
+import sayfalar
+
 
 def build_taniyor(H):
     E, kare, MEDYA, nokta, L = H["E"], H["kare"], H["MEDYA"], H["nokta"], H["L"]
     bos = [(f, a) for f, a in H["TEKIL"] if not f["a"]]
     (H["OUT"] / "veri" / "taniyor.json").write_text(
-        json.dumps([[f["no"], f["id"], a["ad"]] for f, a in bos], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        json.dumps([[f["no"], f["id"], a["ad"], int(sayfalar.yil_belli(f, a))] for f, a in bos], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     gruplar = {}
     for f, a in bos:
         gruplar.setdefault(a["slug"], (a, []))[1].append(f)
@@ -27,6 +29,7 @@ def build_taniyor(H):
     <input name="ad" maxlength="120" autocomplete="name" placeholder="Adınız (isteğe bağlı, bilginin altında görünür)" aria-label="Adınız">
     <p class="dugmeler"><button class="dugme" type="submit">Gönder, sonrakine geç</button><button class="dugme dugme-cizgi" type="button" id="tn-gec">Tanımıyorum, sonraki</button></p>
     <p class="hb-durum" role="status" aria-live="polite"></p>
+    {sayfalar.yil_kutusu("0000").replace('class="yil-oy"', 'class="yil-oy tn-yil" id="tn-yil"')}
     <p class="kucuk" id="tn-sayac"></p>
   </form>
 </section>

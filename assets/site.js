@@ -597,6 +597,8 @@ document.querySelectorAll(".bilgi-form").forEach((form) => form.addEventListener
     resim.src = `${M}/b/${id}.jpg`; k.querySelector(".tn-link").href = `/foto/${no}/`;
     document.getElementById("tn-no").textContent = `Fotoğraf No. ${no} · ${alb}`;
     form.dataset.no = no; form.metin.value = "";
+    const yk = document.getElementById("tn-yil");
+    if (yk) { yk.dataset.no = no; yk.hidden = !!L[i][3]; yoHazirla(yk); }
     document.getElementById("tn-sayac").textContent = `${(L.length - i).toLocaleString("tr-TR")} fotoğraf bekliyor`;
     if (L[i + 1]) new Image().src = `${M}/b/${L[i + 1][1]}.jpg`;
   };
@@ -609,4 +611,57 @@ document.querySelectorAll(".bilgi-form").forEach((form) => form.addEventListener
   });
   document.getElementById("tn-gec").addEventListener("click", () => { form.querySelector(".hb-durum").textContent = ""; sonraki(); });
   form.addEventListener("gonderildi", () => setTimeout(sonraki, 900));
+})();
+
+/* Sizce hangi yıllar?: tek dokunuşla yıl tahmini. Verilen tahmin hatırlanır; okurların toplam tahmini gösterilir. */
+const YO_AD = { 1920: "1920’ler ve öncesi", 1930: "1930’lar", 1940: "1940’lar", 1950: "1950’ler", 1960: "1960’lar", 1970: "1970’ler", 1980: "1980’ler", 1990: "1990’lar ve sonrası" };
+function yoOku() { try { return JSON.parse(localStorage.getItem("yil-oy") || "{}"); } catch (e) { return {}; } }
+function yoHazirla(k) {
+  const no = k.dataset.no, v = yoOku()[no], d = k.querySelector(".yo-durum");
+  k.querySelectorAll("button[data-y]").forEach((b) => { b.disabled = !!v; b.setAttribute("aria-pressed", String(String(v) === b.dataset.y)); });
+  d.innerHTML = v ? `Tahmininiz: ${YO_AD[v]}. Teşekkürler!` : "";
+}
+function yoSonuc(k, s) {
+  const top = Object.values(s).reduce((a, b) => a + b, 0) || 1, enc = Math.max(...Object.values(s), 1);
+  k.querySelector(".yo-durum").innerHTML = "Teşekkürler! Okurların tahmini:" + Object.entries(s).sort((a, b) => b[1] - a[1]).map(([y, n]) =>
+    `<span class="yo-cubuk"><span>${YO_AD[y] || y}</span><span class="c" style="width:${Math.round(100 * n / enc)}%"></span><span>${n}</span></span>`).join("");
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".yil-oy button[data-y]"); if (!b) return;
+  const k = b.closest(".yil-oy"), no = k.dataset.no, y = Number(b.dataset.y), d = k.querySelector(".yo-durum");
+  k.querySelectorAll("button[data-y]").forEach((x) => { x.disabled = true; x.setAttribute("aria-pressed", String(x === b)); });
+  d.textContent = "Gönderiliyor…";
+  try {
+    const r = await fetch("/api/yil", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ no, y }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error();
+    const o = yoOku(); o[no] = y; try { localStorage.setItem("yil-oy", JSON.stringify(o)); } catch (e2) { /* yok */ }
+    yoSonuc(k, j.s || { [y]: 1 });
+    k.dispatchEvent(new CustomEvent("yil-verildi", { bubbles: true }));
+  } catch (e2) {
+    d.textContent = "Gönderilemedi; biraz sonra yeniden deneyin.";
+    k.querySelectorAll("button[data-y]").forEach((x) => { x.disabled = false; x.setAttribute("aria-pressed", "false"); });
+  }
+});
+document.querySelectorAll(".yil-oy:not(.tn-yil)").forEach(yoHazirla);
+
+/* Ailemi bul: soyadı ya da ad yazınca eşleşen aileler */
+(function () {
+  const q = document.getElementById("aile-q"); if (!q) return;
+  const kat = (s) => s.replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase().replace(/[çğıöşüâîû]/g, (c) => "cgiosuaiu"["çğıöşüâîû".indexOf(c)]);
+  const sonuc = document.getElementById("aile-sonuc"), esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let V = null;
+  const ara = () => {
+    const t = kat(q.value.trim());
+    if (t.length < 2) { sonuc.innerHTML = ""; return; }
+    const L = V.map(([sl, ad, n, kisi]) => {
+      const sk = kat(ad), eslesen = kisi.filter((k) => kat(k).split(" ").some((w) => w.startsWith(t)) || kat(k).includes(t));
+      const puan = sk === t ? 3 : sk.startsWith(t) ? 2 : eslesen.length ? 1 : 0;
+      return { sl, ad, n, kisi: eslesen.length ? eslesen : kisi, puan };
+    }).filter((x) => x.puan).sort((a, b) => b.puan - a.puan || b.n - a.n).slice(0, 30);
+    sonuc.innerHTML = L.length ? `<ul>${L.map((x) => `<li><a href="/ailemi-bul/${x.sl}/"><b>${esc(x.ad)}</b> · ${x.n} fotoğraf<small>${esc(x.kisi.slice(0, 6).join(", "))}${x.kisi.length > 6 ? "…" : ""}</small></a></li>`).join("")}</ul>`
+      : `<p>Bu adla bir kayıt bulamadık. <a href="/ara/?q=${encodeURIComponent(q.value.trim())}">Bütün arşivde arayın</a> ya da ailenizin fotoğraflarını <a href="/gonder/">gönderin</a>.</p>`;
+  };
+  q.addEventListener("input", () => { if (V) ara(); else fetch("/veri/aileler.json").then((r) => r.json()).then((d) => { V = d; ara(); }); });
+  const p = new URLSearchParams(location.search).get("q"); if (p) { q.value = p; q.dispatchEvent(new Event("input")); }
 })();

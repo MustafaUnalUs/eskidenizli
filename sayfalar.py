@@ -55,6 +55,8 @@ def build_foto_sayfalari(H):
     {{mekan_html}}
     {{ek_html}}
     {{ses_html}}
+    {{ad_html}}
+    {{yil_html}}
     <div class="katki">
       <p><b>{'Bildiğiniz bir şey var mı?' if f['a'] else 'Yeri, yılı, içindekiler…'}</b> {'Fotoğraftaki kişileri, yeri ya da yılı biliyorsanız yazın; adınızla ekleyelim.' if f['a'] else 'Bu fotoğrafın açıklaması yok. Bildiğiniz bir şey varsa yazın; adınızla ekleyelim.'}</p>
       <form class="bilgi-form" data-no="{f['no']}" novalidate>
@@ -85,6 +87,9 @@ def build_foto_sayfalari(H):
             body = body.replace("{ses_html}", ('<section class="ses-bilgi"><h2>Sesli hatıra</h2>' + "".join(
                 f'<figure><audio controls preload="none" src="/{E(x["dosya"])}"></audio><figcaption>{E(x.get("kisi") or "Bir okurumuz")} anlatıyor'
                 f'{" · " + E(x["not"]) if x.get("not") else ""}<small>{E(x["tarih"])}</small></figcaption></figure>' for x in sesler) + "</section>") if sesler else "")
+            adl = H.get("FOTO_AD", {}).get(f["no"], [])
+            body = body.replace("{ad_html}", ('<p class="ad-gecen">Adı geçenler: ' + ", ".join(f'<a href="/ailemi-bul/{sl}/#k-{slug_ad(ad)}">{E(ad)}</a>' for ad, sl in adl) + "</p>") if adl else "")
+            body = body.replace("{yil_html}", "" if yil_belli(f, a) else yil_kutusu(f["no"]))
             body = body.replace("{mekan_html}", f'<p class="mekan-cip">{cipler}</p>' if cipler else "")
             desc = kisalt(f["a"], 150) if f["a"] else f"{a['ad']} albümünden eski bir Denizli fotoğrafı. Tanıyorsanız yazın."
             ld = {"@context": "https://schema.org", "@type": "ImageObject",
@@ -98,6 +103,29 @@ def build_foto_sayfalari(H):
             H["write"](yol, H["layout"](yol, f"{baslik} · No. {f['no']}", body, desc=desc,
                                         og=f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", cls="foto-s", ek_bas=ek))
             H["GORSEL"].append((yol, f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", baslik))
+
+
+ONYIL = [(1920, "1920’ler ve öncesi"), (1930, "1930’lar"), (1940, "1940’lar"), (1950, "1950’ler"), (1960, "1960’lar"), (1970, "1970’ler"),
+         (1980, "1980’ler"), (1990, "1990’lar ve sonrası")]
+
+
+def slug_ad(ad):
+    import aileler
+    return aileler.slug(ad)
+
+
+def yil_belli(f, a):
+    """Fotoğrafın yılı biliniyor mu: panelden girilen yıl, açıklama, okur bilgileri ya da albüm adı."""
+    import mekan
+    if str(f.get("_yil") or "").isdigit():
+        return True
+    return any(mekan.yil(m or "") for m in [f["a"], a["ad"]] + [x["metin"] for x in f.get("ek", [])])
+
+
+def yil_kutusu(no):
+    dugme = "".join(f'<button type="button" data-y="{y}">{ad}</button>' for y, ad in ONYIL)
+    return (f'<div class="yil-oy" data-no="{no}"><p><b>Sizce hangi yıllar?</b> Bu fotoğrafın yılı bilinmiyor. Tahmininizi tek dokunuşla verin; '
+            f'okurların çoğunun dediği onaylanınca fotoğrafa yazılır.</p><div class="yo-dugmeler">{dugme}</div><p class="yo-durum" role="status" aria-live="polite"></p></div>')
 
 
 def gunun_listesi(ALB):

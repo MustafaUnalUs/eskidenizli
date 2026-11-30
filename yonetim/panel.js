@@ -283,7 +283,7 @@
     $$(".sekme").forEach((s) => (s.hidden = s.id !== "s-" + ad));
     $("#secim").hidden = ad !== "foto" || !SECILI.size;
     try { sessionStorage.setItem("yonetim-sekme", ad); } catch { /* yok */ }
-    if (ad === "bilgi") bilgiYukle();
+    if (ad === "bilgi") { bilgiYukle(); yillarYukle(); }
     if (ad === "yukle") $("#y-album").innerHTML = albumSecenek("okurlardan");
   }
   $(".sekmeler").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) sekme(b.dataset.sekme); });
@@ -508,6 +508,35 @@
     if (r.ok && j.ok) { bildir(`${j.sayi} bilgi onaylandı; 1–2 dakika içinde sitede.`); bilgiYukle(); } else bildir(j.hata || "Onaylanamadı.", true);
   });
 
+  /* ---------- okurların yıl tahminleri ---------- */
+  const YO_AD = { 1920: "1920’ler ve öncesi", 1930: "1930’lar", 1940: "1940’lar", 1950: "1950’ler", 1960: "1960’lar", 1970: "1970’ler", 1980: "1980’ler", 1990: "1990’lar ve sonrası" };
+  let TAHMIN = [];
+  async function yillarYukle(sessiz) {
+    try { TAHMIN = await (await fetch("/yonetim/api/yillar", { cache: "no-store" })).json(); } catch { TAHMIN = []; }
+    TAHMIN = TAHMIN.filter((t) => { const f = FOTO.get(t.no); return f && !f.yil; });
+    $("#yt-say").textContent = TAHMIN.length ? `(${TAHMIN.length})` : "";
+    if (sessiz) return;
+    $("#yt-liste").innerHTML = TAHMIN.map((t) => { const f = FOTO.get(t.no), L = Object.entries(t.s).sort((a, b) => b[1] - a[1]), top = L.reduce((a, x) => a + x[1], 0), [ey] = L[0];
+      return `<div class="bilgi-kart" data-no="${esc(t.no)}"><a href="/foto/${esc(t.no)}/" target="_blank"><img src="${M}/k/${f.id}.webp" alt=""></a>
+      <div class="alan"><p class="no">No. ${esc(t.no)} <small>${top} tahmin</small></p>
+      <small>${L.map(([y, n]) => `${YO_AD[y] || y}: <b>${n}</b>`).join(" · ")}</small>
+      ${f.a ? `<small>Açıklama: ${esc(f.a.slice(0, 140))}</small>` : ""}
+      <label>Yazılacak yıl<input data-yil inputmode="numeric" maxlength="4" value="${esc(ey)}"></label>
+      <p class="dugmeler"><button type="button" data-yaz>Yaz</button><button type="button" class="tehlike" data-ysil>Sil</button></p></div></div>`; }).join("") || "<p>Bekleyen yıl tahmini yok.</p>";
+  }
+  $("#yt-liste").addEventListener("click", async (e) => {
+    const k = e.target.closest(".bilgi-kart"); if (!k || !(e.target.dataset.yaz !== undefined || e.target.dataset.ysil !== undefined)) return;
+    const no = k.dataset.no, f = FOTO.get(no);
+    if (e.target.dataset.yaz !== undefined) {
+      const y = k.querySelector("[data-yil]").value.trim();
+      if (!/^\d{4}$/.test(y)) { bildir("Dört haneli bir yıl yazın.", true); return; }
+      ekle({ tur: "foto", no, alan: "yil", deger: y, once: f.yil || "" }, `No. ${no} yılı: ${y} (okur tahmini)`); f.yil = y; f.degisti = true;
+    } else if (!confirm("Bu tahminler silinsin mi?")) return;
+    e.target.disabled = true;
+    await fetch("/yonetim/api/yillar", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "sil", no }) });
+    k.remove(); TAHMIN = TAHMIN.filter((t) => t.no !== no); $("#yt-say").textContent = TAHMIN.length ? `(${TAHMIN.length})` : "";
+  });
+
   /* ---------- panelden yükleme ---------- */
   let YUK = [];
   const kucult = (f) => new Promise((coz) => {
@@ -562,7 +591,7 @@
     yukle(d);
     let s = "foto"; try { s = sessionStorage.getItem("yonetim-sekme") || "foto"; } catch { /* yok */ }
     if (location.hash.length > 1) s = location.hash.slice(1);
-    bilgiYukle(true);
+    bilgiYukle(true); yillarYukle(true);
     sekme(s);
   }).catch(() => bildir("Veri yüklenemedi. Sayfayı yenileyin.", true));
 })();

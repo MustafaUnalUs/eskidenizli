@@ -1,0 +1,27 @@
+# Türkçe ve yerel ad listesi: aileler.py açıklamalardaki kişi adlarını bulurken kullanır (ad + soyadı).
+Abbas Abdi Abdullah Abdurrahman Abdülkadir Abdülkerim Abdülvahap Adem Adil Adnan Afet Ahmet Akif Akın Ali Alp Alper Altan Ayhan Aydın Aykut Aynur Ayla Aylin Aynur Ayşe Ayten Aysel Ayfer Aysun Aytekin Ayşegül Azmi Aziz
+Bahri Baki Bahattin Banu Barış Başar Bayram Bedia Bedri Behçet Behiye Bekir Berna Besim Beyhan Bilal Bilge Bilgehan Birsen Burak Burhan Bülent Bünyamin Burcu
+Cafer Celal Celalettin Cemal Cemil Cemile Cengiz Cevat Cevdet Cihan Cuma Cüneyt Can Canan Ceyda Cahit Celil
+Çetin Çiğdem Çoşkun Coşkun
+Dilek Dursun Derya Demet Doğan Durmuş Didem Davut Dilber Duran
+Ebru Ece Ediz Ekrem Elif Emel Emin Emine Emre Enver Engin Ercan Erdal Erdem Erdoğan Ergün Erhan Erkan Ersin Ertan Ertuğrul Esat Esra Eşref Evren Eyüp Ekin Emrah Ender Erol Esin Esma Ethem Ezel
+Fadime Fedai Fahri Fahrettin Faik Fatih Fatma Faruk Fazıl Fehmi Ferda Feride Ferhat Feridun Fethi Fevzi Fikret Fikri Filiz Fuat Funda Fuat Fügen Fatoş Feyzi Ferit
+Galip Gani Gökhan Gönül Gül Gülay Gülsüm Gülten Gültekin Güler Gülsen Güngör Gürsel Güven Güzin Gülşen Günay Gürol Gülümser
+Hacer Hafize Hakan Hakkı Halil Halim Halit Halis Hamdi Hamit Hamza Hanife Harun Hasan Hasip Hatice Hayati Haydar Hayri Hayrettin Hayriye Hikmet Hilmi Hulusi Hüsamettin Hüseyin Hüsnü Hülya Hıdır Haldun Hamide Hande Havva Hidayet Hakan
+Irmak Işık Işıl
+İbrahim İclal İhsan İlhan İlker İlyas İnci İrfan İsmail İsmet İzzet İlknur İpek İskender İdris İshak İzzettin
+Kadir Kamil Kâmil Kazım Kemal Kemalettin Kenan Kerim Kezban Kâzım Kubilay Kudret Kübra Kader Kevser
+Leyla Lütfi Lütfü Levent Lale
+Mahmut Mansur Mazhar Mazlum Medine Mehmet Melahat Melek Memduh Memet Meral Mesut Metin Mevlüt Mithat Muammer Muhammet Muhammed Muharrem Muhittin Muhsin Murat Musa Mustafa Muzaffer Münevver Mükerrem Mümtaz Münir Müslüm Melike Merve Meryem Mine Muhterem Mukadder Müzeyyen Mualla Murtaza
+Nadir Naci Naciye Nail Naili Necati Necdet Necip Necla Necmi Nedim Nejat Nermin Nesrin Neslihan Nevzat Nihat Nilgün Nimet Nizamettin Nuh Nuri Nurettin Nurhan Nusret Nazım Naime Nazlı Nebahat Nezihe Nihal Nuray Nuran Nurten Nezih Nöri Nazmi
+Oğuz Oktay Orhan Osman Ozan Okan Onur Oya Ogün
+Ömer Önder Özcan Özden Özer Özkan Öznur Özlem Özay Öykü Ömür Özgür
+Pakize Perihan Pembe
+Rahmi Ramazan Rasim Raşit Rauf Recep Refik Remzi Reşat Reşit Rıza Rıfat Rukiye Ruhi Rüştü Rasime Rabia Rifat Rahim
+Sabahattin Sabri Sadık Sadi Sadettin Saffet Sait Salih Sami Sabiha Saadet Seher Selahattin Selami Selim Selma Selçuk Semih Sena Seniha Serdar Serpil Settar Sevgi Sevil Sevim Sezai Sezer Sıdıka Sinan Suat Sultan Suna Süleyman Süreyya Süheyla Sermin Sevinç Semra Serap Sefa Sedat Sevda Sırrı Sabire Saniye Sakine
+Şaban Şadiye Şahin Şakir Şaziye Şefik Şekip Şemsi Şener Şenol Şerafettin Şeref Şerif Şevket Şükrü Şükran Şule Şefika
+Tahir Tahsin Talat Talip Tamer Tanju Tarık Tayfun Tayyar Tekin Teoman Tevfik Tolga Tuncay Tuncer Turan Turgay Turgut Tülay Tülin Türkan Türkay Tuğba
+Uğur Umut Ufuk Ulvi Ümit Ümmü Ülkü Ünal Ünsal
+Vahit Vakkas Vasfi Vasıf Vedat Vehbi Veli Veysel Vural Vecihe
+Yahya Yakup Yalçın Yaşar Yavuz Yıldırım Yıldız Yılmaz Yunus Yurdal Yusuf Yüksel Yücel Yasemin Yeter Yeşim
+Zafer Zahide Zehra Zekeriya Zeki Zekiye Zeynep Ziya Zübeyde Zühtü Zülfü Zuhal Zerrin Zekai
