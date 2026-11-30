@@ -55,7 +55,6 @@ def build_foto_sayfalari(H):
     {{mekan_html}}
     {{ek_html}}
     {{ses_html}}
-    {{ad_html}}
     {{yil_html}}
     <div class="katki">
       <p><b>{'Bildiğiniz bir şey var mı?' if f['a'] else 'Yeri, yılı, içindekiler…'}</b> {'Fotoğraftaki kişileri, yeri ya da yılı biliyorsanız yazın; adınızla ekleyelim.' if f['a'] else 'Bu fotoğrafın açıklaması yok. Bildiğiniz bir şey varsa yazın; adınızla ekleyelim.'}</p>
@@ -87,8 +86,6 @@ def build_foto_sayfalari(H):
             body = body.replace("{ses_html}", ('<section class="ses-bilgi"><h2>Sesli hatıra</h2>' + "".join(
                 f'<figure><audio controls preload="none" src="/{E(x["dosya"])}"></audio><figcaption>{E(x.get("kisi") or "Bir okurumuz")} anlatıyor'
                 f'{" · " + E(x["not"]) if x.get("not") else ""}<small>{E(x["tarih"])}</small></figcaption></figure>' for x in sesler) + "</section>") if sesler else "")
-            adl = H.get("FOTO_AD", {}).get(f["no"], [])
-            body = body.replace("{ad_html}", ('<p class="ad-gecen">Adı geçenler: ' + ", ".join(f'<a href="/ailemi-bul/{sl}/#k-{slug_ad(ad)}">{E(ad)}</a>' for ad, sl in adl) + "</p>") if adl else "")
             body = body.replace("{yil_html}", "" if yil_belli(f, a) else yil_kutusu(f["no"]))
             body = body.replace("{mekan_html}", f'<p class="mekan-cip">{cipler}</p>' if cipler else "")
             desc = kisalt(f["a"], 150) if f["a"] else f"{a['ad']} albümünden eski bir Denizli fotoğrafı. Tanıyorsanız yazın."

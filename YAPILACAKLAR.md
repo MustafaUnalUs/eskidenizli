@@ -53,3 +53,6 @@ Her yeni çalışmada önce buraya bakılır.
   okur bilgileri `data/bilgiler-onay.json`. Panel bunları GitHub'a doğrudan yazar: yerelde çalışmadan önce `git pull`.
 - Elle fotoğraf eklerken (tools/grup_aktar.py) numara, gelen-onay.json'daki numaraları da hesaba katar.
 - Olası kopya listesi: `python3 tools/benzer_bul.py` → data/benzer.json (yeni fotoğraflar eklenince yeniden çalıştırılmalı).
+- Şehrin hafızası sayfaları (Kaybolan Denizli, Zaman çizelgesi, Eski adlar, Çarşı ve esnaf) `data/sehir.json`'dan üretilir.
+  Oradaki her bilgi bir fotoğraf açıklamasından alındı; yeni madde eklerken de kaynak bir açıklama ya da onaylı okur bilgisi olmalı.
+- "Ailemi bul" (/ailemi-bul/) sahibin isteğiyle menülerden kaldırıldı (site şehre odaklı); sayfalar yalnızca arama motorları için duruyor.

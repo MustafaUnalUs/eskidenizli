@@ -25,6 +25,7 @@ import kitaplik
 import mekan  # noqa: E402
 import sayfalar
 import aileler
+import sehir
 
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
@@ -116,7 +117,8 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
   </div>
   <div class="tum-menu" id="tum-menu" hidden>
     <nav class="tum-menu-ic" aria-label="Bütün sayfalar">
-      <div><p class="kucuk-baslik">Arşiv</p><ul><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/ailemi-bul/">Ailemi bul</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/ara/">Arşivde ara</a></li></ul></div>
+      <div><p class="kucuk-baslik">Arşiv</p><ul><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/ara/">Arşivde ara</a></li></ul></div>
+      <div><p class="kucuk-baslik">Şehrin hafızası</p><ul><li><a href="/kaybolan-denizli/">Kaybolan Denizli</a></li><li><a href="/zaman-cizelgesi/">Zaman çizelgesi</a></li><li><a href="/eski-adlar/">Eski adlar</a></li><li><a href="/carsi-ve-esnaf/">Çarşı ve esnaf</a></li></ul></div>
       <div><p class="kucuk-baslik">Okuyun, izleyin</p><ul><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/kitaplik/#kitabimiz">Fotoğraf kitabımız (hazırlanıyor)</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li></ul></div>
       <div><p class="kucuk-baslik">Katılın</p><ul><li><a href="/gonder/">Fotoğraf gönderin</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/katkilar/">Katkıda bulunanlar</a></li><li><a href="{L['facebook']}" rel="noopener">Facebook sayfası</a></li><li><a href="{L['grup']}" rel="noopener">Facebook grubu</a></li><li><a href="/kunye/">Künye ve haklar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li></ul></div>
     </nav>
@@ -139,7 +141,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     </div>
     <div>
       <p class="kucuk-baslik">Sayfalar</p>
-      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/ailemi-bul/">Ailemi bul</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/katkilar/">Katkıda bulunanlar</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/gonder/">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
+      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/kaybolan-denizli/">Kaybolan Denizli</a></li><li><a href="/zaman-cizelgesi/">Zaman çizelgesi</a></li><li><a href="/eski-adlar/">Eski adlar</a></li><li><a href="/carsi-ve-esnaf/">Çarşı ve esnaf</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/katkilar/">Katkıda bulunanlar</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/gonder/">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
     </div>
     <div>
       <p class="kucuk-baslik">Kardeş siteler</p>
@@ -307,7 +309,7 @@ def build_home():
     <p class="profil-sayi"><b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm · <b>50 B</b> takipçi</p>
     <p class="profil-alt">Aile albümlerinden, kartpostallardan ve belgelerden binlerce fotoğraf. 2014’ten beri sizlerle birlikte biriktiriyoruz.</p>
     <p class="dugmeler"><a class="dugme" href="/fotograflar/">Albümü açın</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf gönderin</a></p>
-    <nav class="profil-sekme" aria-label="Arşiv bölümleri"><a href="/fotograflar/">Fotoğraflar</a><a href="/mekanlar/">Mekânlar</a><a href="/yillar/">Yıllar</a><a href="/ailemi-bul/">Ailemi bul</a><a href="/eski-ve-yeni/">Eski ve yeni</a><a href="/videolar/">Videolar</a><a href="/kitaplik/">Kitaplık</a></nav>
+    <nav class="profil-sekme" aria-label="Arşiv bölümleri"><a href="/fotograflar/">Fotoğraflar</a><a href="/mekanlar/">Mekânlar</a><a href="/yillar/">Yıllar</a><a href="/kaybolan-denizli/">Kaybolan Denizli</a><a href="/zaman-cizelgesi/">Zaman çizelgesi</a><a href="/eski-ve-yeni/">Eski ve yeni</a><a href="/videolar/">Videolar</a><a href="/kitaplik/">Kitaplık</a></nav>
   </div>
 </section>
 <section class="cetvel" aria-labelledby="c-baslik">
@@ -316,6 +318,7 @@ def build_home():
   <ol>{cetvel}</ol>
 </section>
 {sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
+{sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
 <section class="ana-blok" aria-labelledby="a-baslik">
   <h2 id="a-baslik">Albümler</h2>
   <ul class="dizin">{dizin}</ul>
@@ -684,6 +687,7 @@ def main():
             H["foto_mekan"].setdefault(f["id"], []).append(m)
     yonetim.build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM, mekan)
     aileler.build(H)
+    sehir.build(H)
     katki.build_taniyor(H)
     katki.build_vekiller(H)
     kitaplik.build(H)
