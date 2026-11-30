@@ -239,6 +239,22 @@ def katkilar(ALB):
     return sorted(say.values(), key=lambda x: (-x[1], x[0]))
 
 
+def moderatorler():
+    from pathlib import Path
+    p = Path(__file__).resolve().parent / "data" / "katki-ek.json"
+    return json.loads(p.read_text(encoding="utf-8")).get("moderatorler", []) if p.exists() else []
+
+
+def moderator_kutusu(E):
+    M = moderatorler()
+    if not M:
+        return ""
+    adlar = "".join(f"<li>{E(a)}</li>" for a in M)
+    return (f'<div class="mod-kutu"><p class="dosya">Teşekkür</p><h2>Grubun yükünü taşıyanlar</h2>'
+            f'<p>Eski Denizli Topluluğu’nun moderatörleri. Her gün gelen gönderileri okuyup onaylıyor, grubu düzenli ve güvenli tutuyor, '
+            f'en çok paylaşılan hatıraları da onlar getiriyor. Bu arşiv büyük ölçüde onların emeğiyle büyüdü.</p><ul>{adlar}</ul></div>')
+
+
 def _ek_adlar():
     """data/katki-ek.json: açıklamalarda adı geçmeyen katkıcılar (sahibin isteğiyle eklenir)."""
     from pathlib import Path
@@ -306,6 +322,7 @@ def build_katkilar(H):
   <p class="giris">Fotoğraf gönderen ve fotoğrafları tanıyıp bilgi yazan {nokta(len(T))} kişi, toplam {nokta(toplam)} katkı. Adınıza dokunursanız katkıda bulunduğunuz fotoğrafları görürsünüz. Siz de <a href="/taniyor-musunuz/">bir fotoğrafı tanıyın</a> ya da <a href="/gonder/">fotoğraf gönderin</a>; adınız burada görünsün.</p>
 </header>
 <section class="bolum ust-yok katki-s">
+  {moderator_kutusu(E)}
   <h2>En çok katkı verenler</h2>
   <ol class="katki-ilk">{ilk}</ol>
   <h2>Herkes</h2>
@@ -346,6 +363,7 @@ def build_kunye(H):
       <p class="kucuk">Fotoğrafları kullanmak isterseniz lütfen önce bize sorun ve kaynak olarak “Eski Denizli” ile varsa gönderenin adını belirtin.</p>
     </div>
   </div>
+  {moderator_kutusu(E)}
   <h2>Koleksiyonlar</h2>
   <ul class="kunye-liste">{kol}</ul>
   {f'<h2>Fotoğraf gönderen ve bilgi katan dostlarımız</h2><p class="kucuk">Kimin kaç katkısı olduğunu <a href="/katkilar/">Katkıda bulunanlar</a> sayfasında görebilirsiniz. Adınız eksikse yazın, ekleyelim.</p><ul class="kunye-kisiler">{kisi_html}</ul>' if kisi_html else ''}

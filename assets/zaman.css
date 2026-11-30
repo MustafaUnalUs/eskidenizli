@@ -602,3 +602,10 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
 .arka-kapak-ac { display: block; margin: .8rem auto 0; padding: .3rem .8rem; border: 1px solid var(--cizgi); border-radius: 999px; background: none; color: var(--tk); font: 600 .85rem "Archivo", sans-serif; cursor: zoom-in; }
 .kapak-kutu { max-width: 240px; text-align: center; } @media (max-width: 759px) { .kapak-kutu { margin: 0 auto; } }
+/* moderatörlere teşekkür */
+.mod-kutu { margin: 2rem 0; padding: 1.4rem 1.5rem; border-radius: 16px; background: var(--vurgu-ac); border-left: 6px solid var(--tk); }
+.mod-kutu h2 { margin: .2rem 0 .6rem; }
+.mod-kutu h2::before { display: none !important; }
+.mod-kutu .dosya { margin: 0; color: var(--tk); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+.mod-kutu ul { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.mod-kutu li { padding: .5rem 1.1rem; border-radius: 999px; background: var(--baski); box-shadow: inset 0 0 0 1.5px var(--tk); font: 700 1.05rem "Archivo", sans-serif; color: var(--murekkep); }
