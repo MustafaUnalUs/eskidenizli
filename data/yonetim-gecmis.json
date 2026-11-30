@@ -1,5 +1,340 @@
 [
  {
+  "zaman": "2026-11-30T14:13:06.613Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "Yeni albüm: Denizli Lisesi (Goca Mektep ) belge arşivi",
+  "islemler": [
+   {
+    "tur": "yeni_album",
+    "slug": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "ad": "Denizli Lisesi (Goca Mektep ) belge arşivi",
+    "grup": "tarih"
+   },
+   {
+    "tur": "album",
+    "slug": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "alan": "sira",
+    "deger": 10,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "manzara-ve-mimari",
+    "alan": "sira",
+    "deger": 20,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "gundelik-hayat",
+    "alan": "sira",
+    "deger": 30,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "grup-paylasimlarindan",
+    "alan": "sira",
+    "deger": 40,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "cemiyet-ve-ticaret",
+    "alan": "sira",
+    "deger": 50,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "okul-hatiralari",
+    "alan": "sira",
+    "deger": 60,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "denizli-lisesi-19-mayis",
+    "alan": "sira",
+    "deger": 70,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "bayram-toren-secim",
+    "alan": "sira",
+    "deger": 80,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "denizlispor-ve-spor",
+    "alan": "sira",
+    "deger": 90,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "otomobil-otobus-kamyon",
+    "alan": "sira",
+    "deger": 100,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "deliklicinar-yeni-cami",
+    "alan": "sira",
+    "deger": 110,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "pamukkale-ve-antik-kentler",
+    "alan": "sira",
+    "deger": 120,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "yakin-zaman",
+    "alan": "sira",
+    "deger": 130,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "eski-ve-yeni",
+    "alan": "sira",
+    "deger": 140,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "eski-yapilar-bugun",
+    "alan": "sira",
+    "deger": 150,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "dunya-hep-renkliydi",
+    "alan": "sira",
+    "deger": 160,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "acipayam-ve-cameli",
+    "alan": "sira",
+    "deger": 170,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "babadag",
+    "alan": "sira",
+    "deger": 180,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "buldan-ve-guney",
+    "alan": "sira",
+    "deger": 190,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "cal-baklan-bekilli",
+    "alan": "sira",
+    "deger": 200,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "cardak-ve-bozkurt",
+    "alan": "sira",
+    "deger": 210,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "civril",
+    "alan": "sira",
+    "deger": 220,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "honaz",
+    "alan": "sira",
+    "deger": 230,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "saraykoy",
+    "alan": "sira",
+    "deger": 240,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "serinhisar",
+    "alan": "sira",
+    "deger": 250,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "tavas-kale-beyagac",
+    "alan": "sira",
+    "deger": 260,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "milli-mucadele-heyet-i-milliye",
+    "alan": "sira",
+    "deger": 270,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "ataturk-ugurlama-1938",
+    "alan": "sira",
+    "deger": 280,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "istiklal-harbi-gazetesi",
+    "alan": "sira",
+    "deger": 290,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "gazete-kupurleri",
+    "alan": "sira",
+    "deger": 300,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "eski-reklamlar",
+    "alan": "sira",
+    "deger": 310,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "gravurler",
+    "alan": "sira",
+    "deger": 320,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "kartpostallar",
+    "alan": "sira",
+    "deger": 330,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "denizlili-degerlerimiz",
+    "alan": "sira",
+    "deger": 340,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "abdulhamid-albumleri",
+    "alan": "sira",
+    "deger": 350,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "l-illustration-1950",
+    "alan": "sira",
+    "deger": 360,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "albert-eckstein",
+    "alan": "sira",
+    "deger": 370,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "josephine-powell",
+    "alan": "sira",
+    "deger": 380,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "cengiz-bektas-pamukkale-1989",
+    "alan": "sira",
+    "deger": 390,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "cengiz-bektas-babadag",
+    "alan": "sira",
+    "deger": 400,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "cengiz-bektas-1976-deprem",
+    "alan": "sira",
+    "deger": 410,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "zehra-yetimalar",
+    "alan": "sira",
+    "deger": 420,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "besim-yazici",
+    "alan": "sira",
+    "deger": 430,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "hasan-gonullu-belediye",
+    "alan": "sira",
+    "deger": 440,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "kasikci-ailesi",
+    "alan": "sira",
+    "deger": 450,
+    "once": null
+   },
+   {
+    "tur": "album",
+    "slug": "kasap-ismail-albas",
+    "alan": "sira",
+    "deger": 460,
+    "once": null
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-29T20:53:13.208Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 1123 kırpıldı",

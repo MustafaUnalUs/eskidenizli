@@ -239,7 +239,152 @@
    "sil": true
   }
  },
- "album": {},
- "yeni_album": {},
+ "album": {
+  "denizli-lisesi-goca-mektep-belge-arsivi": {
+   "sira": 10
+  },
+  "manzara-ve-mimari": {
+   "sira": 20
+  },
+  "gundelik-hayat": {
+   "sira": 30
+  },
+  "grup-paylasimlarindan": {
+   "sira": 40
+  },
+  "cemiyet-ve-ticaret": {
+   "sira": 50
+  },
+  "okul-hatiralari": {
+   "sira": 60
+  },
+  "denizli-lisesi-19-mayis": {
+   "sira": 70
+  },
+  "bayram-toren-secim": {
+   "sira": 80
+  },
+  "denizlispor-ve-spor": {
+   "sira": 90
+  },
+  "otomobil-otobus-kamyon": {
+   "sira": 100
+  },
+  "deliklicinar-yeni-cami": {
+   "sira": 110
+  },
+  "pamukkale-ve-antik-kentler": {
+   "sira": 120
+  },
+  "yakin-zaman": {
+   "sira": 130
+  },
+  "eski-ve-yeni": {
+   "sira": 140
+  },
+  "eski-yapilar-bugun": {
+   "sira": 150
+  },
+  "dunya-hep-renkliydi": {
+   "sira": 160
+  },
+  "acipayam-ve-cameli": {
+   "sira": 170
+  },
+  "babadag": {
+   "sira": 180
+  },
+  "buldan-ve-guney": {
+   "sira": 190
+  },
+  "cal-baklan-bekilli": {
+   "sira": 200
+  },
+  "cardak-ve-bozkurt": {
+   "sira": 210
+  },
+  "civril": {
+   "sira": 220
+  },
+  "honaz": {
+   "sira": 230
+  },
+  "saraykoy": {
+   "sira": 240
+  },
+  "serinhisar": {
+   "sira": 250
+  },
+  "tavas-kale-beyagac": {
+   "sira": 260
+  },
+  "milli-mucadele-heyet-i-milliye": {
+   "sira": 270
+  },
+  "ataturk-ugurlama-1938": {
+   "sira": 280
+  },
+  "istiklal-harbi-gazetesi": {
+   "sira": 290
+  },
+  "gazete-kupurleri": {
+   "sira": 300
+  },
+  "eski-reklamlar": {
+   "sira": 310
+  },
+  "gravurler": {
+   "sira": 320
+  },
+  "kartpostallar": {
+   "sira": 330
+  },
+  "denizlili-degerlerimiz": {
+   "sira": 340
+  },
+  "abdulhamid-albumleri": {
+   "sira": 350
+  },
+  "l-illustration-1950": {
+   "sira": 360
+  },
+  "albert-eckstein": {
+   "sira": 370
+  },
+  "josephine-powell": {
+   "sira": 380
+  },
+  "cengiz-bektas-pamukkale-1989": {
+   "sira": 390
+  },
+  "cengiz-bektas-babadag": {
+   "sira": 400
+  },
+  "cengiz-bektas-1976-deprem": {
+   "sira": 410
+  },
+  "zehra-yetimalar": {
+   "sira": 420
+  },
+  "besim-yazici": {
+   "sira": 430
+  },
+  "hasan-gonullu-belediye": {
+   "sira": 440
+  },
+  "kasikci-ailesi": {
+   "sira": 450
+  },
+  "kasap-ismail-albas": {
+   "sira": 460
+  }
+ },
+ "yeni_album": {
+  "denizli-lisesi-goca-mektep-belge-arsivi": {
+   "ad": "Denizli Lisesi (Goca Mektep ) belge arşivi",
+   "grup": "tarih",
+   "aciklama": ""
+  }
+ },
  "album_sil": []
 }
