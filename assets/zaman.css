@@ -583,3 +583,6 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 .aciklama-devam { margin: .8rem 0 0; font-size: 1.02rem; line-height: 1.6; }
 .aciklama-devam p { margin: 0 0 .55rem; }
 .aciklama-devam p:last-child { color: var(--soluk); font-size: .9rem; }
+/* ana sayfa şeritleri: "Şehrin hafızası" eklenince sıra kaydı; koyu şerit yalnız fotoğraf gönderme bölümünde */
+.ana-blok + .ana-blok + .ana-blok + .ana-blok:not(#gonder) { --bant: var(--bant-1); }
+#gonder.ana-blok { --bant: var(--bant-3); }
