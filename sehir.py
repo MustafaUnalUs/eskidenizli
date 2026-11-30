@@ -13,7 +13,7 @@ SAYFALAR = [
 ]
 
 
-KAPAK = {"kaybolan": "0211", "zaman": "0724", "adlar": "0293", "carsi": "0619"}
+KAPAK = {"kaybolan": "0211", "zaman": "0756", "adlar": "0293", "carsi": "0619"}
 
 
 def veri(DATA):
