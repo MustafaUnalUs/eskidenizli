@@ -28,6 +28,8 @@ def isle(r):
     im = ImageOps.exif_transpose(Image.open(ROOT / r["kaynak"])).convert("RGB")
     im.thumbnail((1280, 1280), Image.LANCZOS)
     b.parent.mkdir(parents=True, exist_ok=True); k.parent.mkdir(parents=True, exist_ok=True)
-    filigran.bas(im, True).save(b, quality=82, optimize=True, progressive=True)
+    import filigransiz
+    if not hasattr(isle, "_haric"): isle._haric = filigransiz.filigransiz_idler()
+    (im if r["id"] in isle._haric else filigran.bas(im, True)).save(b, quality=82, optimize=True, progressive=True)
     kk = im.copy(); kk.thumbnail((420, 420), Image.LANCZOS); kk.save(k, "WEBP", quality=78, method=5)
     return im.size

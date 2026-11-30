@@ -67,7 +67,10 @@ def main():
         return
     kayit_yolu = ROOT / "data" / "filigran.json"
     kayit = json.loads(kayit_yolu.read_text()) if kayit_yolu.exists() else {}
-    ids = [p.stem for p in (ROOT / "medya" / "b").glob("*.jpg") if p.stem not in kayit]
+    sys.path.insert(0, str(ROOT / "tools"))
+    from filigransiz import filigransiz_idler
+    haric = filigransiz_idler()  # resmi belgeler ve özel arşivler: filigran yok (data/filigransiz.json)
+    ids = [p.stem for p in (ROOT / "medya" / "b").glob("*.jpg") if p.stem not in kayit and p.stem not in haric]
     with ProcessPoolExecutor(4) as ex:
         for i, (fid, kose) in enumerate(ex.map(isle, ids, chunksize=16)):
             kayit[fid] = kose
