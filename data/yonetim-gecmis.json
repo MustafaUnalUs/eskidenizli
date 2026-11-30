@@ -1,5 +1,156 @@
 [
  {
+  "zaman": "2026-11-30T14:19:11.652Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3381 → Denizli Lisesi (Goca Mektep ) belge arşivi; No. 3382 → Denizli Lisesi (Goca Mektep ) belge arşivi; No. 3383 → Denizli Lisesi (Goca Mektep ) belge arşivi",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3381",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3382",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3383",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3384",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3385",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3386",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3387",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3388",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3389",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3390",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3391",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3392",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3393",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3394",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3395",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3396",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3397",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3398",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3399",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3400",
+    "alan": "album",
+    "deger": "denizli-lisesi-goca-mektep-belge-arsivi",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "album_sil",
+    "slug": "okurlardan"
+   }
+  ]
+ },
+ {
   "zaman": "2026-11-30T14:13:06.613Z",
   "kim": "gameks@gmail.com",
   "aciklama": "Yeni albüm: Denizli Lisesi (Goca Mektep ) belge arşivi",
