@@ -320,8 +320,8 @@ def build_home():
 {sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
 {sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
 <section class="ana-blok kitap-blok" aria-labelledby="k-baslik">
-  <a class="kb-kapak" href="/kitaplik/#kitabimiz"><img src="/img/kitap-kapak.jpg?v=5" alt="Bir Şehrin Albümü kitabının kapak taslağı" width="579" height="819" loading="lazy"></a>
-  <div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2 id="k-baslik">Bir Şehrin Albümü</h2>
+  <a class="kb-kapak" href="/kitaplik/#kitabimiz"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></a>
+  <div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2 id="k-baslik">Eski Denizli: Denizli’nin Ortak Hafızası</h2>
     <p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Derleyen: Mustafa Ünal.</p>
     <p class="dugmeler"><a class="dugme" href="/kitaplik/#kitabimiz">Kitap hakkında</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğrafınızla katkıda bulunun</a></p></div>
 </section>
@@ -671,7 +671,7 @@ def main():
                         x0, y0 = round(k[0] * W), round(k[1] * Hh)
                         im = im.crop((x0, y0, min(W, x0 + max(8, round(k[2] * W))), min(Hh, y0 + max(8, round(k[3] * Hh)))))
                     im.save(q, **({"quality": 82} if q.suffix == ".jpg" else {"quality": 78}))
-        shutil.rmtree(OUT / "medya" / "kitap-pdf", ignore_errors=True)  # "Bir Şehrin Albümü" henüz yayımlanmıyor: PDF siteye konmaz
+        shutil.rmtree(OUT / "medya" / "kitap-pdf", ignore_errors=True)  # kitap henüz yayımlanmıyor: PDF siteye konmaz
         for fid in SILINEN:  # panelden silinen fotoğraf: hiçbir boyutu yayımlanmaz (aslı GitHub geçmişinde durur)
             for alt in ("b", "k", "t"):
                 for q in (OUT / "medya" / alt).glob(f"{fid}.*"): q.unlink()

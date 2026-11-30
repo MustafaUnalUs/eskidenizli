@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""'Eski Denizli · Bir Şehrin Albümü' fotoğraf kitabı taslağı (A4, baskıya hazır PDF).
+"""'Eski Denizli · Denizli’nin Ortak Hafızası' fotoğraf kitabı taslağı (A4, baskıya hazır PDF).
 
 Kullanım: python3 tools/kitap_pdf.py  →  medya/kitap-pdf/eski-denizli-albumu-taslak.pdf (site için, 25 MB altı)
           NOT: Kasım 2026 itibarıyla kitap henüz YAYIMLANMIYOR; build.py bu klasörü siteye koymaz, Kitaplık'ta yalnız tanıtım var.
@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
 BOLUMLER = [
     ("Meydanlar, sokaklar, yapılar", "Delikliçınar’dan Bayramyeri’ne, Kaleiçi’nden istasyona: bir şehrin değişen yüzü.",
      ["manzara-ve-mimari", "deliklicinar-yeni-cami", "kartpostallar"], 34),
@@ -191,6 +192,7 @@ def main():
     icerik = "".join(f'<li><span>{i:02d}</span>{E(bb[0])}</li>' for i, bb in enumerate(BOLUMLER, 1)) + "".join(f'<li><span>{i:02d}</span>{E(t)}</li>' for t, i in BOLUM_EK) + f'<li><span>{bn + 1:02d}</span>Eski ve yeni</li><li><span>·</span>Zaman çizelgesi</li><li><span>·</span>Mekân dizini</li>'
     katki = __import__("sayfalar").katkilar(b.ALB)
     kisiler = ", ".join(ad for ad, _ in katki)
+    KAPAK_CSS = __import__("kapak_on").CSS + "\n.onk { page-break-after: always; }"
     page = f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="file://{ROOT / "assets" / "fonts" / "fonts.css"}"><style>
 /* Karma tasarım: A müze kataloğu (krem kâğıt, serif anlatı) + B dergi (Oswald başlıklar, turkuaz) + C aile albümü (koyu karton, beyaz kenarlı baskılar, daktilo künye) */
 @page {{ size: A4; margin: 18mm 18mm 20mm; background: #F4EEE2;
@@ -297,10 +299,9 @@ figure.belge.dikey .baski img {{ max-height: 150mm; }}
 .arka .baski img {{ width: 48mm; height: 48mm; }}
 .arka .baski span {{ position: absolute; left: 0; right: 0; bottom: 2.5mm; font: 8.5pt Daktilo; color: #333; }}
 .arka .imza {{ margin-top: 18mm; font: 700 11pt Oswald; letter-spacing: .3em; color: #6FD0C9; }}
-</style></head><body>
-<div class="kapak doku"><img class="logo" src="file://{ROOT / "static" / "img" / "logo.svg"}"><div class="etiket"><small>ESKİ DENİZLİ ARŞİVİ</small><h1>Bir Şehrin Albümü</h1><p>Denizli’nin ortak hafızasından {toplam} kare</p><p class="haz">Derleyen · Mustafa Ünal</p></div>
-<div class="baski"><i class="bant"></i><img src="file://{ROOT / "static" / "img" / "giris-catalcesme.jpg"}"></div><div class="alt">eskidenizli.com</div></div>
-<div class="ickapak"><small>ESKİ DENİZLİ ARŞİVİ</small><h1>Bir Şehrin Albümü</h1><p class="alt">Denizli’nin eski fotoğrafları</p>
+{__import__("kapak_on").CSS.replace("{","{{").replace("}","}}") if False else ""}</style><style>{KAPAK_CSS}</style></head><body>
+{__import__("kapak_on").govde((ROOT / "static" / "img" / "logo.svg").as_uri(), str(toplam) + " kare", 1400 if BASKI else 900)}
+<div class="ickapak"><small>FOTOĞRAFLARLA BİR ŞEHİR</small><h1>Eski Denizli</h1><p class="alt">Denizli’nin Ortak Hafızası</p>
 <p class="yazar">Derleyen ve hazırlayan<b>Mustafa Ünal</b></p><img src="file://{ROOT / "static" / "img" / "logo.svg"}"><p class="yer">Denizli · 2026 · eskidenizli.com</p></div>
 <div class="giris"><h2 class="bas">Bu kitap hakkında</h2>
 <p class="ilk">Eski Denizli, 2014’ten beri Facebook’ta büyüyen, 50.000’i aşkın takipçinin aile albümlerinden, çekmecelerinden çıkan fotoğraflarla oluşmuş bir topluluk arşividir. Bugün {b.nokta(len(b.TEKIL))} fotoğrafın tamamı eskidenizli.com’da numaralı, aranabilir ve ücretsiz olarak duruyor.</p>
@@ -316,7 +317,7 @@ figure.belge.dikey .baski img {{ max-height: 150mm; }}
 <div class="son"><h2 class="bas">Teşekkür</h2><p>Fotoğraflarını ve bildiklerini paylaşan herkese, özellikle: {E(kisiler)}.</p>
 <p>Ve fotoğrafların altına “burası bizim sokak”, “bu benim dedem” diye yazan on binlerce takipçimize.</p>
 <p><b>eskidenizli.com</b> · facebook.com/eskidenizli</p>
-<div class="kunye-blok"><b>Bir Şehrin Albümü</b><br>Derleyen ve hazırlayan: Mustafa Ünal<br>Fotoğraflar: Eski Denizli topluluk arşivi ve adları fotoğrafların yanında geçen katkıcılar<br>Tasarım ve dizgi: Eski Denizli · Kasım 2026<br>Fotoğrafların hakları sahiplerine aittir. İzinsiz çoğaltılamaz.</div></div>
+<div class="kunye-blok"><b>Eski Denizli · Denizli’nin Ortak Hafızası</b><br>Derleyen ve hazırlayan: Mustafa Ünal<br>Fotoğraflar: Eski Denizli topluluk arşivi ve adları fotoğrafların yanında geçen katkıcılar<br>Tasarım ve dizgi: Eski Denizli · Kasım 2026<br>Fotoğrafların hakları sahiplerine aittir. İzinsiz çoğaltılamaz.</div></div>
 <div class="arka"><h2>Çekmecenizde bir fotoğraf mı var?</h2><p>Telefonla çekip eskidenizli.com/gonder adresinden gönderin; bildiklerinizle birlikte, adınızla bu albüme ekleyelim. Karekodu telefonunuzun kamerasıyla okutun.</p>
 <div class="baski"><img src="{qr}" alt=""><span>eskidenizli.com/gonder</span></div><div class="imza">Denizli’nin ortak hafızası</div><div class="imza2">Mustafa Ünal · Eski Denizli</div></div>
 </body></html>"""

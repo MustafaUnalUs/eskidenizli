@@ -54,8 +54,8 @@ def build(H):
   <h1>Eski Denizli <em>kitaplığı</em></h1>
   <p class="giris">Denizli üzerine eski kitaplar, gazeteler ve belgeler; sayfa sayfa, okunur ve aranabilir halde. Elinizde Denizli’yi anlatan eski bir kitap, dergi ya da gazete varsa taratıp ekleyelim.</p>
 </header>
-<section class="bolum ust-yok kitabimiz" id="kitabimiz"><span class="kitabimiz-kapak"><img src="/img/kitap-kapak.jpg?v=5" alt="Bir Şehrin Albümü kitabının kapak taslağı" width="579" height="819" loading="lazy"></span>
-<div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2>Bir Şehrin Albümü</h2><p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler ve tarihin tanıkları; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Derleyen: Mustafa Ünal.</p>
+<section class="bolum ust-yok kitabimiz" id="kitabimiz"><span class="kitabimiz-kapak"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></span>
+<div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2>Eski Denizli: Denizli’nin Ortak Hafızası</h2><p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler ve tarihin tanıkları; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Derleyen: Mustafa Ünal.</p>
 <p class="hazirlaniyor">Kitap üzerinde çalışma sürüyor; şimdilik yalnız tanıtımı yayımlanıyor. Çıktığında burada ve Eski Denizli sayfasında duyuracağız.</p>
 <p class="dugmeler"><a class="dugme" href="/gonder/">Kitaba fotoğrafınızla katkıda bulunun</a></p></div></section>
 <section class="bolum"><h2>Kitaplar</h2><div class="kt-liste">{"".join(kartlar)}</div></section>

@@ -61,11 +61,13 @@ body {{ margin: 0; width: {TOPLAM_EN}mm; height: {BOY + 2 * TASMA}mm; display: g
 .etiket p.haz {{ margin-top: 4mm; font: 700 10pt Oswald; letter-spacing: .22em; text-transform: uppercase; color: #2F8F8B; }}
 .on .baski {{ width: 128mm; transform: rotate(2.2deg); }} .on .baski img {{ width: 100%; }}
 .on .adres {{ font: 700 10pt Oswald; letter-spacing: .3em; color: #6FD0C9; text-transform: uppercase; }}
+{__import__("kapak_on").CSS}
+.on {{ display: block; padding: {TASMA}mm {TASMA}mm {TASMA}mm 0; overflow: hidden; }} .on .onk {{ margin: 0; }}
 </style><body>
 <div class="arka">
   <h2>Denizli’nin ortak hafızası</h2>
   <p>Bir düğün sabahı, bir okul bahçesi, artık yerinde olmayan bir otel… Eski Denizli, 2014’ten bu yana binlerce Denizlilinin aile albümlerinden, çekmecelerinden çıkardığı fotoğraflarla büyüyen bir topluluk arşivi.</p>
-  <p>Bu kitap o arşivden seçilmiş 178 kareyi; meydanları, çarşıları, okulları, Pamukkale’yi, ilçeleri ve tarihin tanıklarını bir araya getiriyor. Her fotoğrafın numarasıyla eskidenizli.com’da büyüğünü görebilir, bildiklerinizi ekleyebilirsiniz.</p>
+  <p>Bu kitap o arşivden seçilmiş 237 kareyi ve belgeyi; meydanları, çarşıları, okulları, Pamukkale’yi, ilçeleri, kaybolan yapıları ve devlet arşivinden belgeleri bir araya getiriyor. Her fotoğrafın numarasıyla eskidenizli.com’da büyüğünü görebilir, bildiklerinizi ekleyebilirsiniz.</p>
   <div class="ucfoto">
     <div class="baski" style="left:0;top:4mm;transform:rotate(-4deg)"><i class="bant"></i><img src="{kucuk[0]}"></div>
     <div class="baski" style="left:56mm;top:18mm;transform:rotate(3deg)"><i class="bant"></i><img src="{kucuk[1]}"></div>
@@ -73,9 +75,8 @@ body {{ margin: 0; width: {TOPLAM_EN}mm; height: {BOY + 2 * TASMA}mm; display: g
   </div>
   <div class="alt"><div class="qr"><img src="{qr}"><span>eskidenizli.com<br>facebook.com/eskidenizli<br>Derleyen: Mustafa Ünal</span></div><div class="barkod">ISBN / barkod alanı<br>(matbaa yerleştirir)</div></div>
 </div>
-<div class="sirt"><img src="{logo}"><div class="y"><b>Bir Şehrin Albümü</b> · Mustafa Ünal</div><img src="{logo}" style="opacity:0"></div>
-<div class="on"><img class="logo" src="{logo}"><div class="etiket"><small>ESKİ DENİZLİ ARŞİVİ</small><h1>Bir Şehrin Albümü</h1><p>Denizli’nin ortak hafızasından 178 kare</p><p class="haz">Derleyen · Mustafa Ünal</p></div>
-  <div class="baski"><i class="bant"></i><img src="{on}"></div><div class="adres">eskidenizli.com</div></div>
+<div class="sirt"><img src="{logo}"><div class="y"><b>Eski Denizli</b> · Denizli’nin Ortak Hafızası · Mustafa Ünal</div><img src="{logo}" style="opacity:0"></div>
+<div class="on">{__import__("kapak_on").govde(logo, "237 kare", 1400)}</div>
 </body></html>"""
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as t:
         t.write(html); yol = t.name
