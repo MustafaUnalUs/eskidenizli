@@ -82,6 +82,14 @@ def main():
     FOTO_MEKAN, DIZIN, YILLAR = {}, {}, []
     for m, F in mekan.topla(b.ALB, M)[0]:
         for f, a, y in F: FOTO_MEKAN.setdefault(f["id"], []).append(m)
+    import json as _j
+    SH = _j.loads((ROOT / "data" / "sehir.json").read_text(encoding="utf-8"))
+    TEKRAR = _j.loads((ROOT / "data" / "tekrarlar.json").read_text(encoding="utf-8"))
+    NO = {f["no"]: (f, a) for f, a in b.TEKIL}
+    bul = lambda n: NO.get(TEKRAR.get(n, n))
+    for x in SH["kaybolan"]:
+        for n in x["foto"][:3]:
+            if bul(n): kullanilan.add(bul(n)[0]["no"])
     for bi, (baslik, alt, sluglar, adet) in enumerate(BOLUMLER, 1):
         aday = []
         for f, a in b.TEKIL:
@@ -126,12 +134,46 @@ def main():
         kp = baski_jpg(ROOT / "medya" / ("t" if kapak_f["id"] in TAM else "b") / f"{kapak_f['id']}.{'webp' if kapak_f['id'] in TAM else 'jpg'}")
         bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span class="bno">{bi:02d}</span><h2>{E(baslik)}</h2><p>{E(alt)}</p>'
                           f'<div class="baski kb"><i class="bant"></i><img src="file://{kp}"></div><small>{len(secim)} fotoğraf</small></div>{"".join(fig)}</section>')
+    def resim(f):
+        return baski_jpg(ROOT / "medya" / ("t" if f["id"] in TAM else "b") / f"{f['id']}.{'webp' if f['id'] in TAM else 'jpg'}")
+    bn = len(BOLUMLER)
+    # Kaybolan Denizli
+    kb = []
+    for x in SH["kaybolan"]:
+        F = [bul(n)[0] for n in x["foto"] if bul(n)][:3]
+        if not F: continue
+        kucuk = "".join(f'<div class="baski kc"><img src="file://{resim(f)}"></div>' for f in F[1:])
+        kb.append(f'<article class="kayip"><div class="baski"><i class="bant"></i><img src="file://{resim(F[0])}"></div>'
+                  f'<div class="kayip-yazi"><span class="kunye">{E(" · ".join(z for z in [x["yil"] and "Yıkıldı: " + x["yil"], x["yer"]] if z))}</span><h3>{E(x["ad"])}</h3><p>{E(x["not"])}</p>'
+                  f'<p class="nolar">No. {", ".join(f["no"] for f in F)}</p>{f"<div class=kclar>{kucuk}</div>" if kucuk else ""}</div></article>')
+    bn += 1; BOLUM_EK = [("Kaybolan Denizli", bn)]
+    ilk = bul(SH["kaybolan"][2]["foto"][0])[0]
+    bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span class="bno">{bn:02d}</span><h2>Kaybolan Denizli</h2><p>Yıkılan camiler, okullar, hastaneler, hanlar ve konaklar. Artık olmayan yapılar, geriye kalan fotoğraflarıyla.</p>'
+                      f'<div class="baski kb"><i class="bant"></i><img src="file://{resim(ilk)}"></div><small>{len(kb)} yapı ve yer</small></div><div class="kayiplar">{"".join(kb)}</div></section>')
+    toplam += sum(1 for x in SH["kaybolan"] for n in x["foto"][:3] if bul(n))
+    # Belgelerle Denizli: devlet arşivinden seçilmiş belgeler
+    BELGE = ["3388", "3382", "3386", "3398", "3395", "3502", "3501", "3500", "3503", "3522", "3511", "3427", "3469", "3467", "3515", "3516"]
+    bel = []
+    for n in BELGE:
+        if n not in NO: continue
+        f = NO[n][0]
+        satir = [z for z in f["a"].split("\n") if z.strip() and not z.startswith("Kaynak:")]
+        kaynak = next((z for z in f["a"].split("\n") if z.startswith("Kaynak:")), "")
+        govde = " ".join(satir[1:])
+        if len(govde) > 900: govde = govde[:880].rsplit(" ", 1)[0] + "…"
+        yatay = f["w"] >= f["h"] * 1.05
+        bel.append(f'<figure class="belge {"yatay" if yatay else "dikey"}"><div class="baski"><img src="file://{resim(f)}"></div>'
+                   f'<figcaption><span class="kunye">No. {f["no"]}</span><b>{E(satir[0] if satir else "")}</b> {E(govde)}<small>{E(kaynak.replace("Kaynak: ", ""))}</small></figcaption></figure>')
+        toplam += 1
+    bn += 1; BOLUM_EK.append(("Belgelerle Denizli", bn))
+    bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span class="bno">{bn:02d}</span><h2>Belgelerle Denizli</h2><p>Cumhurbaşkanlığı Devlet Arşivleri’nden: Gazi imzalı kararnameler, Goca Mektep’in 1926 çizimleri, okul defterleri, Talebe Yurdu’nun inşaatı. Osmanlıca ve eski yazılar günümüz Türkçesiyle.</p>'
+                      f'<small>{len(bel)} belge</small></div>{"".join(bel)}</section>')
     # eski ve yeni: aynı yerin dünü ve bugünü
     EY = __import__("json").loads((ROOT / "data" / "eski-yeni.json").read_text(encoding="utf-8"))
     ey_html = "".join(f'<figure class="ey"><div class="baski"><img src="file://{baski_jpg(ROOT / "medya" / "ey" / (e["id"] + "-e.jpg"))}"><small>DÜN</small></div>'
                       f'<div class="baski"><img src="file://{baski_jpg(ROOT / "medya" / "ey" / (e["id"] + "-y.jpg"))}"><small>BUGÜN</small></div><figcaption>{E(e["baslik"])}</figcaption></figure>'
                       for e in EY if (ROOT / "medya" / "ey" / (e["id"] + "-e.jpg")).exists())
-    bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span class="bno">{len(BOLUMLER) + 1:02d}</span><h2>Eski ve yeni</h2><p>Aynı yerin dünü ve bugünü: değişen meydanlar, kaybolan yapılar, yerinde duranlar.</p><small>{len(EY)} karşılaştırma</small></div>{ey_html}</section>')
+    bolum_html.append(f'<section class="bolum"><div class="bolum-kapak"><span class="bno">{bn + 1:02d}</span><h2>Eski ve yeni</h2><p>Aynı yerin dünü ve bugünü: değişen meydanlar, kaybolan yapılar, yerinde duranlar.</p><small>{len(EY)} karşılaştırma</small></div>{ey_html}</section>')
     # onyıl şeridi: arşivin tamamında hangi döneme ait kaç fotoğraf var
     say = {}
     for f, a in b.TEKIL:
@@ -142,10 +184,11 @@ def main():
     serit = "".join(f'<div class="cubuk"><i style="height:{max(3, round(60 * say[k] / en))}mm"></i><b>{k.replace("’ler", "").replace(" ve sonrası", "+").replace(" öncesi", " önc.")}</b><small>{say[k]}</small></div>' for k in sira)
     # mekân dizini
     dizin = "".join(f'<p><b>{E(m)}</b> {", ".join(sorted(set(v)))}</p>' for m, v in sorted(DIZIN.items(), key=lambda x: x[0].replace("Ç", "C~").replace("İ", "I~").replace("Ö", "O~").replace("Ş", "S~").replace("Ü", "U~")))
+    zc = "".join(f'<li><b>{E(z["yil"])}</b><div><i>{E(z["baslik"])}</i>{" " + E(z["not"]) if z["not"] else ""}</div></li>' for z in SH["zaman"])
     import qrcode, io, base64
     qb = io.BytesIO(); qrcode.make("https://eskidenizli.com/gonder/", border=1, box_size=8).save(qb, format="PNG")
     qr = "data:image/png;base64," + base64.b64encode(qb.getvalue()).decode()
-    icerik = "".join(f'<li><span>{i:02d}</span>{E(bb[0])}</li>' for i, bb in enumerate(BOLUMLER, 1)) + f'<li><span>{len(BOLUMLER) + 1:02d}</span>Eski ve yeni</li><li><span>·</span>Mekân dizini</li>'
+    icerik = "".join(f'<li><span>{i:02d}</span>{E(bb[0])}</li>' for i, bb in enumerate(BOLUMLER, 1)) + "".join(f'<li><span>{i:02d}</span>{E(t)}</li>' for t, i in BOLUM_EK) + f'<li><span>{bn + 1:02d}</span>Eski ve yeni</li><li><span>·</span>Zaman çizelgesi</li><li><span>·</span>Mekân dizini</li>'
     katki = __import__("sayfalar").katkilar(b.ALB)
     kisiler = ", ".join(ad for ad, _ in katki)
     page = f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="file://{ROOT / "assets" / "fonts" / "fonts.css"}"><style>
@@ -153,6 +196,7 @@ def main():
 @page {{ size: A4; margin: 18mm 18mm 20mm; background: #F4EEE2;
   @bottom-center {{ content: counter(page); font: 9pt Daktilo; color: #2F8F8B; }} }}
 @page :first {{ margin: 0; background: #2E2A26; @bottom-center {{ content: none; }} }}
+@page acik {{ margin: 18mm 18mm 20mm; background: #F4EEE2; @bottom-center {{ content: counter(page); font: 9pt Daktilo; color: #2F8F8B; }} }}
 @page koyu {{ margin: 0; background: #2E2A26; @bottom-center {{ content: none; }} }}
 body {{ font: 11pt/1.6 "Old Standard", serif; color: #2B2620; margin: 0; }}
 .doku {{ background: #2E2A26 radial-gradient(#3b3631 1px, transparent 1.2px) 0 0 / 2.2mm 2.2mm; }}
@@ -218,6 +262,26 @@ figure.ey {{ display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-item
 figure.ey .baski img {{ max-height: 78mm; width: 100%; object-fit: cover; }}
 figure.ey small {{ position: absolute; top: 5mm; left: 5mm; background: #2E2A26; color: #EDE6D6; font: 700 8pt Oswald; letter-spacing: .15em; padding: .8mm 2.4mm; }}
 figure.ey figcaption {{ grid-column: 1 / -1; }}
+/* kaybolan denizli */
+.kayiplar {{ page: acik; page-break-before: always; }} .bolum-kapak + figure.belge {{ page-break-before: always; }}
+.kayip, .kayip * {{ color: #2B2620; }}
+.kayip {{ display: flex; gap: 7mm; align-items: start; margin: 0 0 9mm; padding-top: 4mm; break-inside: avoid; }}
+.kayip > .baski {{ flex: 0 0 92mm; }} .kayip-yazi {{ flex: 1; }}
+.kayip .baski img {{ max-height: 80mm; width: 100%; object-fit: cover; }}
+.kayip h3 {{ font: 700 17pt/1.1 Oswald; text-transform: uppercase; margin: 1mm 0 2mm; }}
+.kayip p {{ margin: 0 0 2mm; font-size: 10.5pt; line-height: 1.55; }}
+.kayip .nolar {{ font: 8pt Daktilo; color: #8A7B63; }}
+.kclar {{ display: flex; gap: 3mm; margin-top: 2mm; }} .kclar .kc {{ padding: 1.5mm; }} .kclar .kc img {{ width: 30mm; height: 24mm; object-fit: cover; }}
+/* belgeler */
+figure.belge figcaption {{ font-size: 10pt; line-height: 1.55; }}
+figure.belge figcaption b {{ display: block; font: 700 12pt "Old Standard", serif; margin-bottom: 1.5mm; font-style: normal; }}
+figure.belge figcaption small {{ display: block; margin-top: 2mm; font: 7.5pt Daktilo; color: #8A7B63; font-style: normal; }}
+figure.belge.dikey .baski img {{ max-height: 150mm; }}
+/* zaman çizelgesi */
+.zcz {{ page-break-before: always; padding-top: 22mm; }}
+.zcz ol {{ list-style: none; padding: 0; margin: 6mm 0 0; border-left: 1.2mm solid #A8DDD8; }}
+.zcz li {{ display: grid; grid-template-columns: 24mm 1fr; gap: 4mm; padding: 2.2mm 0 2.2mm 5mm; break-inside: avoid; font-size: 10pt; line-height: 1.45; }}
+.zcz li b {{ font: 700 12pt Oswald; color: #2F8F8B; }} .zcz li i {{ font-weight: 700; font-style: normal; }}
 /* dizin ve son */
 .dizin {{ page-break-before: always; columns: 2; column-gap: 9mm; font-size: 10pt; }}
 .dizin h2 {{ column-span: all; }}
@@ -240,13 +304,14 @@ figure.ey figcaption {{ grid-column: 1 / -1; }}
 <p class="yazar">Derleyen ve hazırlayan<b>Mustafa Ünal</b></p><img src="file://{ROOT / "static" / "img" / "logo.svg"}"><p class="yer">Denizli · 2026 · eskidenizli.com</p></div>
 <div class="giris"><h2 class="bas">Bu kitap hakkında</h2>
 <p class="ilk">Eski Denizli, 2014’ten beri Facebook’ta büyüyen, 50.000’i aşkın takipçinin aile albümlerinden, çekmecelerinden çıkan fotoğraflarla oluşmuş bir topluluk arşividir. Bugün {b.nokta(len(b.TEKIL))} fotoğrafın tamamı eskidenizli.com’da numaralı, aranabilir ve ücretsiz olarak duruyor.</p>
-<p>Bu kitap o arşivden seçilmiş {toplam} kareyi altı bölümde bir araya getiriyor. Her fotoğrafın altındaki numara, sitedeki sayfasının numarasıdır: eskidenizli.com/foto/<i>numara</i> adresinde büyüğünü görebilir, bildiğiniz bir şeyi ekleyebilirsiniz.</p>
+<p>Bu kitap o arşivden seçilmiş {toplam} kareyi ve belgeyi {bn + 1} bölümde bir araya getiriyor; sonunda bir zaman çizelgesi ve mekân dizini var. Her fotoğrafın altındaki numara, sitedeki sayfasının numarasıdır: eskidenizli.com/foto/<i>numara</i> adresinde büyüğünü görebilir, bildiğiniz bir şeyi ekleyebilirsiniz.</p>
 <p>Her fotoğrafın üstündeki daktilo satırı künyesidir: numarası, bilinen yılı ve çekildiği yer. Altındaki yazı, fotoğrafı paylaşanların ve tanıyanların anlattıklarıdır. Kitabın sonunda mekânlara göre bir dizin var.</p>
 <p class="imzali">Mustafa Ünal<small>Eski Denizli sayfasının kurucusu</small></p>
 <div class="taslak"><b>Taslak.</b> Basılı dağıtımdan önce fotoğraf sahiplerinden ve koleksiyonlardan (II. Abdülhamid Yıldız Albümleri, Josephine Powell, Cengiz Bektaş, Albert Eckstein vb.) izin alınmalı; açıklamalar gözden geçirilmelidir.</div></div>
 <div class="icindekiler"><h2 class="bas">İçindekiler</h2><ol>{icerik}</ol></div>
 <div class="zaman"><h2 class="bas">Onyıl onyıl Denizli</h2><p>Eski Denizli arşivinde açıklamasında yıl geçen fotoğrafların dönemlere göre dağılımı. En kalabalık onyıllar okul, düğün ve kartpostal fotoğraflarının çoğaldığı 1960’lar ve 1970’ler.</p><div class="serit">{serit}</div></div>
 {"".join(bolum_html)}
+<section class="zcz"><h2 class="bas">Zaman çizelgesi</h2><p>Arşivdeki fotoğraf ve belgelerin anlattıklarıyla Denizli’nin önemli anları.</p><ol>{zc}</ol></section>
 <section class="dizin"><h2 class="bas">Mekân dizini</h2><p style="column-span:all;font:italic 11pt 'Old Standard',serif;color:#2B2620">Kitaptaki fotoğrafların numaraları, çekildikleri yere göre.</p>{dizin}</section>
 <div class="son"><h2 class="bas">Teşekkür</h2><p>Fotoğraflarını ve bildiklerini paylaşan herkese, özellikle: {E(kisiler)}.</p>
 <p>Ve fotoğrafların altına “burası bizim sokak”, “bu benim dedem” diye yazan on binlerce takipçimize.</p>
