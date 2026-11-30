@@ -580,3 +580,6 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 .ea-ad span { color: var(--soluk); font-size: .85rem; }
 .ea-ad span::before { content: "→ "; }
 .ea p { margin: .4rem 0 0; font-size: .95rem; }
+.aciklama-devam { margin: .8rem 0 0; font-size: 1.02rem; line-height: 1.6; }
+.aciklama-devam p { margin: 0 0 .55rem; }
+.aciklama-devam p:last-child { color: var(--soluk); font-size: .9rem; }

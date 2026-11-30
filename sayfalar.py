@@ -49,7 +49,8 @@ def build_foto_sayfalari(H):
   </figure>
   <div class="foto-bilgi">
     <p class="no">Fotoğraf No. {f['no']}</p>
-    <h1>{E(f['a']) if f['a'] else '<em>Bu fotoğrafı tanıyor musunuz?</em>'}</h1>
+    <h1>{E(f['a'].split(chr(10))[0]) if f['a'] else '<em>Bu fotoğrafı tanıyor musunuz?</em>'}</h1>
+    {('<div class="aciklama-devam">' + "".join(f"<p>{E(x)}</p>" for x in f['a'].split(chr(10))[1:] if x.strip()) + '</div>') if chr(10) in f['a'] else ''}
     {f'<p class="etiket">Görünenler: {E(", ".join(H["ETIKET"][f["id"]]))} <small>(otomatik etiket)</small></p>' if not f['a'] and f['id'] in H.get('ETIKET', {}) else ''}
     <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t']).replace('sayfasında', 'grubunda' if a['slug'] == 'grup-paylasimlarindan' else 'sayfasında')) if f['t'] else ''}</p>
     {{mekan_html}}
