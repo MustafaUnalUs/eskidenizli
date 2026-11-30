@@ -265,6 +265,9 @@ def moderator_kutusu(E):
     return (f'<div class="mod-kutu"><p class="dosya">Teşekkür</p><h2>Grubun yükünü taşıyanlar</h2>'
             f'<p>Eski Denizli Topluluğu’nun moderatörleri. Her gün gelen gönderileri okuyup onaylıyor, grubu düzenli ve güvenli tutuyor, '
             f'en çok paylaşılan hatıraları da onlar getiriyor. Bu arşiv büyük ölçüde onların emeğiyle büyüdü.</p><ul>{adlar}</ul>'
+            f'<p class="mod-bilgi"><b>Not:</b> Bu sitedeki arşiv şimdilik büyük ölçüde Eski Denizli sayfasında paylaşılan fotoğraflardan oluşuyor. '
+            f'Grupta paylaşılan binlerce fotoğrafın çoğu henüz burada değil; paylaşanların izniyle zamanla buraya da eklemeyi umuyoruz. '
+            f'O zamana kadar bu hatıraları grupta görebilirsiniz. Aşağıdaki katkı sayıları da yalnızca bu sitedeki fotoğraflara göredir.</p>'
             f'<p class="mod-not">Rakamlar yalnız son iki ayın ({E(G.get("donem", ""))}) grup içgörülerinden; yıllardır süren emeklerinin küçük bir kesiti.'
             f' <a href="https://www.facebook.com/groups/eskidenizli" rel="noopener" target="_blank">Eski Denizli Topluluğu grubuna katılın →</a></p></div>')
 
