@@ -260,7 +260,10 @@ def moderator_kutusu(E):
         enler = "".join(f'<li><a href="{E(e["url"])}" rel="noopener" target="_blank">{E(e["baslik"])}</a></li>' for e in k["enler"])
         return f'<li><b>{E(a)}</b><span class="mod-en">Grupta en çok ilgi gören paylaşımlarından:</span><ol>{enler}</ol></li>'
     adlar = "".join(kart(a) for a in M)
-    return (f'<div class="mod-kutu"><p class="dosya">Teşekkür</p><h2>Grubun yükünü taşıyanlar</h2>'
+    kurucu = ('<div class="kurucu-kutu"><p class="dosya">Kurucu</p><h2>Mustafa Ünal</h2>'
+              '<p>Eski Denizli’yi 2014’te kurdu; sayfayı, grubu ve bu siteyi yıllardır ayakta tutuyor. Fotoğrafları topluyor, numaralıyor, açıklıyor ve bu arşivi derliyor. '
+              '“Eski Denizli: Denizli’nin Ortak Hafızası” kitabının da derleyicisi. <a href="https://mustafaunal.tr/" rel="noopener">mustafaunal.tr</a></p></div>')
+    return kurucu + (f'<div class="mod-kutu"><p class="dosya">Teşekkür</p><h2>Grubun yükünü taşıyanlar</h2>'
             f'<p>Eski Denizli Topluluğu’nun moderatörleri. Her gün gelen gönderileri okuyup onaylıyor, grubu düzenli ve güvenli tutuyor, '
             f'en çok paylaşılan hatıraları da onlar getiriyor. Bu arşiv büyük ölçüde onların emeğiyle büyüdü.</p><ul>{adlar}</ul>'
             f'<p class="mod-bilgi"><b>Not:</b> Bu sitedeki arşiv şimdilik büyük ölçüde Eski Denizli sayfasında paylaşılan fotoğraflardan oluşuyor. '

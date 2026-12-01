@@ -622,3 +622,9 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .mod-not a { color: var(--tk); font-weight: 600; }
 .mod-kutu ol li { padding: 0; background: none; box-shadow: none; border-radius: 0; font: 400 .92rem/1.4 "Archivo", sans-serif; }
 .mod-bilgi { margin: 1.2rem 0 0; padding: .8rem 1rem; border-radius: 10px; background: var(--baski); font-size: .95rem; line-height: 1.55; }
+.kurucu-kutu { margin: 2rem 0 0; padding: 1.4rem 1.5rem; border-radius: 16px; background: var(--yazi, #16243A); color: #F3F5F4; }
+.kurucu-kutu h2 { margin: .2rem 0 .6rem; color: #fff; }
+.kurucu-kutu h2::before { display: none !important; }
+.kurucu-kutu .dosya { margin: 0; color: #6FD0C9; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+.kurucu-kutu p { color: #DCE4EA; } .kurucu-kutu a { color: #8FE0DA; font-weight: 600; }
+.kurucu-kutu p a, .kurucu-kutu a:link, .kurucu-kutu a:visited { color: #8FE0DA !important; text-decoration-color: #8FE0DA; }
