@@ -36,31 +36,34 @@ def _bul(H):
 # Ana sayfa kartları için çizimler (fotoğraf yerine): albümle karışmasın diye
 _C = 'class'
 ILLUS = {
-"kaybolan": """<svg viewBox="0 0 320 200" role="img" aria-label="Kaybolan yapılar: kesik çizgilerle çizilmiş cami ve ev">
-<rect width="320" height="200" class="il-z"/><circle cx="250" cy="52" r="22" class="il-a"/>
-<path d="M0 168h320v32H0z" class="il-y"/>
-<g class="il-k" stroke-dasharray="7 6"><path d="M70 168v-58a40 40 0 0 1 80 0v58"/><path d="M60 168h100"/><path d="M170 168V58l6-16 6 16v110"/><path d="M176 42v-10"/><path d="M92 168v-26a18 18 0 0 1 36 0v26"/></g>
-<g class="il-d"><path d="M205 168v-50l30-24 30 24v50z"/></g><path d="M222 168v-26h26v26" class="il-z"/><path d="M196 120l39-31 39 31" class="il-c"/>
-<path d="M30 168l10-20 8 10 7-14 9 24z" class="il-a"/></svg>""",
-"zaman": """<svg viewBox="0 0 320 200" role="img" aria-label="Zaman çizelgesi: yıllar boyunca uzanan çizgi">
-<rect width="320" height="200" class="il-z"/><path d="M28 110h264" class="il-c" stroke-width="5"/>
-<g class="il-d"><circle cx="48" cy="110" r="10"/><circle cx="112" cy="110" r="10"/><circle cx="176" cy="110" r="10"/><circle cx="240" cy="110" r="10"/></g>
-<circle cx="292" cy="110" r="14" class="il-a"/><circle cx="292" cy="110" r="6" class="il-z"/>
-<g class="il-t"><text x="48" y="146">1250</text><text x="112" y="146">1899</text><text x="176" y="146">1931</text><text x="240" y="146">1976</text></g>
-<g class="il-k"><path d="M48 98V78M112 98V66M176 98V82M240 98V70"/></g>
-<g class="il-y"><rect x="30" y="48" width="36" height="28" rx="4"/><rect x="94" y="36" width="36" height="28" rx="4"/><rect x="158" y="52" width="36" height="28" rx="4"/><rect x="222" y="40" width="36" height="28" rx="4"/></g></svg>""",
-"adlar": """<svg viewBox="0 0 320 200" role="img" aria-label="Eski ve yeni sokak tabelaları">
-<rect width="320" height="200" class="il-z"/><path d="M0 178h320v22H0z" class="il-y"/><rect x="154" y="34" width="12" height="146" rx="3" class="il-d"/>
-<g transform="rotate(-4 160 70)"><rect x="66" y="50" width="178" height="40" rx="6" class="il-y"/><text x="155" y="77" class="il-t il-eski">ORKUL PARKI</text><path d="M80 70h150" class="il-c" stroke-width="3"/></g>
-<rect x="76" y="104" width="178" height="40" rx="6" class="il-d"/><text x="165" y="131" class="il-t il-yeni">CANDOĞAN PARKI</text>
-<path d="M254 104l18 20-18 20" class="il-d"/></svg>""",
-"carsi": """<svg viewBox="0 0 320 200" role="img" aria-label="Çarşı tezgâhı, tente ve terazi">
-<rect width="320" height="200" class="il-z"/><path d="M0 176h320v24H0z" class="il-y"/>
-<path d="M60 64h200l14 34H46z" class="il-d"/><g class="il-a"><path d="M86 64h28l-6 34H72zM142 64h36l2 34h-40zM206 64h28l20 34h-26z"/></g>
-<path d="M46 98q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0" class="il-d"/>
-<rect x="66" y="132" width="188" height="44" class="il-y"/><path d="M66 132h188" class="il-c" stroke-width="4"/>
-<g class="il-k"><path d="M120 132v-22M96 110h48M96 110l-8 12h16zM144 110l-8 12h16z"/></g>
-<g class="il-a"><circle cx="196" cy="124" r="9"/><circle cx="214" cy="124" r="9"/><circle cx="205" cy="114" r="9"/></g></svg>""",
+"kaybolan": """<svg viewBox="0 0 120 120" role="img" aria-label="Eski minare ve yıkık kemer">
+<g class="il-m"><path d="M60 14v8"/><path d="M57 12a4 4 0 1 0 5 -4"/><path d="M53 40l7-18 7 18"/><path d="M52 40h16v6H52z"/><path d="M48 46h24"/><path d="M53 52v52M67 52v52"/><path d="M53 64h14M53 78h14M53 92h14"/><path d="M57 58v4M63 70v4M57 84v4"/></g>
+<g class="il-m"><path d="M16 104V76a14 14 0 0 1 28 0v6"/><path d="M22 104V78a8 8 0 0 1 16 0v4"/><path d="M44 82l-3 6 4 4-2 12"/></g>
+<g class="il-m il-ince"><path d="M80 104v-10l6-4 4 3 5-6 3 17"/><path d="M84 104l2-5 3 2"/></g>
+<path d="M8 104h104" class="il-m"/><g class="il-tara"><path d="M18 108l6-4M30 108l6-4M42 108l6-4M74 108l6-4M86 108l6-4M98 108l6-4"/></g>
+</svg>""",
+"zaman": """<svg viewBox="0 0 120 120" role="img" aria-label="Köstekli cep saati">
+<g class="il-m"><circle cx="60" cy="68" r="34"/><circle cx="60" cy="68" r="28"/><path d="M60 34v-6"/><rect x="54" y="20" width="12" height="8" rx="3"/><circle cx="60" cy="14" r="6"/></g>
+<path d="M66 14c14-2 26 4 34 14s10 22 6 32" class="il-m il-ince" stroke-dasharray="3 4"/>
+<g class="il-m"><path d="M60 68V48"/><path d="M60 68l13 8"/></g><circle cx="60" cy="68" r="3" class="il-dolu"/>
+<g class="il-ince il-m"><path d="M60 43v4M60 89v4M35 68h4M81 68h4M42 50l3 3M78 50l-3 3M42 86l3-3M78 86l-3-3"/></g>
+<circle cx="60" cy="68" r="34" class="il-vurgu"/>
+</svg>""",
+"adlar": """<svg viewBox="0 0 120 120" role="img" aria-label="Eski emaye sokak tabelası">
+<rect x="12" y="34" width="96" height="46" rx="7" class="il-emaye"/><rect x="17" y="39" width="86" height="36" rx="4" class="il-emaye-ic"/>
+<circle cx="20" cy="42" r="1.8" class="il-civi"/><circle cx="100" cy="42" r="1.8" class="il-civi"/><circle cx="20" cy="72" r="1.8" class="il-civi"/><circle cx="100" cy="72" r="1.8" class="il-civi"/>
+<text x="60" y="56" class="il-tab-k">ŞEYTAN</text><text x="60" y="69" class="il-tab-k">PAZARI</text>
+<path d="M30 80l-4 8M90 80l4 8" class="il-m il-ince"/><path d="M78 36l5 3-2 4 4 2" class="il-pas"/><path d="M24 76l4-3 3 2" class="il-pas"/>
+<path d="M60 80v30" class="il-m"/><path d="M48 110h24" class="il-m"/>
+</svg>""",
+"carsi": """<svg viewBox="0 0 120 120" role="img" aria-label="Eski çarşı terazisi">
+<g class="il-m"><path d="M60 22v74"/><circle cx="60" cy="18" r="4"/><path d="M24 34h72"/><path d="M56 30l4-6 4 6"/>
+<path d="M24 34l-12 30M24 34l12 30M96 34l-12 30M96 34l12 30"/><path d="M8 64q16 12 32 0z"/><path d="M80 64q16 12 32 0z"/>
+<path d="M42 96h36l4 10H38z"/></g>
+<g class="il-dolu"><circle cx="18" cy="60" r="4"/><circle cx="26" cy="59" r="4"/><circle cx="22" cy="54" r="4"/></g>
+<path d="M90 58h12v6H90zM93 52h6v6h-6z" class="il-dolu"/>
+<g class="il-tara"><path d="M44 106l4-8M54 106l4-8M64 106l4-8M74 106l4-8"/></g>
+</svg>""",
 }
 
 

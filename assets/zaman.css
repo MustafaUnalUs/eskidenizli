@@ -629,17 +629,23 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .kurucu-kutu p { color: #DCE4EA; } .kurucu-kutu a { color: #8FE0DA; font-weight: 600; }
 .kurucu-kutu p a, .kurucu-kutu a:link, .kurucu-kutu a:visited { color: #8FE0DA !important; text-decoration-color: #8FE0DA; }
 
-/* Şehrin hafızası kartları: çizimler */
-.sh-kart .sh-cizim { display: block; padding: 0; }
-.sh-cizim svg { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; }
-.sh-cizim .il-z { fill: color-mix(in srgb, var(--tk) 14%, var(--baski)); }
-.sh-cizim .il-y { fill: color-mix(in srgb, var(--tk) 26%, var(--baski)); }
-.sh-cizim .il-d { fill: var(--tk, #1f6f6a); }
-.sh-cizim .il-a { fill: var(--vurgu); opacity: .85; }
-.sh-cizim .il-c { fill: none; stroke: var(--tk, #1f6f6a); stroke-linecap: round; }
-.sh-cizim .il-k { fill: none; stroke: var(--murekkep, #1d2a2a); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.sh-cizim .il-t { stroke: none; paint-order: normal; font: 700 15px "Archivo", sans-serif; fill: var(--murekkep, #1d2a2a); text-anchor: middle; }
-.sh-cizim .il-eski { fill: var(--soluk, #6b7676); }
-.sh-cizim .il-yeni { fill: var(--tk-yazi, #fff); }
-.sh-kart:hover .sh-cizim svg { transform: scale(1.03); } .sh-cizim { overflow: hidden; } .sh-cizim svg { transition: transform .3s; }
-@media (prefers-reduced-motion: reduce) { .sh-cizim svg { transition: none; } }
+/* Şehrin hafızası kartları: eski usul mürekkep çizimler */
+.sehir-blok .sh-kart { position: relative; padding: 1.2rem 1.2rem 1.3rem; gap: .5rem; text-align: center; justify-items: center; align-content: start; background: var(--baski) var(--dok); box-shadow: inset 0 0 0 1px var(--cizgi), inset 0 0 0 6px var(--baski), inset 0 0 0 7px color-mix(in srgb, var(--murekkep) 25%, transparent); }
+.sh-kart .sh-cizim { display: block; width: 124px; height: 124px; margin: .2rem auto .2rem; }
+.sh-cizim svg { display: block; width: 100%; height: 100%; }
+.sehir-blok .sh-kart b { font: 600 1.75rem/1.15 var(--serif); padding: 0; color: var(--murekkep); letter-spacing: -.01em; }
+.sehir-blok .sh-kart span { padding: 0; font-size: 1rem; line-height: 1.5; }
+.sehir-blok .sh-kart b::after { content: ""; display: block; width: 46px; height: 2px; margin: .55rem auto 0; background: var(--vurgu); opacity: .7; }
+.sh-cizim .il-m { fill: none; stroke: var(--murekkep); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sh-cizim .il-ince { stroke-width: 1.4; opacity: .75; }
+.sh-cizim .il-tara { fill: none; stroke: var(--murekkep); stroke-width: 1.2; opacity: .45; stroke-linecap: round; }
+.sh-cizim .il-dolu { fill: var(--vurgu); opacity: .8; }
+.sh-cizim .il-vurgu { fill: var(--vurgu); opacity: .08; }
+.sh-cizim .il-emaye { fill: #1e3a6b; }
+.sh-cizim .il-emaye-ic { fill: none; stroke: #f3ecdc; stroke-width: 2; }
+.sh-cizim .il-civi { fill: #f3ecdc; }
+.sh-cizim .il-pas { fill: none; stroke: #8a5a2b; stroke-width: 2; opacity: .7; stroke-linecap: round; }
+.sh-cizim .il-tab-k { stroke: none; font: 700 11px var(--sans); fill: #f3ecdc; text-anchor: middle; letter-spacing: .08em; }
+.sh-kart:hover .sh-cizim { transform: rotate(-3deg); } .sh-cizim { transition: transform .3s; }
+.sehir-blok .sh-kart:hover b { text-decoration: none; color: var(--vurgu); }
+@media (prefers-reduced-motion: reduce) { .sh-cizim { transition: none; } }
