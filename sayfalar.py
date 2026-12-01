@@ -132,7 +132,13 @@ def gunun_listesi(ALB):
     aday = [(f, a) for a in ALB for f in a["foto"] if not (f["no"] in gorulen or gorulen.add(f["no"]))
             if f["a"] and 20 <= len(f["a"]) <= 220 and 1.15 <= f["w"] / f["h"] <= 1.9 and f["w"] >= 700]
     aday.sort(key=lambda x: hashlib.md5(x[0]["id"].encode()).hexdigest())
-    return [[f["no"], f["id"], f["a"], a["ad"]] for f, a in aday[:366]]
+    def temiz(t):  # başlık olarak: ilk satır, "bilen yazsın" gibi çağrılar olmadan
+        t = t.split("\n")[0].strip()
+        t = re.sub(r"\s*[^.;:!?]*(bilen|tanıyan|tanıdığınız)[^.;!?]*(yazsın|yazın)[.!]?\s*$", "", t, flags=re.I).strip(" ;,")
+        t = re.sub(r"\s*(Fotoğraf|Foto|Gönderen|Fotoğrafı gönderen|Kaynak)\s*:.*$", "", t, flags=re.I).strip(" ;,.")
+        return t + "." if t and t[-1] not in ".!?…”\"" else t
+    out = [[f["no"], f["id"], temiz(f["a"]), a["ad"]] for f, a in aday]
+    return [x for x in out if len(x[2]) >= 15][:366]
 
 
 def gunun_kutusu(H, liste):

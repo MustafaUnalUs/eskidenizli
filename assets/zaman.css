@@ -663,3 +663,17 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .takvim a:hover .ty-yil { color: var(--tk); }
 @media (max-width: 900px) { .takvim ol { grid-template-columns: repeat(6, 1fr); } .takvim li:nth-child(6n+1) { border-left: 0; } .takvim li:nth-child(n+7) { border-top: 1px solid var(--cizgi); } }
 @media (max-width: 480px) { .takvim ol { grid-template-columns: repeat(4, 1fr); } .takvim li { border-left: 1px solid var(--cizgi); border-top: 0; } .takvim li:nth-child(4n+1) { border-left: 0; } .takvim li:nth-child(n+5) { border-top: 1px solid var(--cizgi); } .ty-yil { font-size: 1.1rem; } }
+
+/* Ana sayfa: mekân çipleri */
+.yer-cip { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.yer-cip a { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .9rem; border-radius: 999px; background: var(--baski); box-shadow: inset 0 0 0 1px var(--cizgi); color: var(--murekkep); text-decoration: none; font-weight: 600; }
+.yer-cip a span { font-size: .8rem; font-weight: 600; color: var(--soluk); }
+.yer-cip a:hover { box-shadow: inset 0 0 0 1.5px var(--tk); color: var(--tk); }
+
+/* Ana sayfa bant sırası (sabit): beyaz / açık yeşil dönüşümlü */
+.sehir-blok { --bant: var(--bant-1) !important; }
+.ana-blok[aria-labelledby="a-baslik"] { --bant: var(--bant-2) !important; }
+.takvim { --bant: var(--bant-1); background: var(--bant); box-shadow: 0 0 0 100vmax var(--bant); clip-path: inset(0 -100vmax); }
+.ana-blok[aria-labelledby="m-baslik"] { --bant: var(--bant-2) !important; }
+.kitap-blok { --bant: var(--bant-1) !important; }
+.ana-blok[aria-labelledby="s-baslik"] { --bant: var(--bant-2) !important; }

@@ -30,7 +30,7 @@ import sehir
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "66"
+ASSET_V = "67"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -293,7 +293,7 @@ def build_home():
     dizin = "".join(f'<li><a href="/fotograflar/{a["slug"]}/"><img src="{MEDYA}/k/{kap(a)}.webp" alt="" loading="lazy" width="56" height="56">'
                     f'<span class="ad">{E(a["ad"])}</span><span class="n">{len(a["foto"])}</span></a></li>' for a in ALB if a["slug"] in VITRIN)
     sayfali, _ = mekan.topla(ALB, json.loads((DATA / "mekanlar.json").read_text(encoding="utf-8")))
-    yerler = ", ".join(f'<a href="/mekan/{m["slug"]}/">{E(m["ad"])}</a>' for m, F in sayfali if m["tur"] != "ilce")
+    yerler = "".join(f'<li><a href="/mekan/{m["slug"]}/">{E(m["ad"])}<span>{len(F)}</span></a></li>' for m, F in sayfali if m["tur"] != "ilce")
     sh = S["sehit"]
     kolaj = "".join(f'<a href="/foto/{f["no"]}/" tabindex="-1"><img src="{MEDYA}/b/{f["id"]}.jpg" alt="{E(kisalt(f["a"], 80))}" width="{f["w"]}" height="{f["h"]}"></a>'
                     for f in [next(f for f, _ in TEKIL if f["no"] == n) for n in GIRIS])
@@ -310,30 +310,30 @@ def build_home():
     <p class="profil-sayi"><b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm · <b>50 B</b> takipçi</p>
     <p class="profil-alt">Aile albümlerinden, kartpostallardan ve belgelerden binlerce fotoğraf. 2014’ten beri sizlerle birlikte biriktiriyoruz.</p>
     <p class="dugmeler"><a class="dugme" href="/fotograflar/">Albümü açın</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf gönderin</a></p>
-    <nav class="profil-sekme" aria-label="Arşiv bölümleri"><a href="/fotograflar/">Fotoğraflar</a><a href="/mekanlar/">Mekânlar</a><a href="/yillar/">Yıllar</a><a href="/kaybolan-denizli/">Kaybolan Denizli</a><a href="/zaman-cizelgesi/">Zaman çizelgesi</a><a href="/eski-ve-yeni/">Eski ve yeni</a><a href="/videolar/">Videolar</a><a href="/kitaplik/">Kitaplık</a></nav>
   </div>
+</section>
+{sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
+{sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
+<section class="ana-blok" aria-labelledby="a-baslik">
+  <h2 id="a-baslik">Albümler</h2>
+  <ul class="dizin">{dizin}</ul>
+  <p><a class="ok-link" href="/fotograflar/">{len(ALB)} albümün hepsi</a></p>
 </section>
 <section class="takvim" aria-labelledby="c-baslik">
   <h2 id="c-baslik">Yıllara göre</h2>
   <p>Fotoğrafları onyıllara göre görün. Altındaki sayı, o yıllardan kaç fotoğraf olduğunu gösteriyor.</p>
   <ol>{cetvel}</ol>
 </section>
-{sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
-{sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
+<section class="ana-blok" aria-labelledby="m-baslik">
+  <h2 id="m-baslik">Mekânlar</h2>
+  <ul class="yer-cip">{yerler}</ul>
+  <p><a class="ok-link" href="/mekanlar/">Bütün mekânlar, ilçeler ve harita</a></p>
+</section>
 <section class="ana-blok kitap-blok" aria-labelledby="k-baslik">
   <div class="kapak-kutu"><button type="button" class="kb-kapak" data-buyut="/img/kitap-kapak-buyuk.jpg?v=1" data-no="Kitap kapağı" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası" data-bilgi="Derleyen: Mustafa Ünal · Hazırlanıyor" aria-label="Kitap kapağını büyütün"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></button><button type="button" class="arka-kapak-ac" data-buyut="/img/kitap-arka-kapak.jpg?v=1" data-no="Arka kapak" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak" data-bilgi="Derleyen: Mustafa Ünal · Ücretsizdir, satılamaz">Arka kapağı görün</button></div>
   <div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2 id="k-baslik">Eski Denizli: Denizli’nin Ortak Hafızası</h2>
     <p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Derleyen: Mustafa Ünal.</p>
     <p class="dugmeler"><a class="dugme" href="/kitaplik/#kitabimiz">Kitap hakkında</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğrafınızla katkıda bulunun</a></p></div>
-</section>
-<section class="ana-blok" aria-labelledby="a-baslik">
-  <h2 id="a-baslik">Albümler</h2>
-  <ul class="dizin">{dizin}</ul>
-  <p><a class="ok-link" href="/fotograflar/">{len(ALB)} albümün hepsi</a></p>
-</section>
-<section class="ana-blok" aria-labelledby="m-baslik">
-  <h2 id="m-baslik">Mekânlar</h2>
-  <p class="yer-liste">{yerler}. Ve <a href="/mekanlar/#ilceler">ilçeler</a>, <a href="/mekanlar/">haritada</a>.</p>
 </section>
 <section class="ana-blok ana-iki" aria-labelledby="s-baslik">
   <div>
