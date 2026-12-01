@@ -309,7 +309,7 @@ def build_home():
     <p class="profil-soz">Denizli’nin ortak hafızası.</p>
     <p class="profil-sayi"><b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm · <b>50 B</b> takipçi</p>
     <p class="profil-alt">Aile albümlerinden, kartpostallardan ve belgelerden binlerce fotoğraf. 2014’ten beri sizlerle birlikte biriktiriyoruz.</p>
-    <p class="dugmeler"><a class="dugme" href="/fotograflar/">Albümü açın</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf gönderin</a></p>
+    <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
   </div>
 </section>
 {sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
