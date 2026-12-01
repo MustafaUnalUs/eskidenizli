@@ -338,9 +338,10 @@
   {
    "eski": "Eski Vilayet binası",
    "yeni": "Pamukkale Kaymakamlığı",
-   "not": "",
+   "not": "1944–45’te C.H.P. Denizli Talebe Yurdu olarak yapıldı, sonra Vilayet binası oldu.",
    "foto": [
-    "0887"
+    "0887",
+    "3469"
    ]
   },
   {
@@ -609,19 +610,12 @@
   },
   {
    "yil": "1944–45",
-   "baslik": "Talebe Yurdu yapılıyor",
-   "not": "C.H.P. Denizli Talebe Yurdu’nun inşaatı.",
+   "baslik": "Talebe Yurdu, sonraki Vilayet binası yapılıyor",
+   "not": "C.H.P. Denizli Talebe Yurdu olarak yapılan bina sonradan Vilayet binası oldu; bugün Pamukkale Kaymakamlığı. Arkasında bugün olmayan Tabakhane Camii’nin minaresi görünüyor.",
    "foto": [
     "3469",
+    "3361",
     "3454"
-   ]
-  },
-  {
-   "yil": "1945",
-   "baslik": "Vilayet binası yapılıyor",
-   "not": "Arkasında bugün olmayan Tabakhane Camii’nin minaresi.",
-   "foto": [
-    "3361"
    ]
   },
   {

@@ -3039,6 +3039,12 @@
   },
   "3043": {
    "a": "Kayalık bir yamaçta büyük bir mağara ağzı.\nCengiz Bektaş, 1989 (SALT Araştırma, Cengiz Bektaş arşivi)."
+  },
+  "3361": {
+   "a": "1945: C.H.P. Talebe Yurdu olarak yapılan, sonradan Vilayet binası olan bina inşaat halindeyken; hemen arkasında Tabakhane Camii’nin minaresi. Boyalı, nakışlı bu cami bugün yok. Binanın inşaat fotoğrafları ve projeleri “C.H.P. Denizli Talebe Yurdu” albümünde."
+  },
+  "1906": {
+   "a": "ASLINDA DÜNYA HEP RENKLİYDİ\nDenizli eski Vilayet binasının inşaatı, 1944–45. Bina C.H.P. Talebe Yurdu olarak yapılmış, sonra Vilayet binası olmuştur.\n\nOrijinal foto: Devlet arşivleri\nYapay zekâ ile renklendirme: Selahattin Yılmazlı"
   }
  },
  "album": {
@@ -3224,7 +3230,7 @@
   "chp-denizli-talebe-yurdu": {
    "ad": "C.H.P. Denizli Talebe Yurdu, 1944–1945",
    "grup": "tarih",
-   "aciklama": "Cumhurbaşkanlığı Devlet Arşivleri’ndeki “Denizli Talebe Yurdu binasına ait fotoğraf ve projeler” dosyası: yurt binasının projeleri, Halkevi ile birlikte imar planındaki yeri ve 1944–1945 inşaat fotoğrafları."
+   "aciklama": "Cumhurbaşkanlığı Devlet Arşivleri’ndeki “Denizli Talebe Yurdu binasına ait fotoğraf ve projeler” dosyası: yurt binasının projeleri, Halkevi ile birlikte imar planındaki yeri ve 1944–1945 inşaat fotoğrafları. Bu bina sonradan Vilayet (Valilik) binası oldu; bugün Pamukkale Kaymakamlığı olarak kullanılıyor."
   },
   "denizli-halkevi-fotograflari": {
    "ad": "Denizli Halkevi fotoğrafları",
