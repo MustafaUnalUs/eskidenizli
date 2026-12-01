@@ -257,19 +257,16 @@ def moderator_kutusu(E):
         k = G["kisiler"].get(a)
         if not k:
             return f"<li><b>{E(a)}</b></li>"
-        enler = "".join(f'<li><a href="{E(e["url"])}" rel="noopener" target="_blank">{E(e["baslik"])}</a> <small>{nokta(e["goruntu"])} görüntüleme</small></li>' for e in k["enler"])
-        return (f'<li><b>{E(a)}</b><span class="mod-sayi">{k["gonderi"]} gönderi · {nokta(k["goruntu"])} görüntüleme · {nokta(k["yorum"] + k["ifade"])} beğeni ve yorum'
-                f'{" · " + str(k["inceleme"]) + " gönderiyi inceledi" if k.get("inceleme") else ""}</span>'
-                f'<span class="mod-en">Grupta en çok görülen paylaşımları:</span><ol>{enler}</ol></li>')
+        enler = "".join(f'<li><a href="{E(e["url"])}" rel="noopener" target="_blank">{E(e["baslik"])}</a></li>' for e in k["enler"])
+        return f'<li><b>{E(a)}</b><span class="mod-en">Grupta en çok ilgi gören paylaşımlarından:</span><ol>{enler}</ol></li>'
     adlar = "".join(kart(a) for a in M)
     return (f'<div class="mod-kutu"><p class="dosya">Teşekkür</p><h2>Grubun yükünü taşıyanlar</h2>'
             f'<p>Eski Denizli Topluluğu’nun moderatörleri. Her gün gelen gönderileri okuyup onaylıyor, grubu düzenli ve güvenli tutuyor, '
             f'en çok paylaşılan hatıraları da onlar getiriyor. Bu arşiv büyük ölçüde onların emeğiyle büyüdü.</p><ul>{adlar}</ul>'
             f'<p class="mod-bilgi"><b>Not:</b> Bu sitedeki arşiv şimdilik büyük ölçüde Eski Denizli sayfasında paylaşılan fotoğraflardan oluşuyor. '
             f'Grupta paylaşılan binlerce fotoğrafın çoğu henüz burada değil; paylaşanların izniyle zamanla buraya da eklemeyi umuyoruz. '
-            f'O zamana kadar bu hatıraları grupta görebilirsiniz. Aşağıdaki katkı sayıları da yalnızca bu sitedeki fotoğraflara göredir.</p>'
-            f'<p class="mod-not">Rakamlar yalnız son iki ayın ({E(G.get("donem", ""))}) grup içgörülerinden; yıllardır süren emeklerinin küçük bir kesiti.'
-            f' <a href="https://www.facebook.com/groups/eskidenizli" rel="noopener" target="_blank">Eski Denizli Topluluğu grubuna katılın →</a></p></div>')
+            f'O zamana kadar bu hatıraları grupta görebilirsiniz.</p>'
+            f'<p class="mod-not"><a href="https://www.facebook.com/groups/eskidenizli" rel="noopener" target="_blank">Eski Denizli Topluluğu grubuna katılın →</a></p></div>')
 
 
 def _ek_adlar():
@@ -327,24 +324,21 @@ def build_katkilar(H):
     if not T:
         return
     from urllib.parse import quote
-    satir = "".join(
-        f'<li><a href="/ara/?q={quote(t["ad"])}"><b>{E(t["ad"])}</b></a>'
-        f'<span>{" · ".join(x for x in [f"{len(t["foto"])} fotoğraf" if t["foto"] else "", f"{len(t["bilgi"])} bilgi" if t["bilgi"] else ""] if x) or "arşive katkı"}</span></li>'
-        for t in T)
-    ilk = "".join(f'<li><span class="sira">{i}</span><b>{E(t["ad"])}</b><small>{len(t["foto"]) + len(t["bilgi"])} katkı</small></li>' for i, t in enumerate(T[:10], 1))
-    toplam = sum(len(t["foto"]) + len(t["bilgi"]) for t in T)
+    HARF = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"
+    def tr(ad):
+        return [HARF.index(c) if c in HARF else 99 for c in ad.replace("i", "İ").upper() if c != " "]
+    T = sorted(T, key=lambda t: tr(t["ad"]))
+    satir = "".join(f'<li><a href="/ara/?q={quote(t["ad"])}"><b>{E(t["ad"])}</b></a></li>' for t in T)
     body = f"""<header class="sayfa-bas">
   <p class="dosya">Katkı</p>
   <h1>Bu arşivi <em>birlikte</em> kuranlar</h1>
-  <p class="giris">Fotoğraf gönderen ve fotoğrafları tanıyıp bilgi yazan {nokta(len(T))} kişi, toplam {nokta(toplam)} katkı. Adınıza dokunursanız katkıda bulunduğunuz fotoğrafları görürsünüz. Siz de <a href="/taniyor-musunuz/">bir fotoğrafı tanıyın</a> ya da <a href="/gonder/">fotoğraf gönderin</a>; adınız burada görünsün.</p>
+  <p class="giris">Fotoğraf gönderen, fotoğrafları tanıyıp bilgi yazan ve grubu ayakta tutan dostlarımız. Adınıza dokunursanız adınızın geçtiği fotoğrafları görürsünüz. Siz de <a href="/taniyor-musunuz/">bir fotoğrafı tanıyın</a> ya da <a href="/gonder/">fotoğraf gönderin</a>; adınız burada görünsün.</p>
 </header>
 <section class="bolum ust-yok katki-s">
   {moderator_kutusu(E)}
-  <h2>En çok katkı verenler</h2>
-  <ol class="katki-ilk">{ilk}</ol>
-  <h2>Herkes</h2>
+  <h2>Katkıda bulunanlar <small>(alfabetik)</small></h2>
   <ul class="katki-liste">{satir}</ul>
-  <p class="kucuk">Adlar fotoğraf açıklamalarından ve onaylanan okur bilgilerinden derlenir. Adınız eksik ya da yanlışsa <a href="/kunye/">bize yazın</a>.</p>
+  <p class="kucuk">Adlar fotoğraf açıklamalarından, onaylanan okur bilgilerinden ve grubumuzdan derlenir. Adınız eksik ya da yanlışsa <a href="/kunye/">bize yazın</a>.</p>
 </section>"""
     H["write"]("/katkilar/", H["layout"]("/katkilar/", "Katkıda bulunanlar", body,
                                          desc=f"Eski Denizli arşivine fotoğraf ve bilgi katan {nokta(len(T))} kişi.", cls="katkilar-s"))
@@ -383,7 +377,7 @@ def build_kunye(H):
   {moderator_kutusu(E)}
   <h2>Koleksiyonlar</h2>
   <ul class="kunye-liste">{kol}</ul>
-  {f'<h2>Fotoğraf gönderen ve bilgi katan dostlarımız</h2><p class="kucuk">Kimin kaç katkısı olduğunu <a href="/katkilar/">Katkıda bulunanlar</a> sayfasında görebilirsiniz. Adınız eksikse yazın, ekleyelim.</p><ul class="kunye-kisiler">{kisi_html}</ul>' if kisi_html else ''}
+  {f'<h2>Fotoğraf gönderen ve bilgi katan dostlarımız</h2><p class="kucuk">Bütün katkıcılarımızı <a href="/katkilar/">Katkıda bulunanlar</a> sayfasında görebilirsiniz. Adınız eksikse yazın, ekleyelim.</p><ul class="kunye-kisiler">{kisi_html}</ul>' if kisi_html else ''}
   <p>Ve fotoğrafların altına yorum yazan, “burası bizim sokak”, “bu benim dedem” diyen on binlerce takipçimiz. Bu arşiv sizinle büyüdü.</p>
 </section>"""
     H["write"]("/kunye/", H["layout"]("/kunye/", "Künye", body,
