@@ -348,7 +348,8 @@ def build_kunye(H):
     E, L, S = H["E"], H["L"], H["S"]
     kol = "".join(f'<li><a href="/fotograflar/{a["slug"]}/">{E(a["ad"])}</a><small>{E(KOLEKSIYON_NOT.get(a["slug"], ""))}</small></li>'
                   for a in H["ALB"] if a["grup"] == "koleksiyon")
-    kisiler = katkilar(H["ALB"])
+    HARF = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"
+    kisiler = sorted(katkilar(H["ALB"]), key=lambda x: [HARF.index(c) if c in HARF else 99 for c in x[0].replace("i", "İ").upper() if c != " "])
     kisi_html = "".join(f"<li>{E(ad)}</li>" for ad, _ in kisiler)
     toplam = len(H["TEKIL"])
     body = f"""<header class="sayfa-bas">
