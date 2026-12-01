@@ -33,12 +33,42 @@ def _bul(H):
     return bul
 
 
+# Ana sayfa kartları için çizimler (fotoğraf yerine): albümle karışmasın diye
+_C = 'class'
+ILLUS = {
+"kaybolan": """<svg viewBox="0 0 320 200" role="img" aria-label="Kaybolan yapılar: kesik çizgilerle çizilmiş cami ve ev">
+<rect width="320" height="200" class="il-z"/><circle cx="250" cy="52" r="22" class="il-a"/>
+<path d="M0 168h320v32H0z" class="il-y"/>
+<g class="il-k" stroke-dasharray="7 6"><path d="M70 168v-58a40 40 0 0 1 80 0v58"/><path d="M60 168h100"/><path d="M170 168V58l6-16 6 16v110"/><path d="M176 42v-10"/><path d="M92 168v-26a18 18 0 0 1 36 0v26"/></g>
+<g class="il-d"><path d="M205 168v-50l30-24 30 24v50z"/></g><path d="M222 168v-26h26v26" class="il-z"/><path d="M196 120l39-31 39 31" class="il-c"/>
+<path d="M30 168l10-20 8 10 7-14 9 24z" class="il-a"/></svg>""",
+"zaman": """<svg viewBox="0 0 320 200" role="img" aria-label="Zaman çizelgesi: yıllar boyunca uzanan çizgi">
+<rect width="320" height="200" class="il-z"/><path d="M28 110h264" class="il-c" stroke-width="5"/>
+<g class="il-d"><circle cx="48" cy="110" r="10"/><circle cx="112" cy="110" r="10"/><circle cx="176" cy="110" r="10"/><circle cx="240" cy="110" r="10"/></g>
+<circle cx="292" cy="110" r="14" class="il-a"/><circle cx="292" cy="110" r="6" class="il-z"/>
+<g class="il-t"><text x="48" y="146">1250</text><text x="112" y="146">1899</text><text x="176" y="146">1931</text><text x="240" y="146">1976</text></g>
+<g class="il-k"><path d="M48 98V78M112 98V66M176 98V82M240 98V70"/></g>
+<g class="il-y"><rect x="30" y="48" width="36" height="28" rx="4"/><rect x="94" y="36" width="36" height="28" rx="4"/><rect x="158" y="52" width="36" height="28" rx="4"/><rect x="222" y="40" width="36" height="28" rx="4"/></g></svg>""",
+"adlar": """<svg viewBox="0 0 320 200" role="img" aria-label="Eski ve yeni sokak tabelaları">
+<rect width="320" height="200" class="il-z"/><path d="M0 178h320v22H0z" class="il-y"/><rect x="154" y="34" width="12" height="146" rx="3" class="il-d"/>
+<g transform="rotate(-4 160 70)"><rect x="66" y="50" width="178" height="40" rx="6" class="il-y"/><text x="155" y="77" class="il-t il-eski">ORKUL PARKI</text><path d="M80 70h150" class="il-c" stroke-width="3"/></g>
+<rect x="76" y="104" width="178" height="40" rx="6" class="il-d"/><text x="165" y="131" class="il-t il-yeni">CANDOĞAN PARKI</text>
+<path d="M254 104l18 20-18 20" class="il-d"/></svg>""",
+"carsi": """<svg viewBox="0 0 320 200" role="img" aria-label="Çarşı tezgâhı, tente ve terazi">
+<rect width="320" height="200" class="il-z"/><path d="M0 176h320v24H0z" class="il-y"/>
+<path d="M60 64h200l14 34H46z" class="il-d"/><g class="il-a"><path d="M86 64h28l-6 34H72zM142 64h36l2 34h-40zM206 64h28l20 34h-26z"/></g>
+<path d="M46 98q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0" class="il-d"/>
+<rect x="66" y="132" width="188" height="44" class="il-y"/><path d="M66 132h188" class="il-c" stroke-width="4"/>
+<g class="il-k"><path d="M120 132v-22M96 110h48M96 110l-8 12h16zM144 110l-8 12h16z"/></g>
+<g class="il-a"><circle cx="196" cy="124" r="9"/><circle cx="214" cy="124" r="9"/><circle cx="205" cy="114" r="9"/></g></svg>""",
+}
+
+
 def ana_blok(D, no_id, MEDYA, E):
-    """Ana sayfa için dört kart (kapak: her bölümün ilk fotoğrafı)."""
+    """Ana sayfa için dört kart; fotoğraf yerine çizim (albümle karışmasın)."""
     kart = ""
     for k, yol, ad, alt in SAYFALAR:
-        ilk = no_id.get(KAPAK[k]) or next((no_id[n] for x in D[k] for n in x["foto"] if n in no_id), None)
-        resim = f'<img src="{MEDYA}/k/{ilk}.webp" alt="" loading="lazy">' if ilk else ""
+        resim = f'<span class="sh-cizim" aria-hidden="true">{ILLUS[k]}</span>'
         kart += f'<a class="sh-kart" href="{yol}">{resim}<b>{E(ad)}</b><span>{E(alt)}</span></a>'
     return f"""<section class="ana-blok sehir-blok" aria-labelledby="sh-baslik">
   <h2 id="sh-baslik">Şehrin hafızası</h2>

@@ -628,3 +628,18 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .kurucu-kutu .dosya { margin: 0; color: #6FD0C9; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
 .kurucu-kutu p { color: #DCE4EA; } .kurucu-kutu a { color: #8FE0DA; font-weight: 600; }
 .kurucu-kutu p a, .kurucu-kutu a:link, .kurucu-kutu a:visited { color: #8FE0DA !important; text-decoration-color: #8FE0DA; }
+
+/* Şehrin hafızası kartları: çizimler */
+.sh-kart .sh-cizim { display: block; padding: 0; }
+.sh-cizim svg { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; }
+.sh-cizim .il-z { fill: color-mix(in srgb, var(--tk) 14%, var(--baski)); }
+.sh-cizim .il-y { fill: color-mix(in srgb, var(--tk) 26%, var(--baski)); }
+.sh-cizim .il-d { fill: var(--tk, #1f6f6a); }
+.sh-cizim .il-a { fill: var(--vurgu); opacity: .85; }
+.sh-cizim .il-c { fill: none; stroke: var(--tk, #1f6f6a); stroke-linecap: round; }
+.sh-cizim .il-k { fill: none; stroke: var(--murekkep, #1d2a2a); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sh-cizim .il-t { stroke: none; paint-order: normal; font: 700 15px "Archivo", sans-serif; fill: var(--murekkep, #1d2a2a); text-anchor: middle; }
+.sh-cizim .il-eski { fill: var(--soluk, #6b7676); }
+.sh-cizim .il-yeni { fill: var(--tk-yazi, #fff); }
+.sh-kart:hover .sh-cizim svg { transform: scale(1.03); } .sh-cizim { overflow: hidden; } .sh-cizim svg { transition: transform .3s; }
+@media (prefers-reduced-motion: reduce) { .sh-cizim svg { transition: none; } }
