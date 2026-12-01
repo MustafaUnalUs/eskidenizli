@@ -544,7 +544,7 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 /* şehrin hafızası */
 .tum-menu-ic { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1000px) and (min-width: 701px) { .tum-menu-ic { grid-template-columns: repeat(2, 1fr); } }
-.sh-kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.sh-kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 42%), 1fr)); gap: 14px; }
 .sh-kart { display: grid; gap: .3rem; padding: 0 0 .9rem; border-radius: 14px; overflow: hidden; background: var(--baski); box-shadow: inset 0 0 0 1px var(--cizgi); color: var(--murekkep); text-decoration: none; }
 .sh-kart img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--kagit-2); filter: sepia(.15); }
 .sh-kart b { font: 700 1.2rem/1.2 "Archivo", sans-serif; padding: .4rem .9rem 0; color: var(--tk); }
@@ -631,7 +631,7 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 
 /* Şehrin hafızası kartları: eski usul mürekkep çizimler */
 .sehir-blok .sh-kart { position: relative; padding: 1.2rem 1.2rem 1.3rem; gap: .5rem; text-align: center; justify-items: center; align-content: start; background: var(--baski) var(--dok); box-shadow: inset 0 0 0 1px var(--cizgi), inset 0 0 0 6px var(--baski), inset 0 0 0 7px color-mix(in srgb, var(--murekkep) 25%, transparent); }
-.sh-kart .sh-cizim { display: block; width: 124px; height: 124px; margin: .2rem auto .2rem; }
+.sh-kart .sh-cizim { display: block; width: clamp(64px, 18vw, 124px); height: clamp(64px, 18vw, 124px); margin: .2rem auto .2rem; }
 .sh-cizim svg { display: block; width: 100%; height: 100%; }
 .sehir-blok .sh-kart b { font: 600 1.75rem/1.15 var(--serif); padding: 0; color: var(--murekkep); letter-spacing: -.01em; }
 .sehir-blok .sh-kart span { padding: 0; font-size: 1rem; line-height: 1.5; }
