@@ -650,21 +650,16 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .sehir-blok .sh-kart:hover b { text-decoration: none; color: var(--vurgu); }
 @media (prefers-reduced-motion: reduce) { .sh-cizim { transition: none; } }
 
-/* Ana sayfa: Yıllara göre, duvar takvimi yaprakları */
-.takvim { max-width: 1240px; margin: 0 auto; padding: 3rem 1.25rem; }
-.takvim > p { color: var(--soluk); margin: 0 0 1.6rem; }
-.takvim ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 26px 20px; }
-@media (max-width: 900px) { .takvim ol { grid-template-columns: repeat(4, 1fr); } }
-.takvim li { transform: rotate(var(--e, 0deg)); transition: transform .25s; }
-.takvim li:hover, .takvim li:focus-within { transform: rotate(0deg) translateY(-4px); }
-.takvim a { display: grid; justify-items: center; padding: 0 .4rem .8rem; border-radius: 3px; background: var(--baski) var(--dok); color: var(--murekkep); text-decoration: none; text-align: center;
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--murekkep) 12%, transparent), 0 2px 0 -1px var(--baski), 0 3px 0 -1px color-mix(in srgb, var(--murekkep) 14%, transparent), 0 8px 14px -8px rgba(0,0,0,.35); }
-.ty-ust { position: relative; width: calc(100% + .8rem); height: 26px; margin-bottom: .55rem; background: #a8432a; border-radius: 3px 3px 0 0; display: flex; justify-content: center; gap: 34px; align-items: center; }
-.ty-ust i { width: 10px; height: 10px; border-radius: 50%; background: var(--baski); box-shadow: inset 0 1px 2px rgba(0,0,0,.35); }
-.ty-yil { font: 700 2.3rem/1 var(--serif); letter-spacing: -.02em; color: var(--murekkep); }
-.ty-ek { font: italic 400 1rem/1.2 var(--serif); color: #a8432a; margin-top: .1rem; }
-.ty-adet { margin-top: .5rem; padding-top: .45rem; border-top: 1px dashed color-mix(in srgb, var(--murekkep) 30%, transparent); width: 80%; font: 600 .82rem/1.2 var(--sans); color: var(--soluk); }
-.takvim a:hover .ty-yil { color: #a8432a; }
-:root[data-tema="koyu"] .ty-ek, :root[data-tema="koyu"] .takvim a:hover .ty-yil { color: #e2583c; }
-@media (max-width: 600px) { .takvim ol { grid-template-columns: repeat(3, 1fr); gap: 16px 10px; } .ty-yil { font-size: 1.55rem; } .ty-ust { gap: 22px; height: 22px; } }
-@media (prefers-reduced-motion: reduce) { .takvim li { transition: none; } }
+/* Ana sayfa: Yıllara göre, sade yıl şeridi */
+.takvim { max-width: 1240px; margin: 0 auto; padding: 2.6rem 1.25rem; }
+.takvim > p { color: var(--soluk); margin: 0 0 1.2rem; }
+.takvim ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); border-top: 1px solid var(--cizgi); border-bottom: 1px solid var(--cizgi); }
+.takvim li + li { border-left: 1px solid var(--cizgi); }
+.takvim a { display: grid; justify-items: center; gap: .15rem; padding: .9rem .2rem; color: var(--murekkep); text-decoration: none; }
+.ty-yil { font: 600 1.3rem/1 var(--serif); }
+.ty-ek { font-size: .8rem; color: var(--soluk); }
+.ty-adet { font-size: .8rem; color: var(--tk); font-weight: 600; }
+.takvim a:hover, .takvim a:focus-visible { background: color-mix(in srgb, var(--tk) 8%, transparent); }
+.takvim a:hover .ty-yil { color: var(--tk); }
+@media (max-width: 900px) { .takvim ol { grid-template-columns: repeat(6, 1fr); } .takvim li:nth-child(6n+1) { border-left: 0; } .takvim li:nth-child(n+7) { border-top: 1px solid var(--cizgi); } }
+@media (max-width: 480px) { .takvim ol { grid-template-columns: repeat(4, 1fr); } .takvim li { border-left: 1px solid var(--cizgi); border-top: 0; } .takvim li:nth-child(4n+1) { border-left: 0; } .takvim li:nth-child(n+5) { border-top: 1px solid var(--cizgi); } .ty-yil { font-size: 1.1rem; } }

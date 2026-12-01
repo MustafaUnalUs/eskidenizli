@@ -30,7 +30,7 @@ import sehir
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "65"
+ASSET_V = "66"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -297,11 +297,10 @@ def build_home():
     sh = S["sehit"]
     kolaj = "".join(f'<a href="/foto/{f["no"]}/" tabindex="-1"><img src="{MEDYA}/b/{f["id"]}.jpg" alt="{E(kisalt(f["a"], 80))}" width="{f["w"]}" height="{f["h"]}"></a>'
                     for f in [next(f for f, _ in TEKIL if f["no"] == n) for n in GIRIS])
-    _egim = [-2.2, 1.4, -0.8, 2.0, -1.6, 0.9, -2.4, 1.2, -0.6, 1.8, -1.2, 0.7, -1.9, 1.5]
     cetvel = "".join(
-        f'<li style="--e:{_egim[i % len(_egim)]}deg"><a href="/yillar/{onyil_yolu(d)}/" aria-label="{d}’ler: {say[d]} fotoğraf">'
-        f'<span class="ty-ust" aria-hidden="true"><i></i><i></i></span><span class="ty-yil">{d}</span><span class="ty-ek">’{"ler" if (d // 10) % 10 in (0, 2, 5, 7, 8) else "lar"}</span>'
-        f'<span class="ty-adet">{say[d]} fotoğraf</span></a></li>' for i, d in enumerate(sorted(say)))
+        f'<li><a href="/yillar/{onyil_yolu(d)}/" aria-label="{d}’ler: {say[d]} fotoğraf">'
+        f'<span class="ty-yil">{d}</span><span class="ty-ek">’{"ler" if (d // 10) % 10 in (0, 2, 5, 7, 8) else "lar"}</span>'
+        f'<span class="ty-adet">{say[d]}</span></a></li>' for i, d in enumerate(sorted(say)))
     body = f"""<section class="profil" aria-labelledby="g-ad">
   <picture class="kapak-foto"><source media="(min-width: 701px)" srcset="/img/giris-catalcesme-g.jpg?v={ASSET_V}"><source media="(max-width: 700px)" srcset="/img/giris-catalcesme-k.jpg?v={ASSET_V}"><img src="/img/giris-catalcesme.jpg?v={ASSET_V}" alt="Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar" width="2000" height="1000"></picture>
   <div class="profil-ic">
@@ -316,7 +315,7 @@ def build_home():
 </section>
 <section class="takvim" aria-labelledby="c-baslik">
   <h2 id="c-baslik">Yıllara göre</h2>
-  <p>Eski bir duvar takviminin yaprakları gibi: hangi yıllara ait fotoğraf aramak istiyorsanız o yaprağı açın.</p>
+  <p>Fotoğrafları onyıllara göre görün. Altındaki sayı, o yıllardan kaç fotoğraf olduğunu gösteriyor.</p>
   <ol>{cetvel}</ol>
 </section>
 {sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
