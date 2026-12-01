@@ -677,3 +677,22 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .ana-blok[aria-labelledby="m-baslik"] { --bant: var(--bant-2) !important; }
 .kitap-blok { --bant: var(--bant-1) !important; }
 .ana-blok[aria-labelledby="s-baslik"] { --bant: var(--bant-2) !important; }
+
+/* Ana sayfa: telefonda daha toplu görünüm */
+.profil-ic { border-bottom: 0; }
+.profil { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .sh-kartlar { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sehir-blok .sh-kart { padding: .8rem .6rem 1rem; gap: .3rem; }
+  .sh-kart .sh-cizim { width: 72px; height: 72px; margin: 0 auto; }
+  .sehir-blok .sh-kart b { font-size: 1.15rem; }
+  .sehir-blok .sh-kart b::after { width: 30px; margin-top: .35rem; }
+  .sehir-blok .sh-kart span { font-size: .85rem; line-height: 1.4; }
+  .yer-cip { gap: .4rem; }
+  .yer-cip a { padding: .3rem .7rem; font-size: .9rem; }
+  .yer-cip a span { font-size: .72rem; }
+  .takvim a { padding: .6rem .1rem; }
+  .ty-yil { font-size: 1.05rem; }
+  .ty-ek, .ty-adet { font-size: .72rem; }
+  .gunun-form { display: none; }
+}
