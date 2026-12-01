@@ -1097,79 +1097,101 @@
    "sira": 10
   },
   "manzara-ve-mimari": {
-   "sira": 20
+   "sira": 20,
+   "aciklama": "Denizli’nin sokakları, meydanları, camileri ve eski evleri. Delikliçınar’dan Bayramyeri’ne, İstasyon Caddesi’nden Kaleiçi’ne, şehrin yıllar içinde nasıl değiştiğini gösteren fotoğraflar. Yerini ya da yılını tanıdığınız bir fotoğraf görürseniz yazın."
   },
   "gundelik-hayat": {
-   "sira": 30
+   "sira": 30,
+   "aciklama": "Sinema kapılarında, çarşıda, karlı sokaklarda Denizli’nin sıradan günleri. Bir zamanlar her gün görülen, bugün artık olmayan anlar."
   },
   "grup-paylasimlarindan": {
    "sira": 40
   },
   "cemiyet-ve-ticaret": {
-   "sira": 50
+   "sira": 50,
+   "aciklama": "Eski çarşılar, dükkânlar, esnaf ve belediye başkanları. Denizli’nin ticaret ve cemiyet hayatından fotoğraflar; dükkânını ya da esnafını tanıdığınızı görürseniz adını yazın."
   },
   "okul-hatiralari": {
-   "sira": 60
+   "sira": 60,
+   "aciklama": "İlkokullardan Denizli Lisesi’ne, Endüstri Meslek Lisesi’ne sınıf fotoğrafları, öğretmenler ve okul binaları. Kendinizi ya da öğretmeninizi bulursanız fotoğrafın altına yazın."
   },
   "denizli-lisesi-19-mayis": {
    "sira": 70
   },
   "bayram-toren-secim": {
-   "sira": 80
+   "sira": 80,
+   "aciklama": "Cumhuriyet bayramları, 23 Nisanlar, törenler, düğünler ve seçimler. Cumhuriyet’in 10. ve 50. yılı kutlamaları da bu albümde."
   },
   "denizlispor-ve-spor": {
-   "sira": 90
+   "sira": 90,
+   "aciklama": "1966’da kurulan Denizlispor’un ilk kadroları, şehir stadı ve Denizli’nin öteki sporları. Eski maçlardan, sezonlardan, sporculardan hatıralar."
   },
   "otomobil-otobus-kamyon": {
-   "sira": 100
+   "sira": 100,
+   "aciklama": "Denizli’nin yollarından geçen otobüsler, kamyonlar, otomobiller ve yazıhaneler. Kızılcabölük’ün Zafer otobüsünden Denizlispor otobüsüne, yolculuğun eski halleri."
   },
   "deliklicinar-yeni-cami": {
-   "sira": 110
+   "sira": 110,
+   "aciklama": "Şehrin kalbi Delikliçınar meydanı ve Yeni Cami. Atatürk Caddesi açılmadan önceki meydandan 70’lerin kalabalığına, aynı yerin yıllar içindeki halleri."
   },
   "pamukkale-ve-antik-kentler": {
-   "sira": 120
+   "sira": 120,
+   "aciklama": "Pamukkale travertenleri, Hierapolis, Laodikya, Akhan Kervansarayı ve çevredeki antik kentler. Otellerin henüz kurulmadığı yıllardan bugüne Pamukkale’nin değişimi."
   },
   "yakin-zaman": {
    "sira": 130
   },
   "eski-ve-yeni": {
-   "sira": 140
+   "sira": 140,
+   "aciklama": "Aynı yerin dünü ve bugünü yan yana. Bayramyeri, İstasyon Caddesi, Doktorlar Caddesi, Delikliçınar: şehrin nasıl değiştiğini bir bakışta görün."
   },
   "eski-yapilar-bugun": {
-   "sira": 150
+   "sira": 150,
+   "aciklama": "Denizli’nin köylerinde ve mahallelerinde hâlâ ayakta duran tarihi evler, camiler ve konaklar; bugünkü halleriyle."
   },
   "dunya-hep-renkliydi": {
-   "sira": 160
+   "sira": 160,
+   "aciklama": "Siyah-beyaz eski Denizli fotoğraflarının yapay zekâyla renklendirilmiş halleri (renklendirme: Selahattin Yılmazlı). Aslında dünya hep renkliydi."
   },
   "acipayam-ve-cameli": {
-   "sira": 170
+   "sira": 170,
+   "aciklama": "Acıpayam ve Çameli’nin kasabaları, köyleri, düğünleri ve insanları. Halkevi önünden Dalaman çayına, yayla yollarından köy meydanlarına."
   },
   "babadag": {
-   "sira": 180
+   "sira": 180,
+   "aciklama": "Dokumacılığıyla bilinen Babadağ’ın sokakları, esnafı ve insanları. Fotoğraflardaki kişileri ya da yerleri tanıyan varsa yazsın."
   },
   "buldan-ve-guney": {
-   "sira": 190
+   "sira": 190,
+   "aciklama": "Buldan ve Güney’den eski fotoğraflar; Josephine Powell’ın 1975’te çektiği Buldan pazarı kareleri de burada."
   },
   "cal-baklan-bekilli": {
-   "sira": 200
+   "sira": 200,
+   "aciklama": "Çal, Baklan ve Bekilli’nin kasabaları ve köyleri. Yılı ya da yeri yazılmamış fotoğraflar için bilgilerinizi bekliyoruz."
   },
   "cardak-ve-bozkurt": {
-   "sira": 210
+   "sira": 210,
+   "aciklama": "Çardak ve Bozkurt’tan fotoğraflar. Bu albüm henüz çok boş; elinizde eski fotoğraf varsa gönderin."
   },
   "civril": {
-   "sira": 220
+   "sira": 220,
+   "aciklama": "Çivril’in eski sokakları, çarşısı ve insanları."
   },
   "honaz": {
-   "sira": 230
+   "sira": 230,
+   "aciklama": "Kirazıyla ünlü Honaz’dan kiraz bayramı, kiraz toplama günleri ve bayram törenleri."
   },
   "saraykoy": {
-   "sira": 240
+   "sira": 240,
+   "aciklama": "Sarayköy ve köylerinden eski fotoğraflar. Albüm henüz küçük; elinizde Sarayköy fotoğrafı varsa gönderin."
   },
   "serinhisar": {
-   "sira": 250
+   "sira": 250,
+   "aciklama": "Serinhisar’dan, eski adıyla Kızılhisar’dan fotoğraflar. Albüm henüz çok boş; elinizde eski fotoğraf varsa gönderin."
   },
   "tavas-kale-beyagac": {
-   "sira": 260
+   "sira": 260,
+   "aciklama": "Tavas, Kale ve Beyağaç’tan efeler, köy okulları ve antik Tabae (Kale). İlçelerin eski hallerinden fotoğraflar."
   },
   "milli-mucadele-heyet-i-milliye": {
    "sira": 270
@@ -1181,25 +1203,31 @@
    "sira": 290
   },
   "gazete-kupurleri": {
-   "sira": 300
+   "sira": 300,
+   "aciklama": "Eski gazetelerden haberler, kitaplar, pullar, zarflar ve ilanlar. Denizli’nin yazılı hafızasından parçalar."
   },
   "eski-reklamlar": {
-   "sira": 310
+   "sira": 310,
+   "aciklama": "Denizli’nin eski dükkân ve fabrikalarının reklamları, ilanları."
   },
   "gravurler": {
-   "sira": 320
+   "sira": 320,
+   "aciklama": "Fotoğraf öncesi dönemden, Avrupalı gezginlerin çizdiği Pamukkale, Hierapolis, Laodikya ve Denizli gravürleri."
   },
   "kartpostallar": {
-   "sira": 330
+   "sira": 330,
+   "aciklama": "Pamukkale’den ve Denizli’den eski kartpostallar. Hafta sonları Pamukkale’ye gidilen yılların hatırası."
   },
   "denizlili-degerlerimiz": {
-   "sira": 340
+   "sira": 340,
+   "aciklama": "Denizli’de doğan ya da Denizli’ye emek vermiş sanatçılar, sporcular, yazarlar ve ustalar; kısa hayat hikâyeleriyle."
   },
   "abdulhamid-albumleri": {
    "sira": 350
   },
   "l-illustration-1950": {
-   "sira": 360
+   "sira": 360,
+   "aciklama": "Fransızca-Türkçe yayımlanan L’Illustration de l’Orient dergisinin 1950’de Denizli’ye ayırdığı özel sayının sayfaları: Denizli’nin tarihi, ilçeleri, Pamukkale, Laodikya, İncilipınar ve 1950’nin şehir görünümleri."
   },
   "albert-eckstein": {
    "sira": 370
@@ -1229,7 +1257,8 @@
    "sira": 450
   },
   "kasap-ismail-albas": {
-   "sira": 460
+   "sira": 460,
+   "aciklama": "Denizli’nin kasabı İsmail Albaş: dükkânının önü, tezgâhı ve hatıraları. Denizlispor’un sezon açılışında futbolcuların önünde kesilen kurban da bu albümde."
   }
  },
  "yeni_album": {
