@@ -354,13 +354,12 @@ def build_renkler(H):
 <p>Denizli ve ilçeleri, duvarları kalem işi (boyalı nakış) ile süslenmiş camiler bakımından çok zengindi. Bu camilerin çoğu 18. ve 19. yüzyılda yapıldı; duvarlarında bitki boyalarıyla çizilmiş vazolar, çiçek demetleri, servi ağaçları, kandiller ve geometrik bantlar var. İl Kültür ve Turizm Müdürlüğü’ne göre ilde bugün 15 tescilli kalem işi cami var; küçük mescitlerle sayı 20’yi buluyor.</p>
 <p>Ayakta kalan ve bilinen örneklerden bazıları:</p>
 <ul class="ar-liste">
-  <li><b>Yazır Camii</b> (Acıpayam, Yazır): 1797–99’da Hacı Ömer Ağa yaptırmış. İlin en bilinen boyalı camisi; duvarları baştan sona çiçek ve gül nakışlı.</li>
+  <li><b>Yazır Camii</b> (Acıpayam, Yazır): 1797–99’da Hacı Ömer Ağa yaptırmış. İlin en bilinen boyalı camisi; duvarları baştan sona çiçek ve gül nakışlı. Ayakta kalan ve onarılan örneklerin başında geliyor.</li>
   <li><b>Boğaziçi Camii</b> (Baklan): Tavanı, kemerleri ve minberindeki kalem işleriyle tanınıyor. Kaynaklarda yapım tarihi 1771 olarak geçiyor.</li>
   <li><b>Savranşah Camii</b> (Çivril, Savran): 1882’de yapılmış; mihrabında ve direklerinde kalem işi var.</li>
   <li><b>Belenardıç / Akköy</b> camisi: son cemaat yeri ve harim duvarlarının tamamı nakışlı.</li>
   <li><b>Bayat</b> (Çivril) camisi: araştırmalarda kalem işi örnekler arasında anılıyor.</li>
   <li><b>Sarıkavak ve Akpınar camileri</b> (Çameli): Cumhuriyet’ten sonra da kalem işi geleneğinin sürdüğünü gösteren örnekler.</li>
-  <li><b>Darıveren</b> (Acıpayam) camisi: ayakta ve onarılmış örneklerin başında geliyor. Yapım tarihi ve nakışlarının hikâyesini yazılı kaynakta bulamadık; <a href="/gonder/">bilen yazsın</a>.</li>
 </ul>
 {ikili(foto("1901", "Savranşah Camii (1882), Çivril: boyalı son cemaat yeri, yeşil direkler."), foto("2931", "Güney, Eziler köyü camisi, 1975: boyalı mihrap ve kilimler (Josephine Powell)."))}
 </section>
