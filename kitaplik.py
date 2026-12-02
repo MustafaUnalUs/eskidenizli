@@ -8,6 +8,13 @@ KITAPLAR = [
                  "Denizli’nin adından ve yerinden başlayıp Laodikeia, Bizans, Selçuklu ve Osmanlı dönemlerine uzanan küçük tarih kitabı. "
                  "Eski Denizli sayfası için Mustafa Ünal tarafından taranmıştır."),
      "telif": "Yazar 1955’te öldüğü için eser, ölümünden 70 yıl sonra, 2026 itibarıyla kamu malıdır."},
+    {"slug": "denizli-heyeti-milliyesi", "ad": "Milli Mücadelede Denizli Heyet-i Milliyesi", "alt": "Aydın cephesinin kurucusu",
+     "yazar": "Dr. Lütfü Müftüler", "yil": "1947", "yayin": "Türkdili Basımevi, Balıkesir",
+     "tanitim": ("İzmir’in işgalinden sonra Denizli’nin ayaklanmasını ve Müftü Ahmet Hulusi Efendi’nin başkanlığında kurulan Heyet-i Milliye’yi, "
+                 "o günlere tanık olan yazarın kaleminden anlatan 32 sayfalık kitapçık: 16 Mayıs 1919 mitingi, heyetin şubeleri ve üyeleri, "
+                 "Sivas Kongresi’ne giden Denizli temsilcileri ve dönemin belgeleri."),
+     "telif": "Kitapçığın PDF’i de indirilebilir. Hak sahibi olduğunuzu düşünüyorsanız Künye sayfasından bize yazın.",
+     "pdf": "/kitap/Denizli_heyeti_milliyesi.pdf", "metinsiz": "18–26. sayfaların yazılı hali eklenmemiştir; bu sayfalar yalnız görüntü olarak durmaktadır."},
 ]
 
 
@@ -65,7 +72,8 @@ def build(H):
   <h1>{E(k['ad'])}</h1>
   <p class="giris"><b>{E(k['yazar'])}</b> · {E(k['alt'])} · {E(k['yayin'])}, {E(k['yil'])}.</p>
   <p>{E(k['tanitim'])}</p>
-  <p class="kucuk">{len(S)} sayfa · yaklaşık {nokta(sozcuk)} sözcük. Sayfaların altındaki yazılı metinler taramadan otomatik okunmuştur, hatalar olabilir; asıl metin sayfanın görüntüsüdür. {E(k['telif'])}</p>
+  <p class="kucuk">{len(S)} sayfa · yaklaşık {nokta(sozcuk)} sözcük. Sayfaların altındaki yazılı metinler taramadan otomatik okunmuştur, hatalar olabilir; asıl metin sayfanın görüntüsüdür. {E(k.get('metinsiz', ''))} {E(k['telif'])}</p>
+  {f'<p class="dugmeler"><a class="dugme" href="{k["pdf"]}" download>PDF olarak indirin</a></p>' if k.get('pdf') else ''}
   <nav class="kt-icindekiler" aria-label="Sayfalar"><span>Sayfaya git:</span>{icindekiler}</nav>
 </header>
 <div class="kt-okuma">{sayfalar}</div>"""
