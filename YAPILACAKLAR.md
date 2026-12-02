@@ -56,3 +56,20 @@ Her yeni çalışmada önce buraya bakılır.
 - Şehrin hafızası sayfaları (Kaybolan Denizli, Zaman çizelgesi, Eski adlar, Çarşı ve esnaf) `data/sehir.json`'dan üretilir.
   Oradaki her bilgi bir fotoğraf açıklamasından alındı; yeni madde eklerken de kaynak bir açıklama ya da onaylı okur bilgisi olmalı.
 - "Ailemi bul" (/ailemi-bul/) sahibin isteğiyle menülerden kaldırıldı (site şehre odaklı); sayfalar yalnızca arama motorları için duruyor.
+
+## Yeni oturum için (sahibin koyduğu kurallar)
+- Sahip Türkçe, sade ve kısa cevap ister; uzun prosedür istemez.
+- Üç site: eskidenizli (bu repo), acipayam.com (MustafaUnalUs/acipayam), mustafaunal.tr (MustafaUnalUs/mustafaunal). Hepsi main'e push edilince Cloudflare Pages'te yayına girer. Panel main'e doğrudan yazar: önce `git pull --rebase`.
+- Asla dokunulmaz: y.mustafaunal.tr, silent-flower-f5cb Worker, D1, R2, y-mustafaunal-sistem reposu, Zero Trust'taki "y" uygulaması, GitHub "gece yedeği" token'ı. Worker ya da veritabanı silinmez; eski Worker autumn-wood-87ce yalnız sahibin onayıyla (Aralık ortası) silinir.
+- Gerçek e-posta commit'e yazılmaz (noreply kullanılır). Sahipten sohbette gizli anahtar istenmez.
+- Gönül Dostu, US'lu Dimağ ve GAMEKS taslağı yayımlanmaz. "Kapattık" (2014) görseli kullanılmaz. Messenger mesajları okunmaz.
+- "Eski Denizli: Denizli'nin Ortak Hafızası" kitabı PDF olarak yayımlanmaz; sitede yalnız tanıtım var. Kitap ücretsiz dağıtılacak, satılmayacak.
+- Resmi belgelere ve özel koleksiyon/aile albümlerine filigran basılmaz (data/filigransiz.json).
+- Denizli Vak'ası (1920) gibi tartışmalı konulara girilmez. Ailemi bul / aile odaklı içerik istenmez; site şehre odaklı.
+- Bilgi uydurulmaz: bilinmeyen yer, yıl ya da kişi için "bilen yazsın" denir.
+- Tasarımda abartı istenmez: sade, nostaljik, yapay durmayan.
+
+## Durum (2 Aralık 2026)
+- Bütün fotoğrafların açıklaması yazıldı; bütün albümlerin tanıtım yazısı var.
+- Ana sayfada her açılışta rastgele bir albüm ("49 albümden biri").
+- Bekleyenler: Atatürk dosyasının eksik sayfaları (sahip gönderecek), kitabın matbaa sırt kalınlığı, 3 başlıksız YouTube videosu, aylık Facebook Insights ile yeni katkıcı adları, elektrik bültenindeki 8 gazete kupürü (sahip karar vermedi).
