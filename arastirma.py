@@ -228,7 +228,7 @@ def build_tabakhane(H):
 <header class="sayfa-bas">
   <p class="dosya"><a href="/kaybolan-denizli/">Şehrin hafızası</a> · Araştırma dosyası</p>
   <h1>Tabakhane Camii: <em>boyalı</em> bir cami</h1>
-  <p class="giris">Bugünkü Pamukkale Kaymakamlığı’nın (eski Vilayet binası) hemen arkasında duran, dış duvarları baştan sona boyalı desenlerle kaplı küçük bir cami. Bugün yok. Arşivde iki eski fotoğrafı ve 1944–45 inşaat fotoğraflarında görünen minaresi kaldı.</p>
+  <p class="giris">Bugünkü Pamukkale Kaymakamlığı’nın (eski Vilayet binası) hemen arkasında duran, dış duvarları baştan sona boyalı desenlerle kaplı küçük bir cami. Bugün yok. Arşivde dışını ve boyalı revakını gösteren altı fotoğrafı, 1938’de Fevzi Çakmak’ın “Kültür müzesi”ne girişini gösteren bir kare ve 1944–45 inşaat fotoğrafları kaldı.</p>
   <p class="ar-not">Tabakhane Camii hakkında yazılı kaynak bulamadık. Aşağıdakiler fotoğrafların incelenmesine dayanıyor. Caminin yapım ve yıkım tarihini bilen, iç süslemelerinin fotoğrafı olan <a href="/gonder/">bize yazsın</a>.</p>
 </header>
 
@@ -240,32 +240,59 @@ def build_tabakhane(H):
 
 <section class="bolum ar-bolum">
 <h2>2. Boyalı ve nakışlı ayrıntılar</h2>
-<p>Fotoğrafları büyütüp incelediğimizde şunlar görülüyor:</p>
-<figure class="ar-foto ar-genis"><img src="/img/arastirma/tabakhane-detay.jpg?v=1" alt="Tabakhane Camii’nin büyütülmüş ayrıntıları: son cemaat yeri, boyalı dış duvar, kemer süsleri" width="1400" height="2192" loading="lazy"><figcaption>Fotoğraftan büyütülmüş ayrıntılar.</figcaption></figure>
+<p>Arşivde caminin dışını gösteren genel fotoğrafların yanında, son cemaat yerini (revaklı giriş önü) yakından gösteren iki kare daha var. Hepsinin arkasında “Denizli müze deposu” yazıyor. Elimizdeki en büyük kopyalar 1280 piksel genişliğinde; aşağıdaki ayrıntılar bunlardan büyütüldü.</p>
+{ikili(foto("0339", "Caminin genel görünüşü: boyalı yan duvar, revak ve minare."), foto("0427", "Aynı açıdan ikinci bir kare; önde taş eserler."))}
+{ikili(foto("0425", "Son cemaat yeri, yakından: boyalı panolar ve kemerler."), foto("0426", "Revakın bütünü: beş sütun, kaş kemerler, iç duvardaki panolar."))}
+
+<h3>Dış duvarlar</h3>
+<p>Yan duvarlar saçak altından pencere hizasına kadar koyu zemin üzerine açık renkli, sıra sıra küçük yuvarlaklarla (benek desen) boyanmış. Desen duvarın tamamını bir kumaş gibi sarıyor. Alt kısım boyasız, kaba taş.</p>
+<figure class="ar-foto ar-genis"><img src="/img/arastirma/tabakhane-detay.jpg?v=1" alt="Tabakhane Camii’nin büyütülmüş ayrıntıları" width="1400" height="2192" loading="lazy"><figcaption>Fotoğraf No. 0388’den büyütülmüş ayrıntılar: son cemaat yeri, boyalı dış duvar, kemer köşelikleri.</figcaption></figure>
+
+<h3>Son cemaat yerinin iç duvarı (“iç balkon”)</h3>
+<p>Revakın arkasındaki duvar baştan sona boyalı. Duvar, ince çerçevelerle dikey panolara bölünmüş; her pano ayrı bir desen taşıyor:</p>
+<div class="ar-ikili ar-dar">
+<figure class="ar-foto"><img src="/img/arastirma/tb-vazo.jpg" alt="Vazo içinde çiçek demeti" width="480" height="1240" loading="lazy"><figcaption><b>Vazoda çiçek:</b> Ayaklı, ince boyunlu bir vazodan yükselen demet. Ortada iri, yuvarlak bir çiçek (gül ya da şakayık olabilir), çevresinde yapraklar; yanlardan sarkan salkımlar; en üstte yelpaze gibi açılan uzun saplı çiçekler. Pano ince bir çiçek bordürüyle çerçeveli. (No. 0425)</figcaption></figure>
+<figure class="ar-foto"><img src="/img/arastirma/tb-kafes.jpg" alt="Çapraz kafes desenli pano" width="480" height="1200" loading="lazy"><figcaption><b>Çiçekli kafes:</b> Yanındaki pano çapraz çizgilerle baklava biçiminde bölünmüş; çizgilerin kesiştiği yerlerde küçük çiçek ya da yaprak motifleri var. Uzaktan hasır örgü gibi görünüyor. (No. 0425)</figcaption></figure>
+</div>
+<figure class="ar-foto ar-genis"><img src="/img/arastirma/tb-revak.jpg" alt="Revakın iç duvarı" width="1200" height="725" loading="lazy"><figcaption>Revakın iç duvarı: soldaki karanlık bölümde de boyalı panolar seçiliyor; birinde vazo, birinde iri yapraklı bir dal. Sütunların önünde, duvara asılı koyu renkli bir eşya (askı) duruyor. (No. 0425)</figcaption></figure>
 <ul class="ar-liste">
-  <li><b>Boyalı dış duvarlar:</b> Caminin yan duvarları, saçağın altından pencerelerin hizasına kadar, koyu zemin üzerine açık renkli, sıra sıra dizilmiş yuvarlak madalyonlarla (benek deseniyle) boyanmış. Taş duvarın alt kısmı boyasız bırakılmış. Bu, Denizli’nin kalem işi (boyalı) camilerinde görülen dış duvar süslemesinin nadir bir örneği.</li>
-  <li><b>Son cemaat yeri:</b> Girişin önünde, ince sütunlara oturan ve kaş biçimli (sivri, kıvrımlı) kemerlerle açılan revaklı bir son cemaat yeri var. Kemerlerin arasındaki köşeliklerde yuvarlak madalyon süsleri seçiliyor.</li>
-  <li><b>Revakın iç duvarı:</b> Son cemaat yerinin arkasındaki duvarda boyalı panolar görülüyor: içinde çiçek ya da ağaç motifi olan dikdörtgen bir pano ve saçak altında koyu-açık sıralı bir süs bandı. İçeride de kalem işi olup olmadığı fotoğraftan anlaşılmıyor.</li>
-  <li><b>Çatı ve minare:</b> Kırma kiremit çatı, geniş saçak; yanında ince uzun, örgülü dokulu bir minare.</li>
-  <li><b>Çevre:</b> Önünde ahşap korkuluk, taş çit ve mezar taşları (hazire); çevresi ağaçlık.</li>
+  <li><b>Kutu frizi:</b> Panoların altında, duvarı boydan boya dolaşan bir bant var. Bu bant açık-koyu boyanmış dikdörtgenlerden oluşuyor ve uzaktan sıra sıra çıkıntılı küçük kutular gibi görünüyor. Bu, düz duvara üç boyutlu görünüm veren bir boya oyunu.</li>
+  <li><b>Alt panolar:</b> Bandın altında duvar, çerçeveli düz dikdörtgen panolara bölünmüş; bazılarının üzerine ince, uzun servi ağacı çizilmiş. Sağ taraftaki panolarda çapraz (X) çizgiler var.</li>
+  <li><b>Sütunlar:</b> Revakta beş ince sütun var. Sütunların gövdesi de lekeli, damarlı görünecek biçimde boyanmış; mermer taklidi olabilir.</li>
 </ul>
-<p>Denizli’de bugün tescilli on beş kadar kalem işi cami olduğu, bunların bitki boyalarıyla yapılmış duvar resimleri taşıdığı biliniyor. Tabakhane Camii’nin dış yüzü bu geleneğin şehir merkezindeki bir örneğiydi.</p>
+
+<h3>Kemerler ve köşelikler</h3>
+<figure class="ar-foto ar-dar"><img src="/img/arastirma/tb-kemer.jpg" alt="Kemer köşeliği" width="640" height="572" loading="lazy"><figcaption>Kemer köşeliği: ortada aşağı doğru açılan bir demet ya da sorguç biçiminde motif, çevresinde dağınık yapraklar. Kemerin kenarı noktalı şeritlerle çevrili. (No. 0425)</figcaption></figure>
+<p>Sütunlar dalgalı, kaş biçimli kemerlerle birbirine bağlanıyor. Kemerlerin kenarları iki-üç sıra noktalı şeritle çevrelenmiş. Kemerlerin arasındaki köşeliklerde birer büyük bitki motifi, çevresinde küçük yapraklar ve çiçekler var. Saçağın altında ince bir bordür dolaşıyor. Saçak tavanı ahşap çıtalı.</p>
+<figure class="ar-foto ar-genis"><img src="/img/arastirma/tb-revak2.jpg" alt="Revakın bütünü" width="1200" height="587" loading="lazy"><figcaption>Revakın bütünü; boyalı köşelikler, kutu frizi, servili alt panolar ve korkuluklar. (No. 0426)</figcaption></figure>
+<p>Vazodan çıkan çiçek demetleri, servi ağaçları ve üç boyutlu görünen bantlar 18. ve 19. yüzyıl Anadolu kalem işi camilerinde sık görülen motiflerdir. Denizli’de bugün tescilli on beş kadar kalem işi cami olduğu, bunların bitki boyalarıyla yapılmış duvar resimleri taşıdığı biliniyor. Tabakhane Camii bu geleneğin şehir merkezindeki örneklerinden biriydi. Fotoğraflar siyah-beyaz olduğu için renkler bilinmiyor; caminin içini gösteren bir fotoğraf da bulamadık.</p>
 </section>
 
 <section class="bolum ar-bolum">
-<h2>3. Yeri: Vilayet binasının arkası</h2>
-<p>1944–45’te C.H.P. Denizli Talebe Yurdu olarak yapılan, sonra Vilayet binası olan yapının inşaat fotoğraflarında caminin minaresi binanın hemen arkasında görünüyor. Yurdun 1944 tarihli krokisinde de “yanındaki cami” işaretli. Mahallenin adı, yakınlardaki tabakhanelerden (deri işleyen atölyelerden) gelmiş olmalı.</p>
-{ikili(foto("3361", "1945: inşaat halindeki Vilayet binası ve arkasında Tabakhane Camii’nin minaresi."), foto("3454", "C.H.P. Denizli yurt binası, ön görünüş; arkada caminin minaresi."))}
+<h2>3. Fevzi Çakmak müzenin kapısında (1938)</h2>
+<p>Arşivde “Mareşal Fevzi Çakmak Denizli’de 1938” notuyla gelen bir albüm fotoğrafının altında “Mareşalımızın Kültür müzesine girişi” yazıyor. Fotoğrafta mareşal üniformalı biri, elinde bastonla, yanındakilerle birlikte bir yapının girişine doğru yürüyor.</p>
+{foto("0376", "“Mareşalımızın Kültür müzesine girişi”, 1938.", True)}
+<p>Arkadaki yapı Tabakhane Camii’nin son cemaat yeriyle birebir örtüşüyor: tuğla ayaklı giriş, ahşap parmaklıklı korkuluk, revakın içindeki çapraz kafes desenli boyalı pano ve kutu frizi. Önde, öteki fotoğraflarda da görülen taş eserler (sütun başlıkları, mezar taşları) yerde duruyor. Yani cami 1938’de “Kültür müzesi” olarak kullanılıyordu ve Fevzi Çakmak burayı ziyaret etmiş. Fotoğraf merdivenin üstünden değil, girişe yürürken çekilmiş.</p>
+<p>Fotoğrafın elimizdeki kopyası küçük (480 piksel). Daha büyük bir kopyası ya da aynı ziyaretin başka kareleri olan <a href="/gonder/">bize göndersin</a>.</p>
+</section>
+
+<section class="bolum ar-bolum">
+<h2>4. Yeri: Vilayet binasının arkası</h2>
+<p>1944–45’te C.H.P. Denizli Talebe Yurdu olarak yapılan, sonra Vilayet binası olan yapının inşaat fotoğraflarında cami binanın hemen arkasında görünüyor. Yurdun 1944 tarihli krokisinde de “yanındaki cami” işaretli. En açık kare, yurt binasının yan görünüşünü gösteren 25 Kasım 1945 tarihli fotoğraf: solda caminin kiremit çatısı, kemerli revakı ve şerefeli minaresi, sağda yükselen yeni bina bir arada.</p>
+{foto("3462", "“C.H.P. Denizli yurt binasının yan görünüşü, 25 Kasım 1945 günkü durumu.” Solda Tabakhane Camii.", True)}
+<figure class="ar-foto ar-genis"><img src="/img/arastirma/tb-vilayet.jpg" alt="Cami ile inşaat halindeki bina" width="1000" height="725" loading="lazy"><figcaption>Aynı fotoğraftan büyütme: caminin revakı, çatısı ve minaresi; sağda yurt (Vilayet) binası. (No. 3462)</figcaption></figure>
+{ikili(foto("3467", "Aynı günden ikinci bir kare."), foto("3361", "1945: inşaat halindeki bina ve arkada minare."))}
 {ikili(foto("3469", "Yurt binasının son durumu, 30 Aralık 1945; arkada minare."), foto("3426", "1944 krokisi: binanın bölümleri ve yanındaki cami."))}
 </section>
 
 <section class="bolum ar-bolum">
-<h2>4. Hâlâ bilinmeyenler</h2>
+<h2>5. Hâlâ bilinmeyenler</h2>
 <ul class="ar-liste">
   <li>Tabakhane Camii ne zaman yapıldı, kim yaptırdı?</li>
   <li>Ne zaman ve neden yıkıldı? Yerinde bugün ne var?</li>
   <li>İçinde de kalem işi süsleme var mıydı? Mihrabı, minberi, kitabesi neredeydi?</li>
-  <li>Müze deposu olarak hangi yıllarda kullanıldı?</li>
+  <li>Müze deposu ve “Kültür müzesi” olarak hangi yıllarda kullanıldı? 1938’de müzeydi; sonrası?</li>
+  <li>Duvar resimleri hangi renklerdeydi?</li>
 </ul>
 <p>Hatırlayanlar, fotoğrafı olanlar <a href="/gonder/">bize yazabilir</a>; ekledikçe bu dosyayı güncelleyeceğiz.</p>
 </section>
@@ -283,7 +310,7 @@ def build_tabakhane(H):
 
 DOSYALAR = [("/arastirma/caybasi/", "Çaybaşı: güneşe hasret bir cadde", "0025", "Eski evler nasıl yok oldu? 1935 fotoğrafları ve 1983 sit raporu."),
             ("/arastirma/ulu-cami/", "Ulu Cami: bir gecede silinen yedi yüz yıl", "0211", "Haziran 2002’de bir gece yıkılan caminin hikâyesi."),
-            ("/arastirma/tabakhane-camii/", "Tabakhane Camii: boyalı bir cami", "0388", "Dış duvarları boyalı desenli, bugün olmayan bir cami.")]
+            ("/arastirma/tabakhane-camii/", "Tabakhane Camii: boyalı bir cami", "0388", "Boyalı duvarları, 1938’de Fevzi Çakmak’ın ziyaret ettiği müze.")]
 
 
 def build_dizin(H):
