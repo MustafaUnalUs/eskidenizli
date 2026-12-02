@@ -76,14 +76,26 @@ def ana_blok(D, no_id, MEDYA, E):
     return f"""<section class="ana-blok sehir-blok" aria-labelledby="sh-baslik">
   <h2 id="sh-baslik">Şehrin hafızası</h2>
   <div class="sh-kartlar">{kart}</div>
-  {dosya_seridi(E)}
-</section>"""
+</section>
+{dosya_blok(no_id, MEDYA, E)}"""
 
 
 def dosya_seridi(E, haric=None):
     from arastirma import DOSYALAR
     lnk = " · ".join(f'<a href="{u}">{E(t)}</a>' for u, t, n, a in DOSYALAR if u != haric)
     return f'<p class="ar-serit"><b>Araştırma dosyaları:</b> {lnk} · <a href="/arastirma/">hepsi</a></p>'
+
+
+def dosya_blok(no_id, MEDYA, E):
+    from arastirma import DOSYALAR
+    kart = "".join(f'<a class="ar-ana-kart" href="{u}"><img src="{MEDYA}/k/{no_id[n]}.webp" alt="" loading="lazy">'
+                   f'<span class="ar-ana-ic"><small>Araştırma dosyası</small><b>{E(t)}</b><span>{E(a)}</span></span></a>'
+                   for u, t, n, a in DOSYALAR if n in no_id)
+    return f"""<section class="ana-blok ar-ana" aria-labelledby="ar-baslik">
+  <div class="ar-ana-bas"><h2 id="ar-baslik">Araştırma dosyaları</h2><a href="/arastirma/">Tümü →</a></div>
+  <p class="ar-ana-giris">Kaybolan yapıların ve değişen sokakların hikâyesi; eski fotoğraflar, devlet belgeleri ve kaynaklarla.</p>
+  <div class="ar-ana-kartlar">{kart}</div>
+</section>"""
 
 
 def _kucukler(H, F, n=8):

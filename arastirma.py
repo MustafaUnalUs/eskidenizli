@@ -386,7 +386,7 @@ def build_renkler(H):
 
 DOSYALAR = [("/arastirma/caybasi/", "Çaybaşı: güneşe hasret bir cadde", "0025", "Eski evler nasıl yok oldu? 1935 fotoğrafları ve 1983 sit raporu."),
             ("/arastirma/ulu-cami/", "Ulu Cami: bir gecede silinen yedi yüz yıl", "0211", "Haziran 2002’de bir gece yıkılan caminin hikâyesi."),
-            ("/arastirma/tabakhane-camii/", "Tabakhane Camii: boyalı bir cami", "0388", "Boyalı duvarları, 1938’de Fevzi Çakmak’ın ziyaret ettiği müze."),
+            ("/arastirma/tabakhane-camii/", "Tabakhane Camii: boyalı bir cami", "0426", "Boyalı duvarları, 1938’de Fevzi Çakmak’ın ziyaret ettiği müze."),
             ("/arastirma/denizlinin-renkleri/", "Siyah-beyazın altındaki renkler", "1898", "Saman sarısı, çivit mavisi evler ve boyalı nakışlı camiler.")]
 
 

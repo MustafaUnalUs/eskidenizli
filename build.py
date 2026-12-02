@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "79"
+ASSET_V = "80"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -52,7 +52,7 @@ IC = {
 }
 
 NAV = [("/fotograflar/", "Albüm"), ("/mekanlar/", "Mekânlar"), ("/yillar/", "Yıllar"),
-       ("/eski-ve-yeni/", "Eski ve yeni"), ("/kitaplik/", "Kitaplık"), ("/videolar/", "Videolar"), ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı")]
+       ("/eski-ve-yeni/", "Eski ve yeni"), ("/arastirma/", "Araştırma"), ("/kitaplik/", "Kitaplık"), ("/videolar/", "Videolar"), ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı")]
 
 
 def foto_no(i):

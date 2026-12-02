@@ -785,3 +785,18 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 @media (max-width:480px){.geri-dugme{padding:0;width:38px;height:38px;justify-content:center;margin-right:.4rem}.geri-dugme span{display:none}}
 @media (max-width:480px){.geri-dugme~.marka span{display:none}}
 @media (max-width:360px){.geri-dugme{width:34px;height:34px;margin-right:.3rem}.ust-araclar{gap:.2rem}.ust-araclar .tema,.menu-dugme{width:34px!important;height:34px!important;min-height:0}.marka img{width:30px!important;height:30px!important}}
+/* Ana sayfa: araştırma dosyaları */
+.ar-ana{max-width:1200px;margin-left:auto;margin-right:auto}
+.ar-ana-bas{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.ar-ana-bas a{font-weight:700;color:var(--vurgu);text-decoration:none;font-size:1.05rem}
+.ar-ana-giris{color:var(--soluk);font-size:1.1rem;margin:.2rem 0 1.2rem;max-width:60ch}
+.ar-ana-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
+.ar-ana-kart{position:relative;display:block;border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:4/5;background:#222;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ar-ana-kart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ar-ana-kart:hover img{transform:scale(1.04)}
+.ar-ana-kart::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 75%)}
+.ar-ana-ic{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:1.1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem}
+.ar-ana-ic small{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#9fe3d8;font-weight:700}
+.ar-ana-ic b{font:800 1.45rem/1.15 "Archivo",sans-serif;font-stretch:80%}
+.ar-ana-ic span{font-size:.98rem;line-height:1.4;color:#eee}
+@media (max-width:560px){.ar-ana-kartlar{grid-template-columns:1fr 1fr;gap:10px}.ar-ana-kart{aspect-ratio:3/4}.ar-ana-ic{padding:.7rem}.ar-ana-ic b{font-size:1.05rem}.ar-ana-ic span{display:none}.ar-ana-ic small{font-size:.68rem}}
