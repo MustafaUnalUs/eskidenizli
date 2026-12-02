@@ -776,3 +776,5 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .ar-kart b, .ar-kart span { padding: 0 1rem; }
 .ar-dar img{max-height:560px;width:auto!important;max-width:100%;margin:0 auto;display:block}
 .arastirma h3{margin:1.4em 0 .4em;font-size:1.15rem}
+.ar-serit{max-width:860px;margin:1.2rem auto 0;padding:.8rem 1rem;border-top:1px solid var(--cizgi,#ccc);font-size:1rem;line-height:1.8}
+.ar-serit a{white-space:nowrap}

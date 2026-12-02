@@ -104,6 +104,7 @@ def build(H):
 <ol>{kaynak}</ol>
 <p class="kucuk">Basın ve araştırma kaynaklarından aktarılan bilgiler bu kaynakların özetlerine dayanır; ayrıntı için kaynağın kendisine bakınız. Arşiv belgeleri: İstanbul Büyükşehir Belediyesi Atatürk Kitaplığı. Fotoğraflar: Eski Denizli arşivi.</p>
 </section>
+{__import__("sehir").dosya_seridi(E, yol)}
 </article>"""
     write(yol, layout(yol, "Çaybaşı: güneşe hasret bir cadde", body,
                       desc="Çaybaşı’nın eski evleri nasıl yok oldu? 1935 fotoğrafları, 1983 sit raporu, imar kararları ve bugünkü durum: Eski Denizli araştırma dosyası.",
@@ -215,6 +216,7 @@ def build_ulu(H):
 <ol>{kaynakca(KAYNAKLAR_ULU)}</ol>
 <p class="kucuk">Basın ve araştırma kaynaklarından aktarılan bilgiler bu kaynakların özetlerine dayanır; ayrıntı için kaynağın kendisine bakınız. Fotoğraflar: Eski Denizli arşivi.</p>
 </section>
+{__import__("sehir").dosya_seridi(E, yol)}
 </article>"""
     og = f"{H['ORIGIN']}{MEDYA}/b/{no_f['0211']['id']}.jpg" if "0211" in no_f else None
     H["write"](yol, H["layout"](yol, "Ulu Cami: bir gecede silinen yedi yüz yıl", body,
@@ -302,6 +304,7 @@ def build_tabakhane(H):
 <ol>{kaynakca(KAYNAKLAR_TABAKHANE)}</ol>
 <p class="kucuk">Tabakhane Camii’ne özel yazılı bir kaynak bulunamadı; dosya, arşivdeki fotoğrafların incelenmesine dayanır. Kalem işi camilerle ilgili genel bilgiler yukarıdaki kaynaklardandır.</p>
 </section>
+{__import__("sehir").dosya_seridi(E, yol)}
 </article>"""
     og = f"{H['ORIGIN']}{MEDYA}/b/{no_f['0388']['id']}.jpg" if "0388" in no_f else None
     H["write"](yol, H["layout"](yol, "Tabakhane Camii: boyalı bir cami", body,
@@ -374,6 +377,7 @@ def build_renkler(H):
 <ol>{kaynakca(KAYNAKLAR_RENK)}</ol>
 <p class="kucuk">Evlerin renklerine dair bilgiler büyük ölçüde sözlü anlatıma dayanır. Renkli fotoğraflar arşivimizdeki “Eski yapılar bugün” albümündendir.</p>
 </section>
+{__import__("sehir").dosya_seridi(E, yol)}
 </article>"""
     og = f"{H['ORIGIN']}{MEDYA}/b/{no_f['1898']['id']}.jpg" if "1898" in no_f else None
     H["write"](yol, H["layout"](yol, "Siyah-beyazın altındaki renkler", body,

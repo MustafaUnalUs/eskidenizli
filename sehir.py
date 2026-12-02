@@ -76,7 +76,14 @@ def ana_blok(D, no_id, MEDYA, E):
     return f"""<section class="ana-blok sehir-blok" aria-labelledby="sh-baslik">
   <h2 id="sh-baslik">Şehrin hafızası</h2>
   <div class="sh-kartlar">{kart}</div>
+  {dosya_seridi(E)}
 </section>"""
+
+
+def dosya_seridi(E, haric=None):
+    from arastirma import DOSYALAR
+    lnk = " · ".join(f'<a href="{u}">{E(t)}</a>' for u, t, n, a in DOSYALAR if u != haric)
+    return f'<p class="ar-serit"><b>Araştırma dosyaları:</b> {lnk} · <a href="/arastirma/">hepsi</a></p>'
 
 
 def _kucukler(H, F, n=8):
@@ -96,7 +103,7 @@ def _alt(H, yol):
     E = H["E"]
     diger = "".join(f'<a href="{y}">{E(ad)}</a>' for k, y, ad, alt in SAYFALAR if y != yol)
     return f"""<div class="sh-not"><p>Buradaki bilgiler fotoğrafların açıklamalarından ve okurlarımızın notlarından derlendi. Eksik ya da yanlış bir şey görürseniz fotoğrafın sayfasındaki kutuya yazın; ekleyelim.</p>
-  <p class="sh-diger"><span>Şehrin hafızası:</span>{diger}</p></div>"""
+  <p class="sh-diger"><span>Şehrin hafızası:</span>{diger}<a href="/arastirma/">Araştırma dosyaları</a></p></div>"""
 
 
 def build(H):
@@ -118,7 +125,7 @@ def build(H):
     yol = "/kaybolan-denizli/"
     body = _bas("Kaybolan Denizli", "Artık <em>olmayan</em> Denizli",
                 f"Yıkılan camiler, okullar, hastaneler, hanlar ve konaklar. {len(D['kaybolan'])} yapının ve yerin hikâyesi, kalan fotoğraflarıyla. "
-                "Bir yapının yerinde bugün ne olduğunu biliyorsanız yazın.") + '<p class="ar-not" style="max-width:860px">Araştırma dosyaları: <a href="/arastirma/caybasi/"><b>Çaybaşı</b></a> · <a href="/arastirma/ulu-cami/"><b>Ulu Cami</b></a> · <a href="/arastirma/tabakhane-camii/"><b>Tabakhane Camii</b></a> · <a href="/arastirma/">hepsi</a></p>' + f'<section class="bolum ust-yok kb-liste">{kartlar}{_alt(H, yol)}</section>'
+                "Bir yapının yerinde bugün ne olduğunu biliyorsanız yazın.") + dosya_seridi(H['E']) + f'<section class="bolum ust-yok kb-liste">{kartlar}{_alt(H, yol)}</section>'
     H["write"](yol, H["layout"](yol, "Kaybolan Denizli", body, desc="Yıkılan Ulu Cami, Fatma Hoca Camii, Halkevi, Memleket Hastanesi, Özel İdare İşhanı… Artık olmayan Denizli’nin fotoğrafları.", cls="sehir-s"))
 
     # Zaman çizelgesi
