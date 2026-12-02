@@ -118,7 +118,7 @@ def build(H):
     yol = "/kaybolan-denizli/"
     body = _bas("Kaybolan Denizli", "Artık <em>olmayan</em> Denizli",
                 f"Yıkılan camiler, okullar, hastaneler, hanlar ve konaklar. {len(D['kaybolan'])} yapının ve yerin hikâyesi, kalan fotoğraflarıyla. "
-                "Bir yapının yerinde bugün ne olduğunu biliyorsanız yazın.") + '<p class="ar-not" style="max-width:860px">Araştırma dosyası: <a href="/arastirma/caybasi/"><b>Çaybaşı: güneşe hasret bir cadde</b></a> — eski evler nasıl yok oldu, 1983 sit raporu ne diyordu?</p>' + f'<section class="bolum ust-yok kb-liste">{kartlar}{_alt(H, yol)}</section>'
+                "Bir yapının yerinde bugün ne olduğunu biliyorsanız yazın.") + '<p class="ar-not" style="max-width:860px">Araştırma dosyaları: <a href="/arastirma/caybasi/"><b>Çaybaşı</b></a> · <a href="/arastirma/ulu-cami/"><b>Ulu Cami</b></a> · <a href="/arastirma/tabakhane-camii/"><b>Tabakhane Camii</b></a> · <a href="/arastirma/">hepsi</a></p>' + f'<section class="bolum ust-yok kb-liste">{kartlar}{_alt(H, yol)}</section>'
     H["write"](yol, H["layout"](yol, "Kaybolan Denizli", body, desc="Yıkılan Ulu Cami, Fatma Hoca Camii, Halkevi, Memleket Hastanesi, Özel İdare İşhanı… Artık olmayan Denizli’nin fotoğrafları.", cls="sehir-s"))
 
     # Zaman çizelgesi

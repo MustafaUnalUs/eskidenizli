@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "74"
+ASSET_V = "75"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -119,7 +119,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
   <div class="tum-menu" id="tum-menu" hidden>
     <nav class="tum-menu-ic" aria-label="Bütün sayfalar">
       <div><p class="kucuk-baslik">Arşiv</p><ul><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/ara/">Arşivde ara</a></li></ul></div>
-      <div><p class="kucuk-baslik">Şehrin hafızası</p><ul><li><a href="/kaybolan-denizli/">Kaybolan Denizli</a></li><li><a href="/zaman-cizelgesi/">Zaman çizelgesi</a></li><li><a href="/eski-adlar/">Eski adlar</a></li><li><a href="/carsi-ve-esnaf/">Çarşı ve esnaf</a></li></ul></div>
+      <div><p class="kucuk-baslik">Şehrin hafızası</p><ul><li><a href="/kaybolan-denizli/">Kaybolan Denizli</a></li><li><a href="/zaman-cizelgesi/">Zaman çizelgesi</a></li><li><a href="/eski-adlar/">Eski adlar</a></li><li><a href="/carsi-ve-esnaf/">Çarşı ve esnaf</a></li><li><a href="/arastirma/">Araştırma dosyaları</a></li></ul></div>
       <div><p class="kucuk-baslik">Okuyun, izleyin</p><ul><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/kitaplik/#kitabimiz">Fotoğraf kitabımız (hazırlanıyor)</a></li><li><a href="/kitaplik/#yayinlarimiz">Mustafa Ünal’ın kitapları</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li></ul></div>
       <div><p class="kucuk-baslik">Katılın</p><ul><li><a href="/gonder/">Fotoğraf gönderin</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/katkilar/">Katkıda bulunanlar</a></li><li><a href="{L['facebook']}" rel="noopener">Facebook sayfası</a></li><li><a href="{L['grup']}" rel="noopener">Facebook grubu</a></li><li><a href="/kunye/">Künye ve haklar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li></ul></div>
     </nav>
@@ -142,7 +142,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     </div>
     <div>
       <p class="kucuk-baslik">Sayfalar</p>
-      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/kaybolan-denizli/">Kaybolan Denizli</a></li><li><a href="/zaman-cizelgesi/">Zaman çizelgesi</a></li><li><a href="/eski-adlar/">Eski adlar</a></li><li><a href="/carsi-ve-esnaf/">Çarşı ve esnaf</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/katkilar/">Katkıda bulunanlar</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/gonder/">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
+      <ul><li><a href="/">Ana sayfa</a></li><li><a href="/fotograflar/">Fotoğraf albümü</a></li><li><a href="/sehit-bilgi-kapisi/">Denizli Şehit Bilgi Kapısı</a></li><li><a href="/mekanlar/">Mekânlar ve harita</a></li><li><a href="/yillar/">Yıllara göre</a></li><li><a href="/eski-ve-yeni/">Eski ve yeni</a></li><li><a href="/kaybolan-denizli/">Kaybolan Denizli</a></li><li><a href="/zaman-cizelgesi/">Zaman çizelgesi</a></li><li><a href="/eski-adlar/">Eski adlar</a></li><li><a href="/carsi-ve-esnaf/">Çarşı ve esnaf</a></li><li><a href="/arastirma/">Araştırma dosyaları</a></li><li><a href="/taniyor-musunuz/">Tanıyor musunuz?</a></li><li><a href="/katkilar/">Katkıda bulunanlar</a></li><li><a href="/vekiller/">Denizli’nin vekilleri</a></li><li><a href="/kitaplik/">Kitaplık</a></li><li><a href="/yeni/">Yeni eklenenler</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/en/" lang="en" hreflang="en">English</a></li><li><a href="/gonder/">Fotoğraf gönderin</a></li><li><a href="/kunye/">Künye, haklar ve kaldırma talebi</a></li></ul>
     </div>
     <div>
       <p class="kucuk-baslik">Kardeş siteler</p>

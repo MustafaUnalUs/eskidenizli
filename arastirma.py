@@ -108,3 +108,199 @@ def build(H):
     write(yol, layout(yol, "Çaybaşı: güneşe hasret bir cadde", body,
                       desc="Çaybaşı’nın eski evleri nasıl yok oldu? 1935 fotoğrafları, 1983 sit raporu, imar kararları ve bugünkü durum: Eski Denizli araştırma dosyası.",
                       og=f"{H['ORIGIN']}{MEDYA}/b/{no_f['0025']['id']}.jpg" if "0025" in no_f else None, cls="sehir-s"))
+
+
+KAYNAKLAR_ULU = [
+    ("Işıl Uçman (?), “Denizli Ulu Cami’nin Yıkımını Hafıza ve Kimlik Bağlamında Değerlendirmek”", "https://www.researchgate.net/publication/380485529_Denizli_Ulu_Cami-nin_Yikimini_Hafiza_ve_Kimlik_Baglaminda_Degerlendirmek"),
+    ("Denizli Haber (Kent Belleği), “Denizli Ulu Cami nasıl yıkıldı?”", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/"),
+    ("Denizli24 Haber, “Ulu Cami nasıl yıkıldı?”", "https://www.denizli24haber.com/amp/kultur-sanat/Ulu-Cami-Nasil-Yikildi/10185"),
+    ("Seval Uysal, “Ulu Camii neden yıkıldı?” (2022)", "https://sevaluysal.com/2022/06/03/ulu-camii-neden-yikildi/"),
+    ("Denizli Haber, Ali Aygören röportajı: “Ulu Cami’yi yıkmakla hata yaptım”", "https://arsiv.denizlihaber.com/ozgun/haftanin-roportaji/eski-denizli-belediye-baskani-ali-aygorenden-tas-binalarin-tartisildigi-bir-ortamda-gecmise-dair-bir-pismanlik-itirafi-geldi-ulu-camiyi-yikmakla-hata-yaptim/"),
+    ("Denizli Haber, “Bu eserler yıkılmasa, Denizli belki de çok daha güzel olacaktı”", "https://arsiv.denizlihaber.com/yasam/gundem/bu-eserler-yikilmasa-denizli-belki-de-cok-daha-guzel-olacakti/"),
+    ("Hürriyet, “Yola, meydana, baraja camimiz feda”", "https://www.hurriyet.com.tr/gundem/yola-meydana-baraja-camimiz-feda-24989743"),
+    ("Mekan360, Denizli Ulu Camii (yapım tarihi bilgisi diğer kaynaklarla çelişiyor)", "https://mekan360.com/sanaltur_denizli-ulu-camii_364.html"),
+    ("Facebook, “Yıkılan Eski Ulu Camii” sayfası", "https://www.facebook.com/denizlieskiulucami/"),
+]
+
+KAYNAKLAR_TABAKHANE = [
+    ("Denizli İl Kültür ve Turizm Müdürlüğü, “Denizli’nin Kalemişi (Boyalı) Camileri”", "https://issuu.com/denizlikulturturizm/docs/denizlinin_kalemisi_camileri/40"),
+    ("Denizli Haber, “Mimarlardan kalem işi cami gezisi”", "https://www.denizlihaber.com/kent/mimarlardan-kalem-isi-cami-gezisi/"),
+    ("DRT TV, “Denizli’de tarihi camiler yıllara meydan okuyor”", "https://www.drttv.com/denizlide-tarihi-camiler-yillara-meydan-okuyor"),
+    ("Devlet Arşivleri, “Denizli Talebe Yurdu binasına ait fotoğraf ve projeler” (sitede: C.H.P. Denizli Talebe Yurdu albümü)", "/fotograflar/chp-denizli-talebe-yurdu/"),
+]
+
+
+def _ortak(H):
+    E, MEDYA = H["E"], H["MEDYA"]
+    no_f = {f["no"]: f for f, a in H["TEKIL"]}
+
+    def foto(no, alt, genis=False):
+        f = no_f.get(no)
+        if not f:
+            return ""
+        return (f'<figure class="ar-foto{" ar-genis" if genis else ""}"><a href="/foto/{no}/"><img src="{MEDYA}/b/{f["id"]}.jpg" alt="{E(alt)}" '
+                f'width="{f["w"]}" height="{f["h"]}" loading="lazy"></a><figcaption>{E(alt)} <a href="/foto/{no}/">No. {no}</a></figcaption></figure>')
+
+    def ikili(*x):
+        return '<div class="ar-ikili">' + "".join(x) + "</div>"
+
+    def kaynakca(L):
+        return "".join(f'<li><a href="{u}"{" rel=\"noopener\"" if u.startswith("http") else ""}>{E(t)}</a></li>' for t, u in L)
+    return E, MEDYA, no_f, foto, ikili, kaynakca
+
+
+def build_ulu(H):
+    E, MEDYA, no_f, foto, ikili, kaynakca = _ortak(H)
+    yol = "/arastirma/ulu-cami/"
+    body = f"""<article class="arastirma">
+<header class="sayfa-bas">
+  <p class="dosya"><a href="/kaybolan-denizli/">Şehrin hafızası</a> · Araştırma dosyası</p>
+  <h1>Ulu Cami: <em>bir gecede</em> silinen yedi yüz yıl</h1>
+  <p class="giris">Denizli’de Türklerin ilk yerleştiği Kaleiçi’nin yanı başında, yüzyıllar boyunca şehrin en eski camilerinden biri olarak bilinen Ulu Cami, Haziran 2002’de bir gece yıkıldı. Arşivdeki fotoğraflar, eski şehir planları ve yayımlanmış araştırmalarla caminin hikâyesini ve yıkılışını bir araya getirdik.</p>
+  <p class="ar-not">Kaynaklar arasında çelişen bilgiler var; bunları ayrı ayrı belirttik. Kesin olmayan bilgiler öyle yazıldı. Bildiğiniz bir şey varsa fotoğrafların sayfasından ya da <a href="/gonder/">buradan</a> yazın.</p>
+</header>
+
+<section class="bolum ar-bolum">
+<h2>1. Şehrin ilk mührü</h2>
+<p>Denizli’ye 1250’lerde yerleşen Türkler önce Kaleiçi’ne yerleşti; hemen yanında Ulu Cami ve pazar yeri vardı. Eski Denizli okurlarının ve yerel yazarların ortak kanaati, Ulu Cami’nin Türklerin Denizli’deki ilk mührü olduğu yönünde.</p>
+<p>Caminin yapım tarihi konusunda kaynaklar birbirini tutmuyor. Yerel basında Selçuklu yapısı olduğunu gösteren raporlardan söz ediliyor; bir başka kaynak ise yapıyı 1368’de Germiyanoğlu Süleyman Şah’a bağlıyor. Yıkıldığında camide okunması güç, satırlar halinde Osmanlıca bir kitabe vardı; bu kitabenin bir onarım kaydı olduğu düşünülüyor ama metni henüz okunamadı. Kitabeyi okuyabilen ya da elinde okunmuş metni olan bize yazsın.</p>
+{ikili(foto("0210", "Yıkılan Ulu Cami’nin kitabesi."), foto("0582", "Ulu Cami’nin üst kat kapısı ve basamağın arkasında kalmış kitabe; arkada Özel İdare İşhanı."))}
+<p>Eski şehir planlarında caminin yeri açıkça görülüyor: 1910’da açılan İstasyon Caddesi’nin planında ve 1926 tarihli Denizli şehir planında Ulu Cami işaretli.</p>
+{ikili(foto("2446", "1910’da açılan İstasyon Caddesi’nin planında Ulu Cami."), foto("2449", "1926 tarihli Denizli şehir planında Ulu Cami’nin yeri."))}
+</section>
+
+<section class="bolum ar-bolum">
+<h2>2. Fotoğraflarda Ulu Cami: 1950–2002</h2>
+<p>1950’de Fransızca-Türkçe L’Illustration de l’Orient dergisinin Denizli özel sayısı, Ulu Cami’yi şehrin turistik değerleri arasında gösteriyordu. 1950’ler ve 60’lardan havadan çekilmiş fotoğraflarda cami, otobüs garajının ve Vakıf Hamamı’nın yanında, kiremit çatılı ve tek minareli haliyle görülüyor.</p>
+{ikili(foto("2835", "L’Illustration de l’Orient, 1950: Denizli’nin camileri sayfası; Ulu Cami fotoğrafıyla."), foto("3375", "1955: Ulu Cami ve zamanın otobüs garajı."))}
+{ikili(foto("0424", "1956: ortada Ulu Cami."), foto("0099", "1960: Vali Konağı ve Ulu Cami."))}
+{ikili(foto("0507", "Altmışlarda Ulu Cami, müze, Vakıflar Hamamı ve eski garaj."), foto("3302", "Vakıf Hamamı önünden Ulu Cami’ye bakış, 1974–1980."))}
+<p>Son yıllarına ait fotoğraflarda caminin çevresi tamamen değişmiş: arkasında çok katlı işhanları, önünde otoparklar. Caminin içinden yalnız birkaç kare kalmış: mihrap ve oymalı ahşap minber.</p>
+{ikili(foto("0420", "Ulu Cami’nin mihrabı. Fotoğraf: Süleyman Boz."), foto("0404", "Ulu Cami’nin minberi. Bugün nerede olduğu bilinmiyor."))}
+{ikili(foto("0211", "Yıkılmadan önce Ulu Cami."), foto("0174", "Şubat 2002: Ulu Cami ve arkasında yeni yapılan cami."))}
+</section>
+
+<section class="bolum ar-bolum">
+<h2>3. Yıkım: 13–14 Haziran 2002 gecesi</h2>
+<p>Yayımlanmış araştırma ve haberlerin anlattığı sıra şöyle:</p>
+<ul class="ar-liste">
+  <li><b>Koruma kararı yoktu:</b> Cami için alınmış bir tescil ya da koruma kararı bulunmadığı için Mimarlar Odası’nın ve yerel basının itirazlarının hukuki dayanağı olmadı.</li>
+  <li><b>Çelişen yazışmalar:</b> Bir kaynağa göre belediyenin Mart 2002 tarihli bir yazısında yıkımdan vazgeçilip binanın müze olarak kullanılacağı belirtilmişti. Vakıflar’ın da talimat gelinceye kadar yapıya dokunulmaması yönünde bir yazısı olduğu, yıkımdan haberi olmadığını söylediği aktarılıyor.</li>
+  <li><b>Yıkım emri:</b> Kaynaklara göre Belediye Başkanı Ali Aygören, yetkisini başkan vekili Sait Portakal’a bırakmıştı; yıkım emrini başkan vekili verdi ve işin aynı gece bitirilmesi istendi.</li>
+  <li><b>13–14 Haziran 2002 gecesi:</b> Cami bir gecede yıkıldı. Minaresi iki gece sonra indirildi; enkaz bir hafta içinde kaldırıldı.</li>
+  <li><b>Sonrası:</b> Ali Aygören yıllar sonra bir röportajda “Ulu Cami’yi yıkmakla hata yaptım” dedi; yıkılacağını bildiğini, ancak bir gecede yapılacağını bilmediğini söyledi. Mimarlar Odası Denizli Şubesi bundan sonra Denizli’deki dini yapıları belgeleme çalışması başlattı.</li>
+</ul>
+{foto("0208", "Haziran 2002: solda cami yıkılmış, minaresi ayakta; sağda minare de yıkılmış, enkaz halinde.", True)}
+</section>
+
+<section class="bolum ar-bolum">
+<h2>4. Bugün</h2>
+<p>Caminin yerinde bugün yeşil alan ve altında bir umumi tuvalet bulunuyor. Okurlarımız yıllardır en azından kitabesinin ve bir anma düzenlemesinin yapılmasını istiyor. Minberin ve kitabenin nereye götürüldüğü bilinmiyor.</p>
+{foto("1867", "Dün ve bugün: Ulu Cami’nin yerindeki umumi tuvalet.", True)}
+</section>
+
+<section class="bolum ar-bolum">
+<h2>5. Hâlâ bilinmeyenler</h2>
+<ul class="ar-liste">
+  <li>Ulu Cami ne zaman, kimin tarafından yapıldı? Selçuklu mu, Germiyanoğulları dönemi mi?</li>
+  <li>Kitabede ne yazıyordu? Kitabe bugün nerede?</li>
+  <li>Oymalı ahşap minber nereye götürüldü?</li>
+  <li>Yıkım kararının resmi yazışmaları kimde?</li>
+</ul>
+<p>Elinde belge, fotoğraf ya da hatıra olanlar <a href="/gonder/">bize gönderebilir</a>; ekledikçe bu dosyayı güncelleyeceğiz.</p>
+</section>
+
+<section class="bolum ar-bolum ar-kaynak">
+<h2>Kaynaklar</h2>
+<ol>{kaynakca(KAYNAKLAR_ULU)}</ol>
+<p class="kucuk">Basın ve araştırma kaynaklarından aktarılan bilgiler bu kaynakların özetlerine dayanır; ayrıntı için kaynağın kendisine bakınız. Fotoğraflar: Eski Denizli arşivi.</p>
+</section>
+</article>"""
+    og = f"{H['ORIGIN']}{MEDYA}/b/{no_f['0211']['id']}.jpg" if "0211" in no_f else None
+    H["write"](yol, H["layout"](yol, "Ulu Cami: bir gecede silinen yedi yüz yıl", body,
+               desc="Denizli Ulu Cami’nin hikâyesi ve 13–14 Haziran 2002 gecesi yıkılışı: eski planlar, fotoğraflar, kitabe, minber ve kaynaklar.", og=og, cls="sehir-s"))
+
+
+def build_tabakhane(H):
+    E, MEDYA, no_f, foto, ikili, kaynakca = _ortak(H)
+    yol = "/arastirma/tabakhane-camii/"
+    body = f"""<article class="arastirma">
+<header class="sayfa-bas">
+  <p class="dosya"><a href="/kaybolan-denizli/">Şehrin hafızası</a> · Araştırma dosyası</p>
+  <h1>Tabakhane Camii: <em>boyalı</em> bir cami</h1>
+  <p class="giris">Bugünkü Pamukkale Kaymakamlığı’nın (eski Vilayet binası) hemen arkasında duran, dış duvarları baştan sona boyalı desenlerle kaplı küçük bir cami. Bugün yok. Arşivde iki eski fotoğrafı ve 1944–45 inşaat fotoğraflarında görünen minaresi kaldı.</p>
+  <p class="ar-not">Tabakhane Camii hakkında yazılı kaynak bulamadık. Aşağıdakiler fotoğrafların incelenmesine dayanıyor. Caminin yapım ve yıkım tarihini bilen, iç süslemelerinin fotoğrafı olan <a href="/gonder/">bize yazsın</a>.</p>
+</header>
+
+<section class="bolum ar-bolum">
+<h2>1. Asıl fotoğraf</h2>
+<p>Caminin en iyi fotoğrafları eski bir albüm sayfasında, alt alta iki kare olarak duruyor. Sayfanın üstünde el yazısıyla “Denizli Müze deposu” yazıyor; demek ki cami bir dönem müze deposu olarak kullanılmış. Sayfadaki “III A 0056” işareti bir arşiv numarası olmalı.</p>
+{foto("0388", "Tabakhane Camii; albüm sayfasında “Denizli Müze deposu” notuyla iki fotoğraf.", True)}
+</section>
+
+<section class="bolum ar-bolum">
+<h2>2. Boyalı ve nakışlı ayrıntılar</h2>
+<p>Fotoğrafları büyütüp incelediğimizde şunlar görülüyor:</p>
+<figure class="ar-foto ar-genis"><img src="/img/arastirma/tabakhane-detay.jpg?v=1" alt="Tabakhane Camii’nin büyütülmüş ayrıntıları: son cemaat yeri, boyalı dış duvar, kemer süsleri" width="1400" height="2192" loading="lazy"><figcaption>Fotoğraftan büyütülmüş ayrıntılar.</figcaption></figure>
+<ul class="ar-liste">
+  <li><b>Boyalı dış duvarlar:</b> Caminin yan duvarları, saçağın altından pencerelerin hizasına kadar, koyu zemin üzerine açık renkli, sıra sıra dizilmiş yuvarlak madalyonlarla (benek deseniyle) boyanmış. Taş duvarın alt kısmı boyasız bırakılmış. Bu, Denizli’nin kalem işi (boyalı) camilerinde görülen dış duvar süslemesinin nadir bir örneği.</li>
+  <li><b>Son cemaat yeri:</b> Girişin önünde, ince sütunlara oturan ve kaş biçimli (sivri, kıvrımlı) kemerlerle açılan revaklı bir son cemaat yeri var. Kemerlerin arasındaki köşeliklerde yuvarlak madalyon süsleri seçiliyor.</li>
+  <li><b>Revakın iç duvarı:</b> Son cemaat yerinin arkasındaki duvarda boyalı panolar görülüyor: içinde çiçek ya da ağaç motifi olan dikdörtgen bir pano ve saçak altında koyu-açık sıralı bir süs bandı. İçeride de kalem işi olup olmadığı fotoğraftan anlaşılmıyor.</li>
+  <li><b>Çatı ve minare:</b> Kırma kiremit çatı, geniş saçak; yanında ince uzun, örgülü dokulu bir minare.</li>
+  <li><b>Çevre:</b> Önünde ahşap korkuluk, taş çit ve mezar taşları (hazire); çevresi ağaçlık.</li>
+</ul>
+<p>Denizli’de bugün tescilli on beş kadar kalem işi cami olduğu, bunların bitki boyalarıyla yapılmış duvar resimleri taşıdığı biliniyor. Tabakhane Camii’nin dış yüzü bu geleneğin şehir merkezindeki bir örneğiydi.</p>
+</section>
+
+<section class="bolum ar-bolum">
+<h2>3. Yeri: Vilayet binasının arkası</h2>
+<p>1944–45’te C.H.P. Denizli Talebe Yurdu olarak yapılan, sonra Vilayet binası olan yapının inşaat fotoğraflarında caminin minaresi binanın hemen arkasında görünüyor. Yurdun 1944 tarihli krokisinde de “yanındaki cami” işaretli. Mahallenin adı, yakınlardaki tabakhanelerden (deri işleyen atölyelerden) gelmiş olmalı.</p>
+{ikili(foto("3361", "1945: inşaat halindeki Vilayet binası ve arkasında Tabakhane Camii’nin minaresi."), foto("3454", "C.H.P. Denizli yurt binası, ön görünüş; arkada caminin minaresi."))}
+{ikili(foto("3469", "Yurt binasının son durumu, 30 Aralık 1945; arkada minare."), foto("3426", "1944 krokisi: binanın bölümleri ve yanındaki cami."))}
+</section>
+
+<section class="bolum ar-bolum">
+<h2>4. Hâlâ bilinmeyenler</h2>
+<ul class="ar-liste">
+  <li>Tabakhane Camii ne zaman yapıldı, kim yaptırdı?</li>
+  <li>Ne zaman ve neden yıkıldı? Yerinde bugün ne var?</li>
+  <li>İçinde de kalem işi süsleme var mıydı? Mihrabı, minberi, kitabesi neredeydi?</li>
+  <li>Müze deposu olarak hangi yıllarda kullanıldı?</li>
+</ul>
+<p>Hatırlayanlar, fotoğrafı olanlar <a href="/gonder/">bize yazabilir</a>; ekledikçe bu dosyayı güncelleyeceğiz.</p>
+</section>
+
+<section class="bolum ar-bolum ar-kaynak">
+<h2>Kaynaklar</h2>
+<ol>{kaynakca(KAYNAKLAR_TABAKHANE)}</ol>
+<p class="kucuk">Tabakhane Camii’ne özel yazılı bir kaynak bulunamadı; dosya, arşivdeki fotoğrafların incelenmesine dayanır. Kalem işi camilerle ilgili genel bilgiler yukarıdaki kaynaklardandır.</p>
+</section>
+</article>"""
+    og = f"{H['ORIGIN']}{MEDYA}/b/{no_f['0388']['id']}.jpg" if "0388" in no_f else None
+    H["write"](yol, H["layout"](yol, "Tabakhane Camii: boyalı bir cami", body,
+               desc="Denizli’de Vilayet binasının arkasındaki, dış duvarları boyalı desenlerle kaplı Tabakhane Camii: fotoğraflar, büyütülmüş ayrıntılar ve bilinmeyenler.", og=og, cls="sehir-s"))
+
+
+DOSYALAR = [("/arastirma/caybasi/", "Çaybaşı: güneşe hasret bir cadde", "0025", "Eski evler nasıl yok oldu? 1935 fotoğrafları ve 1983 sit raporu."),
+            ("/arastirma/ulu-cami/", "Ulu Cami: bir gecede silinen yedi yüz yıl", "0211", "Haziran 2002’de bir gece yıkılan caminin hikâyesi."),
+            ("/arastirma/tabakhane-camii/", "Tabakhane Camii: boyalı bir cami", "0388", "Dış duvarları boyalı desenli, bugün olmayan bir cami.")]
+
+
+def build_dizin(H):
+    E, MEDYA, no_f, foto, ikili, kaynakca = _ortak(H)
+    kart = "".join(f'<a class="sh-kart ar-kart" href="{u}"><img src="{MEDYA}/k/{no_f[n]["id"]}.webp" alt="" loading="lazy"><b>{E(t)}</b><span>{E(a)}</span></a>'
+                   for u, t, n, a in DOSYALAR if n in no_f)
+    body = f"""<header class="sayfa-bas"><p class="dosya">Şehrin hafızası</p><h1>Araştırma <em>dosyaları</em></h1>
+<p class="giris">Kaybolan yapıların ve değişen sokakların hikâyesi; arşivdeki fotoğraflar, devlet belgeleri ve yayımlanmış kaynaklarla.</p></header>
+<section class="bolum ust-yok"><div class="ar-dizin">{kart}</div></section>"""
+    H["write"]("/arastirma/", H["layout"]("/arastirma/", "Araştırma dosyaları", body, desc="Eski Denizli araştırma dosyaları: Çaybaşı, Ulu Cami, Tabakhane Camii.", cls="sehir-s"))
+
+
+_eski_build = build
+
+
+def build(H):  # noqa: F811
+    _eski_build(H)
+    build_ulu(H)
+    build_tabakhane(H)
+    build_dizin(H)
