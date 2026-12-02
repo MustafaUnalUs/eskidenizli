@@ -265,7 +265,7 @@ def build_tabakhane(H):
 <figure class="ar-foto ar-dar"><img src="/img/arastirma/tb-kemer.jpg" alt="Kemer köşeliği" width="640" height="572" loading="lazy"><figcaption>Kemer köşeliği: ortada aşağı doğru açılan bir demet ya da sorguç biçiminde motif, çevresinde dağınık yapraklar. Kemerin kenarı noktalı şeritlerle çevrili. (No. 0425)</figcaption></figure>
 <p>Sütunlar dalgalı, kaş biçimli kemerlerle birbirine bağlanıyor. Kemerlerin kenarları iki-üç sıra noktalı şeritle çevrelenmiş. Kemerlerin arasındaki köşeliklerde birer büyük bitki motifi, çevresinde küçük yapraklar ve çiçekler var. Saçağın altında ince bir bordür dolaşıyor. Saçak tavanı ahşap çıtalı.</p>
 <figure class="ar-foto ar-genis"><img src="/img/arastirma/tb-revak2.jpg" alt="Revakın bütünü" width="1200" height="587" loading="lazy"><figcaption>Revakın bütünü; boyalı köşelikler, kutu frizi, servili alt panolar ve korkuluklar. (No. 0426)</figcaption></figure>
-<p>Vazodan çıkan çiçek demetleri, servi ağaçları ve üç boyutlu görünen bantlar 18. ve 19. yüzyıl Anadolu kalem işi camilerinde sık görülen motiflerdir. Denizli’de bugün tescilli on beş kadar kalem işi cami olduğu, bunların bitki boyalarıyla yapılmış duvar resimleri taşıdığı biliniyor. Tabakhane Camii bu geleneğin şehir merkezindeki örneklerinden biriydi. Fotoğraflar siyah-beyaz olduğu için renkler bilinmiyor; caminin içini gösteren bir fotoğraf da bulamadık.</p>
+<p>Vazodan çıkan çiçek demetleri, servi ağaçları ve üç boyutlu görünen bantlar 18. ve 19. yüzyıl Anadolu kalem işi camilerinde sık görülen motiflerdir. Denizli’de bugün tescilli on beş kadar kalem işi cami olduğu, bunların bitki boyalarıyla yapılmış duvar resimleri taşıdığı biliniyor. Tabakhane Camii bu geleneğin şehir merkezindeki örneklerinden biriydi. Fotoğraflar siyah-beyaz olduğu için renkler bilinmiyor; caminin içini gösteren bir fotoğraf da bulamadık. Denizli’nin öteki boyalı camileri ve evlerin renkleri için: <a href="/arastirma/denizlinin-renkleri/">Siyah-beyazın altındaki renkler</a>.</p>
 </section>
 
 <section class="bolum ar-bolum">
@@ -308,9 +308,82 @@ def build_tabakhane(H):
                desc="Denizli’de Vilayet binasının arkasındaki, dış duvarları boyalı desenlerle kaplı Tabakhane Camii: fotoğraflar, büyütülmüş ayrıntılar ve bilinmeyenler.", og=og, cls="sehir-s"))
 
 
+KAYNAKLAR_RENK = [
+    ("Gündem Gazetesi, “Tarihi evlerin rengi tartışma konusu oldu” (Buldan, oksit sarı ve çivit mavisi)", "https://www.gundemgazetesi.net/tarihi-evlerin-rengi-tartisma-konusu-oldu-52343h.htm"),
+    ("Atılgan blog, “Kent mektupları” (kireç badanaya toz boya katılması)", "http://atilganblog.blogspot.com/2015/06/kent-mektuplar-eski-biryeldegirmenliye.html"),
+    ("Anadolu Ajansı, “Denizli’nin asırlık renkli camilerinin duvarları çiçekli bahçeleri andırıyor”", "https://www.aa.com.tr/tr/kultur/denizlinin-asirlik-renkli-camilerinin-duvarlari-cicekli-bahceleri-andiriyor/3498177"),
+    ("Hürriyet Seyahat, “Duvarları sanki resim galerisi” (Yazır Camii)", "https://www.hurriyet.com.tr/seyahat/duvarlari-sanki-resim-galerisi-23372940"),
+    ("Yeni Asır, “Osmanlı’dan eşsiz örnekler barındıran Denizli’nin camileri yıllara meydan okuyor”", "https://www.yeniasir.com.tr/galeri/yasam/osmanlidan-essiz-ornekler-barindiran-denizlinin-camileri-yillara-meydan-okuyor"),
+    ("Gazete Şehir, “Denizli’de ahşap direkli ve kalem işi camiler beğeni topladı”", "https://gazetesehir.com/haber/26528247/denizlide-ahsap-direkli-ve-kalem-isi-camiler-begeni-topladi"),
+    ("Acıpayam Belediyesi, “Yazır Camii”", "https://www.acipayam.bel.tr/yazir-camii/"),
+    ("Denizli İl Kültür ve Turizm Müdürlüğü, “Camiler”", "https://denizli.ktb.gov.tr/TR-211828/camiler.html"),
+    ("“Denizli Kalem İşi Süslemeli Cami Motiflerinin Buldan Dokumasıyla Sembolik Etkileşimi” (makale)", "https://www.researchgate.net/publication/346086211_Denizli_Kalem_Isi_Suslemeli_Cami_Motiflerinin_Buldan_Dokumasiyla_Sembolik_Etkilesimi"),
+    ("“Cumhuriyet Dönemi Sonrası Kalemişi Süsleme Geleneğini Devam Ettiren Denizli-Çameli Sarıkavak ve Akpınar Camileri” (makale)", "https://www.researchgate.net/publication/377085563_Cumhuriyet_Donemi_Sonrasi_Kalemisi_Susleme_Gelenegini_Devam_Ettiren_Denizli-Cameli_Sarikavak_ve_Akpinar_Camileri"),
+]
+
+
+def build_renkler(H):
+    E, MEDYA, no_f, foto, ikili, kaynakca = _ortak(H)
+    yol = "/arastirma/denizlinin-renkleri/"
+    body = f"""<article class="arastirma">
+<header class="sayfa-bas">
+  <p class="dosya"><a href="/arastirma/">Araştırma dosyaları</a> · Şehrin hafızası</p>
+  <h1>Siyah-beyazın altındaki <em>renkler</em></h1>
+  <p class="giris">Eski fotoğraflarda Denizli evleri bembeyaz, camiler gri görünür. Oysa şehir renkliydi: evler saman sarısı ve çivit mavisiyle boyanır, camilerin duvarları çiçekli nakışlarla süslenirdi. Bu dosyada o renkleri bugün ayakta kalan, aslına uygun onarılmış yapılarla gösteriyoruz.</p>
+</header>
+
+<section class="bolum ar-bolum">
+<h2>1. Fotoğraflar neden yanıltıyor?</h2>
+<p>Eski siyah-beyaz filmler renkleri griye çevirir. Özellikle maviyi neredeyse beyaz, açık sarıyı da açık gri gösterir. Bu yüzden çivit mavisi ya da saman sarısı boyanmış bir ev, eski fotoğrafta beyaz badanalı gibi görünür. Arşivimizdeki <a href="/arastirma/tabakhane-camii/">Tabakhane Camii</a> fotoğraflarında da durum bu: nakışlar seçiliyor ama renkler bilinmiyor.</p>
+</section>
+
+<section class="bolum ar-bolum">
+<h2>2. Saman sarısı ve çivit mavisi evler</h2>
+<p>Eski Denizlililerin anlattığına göre Denizli evleri ağırlıklı olarak iki renge boyanırdı: <b>saman sarısı</b> ve <b>çivit mavisi</b>. Boya, kireç badanasına toz boya katılarak yapılırdı. Bu renkler bugün de, aslına uygun onarılan evlerde görülebiliyor. 2013’te Buldan’da restore edilen tarihi evlerde dış cephe için yine oksit sarı ve çivit mavisi seçilmişti.</p>
+{ikili(foto("1898", "Konyalıoğlu Evi, “Mavi Ev”; Merkezefendi, Altıntop Mahallesi. Çivit mavisi cephe."), foto("1899", "Osman Bey Konağı (1903); Merkezefendi, Altıntop Mahallesi. Sarı cephe, yeşil pencere çerçeveleri."))}
+{ikili(foto("1900", "Balcı Evi; Pamukkale, 15 Mayıs Mahallesi. Sarı cephe."), foto("1896", "Sürücü Evi (1908); Pamukkale, Fesleğen Mahallesi. Koyu mavi alt kat."))}
+{ikili(foto("1895", "Atalar Mahallesi, İstiklal Caddesi’ndeki Denizli Evi. Cephede kabartma süsler."), foto("1897", "Abdüllüoğlu Evi; Atalar Kentsel Sit Alanı’nın altında."))}
+<p class="ar-not">Çaybaşı çevresindeki sokaklarda restore edilen evlerin renkli fotoğrafları arşivimizde henüz yok. Çeken ya da elinde olan <a href="/gonder/">bize göndersin</a>; bu bölüme ekleyelim.</p>
+</section>
+
+<section class="bolum ar-bolum">
+<h2>3. Boyalı, nakışlı camiler</h2>
+<p>Denizli ve ilçeleri, duvarları kalem işi (boyalı nakış) ile süslenmiş camiler bakımından çok zengindi. Bu camilerin çoğu 18. ve 19. yüzyılda yapıldı; duvarlarında bitki boyalarıyla çizilmiş vazolar, çiçek demetleri, servi ağaçları, kandiller ve geometrik bantlar var. İl Kültür ve Turizm Müdürlüğü’ne göre ilde bugün 15 tescilli kalem işi cami var; küçük mescitlerle sayı 20’yi buluyor.</p>
+<p>Ayakta kalan ve bilinen örneklerden bazıları:</p>
+<ul class="ar-liste">
+  <li><b>Yazır Camii</b> (Acıpayam, Yazır): 1797–99’da Hacı Ömer Ağa yaptırmış. İlin en bilinen boyalı camisi; duvarları baştan sona çiçek ve gül nakışlı.</li>
+  <li><b>Boğaziçi Camii</b> (Baklan): Tavanı, kemerleri ve minberindeki kalem işleriyle tanınıyor. Kaynaklarda yapım tarihi 1771 olarak geçiyor.</li>
+  <li><b>Savranşah Camii</b> (Çivril, Savran): 1882’de yapılmış; mihrabında ve direklerinde kalem işi var.</li>
+  <li><b>Belenardıç / Akköy</b> camisi: son cemaat yeri ve harim duvarlarının tamamı nakışlı.</li>
+  <li><b>Bayat</b> (Çivril) camisi: araştırmalarda kalem işi örnekler arasında anılıyor.</li>
+  <li><b>Sarıkavak ve Akpınar camileri</b> (Çameli): Cumhuriyet’ten sonra da kalem işi geleneğinin sürdüğünü gösteren örnekler.</li>
+  <li><b>Darıveren</b> (Acıpayam) camisi: ayakta ve onarılmış örneklerin başında geliyor. Yapım tarihi ve nakışlarının hikâyesini yazılı kaynakta bulamadık; <a href="/gonder/">bilen yazsın</a>.</li>
+</ul>
+{ikili(foto("1901", "Savranşah Camii (1882), Çivril: boyalı son cemaat yeri, yeşil direkler."), foto("2931", "Güney, Eziler köyü camisi, 1975: boyalı mihrap ve kilimler (Josephine Powell)."))}
+</section>
+
+<section class="bolum ar-bolum">
+<h2>4. Yıkılanlar, viran olanlar</h2>
+<p>Bu camilerin pek azı bugüne sağlam ulaşabildi. Bir kısmı onarıldı, ama çoğu ya viraneye döndü ya da Tabakhane Camii gibi tamamen yok oldu. Denizli’nin hemen her ilçesinde, pek çok köyünde hâlâ boyalı nakışlı bir cami var. Çoğu ibadete kapalı. Bazıları yeni yapılan kubbeli camilerin hemen yanında, damı çökmüş, nakışları dökülmüş hâlde duruyor. Hikâyelerini bilen de pek kalmadı.</p>
+<p>Kültür Müdürlüğü, Honaz’daki Sultan Murat Camii’nin oldukça harap olduğunu belirtiyor. Onarımların kendisi de tartışma konusu olabiliyor: Yazır Camii’nin onarımında özgün kalem işlerinin zarar gördüğü yazıldı, başka haberlerde ise onarımın aslına uygun yapıldığı söylendi. Hangisinin doğru olduğunu yerinde görenler bize yazabilir.</p>
+<p>Köyünüzdeki eski camiyi, nakışlarını, bir zamanlar nasıl olduğunu biliyorsanız; fotoğrafı varsa <a href="/gonder/">gönderin</a>. Kaybolmadan kayda geçirelim.</p>
+</section>
+
+<section class="bolum ar-bolum ar-kaynak">
+<h2>Kaynaklar</h2>
+<ol>{kaynakca(KAYNAKLAR_RENK)}</ol>
+<p class="kucuk">Evlerin renklerine dair bilgiler büyük ölçüde sözlü anlatıma dayanır. Renkli fotoğraflar arşivimizdeki “Eski yapılar bugün” albümündendir.</p>
+</section>
+</article>"""
+    og = f"{H['ORIGIN']}{MEDYA}/b/{no_f['1898']['id']}.jpg" if "1898" in no_f else None
+    H["write"](yol, H["layout"](yol, "Siyah-beyazın altındaki renkler", body,
+               desc="Denizli evlerinin saman sarısı ve çivit mavisi renkleri, ilin boyalı nakışlı camileri: ayakta kalanlar ve kaybolanlar.", og=og, cls="sehir-s"))
+
+
 DOSYALAR = [("/arastirma/caybasi/", "Çaybaşı: güneşe hasret bir cadde", "0025", "Eski evler nasıl yok oldu? 1935 fotoğrafları ve 1983 sit raporu."),
             ("/arastirma/ulu-cami/", "Ulu Cami: bir gecede silinen yedi yüz yıl", "0211", "Haziran 2002’de bir gece yıkılan caminin hikâyesi."),
-            ("/arastirma/tabakhane-camii/", "Tabakhane Camii: boyalı bir cami", "0388", "Boyalı duvarları, 1938’de Fevzi Çakmak’ın ziyaret ettiği müze.")]
+            ("/arastirma/tabakhane-camii/", "Tabakhane Camii: boyalı bir cami", "0388", "Boyalı duvarları, 1938’de Fevzi Çakmak’ın ziyaret ettiği müze."),
+            ("/arastirma/denizlinin-renkleri/", "Siyah-beyazın altındaki renkler", "1898", "Saman sarısı, çivit mavisi evler ve boyalı nakışlı camiler.")]
 
 
 def build_dizin(H):
@@ -320,7 +393,7 @@ def build_dizin(H):
     body = f"""<header class="sayfa-bas"><p class="dosya">Şehrin hafızası</p><h1>Araştırma <em>dosyaları</em></h1>
 <p class="giris">Kaybolan yapıların ve değişen sokakların hikâyesi; arşivdeki fotoğraflar, devlet belgeleri ve yayımlanmış kaynaklarla.</p></header>
 <section class="bolum ust-yok"><div class="ar-dizin">{kart}</div></section>"""
-    H["write"]("/arastirma/", H["layout"]("/arastirma/", "Araştırma dosyaları", body, desc="Eski Denizli araştırma dosyaları: Çaybaşı, Ulu Cami, Tabakhane Camii.", cls="sehir-s"))
+    H["write"]("/arastirma/", H["layout"]("/arastirma/", "Araştırma dosyaları", body, desc="Eski Denizli araştırma dosyaları: Çaybaşı, Ulu Cami, Tabakhane Camii, Denizli’nin renkleri.", cls="sehir-s"))
 
 
 _eski_build = build
@@ -330,4 +403,5 @@ def build(H):  # noqa: F811
     _eski_build(H)
     build_ulu(H)
     build_tabakhane(H)
+    build_renkler(H)
     build_dizin(H)
