@@ -27,6 +27,8 @@ def main():
         for j in range(i + 1, len(H)):
             d = bin(H[i][1] ^ H[j][1]).count("1")
             if d <= 22: ciftler.append([H[i][0], H[j][0], d])
+    farkli = {tuple(sorted(c)) for c in json.loads((ROOT / "data" / "benzer-farkli.json").read_text(encoding="utf-8"))} if (ROOT / "data" / "benzer-farkli.json").exists() else set()
+    ciftler = [c for c in ciftler if tuple(sorted(c[:2])) not in farkli]
     ciftler.sort(key=lambda x: x[2])
     (ROOT / "data" / "benzer.json").write_text(json.dumps(ciftler[:400]), encoding="utf-8")
     print(len(ciftler), "çift; ilk 400 yazıldı")
