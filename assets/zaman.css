@@ -722,8 +722,13 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .va-kolaj { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-radius: 14px; overflow: hidden; }
 .va-kolaj img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--kagit-2); }
 .va .dosya { color: var(--tk); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0 0 .5rem; }
-.va h2 { margin: 0 0 .7rem; }
-.va h2 a { color: var(--murekkep); text-decoration: none; }
-.va h2 a:hover { color: var(--tk); }
+.va-bas { grid-column: 1 / -1; margin-bottom: -.4rem; }
+.va-bas h2 { margin: 0 0 .3rem; }
+.va-bas h2::before { content: ""; display: block; width: 48px; height: 5px; border-radius: 3px; background: var(--vurgu); margin-bottom: .7rem; }
+.va-bas p { margin: 0; color: var(--soluk); }
+.va h3 { margin: 0 0 .7rem; font: 800 clamp(1.5rem, 3.4vw, 2.1rem)/1.1 "Archivo", sans-serif; font-stretch: 72%; letter-spacing: -.01em; }
+.va h3 a { color: var(--murekkep); text-decoration: none; }
+.va h3 a:hover { color: var(--tk); }
 .va-t { margin: 0 0 1.1rem; color: var(--soluk); line-height: 1.6; }
-@media (max-width: 760px) { .va { grid-template-columns: 1fr; padding: 1.8rem 1.25rem; } }
+@media (max-width: 760px) { .va { grid-template-columns: 1fr; padding: 1.8rem 1.25rem 2.6rem; } }
+.va .dugmeler { margin-bottom: 0; flex-wrap: wrap; }
