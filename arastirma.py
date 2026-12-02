@@ -383,10 +383,94 @@ def build_renkler(H):
                desc="Denizli evlerinin saman sarısı ve çivit mavisi renkleri, ilin boyalı nakışlı camileri: ayakta kalanlar ve kaybolanlar.", og=og, cls="sehir-s"))
 
 
+KAYNAKLAR_TAS = [
+    ("BirGün, “Mücadele sonuç verdi: Taş atölyeler kent müzesi olacak”", "https://www.birgun.net/haber/mucadele-sonuc-verdi-tas-atolyeler-kent-muzesi-olacak-336428"),
+    ("Arkitera, “Taş binalar yıkılmayacak”", "https://www.arkitera.com/haber/tas-binalar-yikilmayacak/"),
+    ("Arkitera, “Denizli’deki Taş Atölyeler müze olacak”", "https://www.arkitera.com/haber/denizlideki-tas-atolyeler-muze-olacak/"),
+    ("İstanbul Bilgi Üniversitesi KPY, “Denizli’deki Taş Atölyeler müze olacak”", "https://kpy.bilgi.edu.tr/tr/haber/denizli-deki-tas-atolyeler-muze-olacak/861"),
+    ("Hürriyet Ege, “Denizli’de taş binalar için süpürgeli eylem”", "https://www.hurriyet.com.tr/ege/denizli-de-tas-binalar-icin-supurgeli-eylem-28703838"),
+    ("Haberler.com, “Denizli’de taş binalar şimdilik kurtuldu”", "https://www.haberler.com/guncel/denizli-de-tas-binalar-simdilik-kurtuldu-5665876-haberi/"),
+    ("Mimarlar Odası Denizli Şubesi, “Taş Atölyeler Kent Müzesi değerlendirme toplantısı”", "https://www.denizlimimarlarodasi.org.tr/haber-detay-TAS-ATOLYELER-KENT-MUZESI-DEGERLENDIRME-TOPLANTISI.html"),
+    ("Mimarlar Odası Denizli Şubesi, Mimarın Gündemi 2021/1", "https://www.denizlimimarlarodasi.org.tr/uploads/mimaringundemi/mimarin_gundemi_2021-1.pdf"),
+    ("Evrensel, “Mimarlar Odası Denizli Şubesi, Taş Atölyelerin Kent Müzesi olmasındaki emeğinin yok sayılmasını eleştirdi”", "https://www.evrensel.net/haber/513887/mimarlar-odasi-denizli-subesi-tas-atolyelerin-kent-muzesi-olmasindaki-emeginin-yok-sayilmasini-elestirdi"),
+    ("D20 Haber, Yaşar Tok, “Taş atölyeleri kim kurtardı?”", "https://d20haber.com/yazarlar/yasar-tok/tas-atolyeleri-kim-kurtardi/"),
+    ("Denizli Haber, Seval Uysal, “Taş atölyelerin dili olsa anlatsa…”", "https://www.denizlihaber.com/yazarlar/seval-uysal/tas-atolyelerin-dili-olsa-anlatsa/"),
+    ("Denizli Büyükşehir Belediyesi, “Denizli’nin ilk ve tek Kent Müzesi açıldı”", "https://www.denizli.bel.tr/Default.aspx?k=haber-detay&id=22712"),
+    ("Türkiye Müzeleri, “Denizli Kent Müzesi”", "https://www.turkishmuseums.com/museum/detail/22363-denizli-kent-muzesi/22363/1"),
+]
+
+
+def build_tas(H):
+    E, MEDYA, no_f, foto, ikili, kaynakca = _ortak(H)
+    yol = "/arastirma/tas-atolyeler/"
+    body = f"""<article class="arastirma">
+<header class="sayfa-bas">
+  <p class="dosya"><a href="/arastirma/">Araştırma dosyaları</a> · Şehrin hafızası</p>
+  <h1>Taş Atölyeler: <em>yıkımdan</em> müzeye</h1>
+  <p class="giris">Vilayetin hemen yanındaki eski Erkek Sanat Okulu’nun, sonraki adıyla Endüstri Meslek Lisesi’nin taş atölye binaları yıkılmak istendi. Mimarlar, okulun eski öğrencileri ve Denizlililer yıllarca direndi; mahkeme binaları korudu. Bugün bu taş binalar Denizli Kent Müzesi.</p>
+  <p class="ar-not">Kaynaklar arasında bazı tarihler farklı veriliyor; bunları ayrıca belirttik. Okulda okumuş, atölyelerde çalışmış olanlar hatıralarını <a href="/gonder/">bize yazabilir</a>.</p>
+</header>
+
+<section class="bolum ar-bolum">
+<h2>1. Okul ve atölyeler</h2>
+<p>Taş atölyeler, Cumhuriyet’in ilk yıllarında kurulan Erkek Sanat Okulu’nun uygulama binalarıydı. Okul daha sonra Endüstri Meslek Lisesi, en son Yusuf Batur Endüstri Meslek Lisesi adını aldı. Yığma taş duvarlı, kiremit çatılı, geniş pencereli bu binalarda tesviye, metal, elektrik gibi bölümlerin atölyeleri vardı. Kuşaklar boyunca Denizli’nin ustaları, teknisyenleri burada yetişti; Eski Denizli sayfasının kurucusu Mustafa Ünal da bu okulun öğrencisiydi.</p>
+<p>Binaların yapım yılı kaynaklarda farklı geçiyor: bazı kaynaklar 1940’lı yıllar diyor, bazıları 1930’ların sonu. Bir kaynakta binaların, o yıllarda Almanya’dan Türkiye’ye gelen ustaların katkısıyla yapıldığı da yazıyor; bunu doğrulayan bir belge bulamadık. Arşivimizdeki bir fotoğraf “otuzlu yıllar” notuyla geliyor. Kesin tarihi bilen yazsın.</p>
+{ikili(foto("0524", "Erkek Sanat Okulu’nun taş binaları; arkada Gazi İlkokulu ve Karcı Dağı. Otuzlu yıllar."), foto("0507", "Altmışlarda Ulu Cami, müze, Vakıflar Hamamı, eski garaj ve taş atölyeler."))}
+{ikili(foto("0886", "Endüstri Meslek Lisesi, metal işleri atölyesi, 1979."), foto("0586", "Endüstri Meslek Lisesi; sağda metal işleri atölyesi."))}
+{ikili(foto("0887", "1984–85: okul bahçesinde 1-N Elektrik sınıfı; arkada eski Vilayet binası."), foto("0802", "Elektrik atölyesinin önü, 1986."))}
+</section>
+
+<section class="bolum ar-bolum">
+<h2>2. Yıkım kararı</h2>
+<p>Vilayet binasının yanındaki bu alana bir arkeoloji müzesi yapılması planlandı. Aydın Kültür Varlıklarını Koruma Bölge Kurulu 2010’da binaların tescilini kaldırdı; “tarihî değeri yok” denilerek yıkılmalarının önü açıldı. Okulun öteki binaları zamanla yıkıldı.</p>
+{foto("0798", "Yıkılan Endüstri Meslek Lisesi’nin giriş kapısı, 1986.", True)}
+</section>
+
+<section class="bolum ar-bolum">
+<h2>3. Mücadele</h2>
+<p>Mimarlar Odası Denizli Şubesi taş atölyelerin korunması için mücadele başlattı. Binaların önünde eylemler yapıldı; basına “süpürgeli eylem” diye yansıyan bir eylem de bunlardan biriydi.</p>
+<ul class="ar-liste">
+  <li><b>31 Ocak 2014:</b> Mimarlar Odası, yıkımın durdurulması için Denizli İdare Mahkemesi’nde dava açtı.</li>
+  <li><b>6 Şubat 2014:</b> Mahkeme yürütmeyi durdurma kararı verdi. Dava süresince iki kez bilirkişi keşfi yapıldı, farklı tarihlerde beş ayrı yürütmeyi durdurma kararı verildi.</li>
+  <li><b>18 Eylül 2015:</b> Mahkeme binaların tescil edilip korunmasına karar verdi. Kararda binaların mimarisi ve depreme dayanıklılığı da gerekçe olarak anıldı. (Karar basına 2016 başında yansıdı.)</li>
+  <li><b>2019:</b> Karar kesinleşti; taş atölyelerin olduğu gibi korunarak müze olarak kullanılmasının yolu açıldı.</li>
+</ul>
+</section>
+
+<section class="bolum ar-bolum">
+<h2>4. Kent Müzesi</h2>
+<p>Şubat 2021’de Kültür ve Turizm Bakanlığı, Denizli Valiliği ve Denizli Büyükşehir Belediyesi arasında taş atölyelerin Kent Müzesi olarak kullanılması için protokol imzalandı (kaynaklarda 5 ve 10 Şubat olarak iki farklı tarih geçiyor). Binaları Büyükşehir Belediyesi restore etti.</p>
+<p><b>Denizli Kent Müzesi 13 Mart 2024’te açıldı.</b> Yaklaşık 2.500 metrekare kapalı alanda dokuz sergi salonu var: kent tarihi, kentleşme ve ticaret, dokumacılık, tarım ve sanayi, Millî Mücadele, Denizli’de müzik, gündelik yaşam ve resim. Resim salonu Denizlili ressam İbrahim Çallı’nın adını taşıyor.</p>
+<p>Açılıştan sonra Mimarlar Odası Denizli Şubesi, binaların kurtarılmasında on yılı aşan emeğinin anılmamasını eleştirdi. Taş atölyeleri kimin kurtardığı yerel basında da tartışıldı.</p>
+<p class="ar-not">Aynı yıllarda yanı başındaki Kız Meslek Lisesi’nin binası yıkıldı. Okulun öteki binaları da bugün yok; geriye yalnızca taş atölyeler kaldı.</p>
+</section>
+
+<section class="bolum ar-bolum">
+<h2>5. Hâlâ bilinmeyenler</h2>
+<ul class="ar-liste">
+  <li>Atölyeler tam olarak hangi yıl, kimin projesiyle yapıldı?</li>
+  <li>Hangi binada hangi atölye vardı?</li>
+  <li>Okulun yıkılan öteki binalarının fotoğrafları kimde var?</li>
+</ul>
+<p>Okulun öğrencileri, öğretmenleri ve mücadeleye katılanlar <a href="/gonder/">bize yazabilir</a>; ekledikçe bu dosyayı güncelleyeceğiz.</p>
+</section>
+
+<section class="bolum ar-bolum ar-kaynak">
+<h2>Kaynaklar</h2>
+<ol>{kaynakca(KAYNAKLAR_TAS)}</ol>
+</section>
+{__import__("sehir").dosya_seridi(E, yol)}
+</article>"""
+    og = f"{H['ORIGIN']}{MEDYA}/b/{no_f['0524']['id']}.jpg" if "0524" in no_f else None
+    H["write"](yol, H["layout"](yol, "Taş Atölyeler: yıkımdan müzeye", body,
+               desc="Denizli’de Erkek Sanat Okulu’nun taş atölyeleri: yıkım kararı, Mimarlar Odası’nın davası ve Denizli Kent Müzesi.", og=og, cls="sehir-s"))
+
+
 DOSYALAR = [("/arastirma/caybasi/", "Çaybaşı: güneşe hasret bir cadde", "0025", "Eski evler nasıl yok oldu? 1935 fotoğrafları ve 1983 sit raporu."),
             ("/arastirma/ulu-cami/", "Ulu Cami: bir gecede silinen yedi yüz yıl", "0211", "Haziran 2002’de bir gece yıkılan caminin hikâyesi."),
             ("/arastirma/tabakhane-camii/", "Tabakhane Camii: boyalı bir cami", "0426", "Boyalı duvarları, 1938’de Fevzi Çakmak’ın ziyaret ettiği müze."),
-            ("/arastirma/denizlinin-renkleri/", "Siyah-beyazın altındaki renkler", "1898", "Saman sarısı, çivit mavisi evler ve boyalı nakışlı camiler.")]
+            ("/arastirma/denizlinin-renkleri/", "Siyah-beyazın altındaki renkler", "1898", "Saman sarısı, çivit mavisi evler ve boyalı nakışlı camiler."),
+            ("/arastirma/tas-atolyeler/", "Taş Atölyeler: yıkımdan müzeye", "0524", "Yıkılmak istenen okul atölyeleri bugün Kent Müzesi.")]
 
 
 def build_dizin(H):
@@ -396,7 +480,7 @@ def build_dizin(H):
     body = f"""<header class="sayfa-bas"><p class="dosya">Şehrin hafızası</p><h1>Araştırma <em>dosyaları</em></h1>
 <p class="giris">Kaybolan yapıların ve değişen sokakların hikâyesi; arşivdeki fotoğraflar, devlet belgeleri ve yayımlanmış kaynaklarla.</p></header>
 <section class="bolum ust-yok"><div class="ar-dizin">{kart}</div></section>"""
-    H["write"]("/arastirma/", H["layout"]("/arastirma/", "Araştırma dosyaları", body, desc="Eski Denizli araştırma dosyaları: Çaybaşı, Ulu Cami, Tabakhane Camii, Denizli’nin renkleri.", cls="sehir-s"))
+    H["write"]("/arastirma/", H["layout"]("/arastirma/", "Araştırma dosyaları", body, desc="Eski Denizli araştırma dosyaları: Çaybaşı, Ulu Cami, Tabakhane Camii, Denizli’nin renkleri, Taş Atölyeler.", cls="sehir-s"))
 
 
 _eski_build = build
@@ -407,4 +491,5 @@ def build(H):  # noqa: F811
     build_ulu(H)
     build_tabakhane(H)
     build_renkler(H)
+    build_tas(H)
     build_dizin(H)
