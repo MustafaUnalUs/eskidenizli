@@ -254,6 +254,13 @@
       <div class="bilgi"><b>No. ${c.no}</b> <span>${esc(c.a) || "<i>Açıklama yok</i>"}</span><small>${esc(albumAd(c.album))}</small>
       <button class="ince" data-geri="${c.no}" type="button">Geri al</button></div></div>`).join("") || "<p>Çöp kutusu boş.</p>";
   }
+  $("#c-bosalt").addEventListener("click", () => {
+    if (!COP.length) { bildir("Çöp kutusu zaten boş."); return; }
+    if (!confirm(`Çöp kutusundaki ${COP.length} fotoğraf kalıcı olarak silinsin mi? Bunlar artık çöp kutusunda da görünmez. (Yanlışlıkla olursa Geçmiş sekmesinden geri alınabilir.)`)) return;
+    COP.forEach((c) => ekle({ tur: "foto", no: c.no, alan: "sil", deger: "kalici", once: true }, `No. ${c.no} kalıcı silindi`));
+    COP = []; sayilariGuncelle(); copCiz();
+    bildir("Çöp kutusu boşaltıldı. Aşağıdaki “Kaydet ve yayınla” ile kesinleşir.");
+  });
   $("#c-izgara").addEventListener("click", (e) => {
     const no = e.target.dataset.geri; if (!no) return;
     const c = COP.find((x) => x.no === no);
@@ -265,7 +272,7 @@
   });
   function islemMetni(i) {
     if (i.tur === "foto" && i.alan === "album") return `No. ${i.no}: “${albumAd(i.once)}” → “${albumAd(i.deger)}”`;
-    if (i.tur === "foto" && i.alan === "sil") return i.deger ? `No. ${i.no} silindi` : `No. ${i.no} geri alındı`;
+    if (i.tur === "foto" && i.alan === "sil") return i.deger === "kalici" ? `No. ${i.no} kalıcı silindi` : i.deger ? `No. ${i.no} silindi` : `No. ${i.no} geri alındı`;
     if (i.tur === "foto" && i.alan === "a") return `No. ${i.no} açıklaması: “${(i.deger || "").slice(0, 80)}”`;
     if (i.tur === "foto" && i.alan === "yil") return `No. ${i.no} yılı: ${i.deger || "silindi"}`;
     if (i.tur === "foto" && i.alan === "mekan") return `No. ${i.no} mekânları: ${Array.isArray(i.deger) ? i.deger.join(", ") || "yok" : "otomatik"}`;

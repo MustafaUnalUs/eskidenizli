@@ -431,7 +431,9 @@ def yonetim_uygula(A):
             KIRP[f["id"]] = k
         if d.get("sil"):
             for x, g in yer: x["foto"].remove(g)
-            SILINEN.add(f["id"]); YONETIM_SILINEN.append((no, f["id"], f["a"], yer[0][0]["slug"]))
+            SILINEN.add(f["id"])
+            if d.get("sil") != "kalici":  # kalıcı silinen çöp kutusunda da görünmez
+                YONETIM_SILINEN.append((no, f["id"], f["a"], yer[0][0]["slug"]))
         elif d.get("album") and bul(d["album"]) and bul(d["album"]) is not yer[0][0]:
             for x, g in yer: x["foto"].remove(g)
             bul(d["album"])["foto"].append(f)
