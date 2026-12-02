@@ -543,7 +543,8 @@ html[data-yazi="buyuk"] .ust-ic, html[data-yazi="buyuk"] .tum-menu-ic { zoom: .8
 .tn-yil { margin-top: 1rem; }
 /* şehrin hafızası */
 .tum-menu-ic { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 1000px) and (min-width: 701px) { .tum-menu-ic { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1000px) { .tum-menu-ic { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .tum-menu-ic { grid-template-columns: 1fr; gap: 1rem; } .tum-menu li a { font-size: 1rem; padding: .5rem 0; } }
 .sh-kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 42%), 1fr)); gap: 14px; }
 .sh-kart { display: grid; gap: .3rem; padding: 0 0 .9rem; border-radius: 14px; overflow: hidden; background: var(--baski); box-shadow: inset 0 0 0 1px var(--cizgi); color: var(--murekkep); text-decoration: none; }
 .sh-kart img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--kagit-2); filter: sepia(.15); }
@@ -695,4 +696,23 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
   .ty-yil { font-size: 1.05rem; }
   .ty-ek, .ty-adet { font-size: .72rem; }
   .gunun-form { display: none; }
+}
+
+/* Okunabilirlik: telefonda 13px'ten küçük yazı kalmasın */
+.kayitlar summary .kno, .kayitlar dt, .cetvel .adet, .ilce-dugme small, .bilgi-form label small, .zum-ipucu { font-size: .84rem; }
+@media (max-width: 700px) {
+  .ty-ek, .ty-adet { font-size: .8rem; }
+  .yer-cip a span { font-size: .8rem; }
+}
+
+/* Yazı düzeni: başlıklar tek ölçüde (dar Archivo), kart başlıkları da aynı aileden; metin satır aralığı rahat */
+.sehir-blok .sh-kart b { font: 800 1.6rem/1.1 "Archivo", sans-serif; font-stretch: 72%; letter-spacing: -.01em; }
+.zc h2 { font-size: 1.35rem; line-height: 1.15; }
+.sayfa-bas .giris, .giris { font-size: 1.05rem; line-height: 1.6; }
+@media (max-width: 700px) {
+  h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  h2 { font-size: clamp(1.55rem, 6.5vw, 2rem); }
+  .sehir-blok .sh-kart b { font-size: 1.3rem; }
+  .zc h2 { font-size: 1.2rem; }
+  body { font-size: 1.02rem; }
 }

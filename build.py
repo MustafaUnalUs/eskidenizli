@@ -30,7 +30,7 @@ import sehir
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "69"
+ASSET_V = "70"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -534,12 +534,12 @@ def build_album():
     body = f"""<header class="sayfa-bas">
   <p class="dosya">Albüm</p>
   <h1>Fotoğraf albümü</h1>
-  <p class="giris">{len(ALB)} albümde {nokta(toplam)} eski fotoğraf. {nokta(aciklamali)} tanesinin altında açıklaması var; geri kalanını birlikte tamamlayacağız. Tanıdığınız bir yer ya da yüz görürseniz fotoğrafın numarasıyla bize yazın.</p>
+  <p class="giris">{len(ALB)} albümde {nokta(toplam)} eski fotoğraf, her birinin altında açıklamasıyla. Tanıdığınız bir yer ya da yüz görürseniz fotoğrafın sayfasından bize yazın; bilginizi adınızla ekleyelim.</p>
   <form class="foto-ara" role="search" onsubmit="return false"><label for="fq">Albümlerde ara</label>
     <div><input id="fq" type="search" placeholder="Örn. Delikliçınar, Denizli Lisesi, 1960, Pamukkale" autocomplete="off"></div></form>
   <p class="sayac" id="fsayac" aria-live="polite"></p>
   <div class="album-sayfa foto-sonuc" id="fsonuc" hidden></div>
-  <p class="dugmeler"><a class="dugme" href="/taniyor-musunuz/">Açıklama bekleyen fotoğraflar</a> <a class="dugme dugme-cizgi" href="/vekiller/">Denizli’nin vekilleri 1920–2020</a></p>
+  <p class="dugmeler"><a class="dugme" href="/taniyor-musunuz/">Tanınmayı bekleyen fotoğraflar</a> <a class="dugme dugme-cizgi" href="/vekiller/">Denizli’nin vekilleri 1920–2020</a></p>
   <nav class="grup-nav" aria-label="Albüm grupları">{"".join(f'<a href="#{g}">{E(b)}</a>' for g, b, _ in GRUPLAR)}</nav>
 </header>
 {bolumler}
