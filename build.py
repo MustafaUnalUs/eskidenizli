@@ -26,11 +26,12 @@ import mekan  # noqa: E402
 import sayfalar
 import aileler
 import sehir
+import arastirma
 
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "73"
+ASSET_V = "74"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -722,6 +723,7 @@ def main():
     yonetim.build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM, mekan)
     aileler.build(H)
     sehir.build(H)
+    arastirma.build(H)
     katki.build_taniyor(H)
     katki.build_vekiller(H)
     kitaplik.build(H)
