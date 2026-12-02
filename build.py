@@ -52,7 +52,7 @@ IC = {
 }
 
 NAV = [("/fotograflar/", "Albüm"), ("/mekanlar/", "Mekânlar"), ("/yillar/", "Yıllar"),
-       ("/eski-ve-yeni/", "Eski ve yeni"), ("/arastirma/", "Araştırma"), ("/kitaplik/", "Kitaplık"), ("/videolar/", "Videolar"), ("/sehit-bilgi-kapisi/", "Şehit Bilgi Kapısı")]
+       ("/eski-ve-yeni/", "Eski ve yeni"), ("/arastirma/", "Araştırma"), ("/kitaplik/", "Kitaplık"), ("/videolar/", "Videolar")]
 
 
 def foto_no(i):
