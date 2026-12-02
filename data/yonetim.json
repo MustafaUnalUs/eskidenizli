@@ -5134,6 +5134,126 @@
   },
   "0901": {
    "a": "Bayrak ve Atatürk büstü önünde kalabalık öğrenci topluluğu ve öğretmenleri."
+  },
+  "3523": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3524": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3525": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3526": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3527": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3528": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3529": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3530": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3531": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3532": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3533": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3534": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3535": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3536": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3537": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3538": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3539": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3540": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3541": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3542": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3543": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3544": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3545": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3546": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3547": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3548": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3549": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3550": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3551": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3552": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3553": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3554": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3555": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3556": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3557": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3558": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3559": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3560": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3561": {
+   "album": "ibb-ataturk-kitapligi"
+  },
+  "3562": {
+   "album": "ibb-ataturk-kitapligi"
   }
  },
  "album": {
@@ -5339,6 +5459,11 @@
    "ad": "Denizli Halkevi fotoğrafları",
    "grup": "tarih",
    "aciklama": "Cumhurbaşkanlığı Devlet Arşivleri’ndeki “Denizli Halkevine ait fotoğraflar” dosyasından 24 vesikalık fotoğraf. Adları dosyada yazılı değil; tanıdığınız birini görürseniz yazın."
+  },
+  "ibb-ataturk-kitapligi": {
+   "ad": "İBB Atatürk Kitaplığı’ndan Denizli",
+   "grup": "tarih",
+   "aciklama": "İstanbul Büyükşehir Belediyesi Atatürk Kitaplığı arşivinden Denizli: kartpostallar (Gazi Mektebi, Hükümet ve Gazi caddeleri, İncilipınar, Belediye Parkı, Akhan, Laodikya, Pamukkale, Demirtaş Köprüsü, bayram kartları), eski çarşı ve sokak fotoğrafları, haritalar ve Denizli sit alanlarıyla ilgili 1983 tarihli belgeler."
   }
  },
  "album_sil": [

@@ -1,10 +1,25 @@
 {
  "_not": "Bu albümlerdeki fotoğraflara filigran basılmaz (resmi belgeler, özel koleksiyonlar ve aile arşivleri). tools/filigran.py ve tools/gelen_isle.py bu listeye bakar.",
  "albumler": [
-  "devlet-arsivinden-denizli", "chp-denizli-talebe-yurdu", "denizli-halkevi-fotograflari", "denizli-lisesi-goca-mektep-belge-arsivi",
-  "milli-mucadele-heyet-i-milliye", "istiklal-harbi-gazetesi", "gazete-kupurleri",
-  "abdulhamid-albumleri", "l-illustration-1950", "albert-eckstein", "josephine-powell",
-  "cengiz-bektas-pamukkale-1989", "cengiz-bektas-babadag", "cengiz-bektas-1976-deprem",
-  "zehra-yetimalar", "besim-yazici", "hasan-gonullu-belediye", "kasikci-ailesi", "kasap-ismail-albas"
+  "devlet-arsivinden-denizli",
+  "chp-denizli-talebe-yurdu",
+  "denizli-halkevi-fotograflari",
+  "denizli-lisesi-goca-mektep-belge-arsivi",
+  "milli-mucadele-heyet-i-milliye",
+  "istiklal-harbi-gazetesi",
+  "gazete-kupurleri",
+  "abdulhamid-albumleri",
+  "l-illustration-1950",
+  "albert-eckstein",
+  "josephine-powell",
+  "cengiz-bektas-pamukkale-1989",
+  "cengiz-bektas-babadag",
+  "cengiz-bektas-1976-deprem",
+  "zehra-yetimalar",
+  "besim-yazici",
+  "hasan-gonullu-belediye",
+  "kasikci-ailesi",
+  "kasap-ismail-albas",
+  "ibb-ataturk-kitapligi"
  ]
 }
