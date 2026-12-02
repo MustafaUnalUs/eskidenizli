@@ -5160,7 +5160,8 @@
    "aciklama": "İlkokullardan Denizli Lisesi’ne, Endüstri Meslek Lisesi’ne sınıf fotoğrafları, öğretmenler ve okul binaları. Kendinizi ya da öğretmeninizi bulursanız fotoğrafın altına yazın."
   },
   "denizli-lisesi-19-mayis": {
-   "sira": 70
+   "sira": 70,
+   "aciklama": "Denizli Lisesi öğrencilerinin 70’li yıllarda stadyumda yaptığı 19 Mayıs gösterileri: insan piramitleri, defli ve sopalı gösteriler, tören yürüyüşleri. O yıllarda bu gösteriler için aylarca çalışılırdı. Fotoğraflar: Faruk Alp’in paylaşımlarından."
   },
   "bayram-toren-secim": {
    "sira": 80,
@@ -5183,7 +5184,8 @@
    "aciklama": "Pamukkale travertenleri, Hierapolis, Laodikya, Akhan Kervansarayı ve çevredeki antik kentler. Otellerin henüz kurulmadığı yıllardan bugüne Pamukkale’nin değişimi."
   },
   "yakin-zaman": {
-   "sira": 130
+   "sira": 130,
+   "aciklama": "Son 10–20 yılın Denizli’si: Delikliçınar’daki horoz heykeli, yıkılan ve yanan eski evler, artık değişmiş köşeler. Yakın geçmiş de bir gün eski olacak."
   },
   "eski-ve-yeni": {
    "sira": 140,
@@ -5219,7 +5221,7 @@
   },
   "civril": {
    "sira": 220,
-   "aciklama": "Çivril’in eski sokakları, çarşısı ve insanları."
+   "aciklama": "Çivril’in eski sokakları, pazarı ve insanları; Işıklı Gölü ve Menderes’in kaynağı da bu albümde."
   },
   "honaz": {
    "sira": 230,
@@ -5242,10 +5244,12 @@
    "aciklama": "Milli Mücadelede Aydın cephesinin kurucusu Denizli Heyet-i Milliyesi. Yazan: Dr. Lütfü Müftüler. Basım: 1947, Türkdili Basımevi, Balıkesir. 32 sayfalık kitapçığın tamamı; her sayfanın altında o sayfada anlatılanlar yazıyor. Kitapçığın PDF’ini indirmek için: eskidenizli.com/kitap/Denizli_heyeti_milliyesi.pdf"
   },
   "ataturk-ugurlama-1938": {
-   "sira": 280
+   "sira": 280,
+   "aciklama": "Atatürk’ün 10 Kasım 1938’de ölümünün ardından, 21 Kasım’daki cenaze töreni günü Denizli merkezde ve ilçelerde düzenlenen anma törenleri. Devlet arşivindeki dosyada valinin raporu, Çal, Çivril, Sarayköy, Babadağ, Buldan, Acıpayam ve Tavas’taki törenlerin fotoğrafları ve söylenen söylevlerin metinleri var. Sıra numaraları dosyadaki sırayı gösterir."
   },
   "istiklal-harbi-gazetesi": {
-   "sira": 290
+   "sira": 290,
+   "aciklama": "Gazeteci Ömer Sami Coşar’ın 1969–70’te Kurtuluş Savaşı’nı gün gün anlattığı “İstiklal Harbi Gazetesi”nden Denizli ve çevresiyle ilgili sayfalar."
   },
   "gazete-kupurleri": {
    "sira": 300,
@@ -5268,38 +5272,47 @@
    "aciklama": "Denizli’de doğan ya da Denizli’ye emek vermiş sanatçılar, sporcular, yazarlar ve ustalar; kısa hayat hikâyeleriyle."
   },
   "abdulhamid-albumleri": {
-   "sira": 350
+   "sira": 350,
+   "aciklama": "Sultan II. Abdülhamid’in Yıldız Fotoğraf Koleksiyonu’ndan Denizli ve çevresi: 1900’lerin başında köyler, okullar, resmi binalar ve kasabalar. Fotoğraflar İstanbul Üniversitesi’nin dijital arşivinden."
   },
   "l-illustration-1950": {
    "sira": 360,
    "aciklama": "Fransızca-Türkçe yayımlanan L’Illustration de l’Orient dergisinin 1950’de Denizli’ye ayırdığı özel sayının sayfaları: Denizli’nin tarihi, ilçeleri, Pamukkale, Laodikya, İncilipınar ve 1950’nin şehir görünümleri."
   },
   "albert-eckstein": {
-   "sira": 370
+   "sira": 370,
+   "aciklama": "Alman çocuk doktoru Prof. Albert Eckstein (1891–1950), Nazi Almanyası’ndan kaçıp Türkiye’de çalıştığı yıllarda Anadolu köylerini dolaştı. 1938’de Denizli, Buldan ve Pamukkale’de çektiği fotoğraflar: köylü portreleri, dokumacılar, harman yerleri, deve kervanları ve travertenler."
   },
   "josephine-powell": {
-   "sira": 380
+   "sira": 380,
+   "aciklama": "ABD’li fotoğrafçı ve gezgin Josephine Powell’ın (1919–2007) 1975’te Buldan, Güney ve köylerinde çektiği fotoğraflar: pazarlar, dokumacılar, köy evleri ve insanlar. Koleksiyon bugün Vehbi Koç Vakfı’nda."
   },
   "cengiz-bektas-pamukkale-1989": {
-   "sira": 390
+   "sira": 390,
+   "aciklama": "Mimar Cengiz Bektaş’ın 1989’da Pamukkale’de çektiği fotoğraflar: travertenlerin üstündeki oteller, Hierapolis’teki kazı ve restorasyon çalışmaları, müze ve çevre. Kaynak: SALT Araştırma, Cengiz Bektaş arşivi."
   },
   "cengiz-bektas-babadag": {
-   "sira": 400
+   "sira": 400,
+   "aciklama": "Mimar Cengiz Bektaş’ın büyük ihtimalle 70’li yıllarda Babadağ’da çektiği fotoğraflar: yamaçlara kurulu evler, ahşap işçiliği, eski evlerin içi, dokumacılar ve heyelan belgeleri. Kaynak: SALT Araştırma, Cengiz Bektaş arşivi."
   },
   "cengiz-bektas-1976-deprem": {
-   "sira": 410
+   "sira": 410,
+   "aciklama": "Mimar Cengiz Bektaş’ın 19 Ağustos 1976 Denizli depreminden hemen sonra çektiği fotoğraflar: yıkılan evler, çatlayan binalar, sokağa çıkarılan eşyalar ve kurulan çadırlar. Kaynak: SALT Araştırma, Cengiz Bektaş arşivi."
   },
   "zehra-yetimalar": {
-   "sira": 420
+   "sira": 420,
+   "aciklama": "Cumhuriyet’in ilk yıllarında Denizli merkez, Acıpayam, Serinhisar, Yeşilyuva ve Çivril okullarında öğretmenlik yapan Muallim Zehra Yetimalar’ın albümü. Denizli’nin eğitim tarihi için değerli bu fotoğrafların çoğu ilk kez burada yayımlanıyor. Paylaşan: torunu Ziya Yazıcı."
   },
   "besim-yazici": {
-   "sira": 430
+   "sira": 430,
+   "aciklama": "Resim öğretmeni Besim Yazıcı’nın kendi albümünden eski Denizli fotoğrafları: 1927 Saltak İlkmektebi’nden şehir stadındaki öğretmen maçlarına, okul ve şehir hayatından kareler. Paylaşan: torunu Ziya Yazıcı."
   },
   "hasan-gonullu-belediye": {
    "sira": 440
   },
   "kasikci-ailesi": {
-   "sira": 450
+   "sira": 450,
+   "aciklama": "Pamukkale’de ve Acıpayam’da geçmiş yılların Kaşıkçı ailesi fotoğrafları; aralarında Acıpayamlı bilim insanı Prof. Hüseyin Yılmaz’ın da bulunduğu aile hatıraları. Albümü paylaşan: Nilgün Kaşıkçı."
   },
   "kasap-ismail-albas": {
    "sira": 460,
