@@ -313,6 +313,7 @@
     try { sessionStorage.setItem("yonetim-sekme", ad); } catch { /* yok */ }
     if (ad === "bilgi") { bilgiYukle(); yillarYukle(); }
     if (ad === "yukle") $("#y-album").innerHTML = albumSecenek("okurlardan");
+    if (ad === "hafiza" && typeof hfCiz === "function") hfCiz();
   }
   $(".sekmeler").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) sekme(b.dataset.sekme); });
   $("#f-izgara").addEventListener("click", (e) => {
@@ -622,4 +623,72 @@
     bilgiYukle(true); yillarYukle(true);
     sekme(s);
   }).catch(() => bildir("Veri yüklenemedi. Sayfayı yenileyin.", true));
+
+  /* ---------- okur bilgisi elle ekleme (Facebook yorumu vb.) ---------- */
+  $("#d-bilgi-ekle").addEventListener("click", async () => {
+    const metin = $("#d-bilgi").value.trim(), kim = $("#d-bilgi-kim").value.trim(), d = $("#d-bilgi-durum");
+    if (!DZ || !metin) { $("#d-bilgi").focus(); return; }
+    d.textContent = "Ekleniyor…";
+    try {
+      const r = await yfetch("/yonetim/api/bilgiler", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" },
+        body: JSON.stringify({ islem: "elle", no: DZ.no, fid: DZ.id, metin, gonderen: kim }) });
+      const x = await r.json();
+      if (!x.ok) throw new Error(x.hata || "hata");
+      $("#d-bilgi").value = ""; $("#d-bilgi-kim").value = "";
+      d.textContent = "Eklendi. Fotoğrafın altında 1–2 dakika içinde görünür.";
+    } catch (e) { d.textContent = "Eklenemedi: " + e.message; }
+  });
+
+  /* ---------- Şehrin hafızası ---------- */
+  const HF_ALAN = {
+    zaman: [["yil", "Yıl", 1], ["baslik", "Başlık", 3], ["not", "Not", 0], ["foto", "Fotoğraf No.", 2]],
+    adlar: [["eski", "Eski ad", 2], ["yeni", "Bugünkü adı", 2], ["not", "Not", 0], ["foto", "Fotoğraf No.", 2]],
+    kaybolan: [["ad", "Ad", 2], ["yer", "Yer", 2], ["yil", "Yıl", 1], ["not", "Not", 0], ["foto", "Fotoğraf No.", 2]],
+    carsi: [["ad", "Ad", 3], ["not", "Not", 0], ["foto", "Fotoğraf No.", 2]],
+  };
+  let HF = null, HF_DEGISTI = false;
+  function hfCiz() {
+    if (!HF) HF = JSON.parse(JSON.stringify(V.sehir || {}));
+    const b = $("#hf-bolum").value, L = (HF[b] ||= []), A = HF_ALAN[b];
+    const kucukResim = (nolar) => (nolar || []).slice(0, 4).map((n) => { const f = FOTO.get(n); return f ? `<img src="${M}/k/${f.id}.webp" alt="" title="No. ${n}">` : `<span class="yok">No. ${esc(n)}?</span>`; }).join("");
+    $("#hf-liste").innerHTML = L.map((x, i) => `<li data-i="${i}"><div class="hf-alanlar">${A.map(([k, ad, gen]) => {
+      const v = k === "foto" ? (x.foto || []).join(", ") : (x[k] || "");
+      return gen === 0 ? `<label class="tam">${ad}<textarea data-k="${k}" rows="2">${esc(v)}</textarea></label>` : `<label class="g${gen}">${ad}<input data-k="${k}" value="${esc(v)}"></label>`;
+    }).join("")}</div><div class="hf-alt"><span class="hf-resim">${kucukResim(x.foto)}</span>
+      <button class="ince" data-yukari ${i ? "" : "disabled"} aria-label="Yukarı">↑</button><button class="ince" data-asagi ${i < L.length - 1 ? "" : "disabled"} aria-label="Aşağı">↓</button>
+      <button class="tehlike ince" data-sil>Sil</button></div></li>`).join("") || "<p>Bu bölümde madde yok.</p>";
+  }
+  const hfDegisti = () => { HF_DEGISTI = true; $("#hf-kaydet").disabled = false; $("#hf-durum").textContent = "Kaydedilmemiş değişiklik var."; };
+  $("#hf-bolum").addEventListener("change", () => { if (HF_DEGISTI && !confirm("Bu bölümdeki kaydedilmemiş değişiklikler kaybolsun mu?")) return; HF = null; HF_DEGISTI = false; $("#hf-kaydet").disabled = true; $("#hf-durum").textContent = ""; hfCiz(); });
+  $("#hf-liste").addEventListener("input", (e) => {
+    const li = e.target.closest("li"), k = e.target.dataset.k; if (!li || !k) return;
+    const x = HF[$("#hf-bolum").value][+li.dataset.i];
+    x[k] = k === "foto" ? e.target.value.split(/[\s,;]+/).filter(Boolean) : e.target.value; hfDegisti();
+  });
+  $("#hf-liste").addEventListener("change", (e) => { if (e.target.dataset.k === "foto") hfCiz(); });
+  $("#hf-liste").addEventListener("click", (e) => {
+    const li = e.target.closest("li"); if (!li) return;
+    const L = HF[$("#hf-bolum").value], i = +li.dataset.i;
+    if (e.target.dataset.sil !== undefined) { if (!confirm("Bu madde silinsin mi?")) return; L.splice(i, 1); }
+    else if (e.target.dataset.yukari !== undefined && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]];
+    else if (e.target.dataset.asagi !== undefined && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
+    else return;
+    hfDegisti(); hfCiz();
+  });
+  $("#hf-yeni").addEventListener("click", () => {
+    const b = $("#hf-bolum").value; (HF[b] ||= []).unshift({ foto: [] }); hfDegisti(); hfCiz();
+    $("#hf-liste input, #hf-liste textarea")?.focus();
+  });
+  $("#hf-kaydet").addEventListener("click", async () => {
+    const b = $("#hf-bolum").value, d = $("#hf-durum");
+    let L = HF[b];
+    if (b === "zaman") L = [...L].sort((a, c) => (parseInt(a.yil, 10) || 0) - (parseInt(c.yil, 10) || 0));  // çizelge yıla göre
+    $("#hf-kaydet").disabled = true; d.textContent = "Kaydediliyor…";
+    try {
+      const r = await yfetch("/yonetim/api/hafiza", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ bolum: b, liste: L }) });
+      const x = await r.json(); if (!x.ok) throw new Error(x.hata || "hata");
+      V.sehir[b] = JSON.parse(JSON.stringify(L)); HF = null; HF_DEGISTI = false; hfCiz();
+      d.textContent = `Kaydedildi (${x.sayi} madde). Site 1–2 dakika içinde güncellenir.`;
+    } catch (e) { d.textContent = "Kaydedilemedi: " + e.message; $("#hf-kaydet").disabled = false; }
+  });
 })();

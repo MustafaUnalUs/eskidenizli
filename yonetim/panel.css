@@ -115,3 +115,16 @@ details summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
 .cipler { display: flex; flex-wrap: wrap; gap: .3rem; max-height: 132px; overflow: auto; padding: .3rem 0; }
 .cipler button { min-height: 30px; padding: 0 .7rem; font-size: .82rem; font-weight: 600; background: #fff; color: var(--tk); border-color: #BFDCD9; }
 .cipler button[aria-pressed="true"] { background: var(--tk); color: #fff; border-color: var(--tk); }
+
+/* Şehrin hafızası */
+.hafiza-liste { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .8rem; }
+.hafiza-liste li { background: #fff; border: 1px solid #d9e2e0; border-radius: 12px; padding: .8rem; }
+.hf-alanlar { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem .7rem; }
+.hf-alanlar label { display: grid; gap: .2rem; font-size: .85rem; }
+.hf-alanlar .g1 { grid-column: span 1; } .hf-alanlar .g2 { grid-column: span 2; } .hf-alanlar .g3 { grid-column: span 3; } .hf-alanlar .tam { grid-column: 1 / -1; }
+.hf-alt { display: flex; align-items: center; gap: .4rem; margin-top: .5rem; flex-wrap: wrap; }
+.hf-resim { display: flex; gap: 4px; margin-right: auto; }
+.hf-resim img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
+.hf-resim .yok { font-size: .8rem; color: #b33; }
+@media (max-width: 700px) { .hf-alanlar { grid-template-columns: 1fr 1fr; } .hf-alanlar label { grid-column: 1 / -1 !important; } }
+#d-bilgi-kutu textarea, #d-bilgi-kutu input { width: 100%; }

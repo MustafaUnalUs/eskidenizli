@@ -16,6 +16,20 @@ export async function onRequestGet({ env }) {
 export async function onRequestPost({ request, env, data }) {
   const g = await request.json();
   if (g.islem === "sil") { await env.GELEN.delete(`b:${g.id}`); return json({ ok: true }); }
+  // elle ekleme: Facebook yorumu, telefonla anlatılan bilgi vb. doğrudan onaylı olarak yazılır
+  if (g.islem === "elle") {
+    const no = String(g.no || ""), metin = kirp(g.metin, 2000), gonderen = kirp(g.gonderen, 120), fid = kirp(g.fid, 80);
+    if (!/^\d{4,5}$/.test(no) || !metin || !fid) return json({ ok: false, hata: "Fotoğraf ve bilgi gerekli." }, 400);
+    if (!env.GITHUB_TOKEN) return json({ ok: false, hata: "GITHUB_TOKEN ayarlı değil." }, 503);
+    try {
+      await kaydet(env, async () => {
+        const B = await jsonOku(env, "data/bilgiler-onay.json", []);
+        B.push({ no, id: fid, metin, gonderen, tarih: bugun() });
+        return { mesaj: `Elle okur bilgisi eklendi (No. ${no})`, dosyalar: [{ yol: "data/bilgiler-onay.json", icerik: JSON.stringify(B, null, 1) + "\n" }], sonuc: true };
+      });
+      return json({ ok: true });
+    } catch (e) { return json({ ok: false, hata: "Kaydedilemedi: " + e.message }, 500); }
+  }
   // tek onay ya da toplu onay: hepsi tek değişiklikte GitHub'a yazılır
   const liste = g.islem === "onay_toplu" ? (g.liste || []) : g.islem === "onay" ? [g] : [];
   if (!liste.length) return json({ ok: false, hata: "Onaylanacak bilgi yok." }, 400);

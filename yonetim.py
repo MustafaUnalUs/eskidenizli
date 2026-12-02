@@ -25,5 +25,6 @@ def build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM=(), mekan=None):
         "benzer": json.loads((DATA / "benzer.json").read_text(encoding="utf-8")) if (DATA / "benzer.json").exists() else [],
         "cop": [list(x) for x in YONETIM_SILINEN],
         "gecmis": (json.loads(gp.read_text(encoding="utf-8")) if gp.exists() else [])[:150],
+        "sehir": json.loads((DATA / "sehir.json").read_text(encoding="utf-8")) if (DATA / "sehir.json").exists() else {},
     }
     (hedef / "veri.json").write_text(json.dumps(veri, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -21,6 +21,7 @@
     <button role="tab" data-sekme="foto" aria-selected="true">Fotoğraflar</button>
     <button role="tab" data-sekme="album">Albümler</button>
     <button role="tab" data-sekme="bilgi">Bilgiler <span id="bilgi-sayi"></span></button>
+    <button role="tab" data-sekme="hafiza">Şehrin hafızası</button>
     <button role="tab" data-sekme="gelen">Gelen kutusu</button>
     <button role="tab" data-sekme="yukle">Yükle</button>
     <button role="tab" data-sekme="cop">Çöp kutusu <span id="cop-sayi"></span></button>
@@ -76,6 +77,17 @@
     <p class="durum" id="y-durum" role="status" aria-live="polite"></p>
   </section>
 
+  <section id="s-hafiza" class="sekme" hidden>
+    <h2>Şehrin hafızası</h2>
+    <p>Sitedeki Zaman çizelgesi, Eski adlar, Kaybolan Denizli ve Çarşı ve esnaf sayfalarının maddeleri. Madde ekleyin, düzeltin ya da silin; “Kaydet ve yayınla” ile 1–2 dakikada sitede görünür. Fotoğraf numaralarını virgülle yazın (örn. 0211, 3376).</p>
+    <div class="arac"><label>Bölüm<select id="hf-bolum">
+      <option value="zaman">Zaman çizelgesi</option><option value="adlar">Eski adlar</option><option value="kaybolan">Kaybolan Denizli</option><option value="carsi">Çarşı ve esnaf</option></select></label>
+      <button id="hf-yeni" class="ince">+ Yeni madde</button></div>
+    <ol id="hf-liste" class="hafiza-liste"></ol>
+    <p class="dugmeler"><button id="hf-kaydet" disabled>Kaydet ve yayınla</button></p>
+    <p class="durum" id="hf-durum" role="status" aria-live="polite"></p>
+  </section>
+
   <section id="s-gelen" class="sekme" hidden>
     <h2>Gelen kutusu</h2>
     <p>Okurların <a href="/gonder/" target="_blank">eskidenizli.com/gonder/</a> sayfasından gönderdiği fotoğraflar. Fotoğrafı seçip açıklamasını düzeltin, albümünü seçin ve onaylayın.</p>
@@ -126,6 +138,11 @@
         <label>Ses dosyası <small>(WhatsApp sesli mesajı, mp3, m4a; en fazla 20 MB)</small><input type="file" id="d-ses" accept="audio/*,.opus,.ogg,.m4a,.mp3"></label>
         <div class="ikili"><label>Anlatan<input id="d-ses-kisi" maxlength="120" placeholder="Örn. Ahmet Yılmaz (82)"></label><label>Kısa not<input id="d-ses-not" maxlength="600" placeholder="Örn. 1950’lerde bu çarşıda çıraklık"></label></div>
         <p class="dugmeler"><button type="button" id="d-ses-yukle" class="ince">Sesi yükle ve yayınla</button></p><p class="durum" id="d-ses-durum"></p>
+      </details>
+      <details id="d-bilgi-kutu"><summary>Okur bilgisi ekle <small>(Facebook yorumu, telefonla anlatılan…)</small></summary>
+        <label>Bilgi<textarea id="d-bilgi" rows="3" maxlength="2000" placeholder="Örn. Ortadaki Arnavut kaldırımlı sokak Şeytan Pazarı’dır."></textarea></label>
+        <label>Kimden<input id="d-bilgi-kim" maxlength="120" placeholder="Örn. Ahmet Yılmaz (Facebook’taki paylaşıma yorum)"></label>
+        <p class="dugmeler"><button type="button" id="d-bilgi-ekle" class="ince">Bilgiyi ekle ve yayınla</button></p><p class="durum" id="d-bilgi-durum"></p>
       </details>
       <p class="dugmeler">
         <button value="kapak" id="d-kapak" class="ince">Albümün kapağı yap</button>
