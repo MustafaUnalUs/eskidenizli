@@ -1713,7 +1713,7 @@
   "id": "ibb-hrt-934",
   "kaynak": "gelen/ibb-hrt-934.jpg",
   "album": "ibb-ataturk-kitapligi",
-  "a": "Osmanlıca eski bir harita paftası: üstünde “Denizli” yazıyor; dağlar, dereler, yollar ve köyler işaretli.\nKaynak: İstanbul Büyükşehir Belediyesi Atatürk Kitaplığı (Hrt 934).",
+  "a": "Osmanlıca eski bir harita paftası: üstünde “Denizli” yazıyor; dağlar, dereler, yollar ve köyler işaretli.\nTürkçe okunuşlu hali: No. 3563.\nKaynak: İstanbul Büyükşehir Belediyesi Atatürk Kitaplığı (Hrt 934).",
   "t": 1796242596,
   "no": "3549",
   "tarih": "2026-12-02",
@@ -1846,6 +1846,16 @@
   "a": "Gayrimenkul Eski Eserler ve Anıtlar Yüksek Kurulu kararı, 11 Haziran 1983, No. A-4418: 13.11.1982 tarihli kararla tescil edilen Denizli sit alanlarıyla ilgili başvurular için Hüsrev Tayla başkanlığında bir heyetin yerinde inceleme yapmasına karar veriliyor. Kurul üyelerinin imzalarıyla (Prof. Orhan Alsaç, Prof. Doğan Kuban ve diğerleri).\nKaynak: İstanbul Büyükşehir Belediyesi Atatürk Kitaplığı (Bel Mtf 077853).",
   "t": 1796242875,
   "no": "3562",
+  "tarih": "2026-12-02",
+  "gonderen": "Mustafa Ünal"
+ },
+ {
+  "id": "ibb-hrt-934-turkce",
+  "kaynak": "gelen/ibb-hrt-934-turkce.jpg",
+  "album": "ibb-ataturk-kitapligi",
+  "a": "Osmanlıca Denizli harita paftası, Türkçe okunuşuyla (No. 3549’deki haritanın üzerine yazıldı).\nÖlçeği 1/210.000. Paftada Buldan Kazası, Kuyucak Nahiyesi, Sarayköy ve Menderes Nehri, Denizli şehri ve Denizli Kazası, Karacasu, Bozdoğan Kazası, Honaz ve Honaz Dağı, Tavas Kazası, Tavas Ovası ve Kale-i Tavas görülüyor. Kuzeyde Alaşehir, güneyde Köyceğiz paftaları ile birleşiyor. Yalnız büyük yer adları okundu; küçük köy adlarını okuyabilen yazsın.\nKaynak: İstanbul Büyükşehir Belediyesi Atatürk Kitaplığı (Hrt 934).",
+  "t": 1796243407,
+  "no": "3563",
   "tarih": "2026-12-02",
   "gonderen": "Mustafa Ünal"
  }
