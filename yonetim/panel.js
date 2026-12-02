@@ -321,6 +321,7 @@
     if (ad === "bilgi") { bilgiYukle(); yillarYukle(); }
     if (ad === "yukle") $("#y-album").innerHTML = albumSecenek("okurlardan");
     if (ad === "hafiza" && typeof hfCiz === "function") hfCiz();
+    if (ad === "video" && typeof vdCiz === "function") vdCiz();
   }
   $(".sekmeler").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) sekme(b.dataset.sekme); });
   $("#f-izgara").addEventListener("click", (e) => {
@@ -697,5 +698,53 @@
       V.sehir[b] = JSON.parse(JSON.stringify(L)); HF = null; HF_DEGISTI = false; hfCiz();
       d.textContent = `Kaydedildi (${x.sayi} madde). Site 1–2 dakika içinde güncellenir.`;
     } catch (e) { d.textContent = "Kaydedilemedi: " + e.message; $("#hf-kaydet").disabled = false; }
+  });
+
+  /* ---------- videolar ---------- */
+  const ytKimlik = (s) => { const m = String(s || "").trim().match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/) || String(s || "").trim().match(/^([A-Za-z0-9_-]{11})$/); return m ? m[1] : ""; };
+  async function vdIstek(govde) {
+    const r = await yfetch("/yonetim/api/videolar", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify(govde) });
+    const x = await r.json(); if (!x.ok) throw new Error(x.hata || "hata"); return x;
+  }
+  function vdCiz() {
+    const q = kucuk($("#v-ara").value), L = (V.videolar || []).filter(([, b]) => !q || kucuk(b).includes(q));
+    $("#v-liste").innerHTML = L.map(([yt, b, a]) => `<li data-yt="${esc(yt)}"><img src="https://i.ytimg.com/vi/${esc(yt)}/mqdefault.jpg" alt="" loading="lazy">
+      <div><input data-v="baslik" value="${esc(b)}" aria-label="Başlık"><textarea data-v="aciklama" rows="2" aria-label="Açıklama">${esc(a)}</textarea>
+      <p class="dugmeler"><a class="ince dugme" href="https://www.youtube.com/watch?v=${esc(yt)}" target="_blank" rel="noopener">YouTube’da aç</a>
+      <button type="button" class="ince" data-vkaydet>Değişikliği kaydet</button><button type="button" class="tehlike ince" data-vsil>Siteden kaldır</button></p></div></li>`).join("") || "<p>Video yok.</p>";
+  }
+  $("#v-ara").addEventListener("input", vdCiz);
+  $("#v-link").addEventListener("change", async () => {
+    const yt = ytKimlik($("#v-link").value); if (!yt) { $("#v-durum").textContent = "Bu bir YouTube bağlantısına benzemiyor."; return; }
+    $("#v-durum").textContent = "";
+    if ($("#v-baslik").value.trim()) return;
+    try { const d = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v=" + yt)}`)).json(); if (d.title) $("#v-baslik").value = d.title; } catch { /* başlık elle yazılır */ }
+  });
+  $("#v-ekle").addEventListener("click", async () => {
+    const yt = ytKimlik($("#v-link").value), baslik = $("#v-baslik").value.trim(), d = $("#v-durum");
+    if (!yt) { d.textContent = "Önce YouTube bağlantısını yapıştırın."; return; }
+    if (!baslik) { d.textContent = "Başlık yazın."; $("#v-baslik").focus(); return; }
+    d.textContent = "Ekleniyor…";
+    try {
+      await vdIstek({ islem: "ekle", youtube: yt, baslik, aciklama: $("#v-aciklama").value });
+      (V.videolar ||= []).unshift([yt, baslik, $("#v-aciklama").value]); vdCiz();
+      $("#v-link").value = $("#v-baslik").value = $("#v-aciklama").value = "";
+      d.textContent = "Eklendi. Videolar sayfasında 1–2 dakika içinde görünür.";
+    } catch (e) { d.textContent = "Eklenemedi: " + e.message; }
+  });
+  $("#v-liste").addEventListener("click", async (e) => {
+    const li = e.target.closest("li"); if (!li) return;
+    const yt = li.dataset.yt, v = V.videolar.find((x) => x[0] === yt);
+    try {
+      if (e.target.dataset.vsil !== undefined) {
+        if (!confirm(`“${v[1]}” siteden kaldırılsın mı? (YouTube’da durur.)`)) return;
+        e.target.disabled = true; await vdIstek({ islem: "sil", youtube: yt });
+        V.videolar = V.videolar.filter((x) => x[0] !== yt); vdCiz(); bildir("Kaldırıldı; site 1–2 dakika içinde güncellenir.");
+      } else if (e.target.dataset.vkaydet !== undefined) {
+        const b = li.querySelector('[data-v="baslik"]').value.trim(), a = li.querySelector('[data-v="aciklama"]').value;
+        e.target.disabled = true; await vdIstek({ islem: "duzenle", youtube: yt, baslik: b, aciklama: a });
+        v[1] = b; v[2] = a; e.target.disabled = false; bildir("Kaydedildi; site 1–2 dakika içinde güncellenir.");
+      }
+    } catch (err) { e.target.disabled = false; bildir("Olmadı: " + err.message, true); }
   });
 })();

@@ -22,6 +22,7 @@
     <button role="tab" data-sekme="album">Albümler</button>
     <button role="tab" data-sekme="bilgi">Bilgiler <span id="bilgi-sayi"></span></button>
     <button role="tab" data-sekme="hafiza">Şehrin hafızası</button>
+    <button role="tab" data-sekme="video">Videolar</button>
     <button role="tab" data-sekme="gelen">Gelen kutusu</button>
     <button role="tab" data-sekme="yukle">Yükle</button>
     <button role="tab" data-sekme="cop">Çöp kutusu <span id="cop-sayi"></span></button>
@@ -86,6 +87,20 @@
     <ol id="hf-liste" class="hafiza-liste"></ol>
     <p class="dugmeler"><button id="hf-kaydet" disabled>Kaydet ve yayınla</button></p>
     <p class="durum" id="hf-durum" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="s-video" class="sekme" hidden>
+    <h2>Videolar</h2>
+    <p>Sitedeki Videolar sayfası. Yeni video için YouTube’daki videonun bağlantısını yapıştırın; başlığı kendiliğinden gelir, isterseniz düzeltin. Kaldırdığınız video yalnız siteden kalkar, YouTube’da durur.</p>
+    <div class="yeni-video">
+      <label class="genis">YouTube bağlantısı<input id="v-link" placeholder="https://www.youtube.com/watch?v=… ya da https://youtu.be/…"></label>
+      <label class="genis">Başlık<input id="v-baslik" maxlength="200"></label>
+      <label class="genis">Açıklama <small>(isteğe bağlı)</small><textarea id="v-aciklama" rows="2" maxlength="3000"></textarea></label>
+      <p class="dugmeler"><button id="v-ekle" type="button">Videoyu ekle ve yayınla</button></p>
+      <p class="durum" id="v-durum" role="status" aria-live="polite"></p>
+    </div>
+    <label class="genis">Listede ara<input id="v-ara" type="search" placeholder="Başlıkta ara"></label>
+    <ol id="v-liste" class="video-liste"></ol>
   </section>
 
   <section id="s-gelen" class="sekme" hidden>

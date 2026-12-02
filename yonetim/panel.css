@@ -128,3 +128,12 @@ details summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
 .hf-resim .yok { font-size: .8rem; color: #b33; }
 @media (max-width: 700px) { .hf-alanlar { grid-template-columns: 1fr 1fr; } .hf-alanlar label { grid-column: 1 / -1 !important; } }
 #d-bilgi-kutu textarea, #d-bilgi-kutu input { width: 100%; }
+
+/* Videolar */
+.yeni-video { background: #fff; border: 1px solid #d9e2e0; border-radius: 12px; padding: .9rem; margin: 1rem 0 1.4rem; display: grid; gap: .5rem; }
+.yeni-video label, #s-video > label { display: grid; gap: .2rem; }
+.video-liste { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .7rem; }
+.video-liste li { display: grid; grid-template-columns: 160px 1fr; gap: .8rem; background: #fff; border: 1px solid #d9e2e0; border-radius: 12px; padding: .7rem; }
+.video-liste img { width: 160px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+.video-liste input, .video-liste textarea { width: 100%; margin-bottom: .3rem; }
+@media (max-width: 600px) { .video-liste li { grid-template-columns: 1fr; } .video-liste img { width: 100%; } }
