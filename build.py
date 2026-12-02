@@ -30,7 +30,7 @@ import sehir
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "70"
+ASSET_V = "71"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -301,6 +301,29 @@ def build_home():
         f'<li><a href="/yillar/{onyil_yolu(d)}/" aria-label="{d}’ler: {say[d]} fotoğraf">'
         f'<span class="ty-yil">{d}</span><span class="ty-ek">’{"ler" if (d // 10) % 10 in (0, 2, 5, 7, 8) else "lar"}</span>'
         f'<span class="ty-adet">{say[d]}</span></a></li>' for i, d in enumerate(sorted(say)))
+    import random as _r
+    def _vitrin_alb():
+        out = []
+        for a in ALB:
+            ac = re.sub(r"\s+", " ", (a.get("aciklama") or "").split("Alıntı")[0].split("Fotoğraf alıntısı")[0]).strip()
+            if len(a["foto"]) < 6 or len(ac) < 30:
+                continue
+            if len(ac) > 260:
+                ac = ac[:260].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+            yatay = [f for f in a["foto"] if f["w"] >= f["h"]] or a["foto"]
+            sec = [yatay[i * len(yatay) // 4]["id"] for i in range(4)] if len(yatay) >= 4 else [f["id"] for f in yatay[:4]]
+            out.append({"s": a["slug"], "a": a["ad"], "t": ac, "n": len(a["foto"]), "f": sec})
+        return out
+    VA = _vitrin_alb()
+    va0 = VA[(date.today().toordinal()) % len(VA)]
+    def _va_html(v):
+        k = "".join(f'<img src="{MEDYA}/k/{i}.webp" alt="" loading="lazy">' for i in v["f"])
+        return (f'<a class="va-kolaj" href="/fotograflar/{v["s"]}/" data-va-link tabindex="-1" aria-hidden="true">{k}</a>'
+                f'<div class="va-yazi"><p class="dosya">Albümden bir sayfa</p><h2 id="va-b"><a href="/fotograflar/{v["s"]}/" data-va-link data-va-ad>{E(v["a"])}</a></h2>'
+                f'<p class="va-t" data-va-t>{E(v["t"])}</p><p class="dugmeler"><a class="dugme" href="/fotograflar/{v["s"]}/" data-va-link><span><span data-va-n>{v["n"]}</span> fotoğrafı görün</span></a>'
+                f'<button type="button" class="dugme dugme-cizgi" data-va-baska>Başka bir albüm</button></p></div>')
+    vitrin_alb = (f'<section class="va" aria-labelledby="va-b" data-va>{_va_html(va0)}'
+                  f'<script type="application/json" id="va-veri">{json.dumps(VA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script></section>')
     body = f"""<section class="profil" aria-labelledby="g-ad">
   <picture class="kapak-foto"><source media="(min-width: 701px)" srcset="/img/giris-catalcesme-g.jpg?v={ASSET_V}"><source media="(max-width: 700px)" srcset="/img/giris-catalcesme-k.jpg?v={ASSET_V}"><img src="/img/giris-catalcesme.jpg?v={ASSET_V}" alt="Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar" width="2000" height="1000"></picture>
   <div class="profil-ic">
@@ -312,6 +335,7 @@ def build_home():
     <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
   </div>
 </section>
+{vitrin_alb}
 {sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
 {sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
 <section class="ana-blok" aria-labelledby="a-baslik">

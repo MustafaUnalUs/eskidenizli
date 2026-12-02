@@ -665,3 +665,24 @@ document.querySelectorAll(".yil-oy:not(.tn-yil)").forEach(yoHazirla);
   q.addEventListener("input", () => { if (V) ara(); else fetch("/veri/aileler.json").then((r) => r.json()).then((d) => { V = d; ara(); }); });
   const p = new URLSearchParams(location.search).get("q"); if (p) { q.value = p; q.dispatchEvent(new Event("input")); }
 })();
+
+/* Ana sayfa: her açılışta rastgele bir albüm, tanıtım yazısıyla */
+(() => {
+  const k = document.querySelector("[data-va]"), v = document.getElementById("va-veri");
+  if (!k || !v) return;
+  let L; try { L = JSON.parse(v.textContent); } catch { return; }
+  if (!L.length) return;
+  const M = (k.querySelector(".va-kolaj img") || {}).src?.replace(/\/k\/[^/]+$/, "") || "/medya";
+  let son = -1;
+  const goster = () => {
+    let i; do { i = Math.floor(Math.random() * L.length); } while (L.length > 1 && i === son);
+    son = i; const a = L[i], u = "/fotograflar/" + a.s + "/";
+    k.querySelectorAll("[data-va-link]").forEach((x) => { x.href = u; });
+    k.querySelector("[data-va-ad]").textContent = a.a;
+    k.querySelector("[data-va-t]").textContent = a.t;
+    k.querySelector("[data-va-n]").textContent = a.n;
+    k.querySelector(".va-kolaj").replaceChildren(...a.f.map((id) => { const im = new Image(); im.src = M + "/k/" + id + ".webp"; im.alt = ""; im.loading = "lazy"; return im; }));
+  };
+  goster();
+  k.querySelector("[data-va-baska]")?.addEventListener("click", goster);
+})();
