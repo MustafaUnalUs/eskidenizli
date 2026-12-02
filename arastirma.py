@@ -112,6 +112,7 @@ def build(H):
 
 
 KAYNAKLAR_ULU = [
+    ("Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Denizli Ulu Cami nasıl yıkıldı?” (1 Mayıs 2012)", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/"),
     ("Işıl Uçman (?), “Denizli Ulu Cami’nin Yıkımını Hafıza ve Kimlik Bağlamında Değerlendirmek”", "https://www.researchgate.net/publication/380485529_Denizli_Ulu_Cami-nin_Yikimini_Hafiza_ve_Kimlik_Baglaminda_Degerlendirmek"),
     ("Denizli Haber (Kent Belleği), “Denizli Ulu Cami nasıl yıkıldı?”", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/"),
     ("Denizli24 Haber, “Ulu Cami nasıl yıkıldı?”", "https://www.denizli24haber.com/amp/kultur-sanat/Ulu-Cami-Nasil-Yikildi/10185"),
@@ -124,6 +125,8 @@ KAYNAKLAR_ULU = [
 ]
 
 KAYNAKLAR_TABAKHANE = [
+    ("Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Vilayet konağı yıkılacak mı, yıkılmayacak mı?” (23 Ocak 2013)", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-vilayet-konagi-yikilacak-mi-yikilmayacak-mi/"),
+    ("Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Denizli’nin 1926 tarihli şehir planı” (24 Nisan 2012)", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizlinin-1926-tarihli-sehir-plani/"),
     ("Denizli İl Kültür ve Turizm Müdürlüğü, “Denizli’nin Kalemişi (Boyalı) Camileri”", "https://issuu.com/denizlikulturturizm/docs/denizlinin_kalemisi_camileri/40"),
     ("Denizli Haber, “Mimarlardan kalem işi cami gezisi”", "https://www.denizlihaber.com/kent/mimarlardan-kalem-isi-cami-gezisi/"),
     ("DRT TV, “Denizli’de tarihi camiler yıllara meydan okuyor”", "https://www.drttv.com/denizlide-tarihi-camiler-yillara-meydan-okuyor"),
@@ -163,7 +166,7 @@ def build_ulu(H):
 
 <section class="bolum ar-bolum">
 <h2>1. Şehrin ilk mührü</h2>
-<p>Denizli’ye 1250’lerde yerleşen Türkler önce Kaleiçi’ne yerleşti; hemen yanında Ulu Cami ve pazar yeri vardı. Eski Denizli okurlarının ve yerel yazarların ortak kanaati, Ulu Cami’nin Türklerin Denizli’deki ilk mührü olduğu yönünde.</p>
+<p>Araştırmacı yazar Hüsamettin Ataman’a göre Türklerin Denizli kent merkezine yerleşmesi 13. yüzyıl başlarındadır; Kaleiçi denilen kale 1236–1246 yılları arasında yapılmış ya da baştan esaslı bir onarım görmüştür. Kalenin hemen dışında pazar kurulur, pazarın yanında da bir hamam, bir çeşme ve bir cami yapılırdı: Ulu Cami ve Vakıf Hamamı böyle doğdu. Cami geniş bir avlunun içindeydi; bugünkü Babadağlılar Çarşısı’nın yerinde Ahi Toman (Duman) Tekkesi ve bir çeşme vardı. Eski Denizli okurlarının ve yerel yazarların ortak kanaati, Ulu Cami’nin Türklerin Denizli’deki ilk mührü olduğu yönünde.</p>
 <p>Caminin yapım tarihi konusunda kaynaklar birbirini tutmuyor. Yerel basında Selçuklu yapısı olduğunu gösteren raporlardan söz ediliyor; bir başka kaynak ise yapıyı 1368’de Germiyanoğlu Süleyman Şah’a bağlıyor. Yıkıldığında camide okunması güç, satırlar halinde Osmanlıca bir kitabe vardı; bu kitabenin bir onarım kaydı olduğu düşünülüyor ama metni henüz okunamadı. Kitabeyi okuyabilen ya da elinde okunmuş metni olan bize yazsın.</p>
 {ikili(foto("0210", "Yıkılan Ulu Cami’nin kitabesi."), foto("0582", "Ulu Cami’nin üst kat kapısı ve basamağın arkasında kalmış kitabe; arkada Özel İdare İşhanı."))}
 <p>Eski şehir planlarında caminin yeri açıkça görülüyor: 1910’da açılan İstasyon Caddesi’nin planında ve 1926 tarihli Denizli şehir planında Ulu Cami işaretli.</p>
@@ -185,10 +188,13 @@ def build_ulu(H):
 <h2>3. Yıkım: 13–14 Haziran 2002 gecesi</h2>
 <p>Yayımlanmış araştırma ve haberlerin anlattığı sıra şöyle:</p>
 <ul class="ar-liste">
+  <li><b>1986:</b> Denizli Belediyesi, “Ulu Cami Cuma ve bayram namazları için küçük kalıyor, yıkılıp yerine daha büyük bir cami yapılmalı” diyerek yıkımı uygun bulan bir karar aldı. Ardından eski caminin hemen arkasına büyük bir cami yapıldı ve ona da Ulu Cami adı verildi. (Belediye Başkanı Ziya Tıkıroğlu, Vali Necati Bilican.)</li>
+  <li><b>Kitabe:</b> Caminin kitabesine göre son büyük onarımını, 1896 depreminden 24 yıl sonra, Topal Ömer oğlu Hacı Salih bin Muhammed yaptırmıştı.</li>
   <li><b>Koruma kararı yoktu:</b> Cami için alınmış bir tescil ya da koruma kararı bulunmadığı için Mimarlar Odası’nın ve yerel basının itirazlarının hukuki dayanağı olmadı.</li>
   <li><b>Çelişen yazışmalar:</b> Bir kaynağa göre belediyenin Mart 2002 tarihli bir yazısında yıkımdan vazgeçilip binanın müze olarak kullanılacağı belirtilmişti. Vakıflar’ın da talimat gelinceye kadar yapıya dokunulmaması yönünde bir yazısı olduğu, yıkımdan haberi olmadığını söylediği aktarılıyor.</li>
   <li><b>Yıkım emri:</b> Kaynaklara göre Belediye Başkanı Ali Aygören, yetkisini başkan vekili Sait Portakal’a bırakmıştı; yıkım emrini başkan vekili verdi ve işin aynı gece bitirilmesi istendi.</li>
   <li><b>13–14 Haziran 2002 gecesi:</b> Cami bir gecede yıkıldı. Minaresi iki gece sonra indirildi; enkaz bir hafta içinde kaldırıldı.</li>
+  <li><b>Valinin sözü:</b> Hüsamettin Ataman’ın aktardığına göre zamanın valisi bir gazeteciye, turistlerin yeni cami yerine eski Ulu Cami’nin “kötü görüntülerini” çektiğini söylemişti. Caminin sahibi konumundaki Vakıflar Müdürlüğü yıkımdan haberi olmadığını açıkladı; şikâyetler ve davalardan sonuç alınamadı.</li>
   <li><b>Sonrası:</b> Ali Aygören yıllar sonra bir röportajda “Ulu Cami’yi yıkmakla hata yaptım” dedi; yıkılacağını bildiğini, ancak bir gecede yapılacağını bilmediğini söyledi. Mimarlar Odası Denizli Şubesi bundan sonra Denizli’deki dini yapıları belgeleme çalışması başlattı.</li>
 </ul>
 {foto("0208", "Haziran 2002: solda cami yıkılmış, minaresi ayakta; sağda minare de yıkılmış, enkaz halinde.", True)}
@@ -280,6 +286,7 @@ def build_tabakhane(H):
 
 <section class="bolum ar-bolum">
 <h2>4. Yeri: Vilayet binasının arkası</h2>
+<p>Caminin adı mahallesinden geliyor. Hüsamettin Ataman’ın 1926 tarihli şehir planına dayanarak yazdığına göre, bugünkü eski Vilayet binasının yerinde o yıllarda <b>tabakhane</b> vardı; Başpınar’dan çıkıp şehri dolaşan ve 17 değirmeni çeviren su, tabakhanenin ortasından, yani bugünkü binanın altından geçiyordu. Tabakhane taşınınca boş kalan arsayı tabakhane esnafı bağışladı; mimar Sabri Oran’ın projesiyle C.H.P. Talebe Yurdu’nun temeli 24 Temmuz 1943’te bu arsada atıldı. Bina yıllarca yarım kaldı, 1952’de Vilayet Konağı yapılmasına karar verildi ve 1953’te tamamlandı.</p>
 <p>1944–45’te C.H.P. Denizli Talebe Yurdu olarak yapılan, sonra Vilayet binası olan yapının inşaat fotoğraflarında cami binanın hemen arkasında görünüyor. Yurdun 1944 tarihli krokisinde de “yanındaki cami” işaretli. En açık kare, yurt binasının yan görünüşünü gösteren 25 Kasım 1945 tarihli fotoğraf: solda caminin kiremit çatısı, kemerli revakı ve şerefeli minaresi, sağda yükselen yeni bina bir arada.</p>
 {foto("3462", "“C.H.P. Denizli yurt binasının yan görünüşü, 25 Kasım 1945 günkü durumu.” Solda Tabakhane Camii.", True)}
 <figure class="ar-foto ar-genis"><img src="/img/arastirma/tb-vilayet.jpg" alt="Cami ile inşaat halindeki bina" width="1000" height="725" loading="lazy"><figcaption>Aynı fotoğraftan büyütme: caminin revakı, çatısı ve minaresi; sağda yurt (Vilayet) binası. (No. 3462)</figcaption></figure>
@@ -384,6 +391,8 @@ def build_renkler(H):
 
 
 KAYNAKLAR_TAS = [
+    ("Denizli Haber, Seval Uysal, “Taş atölyelerin dili olsa anlatsa…” (8 Nisan 2015)", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/tas-atolyelerin-dili-olsa-anlatsa/"),
+    ("Denizli Haber, Seval Uysal, “Zorlu Müzesi ne oldu?” (25 Ekim 2013)", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/zorlu-muzesi-ne-oldu/"),
     ("BirGün, “Mücadele sonuç verdi: Taş atölyeler kent müzesi olacak”", "https://www.birgun.net/haber/mucadele-sonuc-verdi-tas-atolyeler-kent-muzesi-olacak-336428"),
     ("Arkitera, “Taş binalar yıkılmayacak”", "https://www.arkitera.com/haber/tas-binalar-yikilmayacak/"),
     ("Arkitera, “Denizli’deki Taş Atölyeler müze olacak”", "https://www.arkitera.com/haber/denizlideki-tas-atolyeler-muze-olacak/"),
@@ -394,7 +403,6 @@ KAYNAKLAR_TAS = [
     ("Mimarlar Odası Denizli Şubesi, Mimarın Gündemi 2021/1", "https://www.denizlimimarlarodasi.org.tr/uploads/mimaringundemi/mimarin_gundemi_2021-1.pdf"),
     ("Evrensel, “Mimarlar Odası Denizli Şubesi, Taş Atölyelerin Kent Müzesi olmasındaki emeğinin yok sayılmasını eleştirdi”", "https://www.evrensel.net/haber/513887/mimarlar-odasi-denizli-subesi-tas-atolyelerin-kent-muzesi-olmasindaki-emeginin-yok-sayilmasini-elestirdi"),
     ("D20 Haber, Yaşar Tok, “Taş atölyeleri kim kurtardı?”", "https://d20haber.com/yazarlar/yasar-tok/tas-atolyeleri-kim-kurtardi/"),
-    ("Denizli Haber, Seval Uysal, “Taş atölyelerin dili olsa anlatsa…”", "https://www.denizlihaber.com/yazarlar/seval-uysal/tas-atolyelerin-dili-olsa-anlatsa/"),
     ("Denizli Büyükşehir Belediyesi, “Denizli’nin ilk ve tek Kent Müzesi açıldı”", "https://www.denizli.bel.tr/Default.aspx?k=haber-detay&id=22712"),
     ("Türkiye Müzeleri, “Denizli Kent Müzesi”", "https://www.turkishmuseums.com/museum/detail/22363-denizli-kent-muzesi/22363/1"),
 ]
@@ -413,8 +421,12 @@ def build_tas(H):
 
 <section class="bolum ar-bolum">
 <h2>1. Okul ve atölyeler</h2>
-<p>Taş atölyeler, Cumhuriyet’in ilk yıllarında kurulan Erkek Sanat Okulu’nun uygulama binalarıydı. Okul daha sonra Endüstri Meslek Lisesi, en son Yusuf Batur Endüstri Meslek Lisesi adını aldı. Yığma taş duvarlı, kiremit çatılı, geniş pencereli bu binalarda tesviye, metal, elektrik gibi bölümlerin atölyeleri vardı. Kuşaklar boyunca Denizli’nin ustaları, teknisyenleri burada yetişti; Eski Denizli sayfasının kurucusu Mustafa Ünal da bu okulun öğrencisiydi.</p>
-<p>Binaların yapım yılı kaynaklarda farklı geçiyor: bazı kaynaklar 1940’lı yıllar diyor, bazıları 1930’ların sonu. Bir kaynakta binaların, o yıllarda Almanya’dan Türkiye’ye gelen ustaların katkısıyla yapıldığı da yazıyor; bunu doğrulayan bir belge bulamadık. Arşivimizdeki bir fotoğraf “otuzlu yıllar” notuyla geliyor. Kesin tarihi bilen yazsın.</p>
+<p>Taş atölyeler, Erkek Sanat Okulu’nun uygulama binalarıydı. Okul, binası olmadan açılmış; ilk yıllarında geçici öğrenci yurdunun binasında ders vermişti. Okul daha sonra Endüstri Meslek Lisesi, en son Yusuf Batur Endüstri Meslek Lisesi adını aldı. Yığma taş duvarlı, kiremit çatılı, geniş pencereli bu binalarda tesviye, metal, elektrik gibi bölümlerin atölyeleri vardı. Kuşaklar boyunca Denizli’nin ustaları, teknisyenleri burada yetişti; Eski Denizli sayfasının kurucusu Mustafa Ünal da bu okulun öğrencisiydi.</p>
+<h3>Mimarı ve ustaları</h3>
+<p>Gazeteci Seval Uysal’ın 2015’te Denizli Haber’de yayımlanan araştırmasına göre taş atölyelerin mimarı <b>Selçuk Milar</b>’dır. 1917 İstanbul doğumlu Milar, Güzel Sanatlar Akademisi’nden sonra Ankara’da Erkek Teknik Öğretim Müşavirliği’nin mimari bürosunda Alman mimar Paul Bonatz’la birlikte çalıştı. Denizli Erkek Sanat Okulu’nun projesini 1943–45 arasında çizdi, inşaatın kontrolörlüğünü de yaptı; benzerini Malatya Erkek Sanat Okulu için de tasarladı. 1950 seçimlerindeki ünlü “Yeter! Söz milletindir” afişini hazırlayan da odur.</p>
+<p>Atölyeler 1945’te bitti. Aynı adadaki Vilayet binası 1953’te, Kız Meslek Lisesi 1957’de tamamlandı; üçü birlikte Birinci Cumhuriyet dönemi mimarisinin Denizli’deki örnekleriydi. Birbirine paralel, iç avlularla bağlanan üç taş binada torna, tesviye ve motor atölyeleri vardı. Mimar Cengiz Bektaş binaları “çağının en iyi örneklerinden biri” diye tanımlıyor.</p>
+<p>İnşaatı çocukken izleyenler arasında sanayici Esat Sivri ve Cengiz Bektaş da vardı. Mimar Süleyman Boz, babasının Çamlık dağından eşeklerle taş taşıdığını anlatır. Yapımda Denizli’deki Ermeni ve Yahudi taş ustalarının, Hitler Almanyası’ndan kaçıp Türkiye’ye sığınan ustaların da çalıştığı söylenir; bunu doğrulayan bir belge bulamadık.</p>
+<p class="ar-not">Arşivimizdeki bir fotoğraf “otuzlu yıllar” notuyla geliyor; kaynaklara göre binalar 1943–45’te yapıldığı için bu tarih yanlış olabilir. Bilen yazsın.</p>
 {ikili(foto("0524", "Erkek Sanat Okulu’nun taş binaları; arkada Gazi İlkokulu ve Karcı Dağı. Otuzlu yıllar."), foto("0507", "Altmışlarda Ulu Cami, müze, Vakıflar Hamamı, eski garaj ve taş atölyeler."))}
 {ikili(foto("0886", "Endüstri Meslek Lisesi, metal işleri atölyesi, 1979."), foto("0586", "Endüstri Meslek Lisesi; sağda metal işleri atölyesi."))}
 {ikili(foto("0887", "1984–85: okul bahçesinde 1-N Elektrik sınıfı; arkada eski Vilayet binası."), foto("0802", "Elektrik atölyesinin önü, 1986."))}
@@ -422,13 +434,13 @@ def build_tas(H):
 
 <section class="bolum ar-bolum">
 <h2>2. Yıkım kararı</h2>
-<p>Vilayet binasının yanındaki bu alana bir arkeoloji müzesi yapılması planlandı. Aydın Kültür Varlıklarını Koruma Bölge Kurulu 2010’da binaların tescilini kaldırdı; “tarihî değeri yok” denilerek yıkılmalarının önü açıldı. Okulun öteki binaları zamanla yıkıldı.</p>
+<p>Vilayet binasının yanındaki bu alana bir arkeoloji müzesi yapılması planlandı. İş insanı Ahmet Nazif Zorlu ile Kültür ve Turizm Bakanlığı arasında 22 Eylül 2012’de Laodikeia’da bir protokol imzalandı; mimar Kayhan Çakanel’in projesiyle Valilik binasının arkasına 14 bin metrekarelik bir “Zorlu Denizli Arkeoloji Müzesi” yapılacaktı. Taş atölyelerin yıkılması bu müzeye yer açmak içindi; müze ise hiç yapılmadı. Aydın Kültür Varlıklarını Koruma Bölge Kurulu 2010’da binaların tescilini kaldırdı; “tarihî değeri yok” denilerek yıkılmalarının önü açıldı. Okulun öteki binaları zamanla yıkıldı.</p>
 {foto("0798", "Yıkılan Endüstri Meslek Lisesi’nin giriş kapısı, 1986.", True)}
 </section>
 
 <section class="bolum ar-bolum">
 <h2>3. Mücadele</h2>
-<p>Mimarlar Odası Denizli Şubesi taş atölyelerin korunması için mücadele başlattı. Binaların önünde eylemler yapıldı; basına “süpürgeli eylem” diye yansıyan bir eylem de bunlardan biriydi.</p>
+<p>Dava sürerken binalar kendi hâline bırakıldı; Seval Uysal’ın deyişiyle “terk et, yak, yık” politikası işlemeye başladı. Mimarlar Odası Denizli Şubesi taş atölyelerin korunması için mücadele başlattı. Binaların önünde eylemler yapıldı; basına “süpürgeli eylem” diye yansıyan bir eylem de bunlardan biriydi.</p>
 <ul class="ar-liste">
   <li><b>31 Ocak 2014:</b> Mimarlar Odası, yıkımın durdurulması için Denizli İdare Mahkemesi’nde dava açtı.</li>
   <li><b>6 Şubat 2014:</b> Mahkeme yürütmeyi durdurma kararı verdi. Dava süresince iki kez bilirkişi keşfi yapıldı, farklı tarihlerde beş ayrı yürütmeyi durdurma kararı verildi.</li>
@@ -467,6 +479,12 @@ def build_tas(H):
 
 
 KAYNAKLAR_HOYRAT = [
+    ("Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Türkler Denizli’ye ne zaman geldi?” (31 Ağustos 2012)", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/turkler-denizliye-ne-zaman-geldi-3/"),
+    ("Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Denizli’nin 1926 tarihli şehir planı” (24 Nisan 2012)", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizlinin-1926-tarihli-sehir-plani/"),
+    ("Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Denizli Ulu Cami nasıl yıkıldı?” (1 Mayıs 2012)", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/"),
+    ("Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Delikliçınar Yeni Cami nasıl yapıldı?” (4 Haziran 2012)", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/deliklicinar-yeni-cami-nasil-yapildi/"),
+    ("Denizli Haber, Seval Uysal, “Şehir hakkı için Koca Mektep’e dokunma!” (27 Mart 2015)", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/sehir-hakki-icin-koca-mektepe-dokunma/"),
+    ("Denizli Haber, Seval Uysal, “Zorlu Müzesi ne oldu?” (25 Ekim 2013)", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/zorlu-muzesi-ne-oldu/"),
     ("TDV İslâm Ansiklopedisi, “Denizli”", "https://islamansiklopedisi.org.tr/denizli"),
     ("“Denizli ve Çevresinde Avşar Türkmenleri” (makale, DergiPark)", "https://dergipark.org.tr/en/download/article-file/2891880"),
     ("Vikipedi, “Kaleiçi, Merkezefendi”", "https://tr.wikipedia.org/wiki/Kalei%C3%A7i,_Merkezefendi"),
@@ -482,7 +500,7 @@ KAYNAKLAR_HOYRAT = [
     ("Denizli Haber, “Belleğini yitiren kent: Denizli”", "https://arsiv.denizlihaber.com/ozgun/kahve-sohbetleri/bellegini-yitiren-kent-denizli/"),
     ("Denizli Haber, “Kimliğini arayan şehir…”", "https://arsiv.denizlihaber.com/ozgun/isin-asli/kimligini-arayan-sehir/"),
     ("Denizli Haber, “Denizli’nin Vilayet binasıyla imtihanı”", "https://www.denizlihaber.com/ozgun/isin-asli/denizlinin-vilayet-binasiyla-imtihani/"),
-    ("Denizli Haber, “Vilayet konağı yıkılacak mı, yıkılmayacak mı?”", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-vilayet-konagi-yikilacak-mi-yikilmayacak-mi/"),
+    ("Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Vilayet konağı yıkılacak mı, yıkılmayacak mı?” (23 Ocak 2013)", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-vilayet-konagi-yikilacak-mi-yikilmayacak-mi/"),
     ("Haber Acıpayam, “Valilik taşındı” (Mayıs 2013)", "https://www.haberacipayam.com/haber/VALiLiK-TAsINDI-3399"),
     ("EMO Denizli Şubesi, “Kız Meslek Lisesi yıkımı ile ilgili savcılığa suç duyurusu”", "https://www.emo.org.tr/genel/bizden_detay.php?kod=77179&tipi=2&sube=3"),
     ("Denizli Post, “Denizli’de bir tarih daha yıkıldı”", "https://denizlipost.com/kent/denizlide-bir-tarih-daha-yikildi/"),
@@ -504,14 +522,14 @@ def build_hoyrat(H):
 
 <section class="bolum ar-bolum">
 <h2>1. Başlangıç: Kaleiçi</h2>
-<p>Denizli’nin bugünkü yerinde ilk Türk yerleşimi Kaleiçi’dir. Türkler 11. yüzyılın sonlarından itibaren bölgeye geldiklerinde, antik Laodikeia’ya yerleşmediler. Eski kent zamanla terk edildi; adı Türkçede “Lâdik” oldu. Yeni yerleşim, suyu bol olduğu için bugünkü Kaleiçi’nde kuruldu. 1333’te buradan geçen İbn Battuta, Lâdik’e “Donguzlu” da dendiğini yazar; şehrin adı zamanla Tonguzlu, sonra Denizli’ye döndü.</p>
-<p>Kaleiçi Selçuklular, Lâdik (İnançoğulları) Beyliği, Germiyanoğulları ve Osmanlılar döneminde şehrin kalbi oldu. Surların 13. yüzyılda Selçuklu valisi Seyfeddin Karasungur tarafından yaptırıldığı ya da onarıldığı yazılır. Aynı vali, Esedüddin Ayaz’ın temelini attığı hamamı 1246’da tamamlatmıştır; bugün “Germiyanoğulları Hamamı” diye bilinen bu yapı hâlâ ayakta. Türklerin şehirdeki ilk camilerinden Ulu Cami de Kaleiçi’nin hemen yanındaydı.</p>
+<p>Denizli’nin bugünkü yerinde ilk Türk yerleşimi Kaleiçi’dir. Türkler bu topraklarda ilk kez 1070’te göründü; Laodikeia bölgesi 1076–77’de alındı, Haçlı seferleriyle el değiştirdi ve 1206–1207’de kesin olarak Selçuklulara geçti. Türkler antik Laodikeia’ya yerleşmediler. Eski kent zamanla terk edildi; adı Türkçede “Lâdik” oldu. Yeni yerleşim, suyu bol olduğu için bugünkü Kaleiçi’nde kuruldu. 1333’te buradan geçen İbn Battuta, Lâdik’e “Donguzlu” da dendiğini yazar; şehrin adı zamanla Tonguzlu, sonra Denizli’ye döndü.</p>
+<p>Kaleiçi Selçuklular, Lâdik (İnançoğulları) Beyliği, Germiyanoğulları ve Osmanlılar döneminde şehrin kalbi oldu. Surların 13. yüzyılda, 1236–1246 yılları arasında Selçuklu valisi Seyfeddin Karasungur tarafından yaptırıldığı ya da baştan onarıldığı yazılır. İbn Battuta Denizli’yi yedi camisi ve güzel çarşılarıyla Anadolu’nun en güzel şehirlerinden biri sayar. Aynı vali, Esedüddin Ayaz’ın temelini attığı hamamı 1246’da tamamlatmıştır; bugün “Germiyanoğulları Hamamı” diye bilinen bu yapı hâlâ ayakta. Türklerin şehirdeki ilk camilerinden Ulu Cami de Kaleiçi’nin hemen yanındaydı.</p>
 {ikili(foto("0730", "Osmanlı döneminde Kaleiçi Çarşısı; kemerli bir kapı, dükkânlar ve kalabalık. Yılı bilinmiyor."), foto("1902", "Kaleiçi’nde 1246’da tamamlanan hamam, bugün Germiyanoğulları Hamamı."))}
 </section>
 
 <section class="bolum ar-bolum">
 <h2>2. Kaleiçi’nin silinişi</h2>
-<p>Kaynaklarda dış surların zamanla tamamen yok olduğu, iç surların ise ancak yer yer izlerinin kaldığı yazılır. Kaleiçi’nin asıl silinişi 1960’lar ve 1970’lerde oldu. Eski dükkânlar, kapılar, çeşmeler, hanlar birer birer yıkıldı; yerlerine beton işhanları yükseldi. Kaleiçi Çeşmesi bugünkü Babadağlılar İşhanı’nın orada duruyordu, o da gitti.</p>
+<p>Kaynaklarda dış surların zamanla tamamen yok olduğu, iç surların ise ancak yer yer izlerinin kaldığı yazılır. Kaleiçi’nin asıl silinişi 1960’lar ve 1970’lerde oldu. Eski dükkânlar, kapılar, çeşmeler, hanlar birer birer yıkıldı; yerlerine beton işhanları yükseldi. Kaleiçi Çeşmesi bugünkü Babadağlılar İşhanı’nın orada duruyordu, o da gitti. Aynı yerde bir zamanlar şehrin yapılanmasına yön veren Ahi Toman (Duman) Tekkesi vardı.</p>
 {ikili(foto("3325", "Kaleiçi Aydın Kapısı, 1974–1980. Hasan Gönüllü arşivi."), foto("3338", "Kaleiçi’nin alt tarafı, Ahi Sinan Caddesi’ne bakış: yıkım ve kamyon, 1974–1980. Hasan Gönüllü arşivi."))}
 {ikili(foto("0349", "Babadağlılar İşhanı inşaatı, 1973–1974."), foto("0057", "Bugünkü Belediye İşhanı’nın temeli. Burada tarihi bir han vardı."))}
 <p>Belediye İşhanı yapılmadan önce o alanda tarihi bir han olduğu biliniyor. Kaleiçi’nin son surlarının da orada olduğu anlatılır; ama bunu doğrulayan bir belge ya da fotoğraf bulamadık. Bilen yazsın.</p>
@@ -524,7 +542,8 @@ def build_hoyrat(H):
 <section class="bolum ar-bolum">
 <h2>3. Hızla büyüyen şehir</h2>
 <p>1920’lerden 1950’ye kadar sakin büyüyen Denizli, 1950’den sonra göçle hareketlendi. Karayolları gelişti, dokuma ve tekstil büyüdü, çevre köylerden ve ilçelerden şehre göç başladı. Sanayi şehrin içinde kurulduğu için bir yanda gecekondular, öte yanda yoğun apartmanlaşma başladı; eski şehir silueti kayboldu.</p>
-<p>Bu dönemde yollar da genişledi. 1950’lerde Belediye Başkanı Turan Bahadır döneminde İstiklal Caddesi genişletilirken asırlık çınarlar kesildi; 1964’te yerlerine Antalya’dan getirilen palmiyeler dikildi. 1960’ların imar planlarının eski sokakları korumayı öngördüğü, ama bunun uygulanamadığı, Mimarlar Odası’nın mücadelesinin de sonuç vermediği anlatılır. 1976 depremi şehrin dönüşümünde bir kırılma noktası oldu; depremler bahane edilerek sokak sokak tarihi çevrenin yok edildiği yazılır.</p>
+<p>Hüsamettin Ataman’ın yazdığına göre Denizli çağdaş anlamda bir imar planına ancak 1970’lerde kavuştu; o zamana kadar belediye, 1926’da Fransız harita mühendisleriyle hazırlanan, Osmanlı harfleriyle yazılmış şehir planını kullandı. Bu plan, kaybolan şehrin en ayrıntılı belgesidir: 21 mezarlık, 17 değirmen, Kaleiçi’nin tek tek işaretlenmiş dükkânları. Bugünkü yeni Ulu Cami’nin, Borsa’nın ve çok katlı otoparkın yeri o planda şehrin en büyük mezarlığı Zeytinlik Mezarlığı’dır.</p>
+<p>Bu dönemde yollar da genişledi. 1950’lerde Belediye Başkanı Turan Bahadır döneminde İstiklal Caddesi genişletilirken asırlık çınarlar kesildi; 1964’te yerlerine Antalya’dan getirilen palmiyeler dikildi. Delikliçınar’ın eski camisi Fatma Hoca Camii de bu genişletme sırasında, yerine Yeni Cami yapılırken yıkıldı; meydanın buluşma yeri Meserret Kıraathanesi ve Oteli de 1980’lerde gitti. 1960’ların imar planlarının eski sokakları korumayı öngördüğü, ama bunun uygulanamadığı, Mimarlar Odası’nın mücadelesinin de sonuç vermediği anlatılır. 1976 depremi şehrin dönüşümünde bir kırılma noktası oldu; depremler bahane edilerek sokak sokak tarihi çevrenin yok edildiği yazılır.</p>
 {ikili(foto("0472", "1963: Vilayet ve Meslek Lisesi; ileride Ulu Cami’nin minaresi."), foto("0468", "Özel İdare İşhanı’nın temel kazısı, 1974. Bina 2019’da yıkıldı."))}
 <h3>Asıl başrol: rant</h3>
 <p>Bu yıkımda yalnızca yerel yönetimlerin rolü yok. Asıl başrolü, eski evini, dükkânını, hanını bir an önce yıkıp yerine kat çıkmak isteyen arsa sahiplerinin rant iştahı oynadı. Yap-sat ile yükselen her apartman, bir bahçeli evin, bir çeşmenin, bir sokağın sonu oldu. Yerel yönetimler ve kurullar bu iştahı çoğu zaman durdurmadı; kimi zaman yolunu açtı.</p>
@@ -537,20 +556,22 @@ def build_hoyrat(H):
   <li><b>1953:</b> Delikliçınar’daki Fatma Hoca Camii, Yeni Cami yapılırken yıkıldı.</li>
   <li><b>1962:</b> Türkiye’nin ilk özel hastanesi olarak anılan Dr. Hamdi Berkman’ın hastanesi yıkıldı.</li>
   <li><b>1960’lar–1970’ler:</b> Kaleiçi’nin büyük bölümü, Kaleiçi Çeşmesi, Belediye İşhanı’nın yerindeki tarihi han.</li>
-  <li><b>1970’ler:</b> 1933’te Halkevi olarak yapılan, sonra belediye binası olan yapı yıkıldı; yerinde bugün Atatürk Parkı var. Eski Hükümet Konağı da yıkılanlar arasında.</li>
+  <li><b>1970’ler:</b> 1933’te Halkevi olarak yapılan, sonra belediye binası olan yapı yıkıldı; yerinde bugün Atatürk Parkı var. Bugünkü Cumhuriyet Parkı’nın yerindeki, 1884’te yapılan ilk Hükümet Konağı da 1970’lerde yıkıldı.</li>
+  <li><b>1980’ler:</b> Delikliçınar’daki Meserret Kıraathanesi ve Oteli yıkıldı.</li>
   <li><b>1983 sonrası:</b> Bir uzman raporunda korunması önerilen <a href="/arastirma/caybasi/">Çaybaşı evleri</a> yıkıldı.</li>
-  <li><b>2002:</b> 750 yılı aşkın <a href="/arastirma/ulu-cami/">Ulu Cami</a> bir gece yıkıldı.</li>
+  <li><b>2002:</b> Yıkımı için belediye 1986’da karar almıştı; 750 yılı aşkın <a href="/arastirma/ulu-cami/">Ulu Cami</a> Haziran 2002’de bir gece yıkıldı.</li>
   <li><b>18 Haziran 2010:</b> Kız Meslek Lisesi gece başlayan bir yıkımla yok edildi; Elektrik Mühendisleri Odası Denizli Şubesi savcılığa suç duyurusunda bulundu.</li>
   <li><b>2011:</b> Vakıflar Öğrenci Yurdu yıkıldı.</li>
   <li><b>2019:</b> Özel İdare İşhanı yıkıldı; arkasından Germiyanoğulları Hamamı yeniden göründü.</li>
 </ul>
 {ikili(foto("3363", "Halkevi, sonra Belediye binası: yıkılmadan önce ve sonra. Yanda Gazi İlkokulu ve çok sonra yıkılan Kız Meslek Lisesi."), foto("0631", "Kız Meslek Lisesi, 1965."))}
+<p>Hüsamettin Ataman, 2013’te yazdığı bir yazıda Denizlililerin bir araya geldiğinde sıraladığı “keşke”leri şöyle aktarır: “Keşke Ulu Cami yıkılmasaydı, keşke Memleket Hastanesi yıkılmasaydı, keşke ilk Hükümet Konağı yıkılmasaydı, keşke İncilipınar’daki eski havuz parkın bir köşesinde korunsaydı, keşke Kız Meslek Lisesi yıkılmasaydı, keşke eski Vali Evi yıkılmasaydı, keşke Kurşunluoğlu Konağı yanmasaydı…” Ve ekler: “Bu keşkeler konusunda, birkaç olumlu girişim dışında, Denizli iyi bir sınav veremedi ne yazık ki.”</p>
 <p>Tam liste ve fotoğraflar için: <a href="/kaybolan-denizli/">Kaybolan Denizli</a>.</p>
 </section>
 
 <section class="bolum ar-bolum">
 <h2>5. Okulların yerine yeni Valilik</h2>
-<p>Vilayetin çevresi bir zamanlar şehrin okul mahallesiydi: Gazi İlkokulu, Kız Meslek Lisesi, Erkek Sanat Okulu’nun (Endüstri Meslek Lisesi) taş binaları. 2009’da bu alan için bir yanda kent müzesi ve kent meydanı tartışılırken, öte yanda yeni Valilik binasının yapımına başlandı. Kız Meslek Lisesi 2010’da yıkıldı, Endüstri Meslek Lisesi’nin binaları da gitti. Valilik 7 Mayıs 2013’te yeni binasına taşındı.</p>
+<p>Vilayetin çevresi bir zamanlar şehrin okul mahallesiydi: Gazi İlkokulu, Kız Meslek Lisesi, Erkek Sanat Okulu’nun (Endüstri Meslek Lisesi) taş binaları. 2009’da bu alan için bir yanda kent müzesi ve kent meydanı tartışılırken, öte yanda yeni Valilik binasının yapımına başlandı. Kız Meslek Lisesi 2010’da, “Hükümet Konağı ve dev meydan projesi” çerçevesinde yıkıldı. 2012’de Valilik binasının arkasına Zorlu Arkeoloji Müzesi yapılacağı açıklandı, taş atölyeler bunun için yıkılmak istendi; müze yapılmadı. 2015’te sıra şehrin en eski okul binalarından Koca Mektep’e (Denizli Lisesi) geldi: binanın belediyeye devri gündeme geldi, mezunları “Okuluma dokunma” diyerek karşı çıktı. Endüstri Meslek Lisesi’nin binaları da gitti. Valilik 7 Mayıs 2013’te yeni binasına taşındı.</p>
 <p>Okulların yerinde bugün, şehrin hiçbir geçmişine benzemeyen ucube bir Valilik binası duruyor. Endüstri Meslek Lisesi’nin yalnızca taş atölyeleri, Mimarlar Odası’nın açtığı davalarla kurtarılabildi; bugün <a href="/arastirma/tas-atolyeler/">Denizli Kent Müzesi</a>.</p>
 {foto("0529", "Sağda Sanat Okulu, karşıda yeni yıkılan Özel İdare İşhanı.", True)}
 </section>
@@ -586,13 +607,40 @@ DOSYALAR = [("/arastirma/hoyratca-yasanan-sehir/", "Hoyratça yaşanan bir şehi
             ("/arastirma/tas-atolyeler/", "Taş Atölyeler: yıkımdan müzeye", "0524", "Yıkılmak istenen okul atölyeleri bugün Kent Müzesi.")]
 
 
+
+OKUMALAR = [
+    ("Hüsamettin Ataman, Kent Belleği", [
+        ("Türkler Denizli’ye ne zaman geldi?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"turkler-denizliye-ne-zaman-geldi-3/"),
+        ("Denizli’nin 1926 tarihli şehir planı", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizlinin-1926-tarihli-sehir-plani/"),
+        ("Denizli Ulu Cami nasıl yıkıldı?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizli-ulu-cami-nasil-yikildi/"),
+        ("Delikliçınar Yeni Cami nasıl yapıldı?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"deliklicinar-yeni-cami-nasil-yapildi/"),
+        ("Delikliçınar adı ne zaman ve nasıl değiştirildi?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"deliklicinar-adi-ne-zaman-ve-nasil-degistirildi/"),
+        ("Vilayet konağı yıkılacak mı, yıkılmayacak mı?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizli-vilayet-konagi-yikilacak-mi-yikilmayacak-mi/"),
+        ("Tanzimat’tan bu yana Denizli’de eğitim", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"tanzimattan-bu-yana-denizlide-egitim-husamettin-ataman/"),
+        ("Denizli’nin tramvay meselesi", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizlinin-tramvay-meselesi/"),
+        ("Denizli’de ilk futbol", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizlide-ilk-futbol/"),
+        ("Belediye başkanı Atatürk Anıtı’na neden muhalefet etti?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"belediye-baskani-denizli-ataturk-anitina-neden-muhalefet-etti/"),
+        ("1935 tarihli Babadağ şehir planı", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"1935-tarihli-babadag-sehir-plani/"),
+    ]),
+    ("Seval Uysal", [
+        ("Taş atölyelerin dili olsa anlatsa…", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/"+"tas-atolyelerin-dili-olsa-anlatsa/"),
+        ("Şehir hakkı için Koca Mektep’e dokunma!", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/"+"sehir-hakki-icin-koca-mektepe-dokunma/"),
+        ("Zorlu Müzesi ne oldu?", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/"+"zorlu-muzesi-ne-oldu/"),
+    ]),
+]
+
+
 def build_dizin(H):
     E, MEDYA, no_f, foto, ikili, kaynakca = _ortak(H)
     kart = "".join(f'<a class="sh-kart ar-kart" href="{u}"><img src="{MEDYA}/k/{no_f[n]["id"]}.webp" alt="" loading="lazy"><b>{E(t)}</b><span>{E(a)}</span></a>'
                    for u, t, n, a in DOSYALAR if n in no_f)
+    okuma = "".join(f'<h3>{E(b)}</h3><ul>' + "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{E(t)}</a></li>' for t, u in L) + "</ul>" for b, L in OKUMALAR)
     body = f"""<header class="sayfa-bas"><p class="dosya">Şehrin hafızası</p><h1>Araştırma <em>dosyaları</em></h1>
 <p class="giris">Kaybolan yapıların ve değişen sokakların hikâyesi; arşivdeki fotoğraflar, devlet belgeleri ve yayımlanmış kaynaklarla.</p></header>
-<section class="bolum ust-yok"><div class="ar-dizin">{kart}</div></section>"""
+<section class="bolum ust-yok"><div class="ar-dizin">{kart}</div></section>
+<section class="bolum arastirma"><h2>Denizli Haber arşivinden okumalar</h2>
+<p>Bu dosyaları hazırlarken Denizli Haber’in arşivinden çok yararlandık. Araştırmacı yazar Hüsamettin Ataman’ın “Kent Belleği” yazıları ve gazeteci Seval Uysal’ın şehrin kaybolan yapıları için yazdıkları, eski Denizli’yi merak edenler için değerli bir kaynak.</p>
+{okuma}</section>"""
     H["write"]("/arastirma/", H["layout"]("/arastirma/", "Araştırma dosyaları", body, desc="Eski Denizli araştırma dosyaları: Çaybaşı, Ulu Cami, Tabakhane Camii, Denizli’nin renkleri, Taş Atölyeler.", cls="sehir-s"))
 
 
