@@ -686,3 +686,7 @@ document.querySelectorAll(".yil-oy:not(.tn-yil)").forEach(yoHazirla);
   goster();
   k.querySelector("[data-va-baska]")?.addEventListener("click", goster);
 })();
+// Geri düğmesi: siteden gelindiyse bir önceki sayfaya döner, değilse albümlere/ana sayfaya gider
+(function(){var g=document.getElementById('geri-dugme');if(!g)return;
+g.addEventListener('click',function(e){var r=document.referrer;
+try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(x){}});})();
