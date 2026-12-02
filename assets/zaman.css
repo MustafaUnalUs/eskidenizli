@@ -732,3 +732,27 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .va-t { margin: 0 0 1.1rem; color: var(--soluk); line-height: 1.6; }
 @media (max-width: 760px) { .va { grid-template-columns: 1fr; padding: 1.8rem 1.25rem 2.6rem; } }
 .va .dugmeler { margin-bottom: 0; flex-wrap: wrap; }
+
+/* Kitaplık: Mustafa Ünal'ın kitapları */
+.yayinlar { --bant: var(--bant-2); background: var(--bant); box-shadow: 0 0 0 100vmax var(--bant); clip-path: inset(0 -100vmax); }
+.yy-bas { max-width: 62ch; margin-bottom: 1.4rem; }
+.yy-bas .dosya { color: var(--tk); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0 0 .4rem; }
+.yy-bas h2 { margin: 0 0 .6rem; }
+.yy-bas p:last-child { color: var(--soluk); margin: 0; }
+.yy-ara { font: 700 1.05rem/1.2 "Archivo", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--tk); margin: 1.6rem 0 .8rem; }
+.yy-liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.yy-iki { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.yy-kart { display: grid; grid-template-columns: 96px 1fr; gap: 1rem; align-items: start; background: var(--baski); border-radius: 14px; padding: 1rem; box-shadow: inset 0 0 0 1px var(--cizgi); }
+.yy-buyuk { grid-template-columns: 130px 1fr; }
+.yy-kapak img { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 6px 14px -6px rgba(0,0,0,.45); display: block; transition: transform .25s; }
+.yy-kart:hover .yy-kapak img { transform: translateY(-3px); }
+.yy-tur { margin: 0 0 .2rem; font-size: .8rem; font-weight: 600; color: var(--tk); }
+.yy-kart h3 { margin: 0 0 .2rem; font: 800 1.35rem/1.1 "Archivo", sans-serif; font-stretch: 72%; }
+.yy-kart h3 a { color: var(--murekkep); text-decoration: none; }
+.yy-kart h3 a:hover { color: var(--tk); }
+.yy-kim { margin: 0 0 .5rem; font-size: .88rem; color: var(--soluk); }
+.yy-yazi > p:not([class]) { margin: 0 0 .6rem; font-size: .95rem; line-height: 1.5; }
+.yy-git { margin: 0; font-weight: 700; }
+.yy-git a { color: var(--tk); text-decoration: none; }
+.yayinlar .dugmeler { margin-top: 1.4rem; }
+@media (max-width: 900px) { .yy-liste, .yy-iki { grid-template-columns: 1fr; } }

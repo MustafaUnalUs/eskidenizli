@@ -11,6 +11,41 @@ KITAPLAR = [
 ]
 
 
+YAYIN = "https://mustafaunal.tr"
+YAYINLAR = [
+    ("bana-koyunu-anlat", "Bana Köyünü Anlat", "Sabit Kızılhan · Editör: Mustafa Ünal", "Sözlü tarih",
+     "Acıpayam köylerinde yaşamış ve yaşayan insanların ağzından, kendi cümleleriyle: yoksulluğun, emeğin, geleneğin ve değişimin izini süren bir sözlü tarih.", True),
+    ("kelekcide-yasamak", "Kelekçi’de Yaşamak", "Dr. Oktar Öner · Yayına hazırlayan: Mustafa Ünal", "Hatıra kitabı",
+     "Kelekçi kasabasına dair köşe yazıları, el yazması mektuplar ve fotoğraflardan derlenen bir hafıza kitabı; Oktar Öner’in vasiyeti üzerine yayına hazırlandı.", True),
+    ("icimde-kalan-cocuk", "İçimde Kalan Çocuk", "Mustafa Ünal · US’lu Anlatılar I", "Anı",
+     "Çocukluğun saf pusulasından vicdana uzanan ilk on dört yıl.", False),
+    ("karanlik-odada-yedi-ay", "Karanlık Odada Yedi Ay", "Mustafa Ünal · US’lu Anlatılar II", "Anı",
+     "1990’da Ankara-Akyurt’ta geçen yedi ay ve otuz beş yıl sonra yeniden açılan bir hayat.", False),
+    ("uslu-dusler", "US’lu Düşler", "Mustafa Ünal · US’lu Anlatılar III", "Kısa yazılar",
+     "Aç, oku, bitir: zihni dürtmeyi sürdüren küçük bir beyin jimnastiği.", False),
+]
+
+
+def yayinlar_html(E):
+    def kart(slug, ad, kim, tur, metin, buyuk):
+        u = f"{YAYIN}/kitaplar/{slug}/"
+        return (f'<article class="yy-kart{" yy-buyuk" if buyuk else ""}"><a class="yy-kapak" href="{u}" rel="noopener" tabindex="-1" aria-hidden="true">'
+                f'<img src="/img/yayin/{slug}.webp?v=1" alt="" loading="lazy" width="400" height="620"></a>'
+                f'<div class="yy-yazi"><p class="yy-tur">{E(tur)}</p><h3><a href="{u}" rel="noopener">{E(ad)}</a></h3><p class="yy-kim">{E(kim)}</p>'
+                f'<p>{E(metin)}</p><p class="yy-git"><a href="{u}" rel="noopener">Oku, dinle, indir →</a></p></div></article>')
+    yerel = "".join(kart(*x) for x in YAYINLAR if x[5])
+    seri = "".join(kart(*x) for x in YAYINLAR if not x[5])
+    return f"""<section class="bolum yayinlar" id="yayinlarimiz" aria-labelledby="yy-b">
+  <div class="yy-bas"><p class="dosya">Bizim yayınlarımız</p><h2 id="yy-b">Mustafa Ünal’ın kitapları</h2>
+  <p>Eski Denizli’yi hazırlayan Mustafa Ünal’ın yazdığı ve yayına hazırladığı kitaplar. Hepsi ücretsiz: mustafaunal.tr’de bölüm bölüm okunabilir, sesli dinlenebilir, PDF olarak indirilebilir.</p></div>
+  <h3 class="yy-ara">Acıpayam’ın hafızası</h3>
+  <div class="yy-liste yy-iki">{yerel}</div>
+  <h3 class="yy-ara">US’lu Anlatılar serisi</h3>
+  <div class="yy-liste">{seri}</div>
+  <p class="dugmeler"><a class="dugme" href="{YAYIN}/#kitaplar" rel="noopener">Bütün kitaplar mustafaunal.tr’de</a></p>
+</section>"""
+
+
 def build(H):
     E, write, layout, MEDYA, nokta = H["E"], H["write"], H["layout"], H["MEDYA"], H["nokta"]
     kartlar = []
@@ -58,7 +93,8 @@ def build(H):
 <div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2>Eski Denizli: Denizli’nin Ortak Hafızası</h2><p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Ücretsiz dağıtılacak. Derleyen: Mustafa Ünal.</p>
 <p class="hazirlaniyor">Kitap üzerinde çalışma sürüyor; şimdilik yalnız tanıtımı yayımlanıyor. Çıktığında burada ve Eski Denizli sayfasında duyuracağız.</p>
 <p class="dugmeler"><a class="dugme" href="/gonder/">Kitaba fotoğrafınızla katkıda bulunun</a></p></div></section>
-<section class="bolum"><h2>Kitaplar</h2><div class="kt-liste">{"".join(kartlar)}</div></section>
+{yayinlar_html(E)}
+<section class="bolum"><h2>Denizli üzerine eski kitaplar</h2><div class="kt-liste">{"".join(kartlar)}</div></section>
 <section class="bolum"><h2>Gazete, dergi ve belgeler</h2><div class="kt-liste">{belge_html}</div></section>"""
     write("/kitaplik/", layout("/kitaplik/", "Kitaplık", body,
                                desc="Eski Denizli kitaplığı: Küçük Denizli Tarihi (1945), İstiklal Harbi gazetesi, L’Illustration 1950, vekil kartları.",
