@@ -68,14 +68,22 @@ ILLUS = {
 
 
 def ana_blok(D, no_id, MEDYA, E):
-    """Ana sayfa için dört kart; fotoğraf yerine çizim (albümle karışmasın)."""
-    kart = ""
-    for k, yol, ad, alt in SAYFALAR:
-        resim = f'<span class="sh-cizim" aria-hidden="true">{ILLUS[k]}</span>'
-        kart += f'<a class="sh-kart" href="{yol}">{resim}<b>{E(ad)}</b><span>{E(alt)}</span></a>'
+    """Ana sayfa: kısa, fotoğraflı içindekiler listesi (sepya küçük resim + başlık + tek satır)."""
+    from arastirma import DOSYALAR
+    def satir(yol, no, ad, alt, ek=""):
+        img = f'<img src="{MEDYA}/k/{no_id[no]}.webp" alt="" loading="lazy">' if no in no_id else ""
+        return (f'<a class="sh-satir{ek}" href="{yol}"><span class="sh-resim">{img}</span>'
+                f'<span class="sh-yazi"><b>{E(ad)}</b><span>{E(alt)}</span></span><span class="sh-ok" aria-hidden="true">→</span></a>')
+    kisa = {"kaybolan": "Yıkılan camiler, hanlar, okullar, konaklar",
+            "zaman": "1250’lerden bugüne şehrin önemli anları",
+            "adlar": "Orkul Parkı, Şeytan Pazarı ve bugünkü adları",
+            "carsi": "Sinemalar, pazarlar, oteller, kahveler"}
+    sat = "".join(satir(yol, KAPAK.get(k, ""), ad, kisa.get(k, alt)) for k, yol, ad, alt in SAYFALAR)
+    sat += satir("/arastirma/", DOSYALAR[0][2], "Araştırma dosyaları",
+                 f"{len(DOSYALAR)} dosya: " + ", ".join(t.split(":")[0] for _, t, _, _ in DOSYALAR[:3]) + "…", " sh-arastirma")
     return f"""<section class="ana-blok sehir-blok" aria-labelledby="sh-baslik">
   <h2 id="sh-baslik">Şehrin hafızası</h2>
-  <div class="sh-kartlar">{kart}</div>
+  <div class="sh-liste">{sat}</div>
 </section>
 {dosya_blok(no_id, MEDYA, E)}"""
 
