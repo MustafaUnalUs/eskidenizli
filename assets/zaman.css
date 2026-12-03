@@ -786,7 +786,7 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 @media (max-width:480px){.geri-dugme~.marka span{display:none}}
 @media (max-width:360px){.geri-dugme{width:34px;height:34px;margin-right:.3rem}.ust-araclar{gap:.2rem}.ust-araclar .tema,.menu-dugme{width:34px!important;height:34px!important;min-height:0}.marka img{width:30px!important;height:30px!important}}
 /* Ana sayfa: araştırma dosyaları */
-.ar-ana{max-width:1200px;margin-left:auto;margin-right:auto}
+.ar-ana{margin-left:auto;margin-right:auto}
 .ar-ana-bas{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .ar-ana-bas a{font-weight:700;color:var(--vurgu);text-decoration:none;font-size:1.05rem}
 .ar-ana-giris{color:var(--soluk);font-size:1.1rem;margin:.2rem 0 1.2rem;max-width:60ch}
