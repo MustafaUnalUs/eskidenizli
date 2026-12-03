@@ -72,8 +72,7 @@ def ana_blok(D, no_id, MEDYA, E):
     from arastirma import DOSYALAR
     def satir(yol, no, ad, alt, ek=""):
         img = f'<img src="{MEDYA}/k/{no_id[no]}.webp" alt="" loading="lazy">' if no in no_id else ""
-        return (f'<a class="sh-satir{ek}" href="{yol}"><span class="sh-resim">{img}</span>'
-                f'<span class="sh-yazi"><b>{E(ad)}</b><span>{E(alt)}</span></span><span class="sh-ok" aria-hidden="true">→</span></a>')
+        return (f'<a class="sh-etiket{ek}" href="{yol}"><span class="sh-yazi"><b>{E(ad)}</b><span>{E(alt)}</span></span>{img}</a>')
     kisa = {"kaybolan": "Yıkılan camiler, hanlar, okullar, konaklar",
             "zaman": "1250’lerden bugüne şehrin önemli anları",
             "adlar": "Orkul Parkı, Şeytan Pazarı ve bugünkü adları",
@@ -83,7 +82,7 @@ def ana_blok(D, no_id, MEDYA, E):
                  f"{len(DOSYALAR)} dosya: " + ", ".join(t.split(":")[0] for _, t, _, _ in DOSYALAR[:3]) + "…", " sh-arastirma")
     return f"""<section class="ana-blok sehir-blok" aria-labelledby="sh-baslik">
   <h2 id="sh-baslik">Şehrin hafızası</h2>
-  <div class="sh-liste">{sat}</div>
+  <div class="sh-etiketler">{sat}</div>
 </section>
 {dosya_blok(no_id, MEDYA, E)}"""
 
