@@ -690,3 +690,20 @@ document.querySelectorAll(".yil-oy:not(.tn-yil)").forEach(yoHazirla);
 (function(){var g=document.getElementById('geri-dugme');if(!g)return;
 g.addEventListener('click',function(e){var r=document.referrer;
 try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(x){}});})();
+
+/* Paylaş düğmesi: her sayfada */
+(function () {
+  const b = document.getElementById("paylas-dugme"); if (!b) return;
+  function bildir(t) {
+    let d = document.getElementById("paylas-bildirim");
+    if (!d) { d = document.createElement("div"); d.id = "paylas-bildirim"; d.setAttribute("role", "status"); document.body.appendChild(d); }
+    d.textContent = t; d.classList.add("acik"); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove("acik"), 2600);
+  }
+  b.addEventListener("click", async () => {
+    const url = location.href.split("#")[0];
+    const baslik = document.title;
+    if (navigator.share) { try { await navigator.share({ title: baslik, url: url }); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(url); bildir("Bağlantı kopyalandı. İstediğiniz yere yapıştırabilirsiniz."); }
+    catch (e) { window.open("https://wa.me/?text=" + encodeURIComponent(baslik + " " + url), "_blank", "noopener"); }
+  });
+})();

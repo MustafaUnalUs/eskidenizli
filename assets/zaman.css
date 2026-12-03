@@ -800,3 +800,9 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .ar-ana-ic b{font:800 1.45rem/1.15 "Archivo",sans-serif;font-stretch:80%}
 .ar-ana-ic span{font-size:.98rem;line-height:1.4;color:#eee}
 @media (max-width:560px){.ar-ana-kartlar{grid-template-columns:1fr 1fr;gap:10px}.ar-ana-kart{aspect-ratio:3/4}.ar-ana-ic{padding:.7rem}.ar-ana-ic b{font-size:1.05rem}.ar-ana-ic span{display:none}.ar-ana-ic small{font-size:.68rem}}
+
+.paylas-dugme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#paylas-bildirim{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--murekkep,#1d2b36);color:#fff;padding:.7rem 1rem;border-radius:10px;font-size:.95rem;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:calc(100% - 32px);text-align:center}
+#paylas-bildirim.acik{opacity:1;transform:translate(-50%,0)}
+@media (max-width:400px){.ust-araclar{gap:.25rem}.ust-araclar .tema,.menu-dugme{width:36px!important;height:36px!important;min-height:0}.geri-dugme{width:36px;height:36px;margin-right:.3rem}}
+@media (max-width:340px){.ust-ic{padding-left:12px!important;padding-right:12px!important;column-gap:.4rem!important}.ust-araclar{gap:.2rem}.ust-araclar .tema,.menu-dugme{width:32px!important;height:32px!important}.geri-dugme{width:32px;height:32px;margin-right:.2rem}}

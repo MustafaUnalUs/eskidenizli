@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "80"
+ASSET_V = "81"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -112,7 +112,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust">
   <div class="ust-ic">
-    <div class="ust-araclar"><button type="button" class="tema yazi-dugme" id="yazi-dugme" aria-pressed="false" aria-label="Yazıları büyüt" title="Yazıları büyüt"><span aria-hidden="true">A<small>A</small></span></button><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
+    <div class="ust-araclar"><button type="button" class="tema paylas-dugme" id="paylas-dugme" aria-label="Bu sayfayı paylaş" title="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></button><button type="button" class="tema yazi-dugme" id="yazi-dugme" aria-pressed="false" aria-label="Yazıları büyüt" title="Yazıları büyüt"><span aria-hidden="true">A<small>A</small></span></button><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button>
     <button type="button" class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="tum-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button></div>
     {geri}<a class="marka" href="/"><img src="/img/logo-kucuk.svg?v={ASSET_V}" alt="" width="40" height="40"><span>Eski Denizli</span></a>
