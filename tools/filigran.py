@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fotoğraflara Eski Denizli filigranı (A · lacivert şerit, silik) basar.
+"""Fotoğraflara Eski Denizli filigranı basar: sağ altta küçük, silik daktilo yazısı "eskidenizli.com".
+Eski eskidenizli yazısı olan fotoğraflara hiçbir şey eklenmez (tools/filigran_yenile.py).
 
 - Varsayılan köşe sol alt. Sol altta eski "eskidenizli" filigranı varsa (OCR ile bakılır) sağ alt kullanılır.
 - Asıl (filigransız) dosyalar git geçmişinde durur; bu araç medya/b ve medya/t dosyalarının üstüne yazar.
@@ -30,20 +31,29 @@ def eski_filigran(im, sol):
     return bool(re.search(r"esk[il1]\s*den|den[il1]z[il1]|www\.|\.com", y))
 
 
-def bas(im, sol=True, a=SAYDAMLIK):
+YAZI_FONT = str(ROOT / "tools" / "logo" / "SpecialElite-Regular.ttf")  # daktilo yazısı (Apache 2.0)
+
+
+def eski_var(im):
+    """Fotoğrafta (sol ya da sağ altta) eski 'eskidenizli' yazısı var mı?"""
+    return eski_filigran(im, True) or eski_filigran(im, False)
+
+
+def bas(im, sol=True, a=None):
+    """Küçük, silik daktilo yazısı: sağ alt köşe, 'eskidenizli.com'. Zemin açıksa koyu, koyuysa açık yazılır.
+    (sol ve a eski çağrılarla uyum için durur; kullanılmaz.)"""
+    from PIL import ImageStat
     im = im.convert("RGBA"); W, H = im.size
-    s = max(34, int(min(W, H) * .13)); m = int(s * .22); y = H - s - m
-    f = ImageFont.truetype(FONT, max(11, int(s * .22))); t = "eskidenizli.com"
+    f = ImageFont.truetype(YAZI_FONT, max(10, int(min(W, H) * .019)))
+    m = int(min(W, H) * .02); t = "eskidenizli.com"
     kat = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(kat)
-    tw = d.textlength(t, font=f); bh = int(s * .42); gen = int(s / 2 + tw + s * .32)
-    if sol:
-        x = m; bx0, bx1 = x + s // 2, x + s // 2 + gen; tx, anc = x + s + int(s * .14), "lm"
+    x0, y0, x1, y1 = d.textbbox((W - m, H - m), t, font=f, anchor="rs")
+    acik = ImageStat.Stat(im.convert("L").crop((max(0, x0), max(0, y0), x1, y1))).mean[0] > 150
+    if acik:
+        d.text((W - m, H - m), t, font=f, fill=LACI + (120,), anchor="rs")
     else:
-        x = W - m - s; bx0, bx1 = x + s // 2 - gen, x + s // 2; tx, anc = x - int(s * .14), "rm"
-    d.rounded_rectangle((bx0, y + s // 2 - bh // 2, bx1, y + s // 2 + bh // 2), radius=bh // 2, fill=LACI + (215,))
-    d.text((tx, y + s // 2), t, font=f, fill=(255, 255, 255, 245), anchor=anc)
-    kat.alpha_composite(Image.open(ROZET).convert("RGBA").resize((s, s), Image.LANCZOS), (x, y))
-    kat.putalpha(kat.split()[3].point(lambda v: int(v * a)))
+        d.text((W - m + 1, H - m + 1), t, font=f, fill=(0, 0, 0, 90), anchor="rs")
+        d.text((W - m, H - m), t, font=f, fill=(255, 255, 255, 140), anchor="rs")
     im.alpha_composite(kat)
     return im.convert("RGB")
 

@@ -29,10 +29,10 @@ def main():
         if s["id"] in var: continue
         im = ImageOps.exif_transpose(Image.open(s["dosya"])).convert("RGB")
         im.thumbnail((1280, 1280), Image.LANCZOS)
-        sol = not filigran.eski_filigran(im, True)
-        filigran.bas(im, sol).save(ROOT / "medya" / "b" / f"{s['id']}.jpg", quality=82, optimize=True, progressive=True)
+        eski = filigran.eski_var(im)
+        (im if eski else filigran.bas(im)).save(ROOT / "medya" / "b" / f"{s['id']}.jpg", quality=82, optimize=True, progressive=True)
         k = im.copy(); k.thumbnail((420, 420), Image.LANCZOS); k.save(ROOT / "medya" / "k" / f"{s['id']}.webp", "WEBP", quality=78, method=5)
-        kayit[s["id"]] = "sol" if sol else "sag"
+        kayit[s["id"]] = "eski" if eski else "yazi"
         n += 1
         alb["foto"].append({"id": s["id"], "w": im.width, "h": im.height, "t": s["t"], "a": s["a"], "no": f"{n:04d}"})
     (D / "albumler.json").write_text(json.dumps(albumler, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
