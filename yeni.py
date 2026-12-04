@@ -22,6 +22,10 @@ def build(H):
                  for r in json.loads(gp.read_text(encoding="utf-8"))]
         G.sort(key=lambda g: g["tarih"], reverse=True)
     tekrar = json.loads((H["DATA"] / "tekrarlar.json").read_text(encoding="utf-8")) if (H["DATA"] / "tekrarlar.json").exists() else {}
+    # silinmiş ya da yayımlanmayan fotoğrafa ait kayıtlar listelenmez (kırık bağlantı olmasın)
+    yayinda = {f["no"] for f, a in H["TEKIL"]} if H.get("TEKIL") else None
+    if yayinda is not None:
+        G = [g for g in G if g["tur"] not in ("bilgi", "foto") or tekrar.get(g["no"], g["no"]) in yayinda]
     satirlar, ogeler, son = [], [], None
     for g in G[:200]:
         d = date.fromisoformat(g["tarih"])
