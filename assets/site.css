@@ -433,6 +433,8 @@ mark { background: #f3d48a; color: inherit; padding: 0 .1em; }
 .vd figcaption { padding: .7rem .2rem .8rem; display: grid; gap: .3rem; }
 .vd figcaption b { font: 600 1.05rem/1.3 var(--serif); }
 .vd details p { font-size: .9rem; white-space: pre-line; margin: .4rem 0 0; color: #3b3a35; }
+.vd-bilgi p + p { border-top: 1px solid rgba(0, 0, 0, .08); padding-top: .4rem; }
+.vd-bilgi small { color: #7b7263; white-space: nowrap; }
 .vd summary { cursor: pointer; font: 500 .75rem/1.4 var(--mono); text-transform: uppercase; color: #7b7263; }
 
 /* arama */

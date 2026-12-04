@@ -37,13 +37,25 @@ def gosterilecek(DATA):
     return [v for v in json.loads(p.read_text(encoding="utf-8")) if v.get("youtube") and not v.get("tekrar_of")]
 
 
-def kart(v, E):
+def bilgiler(DATA):
+    """data/video-bilgiler.json: videolara okurlardan gelen bilgiler (Facebook yorumları vb.), video kimliğine göre."""
+    p = DATA / "video-bilgiler.json"
+    B = {}
+    for b in (json.loads(p.read_text(encoding="utf-8")) if p.exists() else []):
+        B.setdefault(b["video"], []).append(b)
+    return B
+
+
+def kart(v, E, ek=()):
     acik = v["aciklama"].strip()
+    kim = lambda b: f' <small>— {E(b["gonderen"])}</small>' if b.get("gonderen") else ""  # noqa: E731
+    bilgi = "".join(f'<p>{E(b["metin"])}{kim(b)}</p>' for b in ek)
     return f"""<figure class="vd">
   <button type="button" class="vd-oynat" data-yt="{E(v['youtube'])}" aria-label="Oynat: {E(v['baslik'])}">
     <img src="https://i.ytimg.com/vi/{E(v['youtube'])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vd-ok" aria-hidden="true">▶</span>
   </button>
   <figcaption><b>{E(v['baslik'])}</b>{f'<details><summary>Açıklama</summary><p>{E(acik)}</p></details>' if acik and acik[:40] not in v['baslik'] else ''}
+  {f'<details class="vd-bilgi"><summary>Topluluktan bilgiler ({len(ek)})</summary>{bilgi}</details>' if ek else ''}
   <a class="kucuk" href="https://www.youtube.com/watch?v={E(v['youtube'])}" rel="noopener">YouTube’da aç</a></figcaption>
 </figure>"""
 
@@ -53,13 +65,14 @@ def build(H):
     V = gosterilecek(H["DATA"])
     if not V:
         return
+    B = bilgiler(H["DATA"])
     V.sort(key=lambda v: v["tarih"])
     bolumler, nav = [], []
     for k, ad, _ in KONULAR:
         xs = [v for v in V if konu(v) == k]
         if xs:
             nav.append(f'<a href="#{k}">{E(ad)} <small>{len(xs)}</small></a>')
-            bolumler.append(f'<section class="bolum" id="{k}"><div class="bolum-bas"><h2>{E(ad)}</h2></div><div class="vd-liste">{"".join(kart(v, E) for v in xs)}</div></section>')
+            bolumler.append(f'<section class="bolum" id="{k}"><div class="bolum-bas"><h2>{E(ad)}</h2></div><div class="vd-liste">{"".join(kart(v, E, B.get(v["id"], ())) for v in xs)}</div></section>')
     body = f"""<header class="sayfa-bas">
   <p class="dosya">Videolar</p>
   <h1>Hareketli <em>hatıralar</em></h1>
