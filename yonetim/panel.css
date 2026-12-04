@@ -143,3 +143,8 @@ details summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
 .video-liste img { width: 160px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
 .video-liste input, .video-liste textarea { width: 100%; margin-bottom: .3rem; }
 @media (max-width: 600px) { .video-liste li { grid-template-columns: 1fr; } .video-liste img { width: 100%; } }
+
+.st-basarili { color: #1d7a4a; font-weight: 600; } .st-hata { color: #b3261e; font-weight: 600; } .st-suruyor { color: #8a6d00; font-weight: 600; }
+#site-uyari:not(:empty) { color: #b3261e; }
+.sh-alanlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .4rem .6rem; }
+.sh-alanlar label { font-size: .8rem; }

@@ -26,6 +26,7 @@
     <button role="tab" data-sekme="gelen">Gelen kutusu</button>
     <button role="tab" data-sekme="yukle">Yükle</button>
     <button role="tab" data-sekme="cop">Çöp kutusu <span id="cop-sayi"></span></button>
+    <button role="tab" data-sekme="site">Site <span id="site-uyari"></span></button>
     <button role="tab" data-sekme="gecmis">Geçmiş</button>
   </nav>
 </header>
@@ -60,8 +61,9 @@
     <p class="dugmeler"><button type="button" id="b-hepsi">Görünenlerin hepsini onayla</button></p>
     <div id="b-liste" class="bilgiler"><p>Yükleniyor…</p></div>
     <h2>Yayındaki okur bilgileri <small id="yb-say"></small></h2>
-    <p>Fotoğrafların altında yayında olan bilgiler (Facebook yorumlarından aktarılanlar dahil), fotoğraf numarasına göre. Uygunsuz olanı kaldırın, yanlış yazılanı düzeltin; değişiklik 1–2 dakika içinde sitede.</p>
+    <p>Fotoğrafların ve videoların altında yayında olan bilgiler (Facebook yorumlarından aktarılanlar dahil), fotoğraf numarasına ya da videoya göre. Uygunsuz olanı kaldırın, yanlış yazılanı düzeltin; değişiklik 1–2 dakika içinde sitede.</p>
     <div class="yb-araclar"><input id="yb-ara" type="search" placeholder="Fotoğraf no. ya da kelime (örn. 0583, sinema, Facebook)" aria-label="Yayındaki bilgilerde ara">
+      <select id="yb-kaynak" aria-label="Hangi bilgiler"><option value="foto">Fotoğraf bilgileri</option><option value="video">Video bilgileri</option></select>
       <select id="yb-sira" aria-label="Sıralama"><option value="cok">En çok bilgisi olan önce</option><option value="no">Numaraya göre</option><option value="yeni">En yeni eklenen önce</option></select>
       <button type="button" class="ince" id="yb-yukle">Listeyi yenile</button></div>
     <div id="yb-liste" class="bilgiler"></div>
@@ -121,6 +123,27 @@
     <p>Silinen fotoğraflar sitede görünmez ama kaybolmaz. “Geri al” ile eski yerine döner.</p>
     <p class="dugmeler"><button type="button" id="c-bosalt" class="tehlike">Çöp kutusunu boşalt</button></p>
     <div class="izgara" id="c-izgara"></div>
+  </section>
+
+  <section id="s-site" class="sekme" hidden>
+    <h2>Yayın durumu</h2>
+    <p>Panelden ya da başka yoldan yapılan son değişiklikler ve her birinin Cloudflare’de yayına alınıp alınamadığı. “Hata” görürseniz o değişiklik sitede görünmez; bir sonraki başarılı yayınla birlikte girer.</p>
+    <p class="dugmeler"><button type="button" class="ince" id="st-yenile">Yenile</button></p>
+    <ol class="gecmis" id="st-liste"><li>Yükleniyor…</li></ol>
+
+    <h2>Duyurular <small>(“Yeni eklenenler” sayfası ve RSS)</small></h2>
+    <p>Yeni bir bölüm, toplu ekleme ya da önemli bir haber için kısa duyuru. Fotoğraf ve okur bilgileri oraya kendiliğinden düşer; duyuru gerekmez.</p>
+    <div class="yb-araclar"><input id="du-baslik" maxlength="160" placeholder="Başlık (örn. Videolar: 3 yeni video)" aria-label="Duyuru başlığı">
+      <input id="du-yol" maxlength="200" placeholder="Bağlantı (örn. /videolar/)" aria-label="Duyuru bağlantısı"></div>
+    <label>Kısa açıklama<textarea id="du-metin" rows="2" maxlength="1500"></textarea></label>
+    <p class="dugmeler"><button type="button" id="du-ekle">Duyuruyu yayınla</button></p><p class="durum" id="du-durum"></p>
+    <ol class="gecmis" id="du-liste"></ol>
+
+    <h2>Şehit Bilgi Kapısı kayıtları <small id="sh-say"></small></h2>
+    <p>Ad, baba adı, köy ya da kayıt numarasıyla arayın; yanlış bilgiyi düzeltin ya da eksik kaydı ekleyin.</p>
+    <div class="yb-araclar"><input id="sh-ara" type="search" placeholder="Ad, baba adı, köy ya da kayıt no." aria-label="Şehit kaydı ara">
+      <button type="button" class="ince" id="sh-yeni">Yeni kayıt</button></div>
+    <div id="sh-liste" class="bilgiler"></div>
   </section>
 
   <section id="s-gecmis" class="sekme" hidden>

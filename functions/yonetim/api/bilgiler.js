@@ -9,9 +9,10 @@ const kirp = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000b\u000c\u000e
 const bugun = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
 
 export async function onRequestGet({ env, request }) {
-  if (new URL(request.url).searchParams.get("yayin")) {
+  const yayin = new URL(request.url).searchParams.get("yayin");
+  if (yayin) {
     if (!env.GITHUB_TOKEN) return json({ ok: false, hata: "GITHUB_TOKEN ayarlı değil." }, 503);
-    try { return json(await jsonOku(env, "data/bilgiler-onay.json", [])); }
+    try { return json(await jsonOku(env, yayin === "video" ? "data/video-bilgiler.json" : "data/bilgiler-onay.json", [])); }
     catch (e) { return json({ ok: false, hata: "Okunamadı: " + e.message }, 500); }
   }
   if (!env.GELEN) return json([]);
@@ -27,20 +28,23 @@ export async function onRequestPost({ request, env, data }) {
   if (g.islem === "yayin_duzenle" || g.islem === "yayin_sil") {
     const sil = g.islem === "yayin_sil", no = String(g.no || ""), eski = String(g.eski || "");
     const metin = kirp(g.metin, 2000), gonderen = kirp(g.gonderen, 120);
-    if (!/^\d{4,5}$/.test(no) || !eski || (!sil && !metin)) return json({ ok: false, hata: "Eksik bilgi." }, 400);
+    // kaynak "video": data/video-bilgiler.json, kayıt video kimliğiyle (no alanında gelir) bulunur
+    const video = g.kaynak === "video", dosya = video ? "data/video-bilgiler.json" : "data/bilgiler-onay.json", anahtar = video ? "video" : "no";
+    if (!(video ? /^\d{6,20}$/ : /^\d{4,5}$/).test(no) || !eski || (!sil && !metin)) return json({ ok: false, hata: "Eksik bilgi." }, 400);
     if (!env.GITHUB_TOKEN) return json({ ok: false, hata: "GITHUB_TOKEN ayarlı değil." }, 503);
     try {
       const bulundu = await kaydet(env, async () => {
-        const B = await jsonOku(env, "data/bilgiler-onay.json", []);
-        const i = B.findIndex((b) => b.no === no && b.metin === eski);
+        const B = await jsonOku(env, dosya, []);
+        const i = B.findIndex((b) => b[anahtar] === no && b.metin === eski);
         if (i < 0) return { dosyalar: [], mesaj: "", sonuc: false, bos: true };
         const once = B[i];
         if (sil) B.splice(i, 1); else B[i] = { ...once, metin, gonderen };
         const G = await jsonOku(env, "data/yonetim-gecmis.json", []);
-        G.unshift({ zaman: new Date().toISOString(), kim: data.kim, aciklama: `No. ${no} okur bilgisi ${sil ? "kaldırıldı" : "düzeltildi"}`,
-          islemler: [{ tur: "bilgi", no, alan: sil ? "sil" : "metin", deger: sil ? "" : metin, once: once.metin }] });
-        return { mesaj: `Okur bilgisi ${sil ? "kaldırıldı" : "düzeltildi"} (No. ${no})`, sonuc: true, dosyalar: [
-          { yol: "data/bilgiler-onay.json", icerik: JSON.stringify(B, null, 1) + "\n" },
+        const ad = video ? `Video ${no}` : `No. ${no}`;
+        G.unshift({ zaman: new Date().toISOString(), kim: data.kim, aciklama: `${ad} okur bilgisi ${sil ? "kaldırıldı" : "düzeltildi"}`,
+          islemler: [{ tur: video ? "video_bilgi" : "bilgi", no, alan: sil ? "sil" : "metin", deger: sil ? "" : metin, once: once.metin }] });
+        return { mesaj: `Okur bilgisi ${sil ? "kaldırıldı" : "düzeltildi"} (${ad})`, sonuc: true, dosyalar: [
+          { yol: dosya, icerik: JSON.stringify(B, null, 1) + "\n" },
           { yol: "data/yonetim-gecmis.json", icerik: JSON.stringify(G.slice(0, 300), null, 1) + "\n" }] };
       });
       return bulundu ? json({ ok: true }) : json({ ok: false, hata: "Bilgi bulunamadı (başka bir pencerede değişmiş olabilir; listeyi yenileyin)." }, 404);

@@ -278,6 +278,9 @@
     if (i.tur === "foto" && i.alan === "mekan") return `No. ${i.no} mekânları: ${Array.isArray(i.deger) ? i.deger.join(", ") || "yok" : "otomatik"}`;
     if (i.tur === "foto" && i.alan === "dondur") return `No. ${i.no} ${i.deger}° döndürüldü`;
     if (i.tur === "foto" && i.alan === "kirp") return `No. ${i.no} ${i.deger ? "kırpıldı" : "kırpması kaldırıldı"}`;
+    if (i.tur === "video_bilgi") return i.alan === "sil" ? `Video okur bilgisi kaldırıldı: “${(i.once || "").slice(0, 80)}”` : `Video okur bilgisi düzeltildi: “${(i.deger || "").slice(0, 80)}”`;
+    if (i.tur === "duyuru") return i.alan === "sil" ? `Duyuru kaldırıldı: ${i.once}` : `Duyuru eklendi: ${i.deger}`;
+    if (i.tur === "sehit") return i.alan === "ekle" ? `Şehit kaydı eklendi: ${i.deger} (${i.no})` : `Şehit kaydı düzeltildi: ${i.deger} (${i.no})`;
     if (i.tur === "bilgi") return i.alan === "sil" ? `No. ${i.no} okur bilgisi kaldırıldı: “${(i.once || "").slice(0, 80)}”` : `No. ${i.no} okur bilgisi düzeltildi: “${(i.deger || "").slice(0, 80)}”`;
     if (i.tur === "album" && i.alan === "sira") return null;
     if (i.tur === "album") return `${albumAd(i.slug)}: ${{ ad: "ad", grup: "grup", aciklama: "açıklama", kapak: "kapak" }[i.alan]} → “${String(i.deger).slice(0, 60)}”`;
@@ -320,6 +323,7 @@
     $("#secim").hidden = ad !== "foto" || !SECILI.size;
     try { sessionStorage.setItem("yonetim-sekme", ad); } catch { /* yok */ }
     if (ad === "bilgi") { bilgiYukle(); yillarYukle(); if (!YB) ybYukle(); }
+    if (ad === "site") { stYukle(); duYukle(); if (!SH) shYukle(); }
     if (ad === "yukle") $("#y-album").innerHTML = albumSecenek("okurlardan");
     if (ad === "hafiza" && typeof hfCiz === "function") hfCiz();
     if (ad === "video" && typeof vdCiz === "function") vdCiz();
@@ -546,25 +550,34 @@
     if (r.ok && j.ok) { bildir(`${j.sayi} bilgi onaylandı; 1–2 dakika içinde sitede.`); bilgiYukle(); } else bildir(j.hata || "Onaylanamadı.", true);
   });
 
-  /* ---------- yayındaki okur bilgileri: fotoğraf numarasına göre denetim ---------- */
-  let YB = null, YB_GOSTER = 20;
+  /* ---------- yayındaki okur bilgileri: fotoğraf numarasına ya da videoya göre denetim ---------- */
+  let YB = null, YB_K = "foto", YB_GOSTER = 20;
+  const ybVideo = (id) => (V.videolar || []).find((x) => x[3] === id);  // [youtube, başlık, açıklama, facebook kimliği]
+  const ybAnahtar = (b) => (YB_K === "video" ? b.video : b.no);
   const ybGrup = () => {
     const q = kucuk($("#yb-ara").value.trim()), G = new Map();
-    YB.forEach((b, i) => { if (q && !(b.no === q.padStart(4, "0") || b.no.includes(q) || kucuk(b.metin).includes(q) || kucuk(b.gonderen).includes(q))) return;
-      if (!G.has(b.no)) G.set(b.no, []); G.get(b.no).push(Object.assign({ _i: i }, b)); });
+    YB.forEach((b, i) => { const k = ybAnahtar(b), v = YB_K === "video" ? ybVideo(k) : null;
+      if (q && !(k === q.padStart(4, "0") || k.includes(q) || kucuk(b.metin).includes(q) || kucuk(b.gonderen).includes(q) || (v && kucuk(v[1]).includes(q)))) return;
+      if (!G.has(k)) G.set(k, []); G.get(k).push(Object.assign({ _i: i }, b)); });
     const L = [...G.entries()], sira = $("#yb-sira").value;
     if (sira === "cok") L.sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
     else if (sira === "no") L.sort((a, b) => a[0].localeCompare(b[0]));
     else L.sort((a, b) => Math.max(...b[1].map((x) => x._i)) - Math.max(...a[1].map((x) => x._i)));
     return L;
   };
+  function ybBaslik(k, n) {
+    if (YB_K === "video") { const v = ybVideo(k);
+      return [v ? `https://www.youtube.com/watch?v=${esc(v[0])}` : "/videolar/", v ? `https://i.ytimg.com/vi/${esc(v[0])}/mqdefault.jpg` : "", `${v ? esc(v[1].slice(0, 90)) : "Video " + esc(k)} <small>${n} bilgi</small>`]; }
+    const f = FOTO.get(k) || {};
+    return [`/foto/${esc(k)}/`, f.id ? `${M}/k/${f.id}.webp` : "", `No. ${esc(k)} <small>${n} bilgi${f.a ? " · " + esc(f.a.slice(0, 90)) : ""}</small>`];
+  }
   function ybCiz() {
     if (!YB) return;
     const L = ybGrup(), n = L.reduce((t, [, k]) => t + k.length, 0);
     $("#yb-say").textContent = `(${YB.length} bilgi${n !== YB.length ? `, ${n} gösteriliyor` : ""})`;
-    $("#yb-liste").innerHTML = L.slice(0, YB_GOSTER).map(([no, K]) => { const f = FOTO.get(no) || {};
-      return `<div class="bilgi-kart" data-no="${esc(no)}"><a href="/foto/${esc(no)}/" target="_blank" rel="noopener"><img src="${f.id ? `${M}/k/${f.id}.webp` : ""}" alt="" loading="lazy"></a>
-      <div class="alan"><p class="no">No. ${esc(no)} <small>${K.length} bilgi${f.a ? " · " + esc(f.a.slice(0, 90)) : ""}</small></p>
+    $("#yb-liste").innerHTML = L.slice(0, YB_GOSTER).map(([k, K]) => { const [adres, resim, bas] = ybBaslik(k, K.length);
+      return `<div class="bilgi-kart" data-no="${esc(k)}"><a href="${adres}" target="_blank" rel="noopener"><img src="${resim}" alt="" loading="lazy"></a>
+      <div class="alan"><p class="no">${bas}</p>
       ${K.map((b) => `<div class="yb-kayit" data-i="${b._i}"><textarea rows="${Math.min(8, 2 + Math.floor(b.metin.length / 110))}" data-metin>${esc(b.metin)}</textarea>
         <input data-gonderen value="${esc(b.gonderen)}" aria-label="Gönderen"><small>${esc(b.tarih)}</small>
         <p class="dugmeler"><button type="button" class="ince" data-ybkaydet>Düzeltmeyi kaydet</button><button type="button" class="tehlike ince" data-ybsil>Kaldır</button></p><p class="durum"></p></div>`).join("")}
@@ -573,30 +586,110 @@
   }
   async function ybYukle() {
     $("#yb-yukle").disabled = true; $("#yb-liste").innerHTML = "<p>Yükleniyor…</p>";
-    try { const r = await yfetch("/yonetim/api/bilgiler?yayin=1", { cache: "no-store" }); const j = await r.json(); if (!Array.isArray(j)) throw new Error(j.hata || "hata"); YB = j; YB_GOSTER = 20; ybCiz(); }
+    try { const r = await yfetch(`/yonetim/api/bilgiler?yayin=${YB_K}`, { cache: "no-store" }); const j = await r.json(); if (!Array.isArray(j)) throw new Error(j.hata || "hata"); YB = j; YB_GOSTER = 20; ybCiz(); }
     catch (e) { $("#yb-liste").innerHTML = `<p>Yüklenemedi: ${esc(e.message)}</p>`; }
-    $("#yb-yukle").disabled = false; $("#yb-yukle").textContent = "Listeyi yenile";
+    $("#yb-yukle").disabled = false;
   }
   $("#yb-yukle").addEventListener("click", ybYukle);
+  $("#yb-kaynak").addEventListener("change", () => { YB_K = $("#yb-kaynak").value; YB = null; ybYukle(); });
   $("#yb-ara").addEventListener("input", () => { YB_GOSTER = 20; ybCiz(); });
-  $("#yb-ara").addEventListener("keydown", (e) => { if (e.key === "Enter" && !YB) ybYukle(); });
   $("#yb-sira").addEventListener("change", () => { YB_GOSTER = 20; ybCiz(); });
   $("#yb-daha").addEventListener("click", () => { YB_GOSTER += 20; ybCiz(); });
   $("#yb-liste").addEventListener("click", async (e) => {
     const sil = e.target.dataset.ybsil !== undefined; if (!sil && e.target.dataset.ybkaydet === undefined) return;
-    const k = e.target.closest(".yb-kayit"), b = YB[+k.dataset.i], d = k.querySelector(".durum");
+    const k = e.target.closest(".yb-kayit"), b = YB[+k.dataset.i], d = k.querySelector(".durum"), anahtar = ybAnahtar(b);
+    const ad = YB_K === "video" ? `“${((ybVideo(anahtar) || [])[1] || "video").slice(0, 60)}”` : `No. ${anahtar}`;
     const metin = k.querySelector("[data-metin]").value.trim(), gonderen = k.querySelector("[data-gonderen]").value.trim();
-    if (sil && !confirm(`No. ${b.no} altındaki bu bilgi siteden kaldırılsın mı?\n\n${b.metin.slice(0, 200)}`)) return;
+    if (sil && !confirm(`${ad} altındaki bu bilgi siteden kaldırılsın mı?\n\n${b.metin.slice(0, 200)}`)) return;
     if (!sil && metin === b.metin && gonderen === b.gonderen) { d.textContent = "Değişiklik yok."; return; }
     if (!sil && !metin) { d.textContent = "Bilgi boş olamaz; kaldırmak için “Kaldır”a basın."; return; }
     k.querySelectorAll("button").forEach((x) => (x.disabled = true)); d.textContent = sil ? "Kaldırılıyor…" : "Kaydediliyor…";
     try {
-      const r = await yfetch("/yonetim/api/bilgiler", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" },
-        body: JSON.stringify(sil ? { islem: "yayin_sil", no: b.no, eski: b.metin } : { islem: "yayin_duzenle", no: b.no, eski: b.metin, metin, gonderen }) });
+      const govde = Object.assign({ no: anahtar, eski: b.metin, kaynak: YB_K }, sil ? { islem: "yayin_sil" } : { islem: "yayin_duzenle", metin, gonderen });
+      const r = await yfetch("/yonetim/api/bilgiler", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify(govde) });
       const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.hata || "Olmadı.");
-      if (sil) { YB.splice(+k.dataset.i, 1); ybCiz(); bildir(`No. ${b.no}: bilgi kaldırıldı; 1–2 dakika içinde sitede.`); }
+      if (sil) { YB.splice(+k.dataset.i, 1); ybCiz(); bildir(`${ad}: bilgi kaldırıldı; 1–2 dakika içinde sitede.`); }
       else { Object.assign(b, { metin, gonderen }); d.textContent = "Kaydedildi; 1–2 dakika içinde sitede."; k.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
     } catch (err) { d.textContent = err.message; k.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
+  });
+
+  /* ---------- Site sekmesi: yayın durumu, duyurular, şehit kayıtları ---------- */
+  const sitePost = async (govde) => {
+    const r = await yfetch("/yonetim/api/site", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify(govde) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.hata || "Olmadı."); return j;
+  };
+  const ST_AD = { basarili: "Yayında", hata: "Hata: yayına alınamadı", suruyor: "Yayına alınıyor…", yok: "Yayın kaydı yok", izin_yok: "Görülemiyor (anahtarın “Checks: read” izni yok)", bilinmiyor: "Bilinmiyor" };
+  async function stYukle() {
+    $("#st-liste").innerHTML = "<li>Yükleniyor…</li>";
+    try {
+      const j = await (await yfetch("/yonetim/api/site?yayin=1", { cache: "no-store" })).json(); if (!j.ok) throw new Error(j.hata);
+      $("#st-liste").innerHTML = j.liste.map((c) => `<li><b>${new Date(c.zaman).toLocaleString("tr-TR")}</b> <small>${esc(c.kim)} · ${esc(c.sha)}</small><br>${esc(c.mesaj)}<br>
+        <span class="st-${esc(c.durum)}">${esc(ST_AD[c.durum] || c.durum)}</span>${c.adres && c.durum === "hata" ? ` · <a href="${esc(c.adres)}" target="_blank" rel="noopener">ayrıntı</a>` : ""}</li>`).join("");
+      const son = j.liste[0]; $("#site-uyari").textContent = son && son.durum === "hata" ? "(!)" : "";
+      if (j.liste.some((c) => c.durum === "suruyor")) { clearTimeout(stYukle.z); stYukle.z = setTimeout(() => { if (!$("#s-site").hidden) stYukle(); }, 30000); }
+    } catch (e) { $("#st-liste").innerHTML = `<li>Okunamadı: ${esc(e.message)}</li>`; }
+  }
+  $("#st-yenile").addEventListener("click", stYukle);
+
+  let DU = [];
+  function duCiz() {
+    $("#du-liste").innerHTML = DU.slice(0, 30).map((d, i) => `<li><b>${esc(d.tarih)}</b> <a href="${esc(d.yol)}" target="_blank" rel="noopener">${esc(d.baslik)}</a>
+      ${d.metin ? `<br><small>${esc(d.metin.slice(0, 200))}</small>` : ""} <button type="button" class="tehlike ince" data-dusil="${i}">Kaldır</button></li>`).join("") || "<li>Duyuru yok.</li>";
+  }
+  async function duYukle() {
+    try { const j = await (await yfetch("/yonetim/api/site?duyuru=1", { cache: "no-store" })).json(); if (!j.ok) throw new Error(j.hata); DU = j.liste; duCiz(); }
+    catch (e) { $("#du-liste").innerHTML = `<li>Okunamadı: ${esc(e.message)}</li>`; }
+  }
+  $("#du-ekle").addEventListener("click", async (e) => {
+    const baslik = $("#du-baslik").value.trim(), d = $("#du-durum"); if (!baslik) { $("#du-baslik").focus(); return; }
+    e.target.disabled = true; d.textContent = "Yayınlanıyor…";
+    try { const j = await sitePost({ islem: "duyuru_ekle", baslik, yol: $("#du-yol").value.trim(), metin: $("#du-metin").value.trim() });
+      DU.unshift(j.kayit); duCiz(); $("#du-baslik").value = $("#du-yol").value = $("#du-metin").value = ""; d.textContent = "Yayınlandı; 1–2 dakika içinde “Yeni eklenenler”de."; }
+    catch (err) { d.textContent = err.message; }
+    e.target.disabled = false;
+  });
+  $("#du-liste").addEventListener("click", async (e) => {
+    const i = e.target.dataset.dusil; if (i === undefined) return; const x = DU[+i];
+    if (!confirm(`“${x.baslik}” duyurusu kaldırılsın mı?`)) return;
+    e.target.disabled = true;
+    try { await sitePost({ islem: "duyuru_sil", tarih: x.tarih, baslik: x.baslik }); DU.splice(+i, 1); duCiz(); bildir("Duyuru kaldırıldı."); }
+    catch (err) { bildir(err.message, true); e.target.disabled = false; }
+  });
+
+  let SH = null;
+  const shKart = (r, i) => `<div class="bilgi-kart" data-i="${i}" style="grid-template-columns:1fr"><div class="alan">
+    <p class="no">${i < 0 ? "Yeni kayıt" : `${esc(r[1])} <small>Kayıt ${esc(r[0])}</small>`}</p>
+    <div class="sh-alanlar">${SH.h.map((h, j) => j === 0 ? "" : `<label>${esc(h)}<input data-j="${j}" value="${esc(r[j] === "-" ? "" : r[j])}"></label>`).join("")}</div>
+    <p class="dugmeler"><button type="button" class="ince" data-shkaydet>${i < 0 ? "Kaydı ekle ve yayınla" : "Düzeltmeyi kaydet"}</button></p><p class="durum"></p></div></div>`;
+  function shCiz() {
+    if (!SH) return;
+    const q = kucuk($("#sh-ara").value.trim());
+    $("#sh-say").textContent = `(${SH.r.length} kayıt)`;
+    if (q.length < 2) { $("#sh-liste").innerHTML = "<p>Aramak için en az iki harf yazın.</p>"; return; }
+    const L = SH.r.map((r, i) => [r, i]).filter(([r]) => r[0] === q || kucuk(r.slice(1, 8).join(" ")).includes(q));
+    $("#sh-liste").innerHTML = L.slice(0, 15).map(([r, i]) => shKart(r, i)).join("") + (L.length > 15 ? `<p>${L.length} kayıt bulundu; ilk 15’i gösteriliyor. Aramayı daraltın.</p>` : L.length ? "" : "<p>Kayıt bulunamadı.</p>");
+  }
+  async function shYukle() {
+    $("#sh-liste").innerHTML = "<p>Yükleniyor…</p>";
+    try { const j = await (await yfetch("/yonetim/api/site?sehit=1", { cache: "no-store" })).json(); if (!j.ok) throw new Error(j.hata); SH = { h: j.h, r: j.r }; shCiz(); }
+    catch (e) { $("#sh-liste").innerHTML = `<p>Okunamadı: ${esc(e.message)}</p>`; }
+  }
+  $("#sh-ara").addEventListener("input", shCiz);
+  $("#sh-yeni").addEventListener("click", () => { if (!SH) return; $("#sh-liste").innerHTML = shKart(SH.h.map(() => "-"), -1); $("#sh-liste input")?.focus(); });
+  $("#sh-liste").addEventListener("click", async (e) => {
+    if (e.target.dataset.shkaydet === undefined) return;
+    const k = e.target.closest(".bilgi-kart"), i = +k.dataset.i, d = k.querySelector(".durum");
+    const yeni = SH.h.map((_, j) => j === 0 ? (i < 0 ? "" : SH.r[i][0]) : (k.querySelector(`[data-j="${j}"]`).value.trim() || "-"));
+    if (yeni[1] === "-") { d.textContent = "Ad soyad gerekli."; return; }
+    if (i >= 0 && JSON.stringify(yeni) === JSON.stringify(SH.r[i])) { d.textContent = "Değişiklik yok."; return; }
+    e.target.disabled = true; d.textContent = "Kaydediliyor…";
+    try {
+      const j = await sitePost(i < 0 ? { islem: "sehit_ekle", yeni } : { islem: "sehit_duzenle", eski: SH.r[i], yeni });
+      if (i < 0) { SH.r.push(j.satir); k.dataset.i = SH.r.length - 1; k.querySelector(".no").innerHTML = `${esc(j.satir[1])} <small>Kayıt ${esc(j.satir[0])}</small>`; e.target.textContent = "Düzeltmeyi kaydet"; }
+      else SH.r[i] = j.satir;
+      d.textContent = "Kaydedildi; 1–2 dakika içinde Şehit Bilgi Kapısı’nda.";
+    } catch (err) { d.textContent = err.message; }
+    e.target.disabled = false;
   });
 
   /* ---------- okurların yıl tahminleri ---------- */
@@ -682,7 +775,7 @@
     yukle(d);
     let s = "foto"; try { s = sessionStorage.getItem("yonetim-sekme") || "foto"; } catch { /* yok */ }
     if (location.hash.length > 1) s = location.hash.slice(1);
-    bilgiYukle(true); yillarYukle(true);
+    bilgiYukle(true); yillarYukle(true); stYukle();  // son yayın hatalıysa "Site" sekmesinde (!) görünür
     sekme(s);
   }).catch(() => bildir("Veri yüklenemedi. Sayfayı yenileyin.", true));
 
