@@ -311,7 +311,15 @@ mark { background: #f3d48a; color: inherit; padding: 0 .1em; }
 .foto-sayfa { max-width: 1180px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) 16px 2rem; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: start; }
 .foto-sayfa > .dosya, .foto-sayfa > .foto-gez, .foto-sayfa > .komsu { grid-column: 1 / -1; }
 .foto-sayfa .dosya a { text-decoration: none; }
-.foto-buyuk { margin: 0; background: var(--baski); padding: 10px; box-shadow: var(--golge); }
+.foto-buyuk { margin: 0; background: var(--baski); padding: 10px; box-shadow: var(--golge); position: relative; }
+.foto-ok { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(20, 18, 16, .62); color: #fff; font-size: 1.9rem; line-height: 1; text-decoration: none; padding-bottom: 4px; z-index: 2; transition: background .15s; }
+.foto-ok:hover, .foto-ok:focus-visible { background: rgba(168, 67, 42, .92); }
+.foto-ok-g { left: 18px; } .foto-ok-i { right: 18px; }
+@media (max-width: 600px) { .foto-ok { width: 38px; height: 38px; font-size: 1.5rem; } .foto-ok-g { left: 12px; } .foto-ok-i { right: 12px; } }
+.foto-gez small { font-weight: 400; opacity: .75; }
+.kare { scroll-margin-top: 90px; }
+.kare:target { outline: 3px solid #a8432a; outline-offset: 3px; }
 .foto-buyuk img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; background: #1a1714; }
 .foto-bilgi .no { font: 500 .78rem/1 var(--mono); letter-spacing: .08em; color: var(--vurgu); margin: 0 0 .6rem; }
 .foto-bilgi h1 { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.25; font-weight: 600; white-space: pre-line; }

@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "86"
+ASSET_V = "87"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -538,10 +538,9 @@ def kisalt(s, n=90):
 
 def kare(f, a, yukle="lazy"):
     alt = kisalt(f["a"], 140) or f"{a['ad']}: açıklaması olmayan eski bir fotoğraf"
-    return (f'<figure class="kare" id="f{f["no"]}"><button type="button" class="baski-ac" data-buyut="{MEDYA}/b/{f["id"]}.jpg" '
-            f'data-no="Fotoğraf No. {f["no"]}" data-sayfa="/foto/{f["no"]}/" data-ad="{E(f["a"] or a["ad"])}" data-bilgi="{E(paylasim(f["t"]))}" aria-label="Büyüt: {E(alt)}">'
+    return (f'<figure class="kare" id="f{f["no"]}"><a class="baski-ac" href="/foto/{f["no"]}/" aria-label="Fotoğraf No. {f["no"]}: {E(alt)}">'
             f'<img src="{MEDYA}/k/{f["id"]}.webp" alt="{E(alt)}" width="{min(420, f["w"]) if f["w"] >= f["h"] else round(420 * f["w"] / f["h"])}" '
-            f'height="{round(420 * f["h"] / f["w"]) if f["w"] >= f["h"] else 420}" loading="{yukle}" decoding="async"></button>'
+            f'height="{round(420 * f["h"] / f["w"]) if f["w"] >= f["h"] else 420}" loading="{yukle}" decoding="async"></a>'
             f'<figcaption><span class="no">No. {f["no"]}</span>{E(kisalt(f["a"])) if f["a"] else "<em>Tanıyor musunuz?</em>"}</figcaption></figure>')
 
 

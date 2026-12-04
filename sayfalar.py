@@ -38,14 +38,17 @@ def build_foto_sayfalari(H):
                 for x in komsu)
             sol = f'<a href="/foto/{onceki["no"]}/" rel="prev">← Önceki</a>' if onceki else "<span></span>"
             sag = f'<a href="/foto/{sonraki["no"]}/" rel="next">Sonraki →</a>' if sonraki else "<span></span>"
-            gez = f'<nav class="foto-gez">{sol}<a href="/fotograflar/{a["slug"]}/#f{f["no"]}">Albüme dön</a>{sag}</nav>'
+            gez = f'<nav class="foto-gez">{sol}<a href="/fotograflar/{a["slug"]}/#f{f["no"]}">Albüme dön <small>({i + 1} / {len(F)})</small></a>{sag}</nav>'
+            # görselin iki yanında oklar (klavyede ←/→, telefonda kaydırma: site.js) ve sonrakinin önceden yüklenmesi
+            oklar = ((f'<a class="foto-ok foto-ok-g" href="/foto/{onceki["no"]}/" aria-label="Önceki fotoğraf">‹</a>' if onceki else "")
+                     + (f'<a class="foto-ok foto-ok-i" href="/foto/{sonraki["no"]}/" aria-label="Sonraki fotoğraf">›</a><link rel="prefetch" href="/foto/{sonraki["no"]}/">' if sonraki else ""))
             body = f"""<article class="foto-sayfa">
   <p class="dosya"><a href="/fotograflar/">Albüm</a> · <a href="/fotograflar/{a['slug']}/">{E(a['ad'])}</a></p>
   <figure class="foto-buyuk">
     <button type="button" class="zum-ac" data-zum="{MEDYA}/{'t' if f['id'] in H['TAM'] else 'b'}/{f['id']}.{'webp' if f['id'] in H['TAM'] else 'jpg'}" aria-label="Yakınlaştır: fotoğrafı tam ekran açın">
       <img src="{MEDYA}/b/{f['id']}.jpg" alt="{E(kisalt(f['a'], 160) or a['ad'] + ': açıklaması olmayan eski bir fotoğraf' + (' (' + ', '.join(H.get('ETIKET', {}).get(f['id'], [])) + ')' if f['id'] in H.get('ETIKET', {}) else ''))}" width="{f['w']}" height="{f['h']}">
       <span class="zum-ipucu" aria-hidden="true">⤢ Yakınlaştır</span>
-    </button>
+    </button>{oklar}
   </figure>
   <div class="foto-bilgi">
     <p class="no">Fotoğraf No. {f['no']}</p>

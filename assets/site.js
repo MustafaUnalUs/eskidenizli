@@ -86,7 +86,7 @@ document.addEventListener("submit", async (e) => {
     const yukle = () => V ? Promise.resolve(V) : fetch("/veri/fotolar.json").then((r) => r.json()).then((d) => {
       V = d; V.ara = d.f.map((f) => kucuk(f[3] + " " + (f[4] || "") + " " + d.a[f[1]][1])); return V; });
     const yazi = (f) => f[3] || ("Tanıyor musunuz? (" + f[4] + ")");
-    const kart = (d, f0) => { const f = [f0[0], f0[1], f0[2], yazi(f0)]; return `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${d.m}/b/${f[2]}.jpg" data-no="Fotoğraf No. ${f[0]}" data-sayfa="/foto/${f[0]}/" data-ad="${esc(f[3])}" data-bilgi="${esc(d.a[f[1]][1])}"><img src="${d.m}/k/${f[2]}.webp" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></button><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`; };
+    const kart = (d, f0) => { const f = [f0[0], f0[1], f0[2], yazi(f0)]; return `<figure class="kare"><a class="baski-ac" href="/foto/${f[0]}/"><img src="${d.m}/k/${f[2]}.webp" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></a><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`; };
     const ara = () => {
       const t = kucuk(fq.value.trim()), no = fotoNo(fq.value);
       if (t.length < 2 && !no) { sonuc.hidden = true; sayac.textContent = ""; return; }
@@ -261,7 +261,7 @@ window.addEventListener("load", () => {
   const ciz = () => {
     const parca = [];
     for (let i = 0; i < 12 && L.length; i++) parca.push(L[(bas + i) % L.length]);
-    yer.innerHTML = parca.map(([no, id, alb]) => `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${M}/b/${id}.jpg" data-no="Fotoğraf No. ${no}" data-sayfa="/foto/${no}/" data-ad="${esc(alb)}" data-bilgi="Bu fotoğrafın açıklaması yok. Tanıyorsanız yazın."><img src="${M}/k/${id}.webp" alt="Açıklaması olmayan fotoğraf, ${esc(alb)}" loading="lazy"></button><figcaption><span class="no">No. ${no}</span><em>Tanıyor musunuz?</em><br><small>${esc(alb)}</small></figcaption></figure>`).join("");
+    yer.innerHTML = parca.map(([no, id, alb]) => `<figure class="kare"><a class="baski-ac" href="/foto/${no}/"><img src="${M}/k/${id}.webp" alt="Açıklaması olmayan fotoğraf, ${esc(alb)}" loading="lazy"></a><figcaption><span class="no">No. ${no}</span><em>Tanıyor musunuz?</em><br><small>${esc(alb)}</small></figcaption></figure>`).join("");
   };
   fetch("/veri/taniyor.json").then((r) => r.json()).then((d) => {
     // her gün aynı karışık sıra, gün gün ilerler
@@ -372,6 +372,26 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 }
 
 /* fotoğraf sayfası: tam ekran yakınlaştırma (dokununca büyür, sürükleyerek gezilir; telefonda iki parmakla da) */
+/* fotoğraf sayfası: ←/→ tuşları ve parmakla kaydırma albümde önceki/sonraki fotoğrafa geçer */
+(() => {
+  const sayfa = document.querySelector(".foto-sayfa");
+  if (!sayfa) return;
+  const git = (yon) => { const a = sayfa.querySelector(yon < 0 ? ".foto-ok-g" : ".foto-ok-i"); if (a) location.href = a.href; };
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.closest("input, textarea, select, [contenteditable]") || document.querySelector(".zum:not([hidden]), dialog[open]")) return;
+    if (e.key === "ArrowLeft") git(-1); else if (e.key === "ArrowRight") git(1);
+  });
+  const fig = sayfa.querySelector(".foto-buyuk");
+  let x0 = null, y0 = null;
+  fig.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+  fig.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) git(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+
 (() => {
   const ac = document.querySelector(".zum-ac");
   if (!ac) return;
