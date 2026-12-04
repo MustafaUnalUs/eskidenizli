@@ -1,12 +1,19 @@
 // GET  /yonetim/api/bilgiler → bekleyen okur bilgileri
 // POST /yonetim/api/bilgiler {islem:"onay", id, metin, gonderen, aciklamaYap, fid} → data/bilgiler-onay.json'a (ve istenirse açıklamaya) işler
 // POST /yonetim/api/bilgiler {islem:"sil", id}
+// GET  /yonetim/api/bilgiler?yayin=1 → yayındaki (onaylanmış) okur bilgileri: data/bilgiler-onay.json
+// POST /yonetim/api/bilgiler {islem:"yayin_duzenle", no, eski, metin, gonderen} | {islem:"yayin_sil", no, eski} → yayındaki bilgiyi düzeltir/kaldırır
 import { jsonOku, kaydet } from "../../../lib/github.js";
 const json = (v, d = 200) => new Response(JSON.stringify(v), { status: d, headers: { "content-type": "application/json; charset=utf-8" } });
 const kirp = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n);
 const bugun = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ env, request }) {
+  if (new URL(request.url).searchParams.get("yayin")) {
+    if (!env.GITHUB_TOKEN) return json({ ok: false, hata: "GITHUB_TOKEN ayarlı değil." }, 503);
+    try { return json(await jsonOku(env, "data/bilgiler-onay.json", [])); }
+    catch (e) { return json({ ok: false, hata: "Okunamadı: " + e.message }, 500); }
+  }
   if (!env.GELEN) return json([]);
   const l = await env.GELEN.list({ prefix: "b:", limit: 500 });
   const hepsi = (await Promise.all(l.keys.map((k) => env.GELEN.get(k.name, "json")))).filter(Boolean).sort((a, b) => b.id.localeCompare(a.id));
@@ -16,6 +23,29 @@ export async function onRequestGet({ env }) {
 export async function onRequestPost({ request, env, data }) {
   const g = await request.json();
   if (g.islem === "sil") { await env.GELEN.delete(`b:${g.id}`); return json({ ok: true }); }
+  // yayındaki bilgiyi düzelt / kaldır: kayıt fotoğraf numarası + eski metinle bulunur (sıra değişse de doğru kayda yazılır)
+  if (g.islem === "yayin_duzenle" || g.islem === "yayin_sil") {
+    const sil = g.islem === "yayin_sil", no = String(g.no || ""), eski = String(g.eski || "");
+    const metin = kirp(g.metin, 2000), gonderen = kirp(g.gonderen, 120);
+    if (!/^\d{4,5}$/.test(no) || !eski || (!sil && !metin)) return json({ ok: false, hata: "Eksik bilgi." }, 400);
+    if (!env.GITHUB_TOKEN) return json({ ok: false, hata: "GITHUB_TOKEN ayarlı değil." }, 503);
+    try {
+      const bulundu = await kaydet(env, async () => {
+        const B = await jsonOku(env, "data/bilgiler-onay.json", []);
+        const i = B.findIndex((b) => b.no === no && b.metin === eski);
+        if (i < 0) return { dosyalar: [], mesaj: "", sonuc: false, bos: true };
+        const once = B[i];
+        if (sil) B.splice(i, 1); else B[i] = { ...once, metin, gonderen };
+        const G = await jsonOku(env, "data/yonetim-gecmis.json", []);
+        G.unshift({ zaman: new Date().toISOString(), kim: data.kim, aciklama: `No. ${no} okur bilgisi ${sil ? "kaldırıldı" : "düzeltildi"}`,
+          islemler: [{ tur: "bilgi", no, alan: sil ? "sil" : "metin", deger: sil ? "" : metin, once: once.metin }] });
+        return { mesaj: `Okur bilgisi ${sil ? "kaldırıldı" : "düzeltildi"} (No. ${no})`, sonuc: true, dosyalar: [
+          { yol: "data/bilgiler-onay.json", icerik: JSON.stringify(B, null, 1) + "\n" },
+          { yol: "data/yonetim-gecmis.json", icerik: JSON.stringify(G.slice(0, 300), null, 1) + "\n" }] };
+      });
+      return bulundu ? json({ ok: true }) : json({ ok: false, hata: "Bilgi bulunamadı (başka bir pencerede değişmiş olabilir; listeyi yenileyin)." }, 404);
+    } catch (e) { return json({ ok: false, hata: "Kaydedilemedi: " + e.message }, 500); }
+  }
   // elle ekleme: Facebook yorumu, telefonla anlatılan bilgi vb. doğrudan onaylı olarak yazılır
   if (g.islem === "elle") {
     const no = String(g.no || ""), metin = kirp(g.metin, 2000), gonderen = kirp(g.gonderen, 120), fid = kirp(g.fid, 80);

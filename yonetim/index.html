@@ -59,6 +59,13 @@
     <p>Fotoğraf sayfalarındaki “Bildiğiniz bir şey var mı?” formundan gelenler. Onaylanan bilgi fotoğrafın altında “Topluluktan bilgiler” bölümünde, gönderenin adıyla görünür.</p>
     <p class="dugmeler"><button type="button" id="b-hepsi">Görünenlerin hepsini onayla</button></p>
     <div id="b-liste" class="bilgiler"><p>Yükleniyor…</p></div>
+    <h2>Yayındaki okur bilgileri <small id="yb-say"></small></h2>
+    <p>Fotoğrafların altında yayında olan bilgiler (Facebook yorumlarından aktarılanlar dahil), fotoğraf numarasına göre. Uygunsuz olanı kaldırın, yanlış yazılanı düzeltin; değişiklik 1–2 dakika içinde sitede.</p>
+    <div class="yb-araclar"><input id="yb-ara" type="search" placeholder="Fotoğraf no. ya da kelime (örn. 0583, sinema, Facebook)" aria-label="Yayındaki bilgilerde ara">
+      <select id="yb-sira" aria-label="Sıralama"><option value="cok">En çok bilgisi olan önce</option><option value="no">Numaraya göre</option><option value="yeni">En yeni eklenen önce</option></select>
+      <button type="button" class="ince" id="yb-yukle">Listeyi yenile</button></div>
+    <div id="yb-liste" class="bilgiler"></div>
+    <p class="dugmeler"><button type="button" class="ince" id="yb-daha" hidden>Daha fazla göster</button></p>
     <h2>Okurların yıl tahminleri <small id="yt-say"></small></h2>
     <p>Yılı bilinmeyen fotoğraflarda okurlar “Sizce hangi yıllar?” sorusuna tek dokunuşla cevap verir. Çoğunluğun dediği yıl uygunsa “Yaz”a basın; değişiklik aşağıdaki “Kaydet ve yayınla” ile yayına girer.</p>
     <div id="yt-liste" class="bilgiler"></div>

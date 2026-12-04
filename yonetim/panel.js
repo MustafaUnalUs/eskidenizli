@@ -278,6 +278,7 @@
     if (i.tur === "foto" && i.alan === "mekan") return `No. ${i.no} mekânları: ${Array.isArray(i.deger) ? i.deger.join(", ") || "yok" : "otomatik"}`;
     if (i.tur === "foto" && i.alan === "dondur") return `No. ${i.no} ${i.deger}° döndürüldü`;
     if (i.tur === "foto" && i.alan === "kirp") return `No. ${i.no} ${i.deger ? "kırpıldı" : "kırpması kaldırıldı"}`;
+    if (i.tur === "bilgi") return i.alan === "sil" ? `No. ${i.no} okur bilgisi kaldırıldı: “${(i.once || "").slice(0, 80)}”` : `No. ${i.no} okur bilgisi düzeltildi: “${(i.deger || "").slice(0, 80)}”`;
     if (i.tur === "album" && i.alan === "sira") return null;
     if (i.tur === "album") return `${albumAd(i.slug)}: ${{ ad: "ad", grup: "grup", aciklama: "açıklama", kapak: "kapak" }[i.alan]} → “${String(i.deger).slice(0, 60)}”`;
     if (i.tur === "yeni_album") return `Yeni albüm: ${i.ad}`;
@@ -299,7 +300,7 @@
       const sira = g.islemler.some((i) => i.alan === "sira");
       return `<li><b>${new Date(g.zaman).toLocaleString("tr-TR")}</b> <small>${esc(g.kim)}</small>
         <ul>${satir.slice(0, 12).map((s) => `<li>${esc(s)}</li>`).join("")}${satir.length > 12 ? `<li>… ve ${satir.length - 12} değişiklik daha</li>` : ""}${sira ? "<li>Albüm sırası değişti</li>" : ""}</ul>
-        <button class="ince" data-gerial="${k}">Bu kaydı geri al</button></li>`;
+        ${g.islemler.some((i) => tersi(i)) ? `<button class="ince" data-gerial="${k}">Bu kaydı geri al</button>` : ""}</li>`;
     }).join("") || "<li>Henüz değişiklik yok.</li>";
   }
   $("#g-liste").addEventListener("click", (e) => {
@@ -318,7 +319,7 @@
     $$(".sekme").forEach((s) => (s.hidden = s.id !== "s-" + ad));
     $("#secim").hidden = ad !== "foto" || !SECILI.size;
     try { sessionStorage.setItem("yonetim-sekme", ad); } catch { /* yok */ }
-    if (ad === "bilgi") { bilgiYukle(); yillarYukle(); }
+    if (ad === "bilgi") { bilgiYukle(); yillarYukle(); if (!YB) ybYukle(); }
     if (ad === "yukle") $("#y-album").innerHTML = albumSecenek("okurlardan");
     if (ad === "hafiza" && typeof hfCiz === "function") hfCiz();
     if (ad === "video" && typeof vdCiz === "function") vdCiz();
@@ -543,6 +544,59 @@
     const j = await r.json().catch(() => ({}));
     e.target.disabled = false; e.target.textContent = "Görünenlerin hepsini onayla";
     if (r.ok && j.ok) { bildir(`${j.sayi} bilgi onaylandı; 1–2 dakika içinde sitede.`); bilgiYukle(); } else bildir(j.hata || "Onaylanamadı.", true);
+  });
+
+  /* ---------- yayındaki okur bilgileri: fotoğraf numarasına göre denetim ---------- */
+  let YB = null, YB_GOSTER = 20;
+  const ybGrup = () => {
+    const q = kucuk($("#yb-ara").value.trim()), G = new Map();
+    YB.forEach((b, i) => { if (q && !(b.no === q.padStart(4, "0") || b.no.includes(q) || kucuk(b.metin).includes(q) || kucuk(b.gonderen).includes(q))) return;
+      if (!G.has(b.no)) G.set(b.no, []); G.get(b.no).push(Object.assign({ _i: i }, b)); });
+    const L = [...G.entries()], sira = $("#yb-sira").value;
+    if (sira === "cok") L.sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    else if (sira === "no") L.sort((a, b) => a[0].localeCompare(b[0]));
+    else L.sort((a, b) => Math.max(...b[1].map((x) => x._i)) - Math.max(...a[1].map((x) => x._i)));
+    return L;
+  };
+  function ybCiz() {
+    if (!YB) return;
+    const L = ybGrup(), n = L.reduce((t, [, k]) => t + k.length, 0);
+    $("#yb-say").textContent = `(${YB.length} bilgi${n !== YB.length ? `, ${n} gösteriliyor` : ""})`;
+    $("#yb-liste").innerHTML = L.slice(0, YB_GOSTER).map(([no, K]) => { const f = FOTO.get(no) || {};
+      return `<div class="bilgi-kart" data-no="${esc(no)}"><a href="/foto/${esc(no)}/" target="_blank" rel="noopener"><img src="${f.id ? `${M}/k/${f.id}.webp` : ""}" alt="" loading="lazy"></a>
+      <div class="alan"><p class="no">No. ${esc(no)} <small>${K.length} bilgi${f.a ? " · " + esc(f.a.slice(0, 90)) : ""}</small></p>
+      ${K.map((b) => `<div class="yb-kayit" data-i="${b._i}"><textarea rows="${Math.min(8, 2 + Math.floor(b.metin.length / 110))}" data-metin>${esc(b.metin)}</textarea>
+        <input data-gonderen value="${esc(b.gonderen)}" aria-label="Gönderen"><small>${esc(b.tarih)}</small>
+        <p class="dugmeler"><button type="button" class="ince" data-ybkaydet>Düzeltmeyi kaydet</button><button type="button" class="tehlike ince" data-ybsil>Kaldır</button></p><p class="durum"></p></div>`).join("")}
+      </div></div>`; }).join("") || "<p>Eşleşen bilgi yok.</p>";
+    $("#yb-daha").hidden = L.length <= YB_GOSTER;
+  }
+  async function ybYukle() {
+    $("#yb-yukle").disabled = true; $("#yb-liste").innerHTML = "<p>Yükleniyor…</p>";
+    try { const r = await yfetch("/yonetim/api/bilgiler?yayin=1", { cache: "no-store" }); const j = await r.json(); if (!Array.isArray(j)) throw new Error(j.hata || "hata"); YB = j; YB_GOSTER = 20; ybCiz(); }
+    catch (e) { $("#yb-liste").innerHTML = `<p>Yüklenemedi: ${esc(e.message)}</p>`; }
+    $("#yb-yukle").disabled = false; $("#yb-yukle").textContent = "Listeyi yenile";
+  }
+  $("#yb-yukle").addEventListener("click", ybYukle);
+  $("#yb-ara").addEventListener("input", () => { YB_GOSTER = 20; ybCiz(); });
+  $("#yb-ara").addEventListener("keydown", (e) => { if (e.key === "Enter" && !YB) ybYukle(); });
+  $("#yb-sira").addEventListener("change", () => { YB_GOSTER = 20; ybCiz(); });
+  $("#yb-daha").addEventListener("click", () => { YB_GOSTER += 20; ybCiz(); });
+  $("#yb-liste").addEventListener("click", async (e) => {
+    const sil = e.target.dataset.ybsil !== undefined; if (!sil && e.target.dataset.ybkaydet === undefined) return;
+    const k = e.target.closest(".yb-kayit"), b = YB[+k.dataset.i], d = k.querySelector(".durum");
+    const metin = k.querySelector("[data-metin]").value.trim(), gonderen = k.querySelector("[data-gonderen]").value.trim();
+    if (sil && !confirm(`No. ${b.no} altındaki bu bilgi siteden kaldırılsın mı?\n\n${b.metin.slice(0, 200)}`)) return;
+    if (!sil && metin === b.metin && gonderen === b.gonderen) { d.textContent = "Değişiklik yok."; return; }
+    if (!sil && !metin) { d.textContent = "Bilgi boş olamaz; kaldırmak için “Kaldır”a basın."; return; }
+    k.querySelectorAll("button").forEach((x) => (x.disabled = true)); d.textContent = sil ? "Kaldırılıyor…" : "Kaydediliyor…";
+    try {
+      const r = await yfetch("/yonetim/api/bilgiler", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" },
+        body: JSON.stringify(sil ? { islem: "yayin_sil", no: b.no, eski: b.metin } : { islem: "yayin_duzenle", no: b.no, eski: b.metin, metin, gonderen }) });
+      const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.hata || "Olmadı.");
+      if (sil) { YB.splice(+k.dataset.i, 1); ybCiz(); bildir(`No. ${b.no}: bilgi kaldırıldı; 1–2 dakika içinde sitede.`); }
+      else { Object.assign(b, { metin, gonderen }); d.textContent = "Kaydedildi; 1–2 dakika içinde sitede."; k.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
+    } catch (err) { d.textContent = err.message; k.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
   });
 
   /* ---------- okurların yıl tahminleri ---------- */

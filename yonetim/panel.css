@@ -94,6 +94,12 @@ details summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
 .cift figcaption { font-size: .82rem; }
 .cift .dugmeler { grid-column: 1 / -1; }
 .bilgiler { display: grid; gap: 10px; }
+.yb-araclar { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .8rem; }
+.yb-araclar input { flex: 1 1 16rem; width: auto; }
+.yb-araclar select, .yb-araclar button { flex: 0 0 auto; width: auto; }
+.yb-kayit { display: grid; gap: .35rem; padding: .55rem 0; border-top: 1px solid var(--cizgi); }
+.yb-kayit:first-of-type { border-top: 0; }
+.yb-kayit .dugmeler { margin: 0; }
 .bilgi-kart { display: grid; grid-template-columns: 120px 1fr; gap: .8rem; background: #fff; border: 1px solid var(--cizgi); border-radius: 12px; padding: .8rem; }
 .bilgi-kart img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; }
 .bilgi-kart .alan { display: grid; gap: .5rem; }
