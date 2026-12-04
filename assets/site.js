@@ -1,3 +1,5 @@
+/* "1579", "No. 1579", "no 15" → "1579" / "0015" (fotoğraf numarası araması) */
+const noBul = (t) => { const m = (t || "").trim().match(/^(?:no\.?|numara|#)?\s*(\d{1,4})$/i); return m ? m[1].padStart(4, "0") : ""; };
 /* okur bilgisi: ortak gönderici. Ad bir kez yazılır, sonra hatırlanır. Bilgi yönetici onayından sonra fotoğrafın altında yayımlanır. */
 function adDoldur(form) { try { const a = localStorage.getItem("okur-ad"); if (a && form.ad && !form.ad.value) form.ad.value = a; } catch (e) { /* yok */ } }
 async function bilgiGonder(no, metin, ad, tuzak) {
@@ -84,10 +86,12 @@ document.addEventListener("submit", async (e) => {
     const kart = (d, f0) => { const f = [f0[0], f0[1], f0[2], yazi(f0)]; return `<figure class="kare"><button type="button" class="baski-ac" data-buyut="${d.m}/b/${f[2]}.jpg" data-no="Fotoğraf No. ${f[0]}" data-sayfa="/foto/${f[0]}/" data-ad="${esc(f[3])}" data-bilgi="${esc(d.a[f[1]][1])}"><img src="${d.m}/k/${f[2]}.webp" alt="${esc(f[3].slice(0, 120))}" loading="lazy"></button><figcaption><span class="no">No. ${f[0]}</span>${esc(f[3].length > 90 ? f[3].slice(0, 90) + "…" : f[3])}<br><a href="/fotograflar/${d.a[f[1]][0]}/#f${f[0]}">${esc(d.a[f[1]][1])}</a></figcaption></figure>`; };
     const ara = () => {
       const t = kucuk(fq.value.trim());
-      if (t.length < 2) { sonuc.hidden = true; sayac.textContent = ""; return; }
+      const no = noBul(t);
+      if (t.length < 2 && !no) { sonuc.hidden = true; sayac.textContent = ""; return; }
       yukle().then((d) => {
         const ts = t.split(/\s+/);
-        const b = d.f.filter((f, k) => ts.every((x) => d.ara[k].includes(x)));
+        const tam = no ? d.f.filter((f) => f[0] === no) : [];
+        const b = tam.concat(d.f.filter((f, k) => f[0] !== no && ts.every((x) => d.ara[k].includes(x))));
         sayac.textContent = b.length ? `${b.length.toLocaleString("tr-TR")} fotoğraf bulundu` + (b.length > 60 ? " · ilk 60 tanesi" : "") : "Bu sözcükle fotoğraf bulunamadı. Başka bir yazımla deneyin.";
         sonuc.innerHTML = b.slice(0, 60).map((f) => kart(d, f)).join("");
         sonuc.hidden = !b.length;
@@ -319,13 +323,15 @@ document.querySelectorAll(".vd-oynat").forEach((b) => b.addEventListener("click"
   const ara = () => {
     const ham = q.value.trim(), t = k(ham);
     history.replaceState(null, "", t ? "?q=" + encodeURIComponent(ham) : location.pathname);
-    if (t.length < 2) { yer.innerHTML = ""; say.textContent = ""; return; }
+    const no = noBul(t);
+    if (t.length < 2 && !no) { yer.innerHTML = ""; say.textContent = ""; return; }
     yukle().then(() => {
       const ts = t.split(/\s+/);
       const uy = (s) => ts.every((x) => s.includes(x));
+      const tam = no ? F.f.filter((f) => f[0] === no) : [];
       const mekan = A.mekan.filter((m) => uy(k(m[1])));
       const album = A.album.filter((a) => uy(k(a[1])));
-      const foto = F.f.filter((f, i) => uy(F.ara[i]));
+      const foto = tam.concat(F.f.filter((f, i) => f[0] !== no && uy(F.ara[i])));
       const seh = S.r.filter((r, i) => uy(S.ara[i]));
       const vek = A.vekil.filter((v) => uy(k(v.join(" "))));
       const kit = A.kitap.filter((s) => uy(k(s[3])));
