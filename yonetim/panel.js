@@ -279,6 +279,7 @@
     if (i.tur === "foto" && i.alan === "dondur") return `No. ${i.no} ${i.deger}° döndürüldü`;
     if (i.tur === "foto" && i.alan === "kirp") return `No. ${i.no} ${i.deger ? "kırpıldı" : "kırpması kaldırıldı"}`;
     if (i.tur === "video_bilgi") return i.alan === "sil" ? `Video okur bilgisi kaldırıldı: “${(i.once || "").slice(0, 80)}”` : `Video okur bilgisi düzeltildi: “${(i.deger || "").slice(0, 80)}”`;
+    if (i.tur === "arastirma") return `Araştırma dosyası ${i.alan === "ekle" ? "eklendi" : "düzenlendi"}: ${i.deger} (${i.no})`;
     if (i.tur === "duyuru") return i.alan === "sil" ? `Duyuru kaldırıldı: ${i.once}` : `Duyuru eklendi: ${i.deger}`;
     if (i.tur === "sehit") return i.alan === "ekle" ? `Şehit kaydı eklendi: ${i.deger} (${i.no})` : `Şehit kaydı düzeltildi: ${i.deger} (${i.no})`;
     if (i.tur === "bilgi") return i.alan === "sil" ? `No. ${i.no} okur bilgisi kaldırıldı: “${(i.once || "").slice(0, 80)}”` : `No. ${i.no} okur bilgisi düzeltildi: “${(i.deger || "").slice(0, 80)}”`;
@@ -323,6 +324,7 @@
     $("#secim").hidden = ad !== "foto" || !SECILI.size;
     try { sessionStorage.setItem("yonetim-sekme", ad); } catch { /* yok */ }
     if (ad === "bilgi") { bilgiYukle(); yillarYukle(); if (!YB) ybYukle(); }
+    if (ad === "arastirma" && !AR && !AR_L) arYukle();
     if (ad === "site") { stYukle(); duYukle(); if (!SH) shYukle(); }
     if (ad === "yukle") $("#y-album").innerHTML = albumSecenek("okurlardan");
     if (ad === "hafiza" && typeof hfCiz === "function") hfCiz();
@@ -611,6 +613,98 @@
       if (sil) { YB.splice(+k.dataset.i, 1); ybCiz(); bildir(`${ad}: bilgi kaldırıldı; 1–2 dakika içinde sitede.`); }
       else { Object.assign(b, { metin, gonderen }); d.textContent = "Kaydedildi; 1–2 dakika içinde sitede."; k.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
     } catch (err) { d.textContent = err.message; k.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
+  });
+
+  /* ---------- araştırma dosyaları (data/arastirma/*.md; yazım kuralları ve önizleme: arastirma-onizle.js) ---------- */
+  const AO = window.ArastirmaOnizle;
+  let AR_L = null, AR = null;  // AR: açık dosya {ad, sha, metin (son kaydedilen), yeni}
+  const arDegisti = () => AR && $("#ar-metin").value !== AR.metin;
+  window.addEventListener("beforeunload", (e) => { if (arDegisti()) { e.preventDefault(); e.returnValue = ""; } });
+  const arFoto = (no, alt, genis) => { const f = FOTO.get(no); if (!f) return "";
+    return `<figure class="ar-foto${genis ? " ar-genis" : ""}"><a href="/foto/${no}/"><img src="${M}/b/${f.id}.jpg" alt="${AO.E(alt)}" width="${f.w}" height="${f.h}" loading="lazy"></a><figcaption>${AO.E(alt)} <a href="/foto/${no}/">No. ${no}</a></figcaption></figure>`; };
+  async function arYukle() {
+    $("#ar-liste").innerHTML = "<p>Yükleniyor…</p>";
+    try {
+      const j = await (await yfetch("/yonetim/api/arastirma", { cache: "no-store" })).json(); if (!j.ok) throw new Error(j.hata);
+      const D = await Promise.all(j.liste.map(async (x) => { const k = await (await yfetch(`/yonetim/api/arastirma?ad=${encodeURIComponent(x.ad)}`, { cache: "no-store" })).json();
+        return Object.assign(AO.oku(k.metin || "", x.ad), { sha: k.sha, _ham: k.metin }); }));
+      AR_L = D.sort((a, b) => a.sira - b.sira || a.ad.localeCompare(b.ad));
+      $("#ar-liste").innerHTML = AR_L.map((d) => { const f = FOTO.get(d.kart || "");
+        return `<div class="bilgi-kart ar-kart-panel"><img src="${f ? `${M}/k/${f.id}.webp` : ""}" alt="">
+        <div class="alan"><p class="no">${esc(d.baslik)}${/^(evet|1|true)$/i.test(d.taslak || "") ? '<span class="ar-rozet">taslak</span>' : ""} <small>${esc(d.ad)} · sıra ${d.sira === 99 ? "—" : d.sira}</small></p>
+        <small>${esc(d.ozet || "")}</small><p class="dugmeler"><button type="button" class="ince" data-arac="${esc(d.ad)}">Düzenle</button>
+        <a class="ince dugme" href="${esc(d.yol)}" target="_blank" rel="noopener">Sitede aç</a></p></div></div>`; }).join("") || "<p>Dosya yok.</p>";
+    } catch (e) { $("#ar-liste").innerHTML = `<p>Okunamadı: ${esc(e.message)}</p>`; }
+  }
+  function arAc(ad, metin, sha, yeni) {
+    AR = { ad, sha, metin, yeni };
+    $("#ar-liste-gorunum").hidden = true; $("#ar-duzen").hidden = false;
+    $("#ar-ad").textContent = `${yeni ? "Yeni dosya: " : ""}${ad}`; $("#ar-sitede").href = `/arastirma/${ad}/`; $("#ar-sitede").hidden = !!yeni;
+    const t = $("#ar-metin"); t.value = metin; $("#ar-durum").textContent = ""; arOnizle(); t.focus(); t.setSelectionRange(0, 0); t.scrollTop = 0; window.scrollTo(0, 0);
+  }
+  let arZ;
+  function arOnizle() {
+    clearTimeout(arZ); arZ = setTimeout(() => {
+      const ham = $("#ar-metin").value, d = Object.assign(AO.oku(ham, AR.ad), { _ham: ham });
+      $("#ar-uyari").innerHTML = AO.denetle(d, (no) => FOTO.has(no)).map((u) => `<li>${esc(u)}</li>`).join("");
+      const ic = AO.govdeHtml(d, arFoto) + "</article>";
+      $("#ar-onizle").srcdoc = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><base href="${location.origin}/" target="_blank"><link rel="stylesheet" href="/assets/site.css"></head><body class="sehir-s"><main id="icerik">${ic}</main></body></html>`;
+    }, 350);
+  }
+  $("#ar-metin").addEventListener("input", arOnizle);
+  $("#ar-liste").addEventListener("click", async (e) => {
+    const ad = e.target.dataset.arac; if (!ad) return;
+    e.target.disabled = true;
+    try { const j = await (await yfetch(`/yonetim/api/arastirma?ad=${encodeURIComponent(ad)}`, { cache: "no-store" })).json(); if (!j.ok) throw new Error(j.hata); arAc(ad, j.metin, j.sha, false); }
+    catch (err) { bildir(err.message, true); }
+    e.target.disabled = false;
+  });
+  $("#ar-yeni").addEventListener("click", () => {
+    const baslik = (prompt("Dosyanın başlığı? (örn. Eski hamamlar: suyun ve sabunun hikâyesi)") || "").trim(); if (!baslik) return;
+    let ad = (prompt("Sayfanın adresi (yalnız küçük harf, rakam ve tire):", slugla(baslik.split(":")[0])) || "").trim(); if (!ad) return;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(ad)) { bildir("Adres yalnız küçük harf, rakam ve tire olabilir.", true); return; }
+    if ((AR_L || []).some((d) => d.ad === ad)) { bildir("Bu adreste bir dosya zaten var.", true); return; }
+    const sira = Math.max(0, ...(AR_L || []).map((d) => d.sira).filter((x) => x < 99)) + 1;
+    arAc(ad, `baslik: ${baslik}\nvurgu: \nust: dizin\nkart: \npaylasim: \nozet: \naciklama: \nsira: ${sira}\ntaslak: evet\n---\n\nGiriş paragrafı: dosyanın neyi anlattığını iki üç cümleyle yazın.\n\n! Kesin olmayan bilgiler öyle belirtildi. Bildiğiniz bir şey varsa [bize yazın](/gonder/).\n\n## 1. İlk bölüm\n\nMetin…\n\n## Kaynaklar\n\n- Kaynağın adı | https://adres\n`, null, true);
+  });
+  $("#ar-geri").addEventListener("click", () => {
+    if (arDegisti() && !confirm("Kaydedilmemiş değişiklikler kaybolsun mu?")) return;
+    AR = null; $("#ar-duzen").hidden = true; $("#ar-liste-gorunum").hidden = false; arYukle();
+  });
+  const AR_EK = { bolum: "\n\n## Bölüm başlığı\n\n", ara: "\n\n### Ara başlık\n\n", not: "\n\n! Not: \n\n", madde: "\n\n- Birinci madde\n- İkinci madde\n\n",
+    alinti: "\n\n> Alıntı metni\n> — Kim, tarih\n\n", bag: "[bağlantı yazısı](/adres/)", kalin: "**kalın yazı**", kaynak: "\n- Kaynağın adı | https://adres" };
+  $(".ar-arac").addEventListener("click", (e) => {
+    const k = e.target.dataset.ekle; if (!k) return;
+    let ek = AR_EK[k];
+    if (k === "foto" || k === "ikili") {
+      const n = k === "foto" ? 1 : 2, L = [];
+      for (let i = 0; i < n; i++) {
+        const no = (prompt(`${n > 1 ? `${i + 1}. ` : ""}Fotoğraf numarası?`) || "").trim().padStart(4, "0"); if (!/^\d{4,5}$/.test(no)) return;
+        const f = FOTO.get(no); if (!f) { bildir(`No. ${no} arşivde yok.`, true); return; }
+        const alt = (prompt(`No. ${no} için alt yazı:`, (f.a || "").split("\n")[0].slice(0, 160)) || "").trim();
+        L.push(`[foto${n === 1 && confirm("Tam genişlikte gösterilsin mi?") ? " geniş" : ""} ${no}: ${alt}]`);
+      }
+      ek = "\n\n" + L.join("\n") + "\n\n";
+    }
+    const t = $("#ar-metin"), a = t.selectionStart, b = t.selectionEnd;
+    if ((k === "kalin" || k === "bag") && b > a) { const sec = t.value.slice(a, b); ek = k === "kalin" ? `**${sec}**` : `[${sec}](/adres/)`; }
+    t.setRangeText(ek, a, b, "end"); t.focus(); arOnizle();
+  });
+  $("#ar-kaydet").addEventListener("click", async (e) => {
+    const metin = $("#ar-metin").value, d = $("#ar-durum");
+    if (!AR.yeni && !arDegisti()) { d.textContent = "Değişiklik yok."; return; }
+    e.target.disabled = true; d.textContent = "Kaydediliyor…";
+    try {
+      const r = await yfetch("/yonetim/api/arastirma", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" },
+        body: JSON.stringify({ ad: AR.ad, metin, sha: AR.sha, yeni: AR.yeni }) });
+      const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.hata || "Olmadı.");
+      Object.assign(AR, { metin: metin.endsWith("\n") ? metin : metin + "\n", sha: j.sha, yeni: false });
+      if (!metin.endsWith("\n")) $("#ar-metin").value = AR.metin;
+      $("#ar-ad").textContent = AR.ad; $("#ar-sitede").hidden = false;
+      const taslak = /^taslak:\s*(evet|1|true)\s*$/im.test(metin.split("\n---\n")[0]);
+      d.textContent = taslak ? "Kaydedildi. Dosya taslak: yayımlamak için “taslak: evet” satırını silip yeniden kaydedin." : "Kaydedildi; 1–2 dakika içinde sitede.";
+    } catch (err) { d.textContent = err.message; }
+    e.target.disabled = false;
   });
 
   /* ---------- Site sekmesi: yayın durumu, duyurular, şehit kayıtları ---------- */

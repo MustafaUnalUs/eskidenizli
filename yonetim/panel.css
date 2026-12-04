@@ -148,3 +148,15 @@ details summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
 #site-uyari:not(:empty) { color: #b3261e; }
 .sh-alanlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .4rem .6rem; }
 .sh-alanlar label { font-size: .8rem; }
+
+.ar-arac { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+.ar-ikiye { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: start; }
+.ar-yazi textarea { font: .85rem/1.5 ui-monospace, Menlo, Consolas, monospace; min-height: 70vh; }
+.ar-onizle-kutu { position: sticky; top: .5rem; }
+.ar-onizle-bas { font-size: .8rem; color: var(--soluk); }
+#ar-onizle { width: 100%; height: 72vh; border: 1px solid var(--cizgi); border-radius: 10px; background: #fff; }
+.ar-uyari { color: #8a4b00; margin: .5rem 0; } .ar-uyari:empty { display: none; }
+.ar-yardim { margin-top: 1rem; font-size: .9rem; } .ar-yardim code { background: #eef2f1; padding: 0 .25rem; border-radius: 4px; }
+.ar-kart-panel { grid-template-columns: 120px 1fr; }
+.ar-rozet { font-size: .75rem; background: #fde7c4; color: #7a4a00; padding: .05rem .4rem; border-radius: 6px; margin-left: .4rem; }
+@media (max-width: 900px) { .ar-ikiye { grid-template-columns: 1fr; } #ar-onizle { height: 60vh; } }

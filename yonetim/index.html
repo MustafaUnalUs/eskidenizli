@@ -26,6 +26,7 @@
     <button role="tab" data-sekme="gelen">Gelen kutusu</button>
     <button role="tab" data-sekme="yukle">Yükle</button>
     <button role="tab" data-sekme="cop">Çöp kutusu <span id="cop-sayi"></span></button>
+    <button role="tab" data-sekme="arastirma">Araştırma</button>
     <button role="tab" data-sekme="site">Site <span id="site-uyari"></span></button>
     <button role="tab" data-sekme="gecmis">Geçmiş</button>
   </nav>
@@ -123,6 +124,46 @@
     <p>Silinen fotoğraflar sitede görünmez ama kaybolmaz. “Geri al” ile eski yerine döner.</p>
     <p class="dugmeler"><button type="button" id="c-bosalt" class="tehlike">Çöp kutusunu boşalt</button></p>
     <div class="izgara" id="c-izgara"></div>
+  </section>
+
+  <section id="s-arastirma" class="sekme" hidden>
+    <div id="ar-liste-gorunum">
+      <h2>Araştırma dosyaları</h2>
+      <p>Sitedeki <a href="/arastirma/" target="_blank">Araştırma dosyaları</a>. Bir dosyayı açıp düzenleyin ya da yeni dosya başlatın; kaydettiğinizde 1–2 dakika içinde sitede.</p>
+      <p class="dugmeler"><button type="button" id="ar-yeni">Yeni dosya</button></p>
+      <div id="ar-liste" class="bilgiler"><p>Yükleniyor…</p></div>
+    </div>
+    <div id="ar-duzen" hidden>
+      <p class="dugmeler"><button type="button" class="ince" id="ar-geri">← Dosyalar</button> <b id="ar-ad"></b>
+        <a class="ince dugme" id="ar-sitede" target="_blank" rel="noopener">Sitede aç</a></p>
+      <div class="ar-arac" role="toolbar" aria-label="Ekle">
+        <button type="button" class="ince" data-ekle="bolum">Bölüm</button><button type="button" class="ince" data-ekle="ara">Ara başlık</button>
+        <button type="button" class="ince" data-ekle="not">Not kutusu</button><button type="button" class="ince" data-ekle="madde">Madde listesi</button>
+        <button type="button" class="ince" data-ekle="alinti">Alıntı</button><button type="button" class="ince" data-ekle="foto">Fotoğraf</button>
+        <button type="button" class="ince" data-ekle="ikili">İki fotoğraf</button><button type="button" class="ince" data-ekle="bag">Bağlantı</button>
+        <button type="button" class="ince" data-ekle="kalin">Kalın</button><button type="button" class="ince" data-ekle="kaynak">Kaynak</button>
+      </div>
+      <div class="ar-ikiye">
+        <label class="ar-yazi">Metin<textarea id="ar-metin" spellcheck="true" rows="30"></textarea></label>
+        <div class="ar-onizle-kutu"><span class="ar-onizle-bas">Önizleme</span><iframe id="ar-onizle" title="Önizleme"></iframe></div>
+      </div>
+      <ul id="ar-uyari" class="ar-uyari"></ul>
+      <p class="dugmeler"><button type="button" id="ar-kaydet">Kaydet ve yayınla</button></p><p class="durum" id="ar-durum"></p>
+      <details class="ar-yardim"><summary>Yazım kuralları</summary>
+        <p>Üstteki bilgi satırları (“baslik:”, “ozet:” gibi) ile metni “---” satırı ayırır. Paragrafları boş bir satırla ayırın.</p>
+        <ul>
+          <li><code>baslik:</code> sayfa başlığı · <code>vurgu:</code> başlıkta eğik yazılacak kısım · <code>ozet:</code> dizin kartındaki kısa yazı · <code>aciklama:</code> arama motorları için · <code>kart:</code> ve <code>paylasim:</code> küçük resim ve paylaşım fotoğrafının numarası · <code>sira:</code> dizindeki sırası · <code>ust: kaybolan</code> ya da <code>dizin</code> · <code>taslak: evet</code> yayımlamaz</li>
+          <li>İlk bölüm başlığından önceki paragraflar giriştir. <code>! </code> ile başlayan paragraf not kutusu olur.</li>
+          <li><code>## Başlık</code> yeni bölüm, <code>### Başlık</code> ara başlık.</li>
+          <li><code>- </code> ile başlayan alt alta satırlar madde listesi olur.</li>
+          <li><code>&gt; </code> ile başlayan satırlar alıntıdır; son satır <code>&gt; — Kim, tarih</code> olursa kaynak gösterilir.</li>
+          <li><code>[foto 0023: Alt yazı]</code> tek fotoğraf, <code>[foto geniş 3376: …]</code> tam genişlik. Alt alta yazılan iki fotoğraf satırı yan yana durur.</li>
+          <li>Satır içinde: <code>**kalın**</code>, <code>*eğik*</code>, <code>[bağlantı yazısı](/adres/)</code>.</li>
+          <li><code>## Kaynaklar</code> bölümünde her satır <code>- Kaynak adı | https://adres</code>; altındaki paragraf küçük not olur.</li>
+          <li><code>&lt;</code> ile başlayan paragraf HTML olarak olduğu gibi konur (betik ve olay kodu kabul edilmez).</li>
+        </ul>
+      </details>
+    </div>
   </section>
 
   <section id="s-site" class="sekme" hidden>
@@ -245,6 +286,7 @@
   <p class="dugmeler"><button type="button" id="oturum-ac">Yeniden giriş yap</button></p>
 </form></dialog>
 <div class="bildiri" id="bildiri" role="status" aria-live="polite" hidden></div>
+<script src="arastirma-onizle.js"></script>
 <script src="panel.js"></script>
 </body>
 </html>
