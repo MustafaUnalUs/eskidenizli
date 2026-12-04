@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-04T14:44:06.692Z",
+  "kim": "Claude (Facebook yorum aktarımı)",
+  "aciklama": "No. 0516 açıklaması",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0516",
+    "alan": "a",
+    "deger": "1953, İstasyon caddesi; arkada Karcı Dağı",
+    "once": "Arkadaki dağı sakladık artık yok ! #"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-04T12:00:53.305Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 1061 açıklaması",
