@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-04T12:00:53.305Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 1061 açıklaması",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "1061",
+    "alan": "a",
+    "deger": "1940 lar Denizli Bayramyerinde Demirci dükkanı",
+    "once": "1940 lar Denizli Bayramyerinde Demirciler..."
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-02T19:35:38.908Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 1005 kalıcı silindi; No. 1225 kalıcı silindi; No. 2022 kalıcı silindi",
