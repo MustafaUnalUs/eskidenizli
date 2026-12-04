@@ -519,7 +519,7 @@
     if (sessiz) return;
     $("#b-liste").innerHTML = BILGI.map((b) => { const f = FOTO.get(b.no) || {};
       return `<div class="bilgi-kart" data-id="${esc(b.id)}"><a href="/foto/${esc(b.no)}/" target="_blank"><img src="${f.id ? `${M}/k/${f.id}.webp` : ""}" alt=""></a>
-      <div class="alan"><p class="no">No. ${esc(b.no)} <small>${new Date(b.tarih).toLocaleString("tr-TR")}${b.iletisim ? " · " + esc(b.iletisim) : ""}</small></p>
+      <div class="alan"><p class="no">No. ${esc(b.no)} <small>${new Date(b.tarih).toLocaleString("tr-TR")}${b.kaynak === "facebook" ? " · Facebook yorumu" : ""}${b.iletisim ? " · " + esc(b.iletisim) : ""}</small></p>
       ${f.a ? `<small>Şimdiki açıklama: ${esc(f.a.slice(0, 160))}</small>` : "<small>Bu fotoğrafın açıklaması yok.</small>"}
       <label>Bilgi<textarea rows="3" data-metin>${esc(b.metin)}</textarea></label>
       <label>Gönderen adı<input data-gonderen value="${esc(b.ad)}"></label>

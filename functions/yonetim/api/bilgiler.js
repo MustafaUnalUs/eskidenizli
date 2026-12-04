@@ -6,6 +6,7 @@
 import { jsonOku, kaydet } from "../../../lib/github.js";
 const json = (v, d = 200) => new Response(JSON.stringify(v), { status: d, headers: { "content-type": "application/json; charset=utf-8" } });
 const kirp = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n);
+const FB = "data/fb-bekleyen.json", fbMi = (id) => String(id || "").startsWith("fb-");
 const bugun = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
 
 export async function onRequestGet({ env, request }) {
@@ -15,14 +16,29 @@ export async function onRequestGet({ env, request }) {
     try { return json(await jsonOku(env, yayin === "video" ? "data/video-bilgiler.json" : "data/bilgiler-onay.json", [])); }
     catch (e) { return json({ ok: false, hata: "Okunamadı: " + e.message }, 500); }
   }
-  if (!env.GELEN) return json([]);
-  const l = await env.GELEN.list({ prefix: "b:", limit: 500 });
-  const hepsi = (await Promise.all(l.keys.map((k) => env.GELEN.get(k.name, "json")))).filter(Boolean).sort((a, b) => b.id.localeCompare(a.id));
+  let hepsi = [];
+  if (env.GELEN) {
+    const l = await env.GELEN.list({ prefix: "b:", limit: 500 });
+    hepsi = (await Promise.all(l.keys.map((k) => env.GELEN.get(k.name, "json")))).filter(Boolean).sort((a, b) => b.id.localeCompare(a.id));
+  }
+  // tools/fb_yorum_cek.py'nin süzüp bıraktığı Facebook yorumları (onay bekler)
+  if (env.GITHUB_TOKEN) { try { hepsi = hepsi.concat(await jsonOku(env, FB, [])); } catch { /* okunamazsa yalnız formdan gelenler */ } }
   return json(hepsi);
 }
 
 export async function onRequestPost({ request, env, data }) {
   const g = await request.json();
+  if (g.islem === "sil" && fbMi(g.id)) {
+    if (!env.GITHUB_TOKEN) return json({ ok: false, hata: "GITHUB_TOKEN ayarlı değil." }, 503);
+    try {
+      await kaydet(env, async () => {
+        const K = await jsonOku(env, FB, []), k = K.filter((x) => x.id !== g.id);
+        if (k.length === K.length) return { bos: true, sonuc: true };
+        return { mesaj: `Facebook yorumu reddedildi (No. ${(K.find((x) => x.id === g.id) || {}).no || "?"})`, sonuc: true, dosyalar: [{ yol: FB, icerik: JSON.stringify(k, null, 1) + "\n" }] };
+      });
+      return json({ ok: true });
+    } catch (e) { return json({ ok: false, hata: "Kaydedilemedi: " + e.message }, 500); }
+  }
   if (g.islem === "sil") { await env.GELEN.delete(`b:${g.id}`); return json({ ok: true }); }
   // yayındaki bilgiyi düzelt / kaldır: kayıt fotoğraf numarası + eski metinle bulunur (sıra değişse de doğru kayda yazılır)
   if (g.islem === "yayin_duzenle" || g.islem === "yayin_sil") {
@@ -69,8 +85,9 @@ export async function onRequestPost({ request, env, data }) {
   if (!liste.length) return json({ ok: false, hata: "Onaylanacak bilgi yok." }, 400);
   if (!env.GITHUB_TOKEN) return json({ ok: false, hata: "GITHUB_TOKEN ayarlı değil; onay kapalı." }, 503);
   const hazir = [];
+  const fbKuyruk = liste.some((x) => fbMi(x.id)) ? await jsonOku(env, FB, []) : [];
   for (const x of liste.slice(0, 200)) {
-    const k = await env.GELEN.get(`b:${x.id}`, "json");
+    const k = fbMi(x.id) ? fbKuyruk.find((y) => y.id === x.id) : env.GELEN ? await env.GELEN.get(`b:${x.id}`, "json") : null;
     const metin = kirp(x.metin, 2000);
     if (k && metin) hazir.push({ k, id: x.id, fid: kirp(x.fid, 80), metin, gonderen: kirp(x.gonderen, 120), aciklamaYap: !!x.aciklamaYap });
   }
@@ -80,6 +97,11 @@ export async function onRequestPost({ request, env, data }) {
       const B = await jsonOku(env, "data/bilgiler-onay.json", []);
       for (const h of hazir) B.push({ no: h.k.no, id: h.fid, metin: h.metin, gonderen: h.gonderen, tarih: bugun() });
       const dosyalar = [{ yol: "data/bilgiler-onay.json", icerik: JSON.stringify(B, null, 1) + "\n" }];
+      const fbOnay = new Set(hazir.filter((h) => fbMi(h.id)).map((h) => h.id));
+      if (fbOnay.size) {  // onaylanan Facebook yorumları kuyruktan aynı değişiklikte çıkar
+        const K = await jsonOku(env, FB, []);
+        dosyalar.push({ yol: FB, icerik: JSON.stringify(K.filter((x) => !fbOnay.has(x.id)), null, 1) + "\n" });
+      }
       const acik = hazir.filter((h) => h.aciklamaYap);
       if (acik.length) {  // açıklaması olmayan fotoğrafta bilgi açıklama olarak da yazılır
         const Y = await jsonOku(env, "data/yonetim.json", {});
@@ -91,7 +113,7 @@ export async function onRequestPost({ request, env, data }) {
       }
       return { mesaj: `Okur bilgisi onaylandı: ${hazir.length} bilgi (No. ${[...new Set(hazir.map((h) => h.k.no))].slice(0, 8).join(", ")})`, dosyalar, sonuc: true };
     });
-    for (const h of hazir) await env.GELEN.delete(`b:${h.id}`);
+    for (const h of hazir) if (!fbMi(h.id)) await env.GELEN.delete(`b:${h.id}`);
     return json({ ok: true, sayi: hazir.length });
   } catch (e) { return json({ ok: false, hata: "Kaydedilemedi: " + e.message }, 500); }
 }

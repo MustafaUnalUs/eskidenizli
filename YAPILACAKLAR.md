@@ -18,7 +18,10 @@ Her yeni çalışmada önce buraya bakılır.
   (data/video-bilgiler.json), arşivde olmayan 57 fotoğraf (No. 3572–3628, gelen-onay.json). Gönderen: "Facebook’ta bir takipçimiz".
 - Eşleştirme: gönderi eki target id = albumler.json "id"; olmazsa görüntü dHash'i (fark ≤ 4). Çok fotoğraflı albüm gönderileri alınmadı.
 - Dikkat: panelden kalıcı silinmiş fotoğraflar (yonetim.json "sil") aktarımdan hariç tutulmalı.
-- Kalan: yeni yorumların düzenli çekilmesi; YouTube'da olmayan 48 Facebook videosu; çok fotoğraflı albüm gönderileri.
+- Yeni yorumlar: `python3 tools/fb_yorum_cek.py` (önce `--dene`). Süzgeç: tools/fb_suzgec.py. Durum ve gönderi→fotoğraf eşleşmesi:
+  data/fb-durum.json. Süzülen yorumlar data/fb-bekleyen.json'a düşer; panelde Bilgiler sekmesinde "Facebook yorumu" olarak onay bekler.
+  Her ayın 1'inde zamanlanmış görev çalıştırır (Claude, yeni oturumda). Cloudflare anahtarının KV izni olmadığı için kuyruk KV'de değil depoda.
+- Kalan: YouTube'da olmayan 48 Facebook videosu; çok fotoğraflı albüm gönderileri; video yorumları otomatik çekilmiyor.
 
 ## YouTube
 - [x] 29 Kasım 2026'da kanala 6 video yüklendi; 3'ü 30 Kasım'da eklendi.
