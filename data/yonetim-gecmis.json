@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-05T23:26:40.133Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 1802 okur bilgisi kaldırıldı",
+  "islemler": [
+   {
+    "tur": "bilgi",
+    "no": "1802",
+    "alan": "sil",
+    "deger": "",
+    "once": "Pamukkaleye biletsiz girmeye evet ama ayasofya'i kebir camii ile kıyaslaman yakışık almamış gardaş."
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-05T23:26:30.724Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 1802 okur bilgisi kaldırıldı",
