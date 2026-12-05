@@ -367,7 +367,7 @@
   function menuKapat() { $("#yan").classList.remove("acik"); document.body.classList.remove("menu-acik"); $("#menu-ac").setAttribute("aria-expanded", "false"); }
   $("#menu-ac").addEventListener("click", (e) => {
     e.stopPropagation(); const a = $("#yan").classList.toggle("acik"); document.body.classList.toggle("menu-acik", a); $("#menu-ac").setAttribute("aria-expanded", String(a));
-    if (a) $("#yan").scrollTop = Math.max(0, ($(".sekmeler button[aria-selected=true]") || { offsetTop: 0 }).offsetTop - 120);
+    window.scrollTo(0, 0);
   });
   $("#yan-kapat").addEventListener("click", (e) => { e.stopPropagation(); menuKapat(); });
   document.addEventListener("click", (e) => { if ($("#yan").classList.contains("acik") && !e.target.closest("#yan")) menuKapat(); });
