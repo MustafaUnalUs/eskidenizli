@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-05T23:28:42.350Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 1802 açıklaması",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "1802",
+    "alan": "a",
+    "deger": "pamukkale",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-05T23:28:20.416Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 1802 açıklaması",
