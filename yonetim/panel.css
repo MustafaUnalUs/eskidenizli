@@ -21,18 +21,23 @@ h2 small { font-size: .85rem; color: var(--soluk); font-weight: 400; }
 .yan button { justify-content: space-between; width: 100%; min-height: 36px; padding: 0 .75rem; border-radius: 10px; background: transparent; color: var(--yazi); border-color: transparent; font-weight: 500; text-align: left; white-space: nowrap; }
 .yan button:hover { background: var(--tk-ac); }
 .yan button[aria-selected="true"] { background: var(--tk); color: #fff; font-weight: 600; }
+.yan > * { flex-shrink: 0; }  /* menü uzunsa öğeler sıkışmasın, menü kaysın */
 .yan-bas { margin: 1rem 0 .2rem .75rem; font: 700 .7rem/1.2 "Archivo", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--soluk); }
 .rozet:empty { display: none; }
 .rozet { min-width: 1.5rem; padding: 0 .4rem; border-radius: 999px; background: #B3362F; color: #fff; font-size: .75rem; line-height: 1.4rem; text-align: center; }
 .rozet.soluk { background: #D5DDDC; color: var(--yazi); }
 .yan button[aria-selected="true"] .rozet { background: #fff; color: var(--tk); }
-.menu-ac { display: none; }
+.menu-ac, .yan-kapat { display: none; }
 main { max-width: 1240px; padding: 1rem 1.2rem; min-width: 0; }
 main > .sekme > h2:first-child { margin-top: .4rem; }
 @media (max-width: 999px) {
   .duzen { grid-template-columns: 1fr; }
   .menu-ac { display: inline-flex; order: -1; }
-  .yan { position: fixed; z-index: 30; top: 0; left: 0; bottom: 0; width: min(300px, 86vw); max-height: none; background: #fff; box-shadow: 0 0 0 100vmax rgba(10, 20, 30, .35); padding-top: 1.2rem; transform: translateX(-105%); transition: transform .2s; }
+  .yan { position: fixed; z-index: 30; top: 0; left: 0; bottom: auto; align-self: stretch; width: min(380px, 100vw); height: var(--gorunen, 100dvh); max-height: none;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #fff; box-shadow: 0 0 0 100vmax rgba(10, 20, 30, .35);
+    padding: .6rem .6rem calc(2rem + env(safe-area-inset-bottom)) .8rem; transform: translateX(-105%); transition: transform .2s; }
+  .yan-kapat { display: flex !important; align-self: flex-end; width: auto !important; min-height: 40px !important; margin-bottom: .2rem; }
+  body.menu-acik { overflow: hidden; }
   .yan.acik { transform: none; }
   .yan:not(.acik) { box-shadow: none; }
 }
@@ -211,4 +216,14 @@ details summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
   .yan button { min-height: 0; padding: .45rem .75rem; align-items: flex-start; row-gap: .1rem; }
   .yan-acik { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; flex-basis: 100%; font-size: .78rem; line-height: 1.3; font-weight: 400; color: var(--soluk); }
   .yan button[aria-selected="true"] .yan-acik { color: #DDEFEE; }
+}
+
+/* telefonda pencereler: tam ekran, klavye açılınca görünen alana sığar, içerik kayar, düğmeler hep altta */
+@media (max-width: 700px) {
+  dialog { width: 100%; max-width: 100%; height: var(--gorunen, 100dvh); max-height: var(--gorunen, 100dvh); margin: 0; inset: 0 auto auto 0; border-radius: 0;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .duzenle-ic { padding: .8rem .8rem 0; gap: .7rem; }
+  .duzenle-ic img { max-height: 30vh; }
+  .duzenle-ic textarea { font-size: 16px; }  /* iOS 16 pikselin altındaki kutuda sayfayı büyütür */
+  .son-dugmeler { position: sticky; bottom: 0; z-index: 2; margin: 0 -.8rem; padding: .6rem .8rem calc(.6rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--cizgi); }
 }

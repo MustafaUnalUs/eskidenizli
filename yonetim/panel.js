@@ -341,6 +341,16 @@
     if (ad === "hafiza" && typeof hfCiz === "function") hfCiz();
     if (ad === "video" && typeof vdCiz === "function") vdCiz();
   }
+  /* telefonda klavye açılınca pencereler görünen alana sığsın; yazılan kutu ekranın ortasına gelsin */
+  if (window.visualViewport) {
+    const vv = window.visualViewport, ayarla = () => document.documentElement.style.setProperty("--gorunen", vv.height + "px");
+    vv.addEventListener("resize", ayarla); ayarla();
+  }
+  document.addEventListener("focusin", (e) => {
+    const k = e.target.closest("dialog textarea, dialog input:not([type=checkbox]):not([type=file])");
+    if (k && matchMedia("(max-width: 700px)").matches) setTimeout(() => k.scrollIntoView({ block: "center", behavior: "smooth" }), 300);
+  });
+
   /* menü açıklama balonu (yalnız fareyle; telefonda açıklama menüde yazılı) */
   const ipucu = document.createElement("div"); ipucu.className = "ipucu"; ipucu.setAttribute("aria-hidden", "true"); document.body.append(ipucu);
   let ipZ;
@@ -354,8 +364,12 @@
   });
   $("#yan").addEventListener("mouseout", (e) => { if (!e.relatedTarget || !e.relatedTarget.closest || e.relatedTarget.closest("[data-ipucu]") !== e.target.closest("[data-ipucu]")) ipGizle(); });
   $("#yan").addEventListener("click", ipGizle); window.addEventListener("scroll", ipGizle, { passive: true });
-  function menuKapat() { $("#yan").classList.remove("acik"); $("#menu-ac").setAttribute("aria-expanded", "false"); }
-  $("#menu-ac").addEventListener("click", (e) => { e.stopPropagation(); const a = $("#yan").classList.toggle("acik"); $("#menu-ac").setAttribute("aria-expanded", String(a)); });
+  function menuKapat() { $("#yan").classList.remove("acik"); document.body.classList.remove("menu-acik"); $("#menu-ac").setAttribute("aria-expanded", "false"); }
+  $("#menu-ac").addEventListener("click", (e) => {
+    e.stopPropagation(); const a = $("#yan").classList.toggle("acik"); document.body.classList.toggle("menu-acik", a); $("#menu-ac").setAttribute("aria-expanded", String(a));
+    if (a) $("#yan").scrollTop = Math.max(0, ($(".sekmeler button[aria-selected=true]") || { offsetTop: 0 }).offsetTop - 120);
+  });
+  $("#yan-kapat").addEventListener("click", (e) => { e.stopPropagation(); menuKapat(); });
   document.addEventListener("click", (e) => { if ($("#yan").classList.contains("acik") && !e.target.closest("#yan")) menuKapat(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") menuKapat(); });
   let ST_SON = null;

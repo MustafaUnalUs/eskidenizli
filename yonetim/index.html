@@ -31,6 +31,7 @@
 </header>
 <div class="duzen">
 <nav class="sekmeler yan" id="yan" role="tablist" aria-label="Panel bölümleri">
+  <button type="button" class="yan-kapat ince" id="yan-kapat" aria-label="Menüyü kapat">✕ Kapat</button>
   <button role="tab" data-sekme="basla" data-ipucu="Özet: onay bekleyen işler, son yayının durumu ve sık yapılan işlere kısa yollar.">Başlangıç<small class="yan-acik">Özet: onay bekleyen işler, son yayının durumu ve sık yapılan işlere kısa yollar.</small></button>
   <p class="yan-bas">Onay bekleyenler</p>
   <button role="tab" data-sekme="bilgi" data-ipucu="Okurların fotoğraflar hakkında yazdıkları ve Facebook’tan süzülen yorumlar. Onaylarsanız fotoğrafın altında yayımlanır.">Okur bilgileri <span class="rozet" id="bilgi-sayi"></span><small class="yan-acik">Okurların fotoğraflar hakkında yazdıkları ve Facebook’tan süzülen yorumlar. Onaylarsanız fotoğrafın altında yayımlanır.</small></button>
@@ -292,7 +293,7 @@
         <a id="d-sayfa" class="ince dugme" target="_blank">Sitede aç</a>
         <button type="button" id="d-paylas" class="ince">Paylaş</button>
       </p>
-      <p class="dugmeler">
+      <p class="dugmeler son-dugmeler">
         <button value="tamam" id="d-tamam">Değişikliği ekle</button>
         <button value="sil" class="tehlike">Sil</button>
         <button value="iptal" class="ince">Kapat</button>
