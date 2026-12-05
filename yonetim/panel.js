@@ -341,6 +341,19 @@
     if (ad === "hafiza" && typeof hfCiz === "function") hfCiz();
     if (ad === "video" && typeof vdCiz === "function") vdCiz();
   }
+  /* menü açıklama balonu (yalnız fareyle; telefonda açıklama menüde yazılı) */
+  const ipucu = document.createElement("div"); ipucu.className = "ipucu"; ipucu.setAttribute("aria-hidden", "true"); document.body.append(ipucu);
+  let ipZ;
+  const ipGizle = () => { clearTimeout(ipZ); ipucu.classList.remove("gor"); };
+  $("#yan").addEventListener("mouseover", (e) => {
+    const b = e.target.closest("[data-ipucu]"); if (!b || !matchMedia("(hover: hover) and (min-width: 1000px)").matches) return;
+    clearTimeout(ipZ); ipZ = setTimeout(() => {
+      ipucu.textContent = b.dataset.ipucu; const r = b.getBoundingClientRect();
+      ipucu.style.left = (r.right + 12) + "px"; ipucu.style.top = Math.max(8, r.top + r.height / 2 - ipucu.offsetHeight / 2) + "px"; ipucu.classList.add("gor");
+    }, 250);
+  });
+  $("#yan").addEventListener("mouseout", (e) => { if (!e.relatedTarget || !e.relatedTarget.closest || e.relatedTarget.closest("[data-ipucu]") !== e.target.closest("[data-ipucu]")) ipGizle(); });
+  $("#yan").addEventListener("click", ipGizle); window.addEventListener("scroll", ipGizle, { passive: true });
   function menuKapat() { $("#yan").classList.remove("acik"); $("#menu-ac").setAttribute("aria-expanded", "false"); }
   $("#menu-ac").addEventListener("click", (e) => { e.stopPropagation(); const a = $("#yan").classList.toggle("acik"); $("#menu-ac").setAttribute("aria-expanded", String(a)); });
   document.addEventListener("click", (e) => { if ($("#yan").classList.contains("acik") && !e.target.closest("#yan")) menuKapat(); });
