@@ -149,26 +149,17 @@ def build_dosya(H, d):
 DOSYALAR = [(d["yol"], d["baslik"], d.get("kart", ""), d.get("ozet", "")) for d in OKU()]
 
 
-OKUMALAR = [
-    ("Hüsamettin Ataman, Kent Belleği", [
-        ("Türkler Denizli’ye ne zaman geldi?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"turkler-denizliye-ne-zaman-geldi-3/"),
-        ("Denizli’nin 1926 tarihli şehir planı", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizlinin-1926-tarihli-sehir-plani/"),
-        ("Denizli Ulu Cami nasıl yıkıldı?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizli-ulu-cami-nasil-yikildi/"),
-        ("Delikliçınar Yeni Cami nasıl yapıldı?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"deliklicinar-yeni-cami-nasil-yapildi/"),
-        ("Delikliçınar adı ne zaman ve nasıl değiştirildi?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"deliklicinar-adi-ne-zaman-ve-nasil-degistirildi/"),
-        ("Vilayet konağı yıkılacak mı, yıkılmayacak mı?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizli-vilayet-konagi-yikilacak-mi-yikilmayacak-mi/"),
-        ("Tanzimat’tan bu yana Denizli’de eğitim", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"tanzimattan-bu-yana-denizlide-egitim-husamettin-ataman/"),
-        ("Denizli’nin tramvay meselesi", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizlinin-tramvay-meselesi/"),
-        ("Denizli’de ilk futbol", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"denizlide-ilk-futbol/"),
-        ("Belediye başkanı Atatürk Anıtı’na neden muhalefet etti?", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"belediye-baskani-denizli-ataturk-anitina-neden-muhalefet-etti/"),
-        ("1935 tarihli Babadağ şehir planı", "https://arsiv.denizlihaber.com/ozgun/kent-bellegi/"+"1935-tarihli-babadag-sehir-plani/"),
-    ]),
-    ("Seval Uysal", [
-        ("Taş atölyelerin dili olsa anlatsa…", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/"+"tas-atolyelerin-dili-olsa-anlatsa/"),
-        ("Şehir hakkı için Koca Mektep’e dokunma!", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/"+"sehir-hakki-icin-koca-mektepe-dokunma/"),
-        ("Zorlu Müzesi ne oldu?", "https://arsiv.denizlihaber.com/yazarlar/seval-uysal/"+"zorlu-muzesi-ne-oldu/"),
-    ]),
-]
+def OKUMALAR():
+    """Dizin sayfasının altındaki okuma listesi: data/arastirma-okumalar.json (panelden düzenlenir). [(grup, [(başlık, adres)])]"""
+    p = KLASOR.parent / "arastirma-okumalar.json"
+    if not p.exists():
+        return []
+    import json
+    try:
+        return [(g.get("baslik", ""), [(x.get("ad", ""), x.get("adres", "")) for x in g.get("baglantilar", []) if x.get("adres")])
+                for g in json.loads(p.read_text(encoding="utf-8"))]
+    except (ValueError, AttributeError):
+        return []
 
 
 def build_dizin(H):
@@ -176,7 +167,7 @@ def build_dizin(H):
     no_f = {f["no"]: f for f, a in H["TEKIL"]}
     kart = "".join(f'<a class="sh-kart ar-kart" href="{u}"><img src="{MEDYA}/k/{no_f[n]["id"]}.webp" alt="" loading="lazy"><b>{E(t)}</b><span>{E(a)}</span></a>'
                    for u, t, n, a in DOSYALAR if n in no_f)
-    okuma = "".join(f'<h3>{E(b)}</h3><ul>' + "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{E(t)}</a></li>' for t, u in L) + "</ul>" for b, L in OKUMALAR)
+    okuma = "".join(f'<h3>{E(b)}</h3><ul>' + "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(t)}</a></li>' for t, u in L) + "</ul>" for b, L in OKUMALAR() if L)
     body = f"""<header class="sayfa-bas"><p class="dosya">Şehrin hafızası</p><h1>Araştırma <em>dosyaları</em></h1>
 <p class="giris">Kaybolan yapıların ve değişen sokakların hikâyesi; arşivdeki fotoğraflar, devlet belgeleri ve yayımlanmış kaynaklarla.</p></header>
 <section class="bolum ust-yok"><div class="ar-dizin">{kart}</div></section>

@@ -193,12 +193,41 @@ def ikiye_bol(kaynak, hedef_e, hedef_y):
     return W, Hh
 
 
+def ey_hazirla(H, c):
+    """Karşılaştırmanın eski/yeni görselleri medya/ey/<id>-e.jpg ve -y.jpg. Yoksa ve kayıtta "bolme" varsa
+    (panelden eklenen: bolme "yan" = yan yana, "ust" = alt alta; eski "sol"/"sag"/"ust"/"alt") fotoğrafı ikiye böler.
+    Olmazsa False: karşılaştırma sayfada gösterilmez."""
+    hedef = H["OUT"] / "medya" / "ey"
+    e, y = hedef / f"{c['id']}-e.jpg", hedef / f"{c['id']}-y.jpg"
+    from PIL import Image
+    if not (e.exists() and y.exists()):
+        kaynak = H["OUT"] / "medya" / "b" / f"{c['id']}.jpg"
+        if c.get("bolme") not in ("yan", "ust") or not kaynak.exists():
+            return False
+        im = Image.open(kaynak).convert("RGB")
+        W, Y = im.size
+        if c["bolme"] == "ust":
+            ilk, ikinci = im.crop((0, 0, W, Y // 2)), im.crop((0, Y - Y // 2, W, Y))
+        else:
+            ilk, ikinci = im.crop((0, 0, W // 2, Y)), im.crop((W - W // 2, 0, W, Y))
+        eski_ilk = c.get("eski", "sol" if c["bolme"] == "yan" else "ust") in ("sol", "ust")
+        hedef.mkdir(parents=True, exist_ok=True)
+        (ilk if eski_ilk else ikinci).save(e, quality=85, optimize=True, progressive=True)
+        (ikinci if eski_ilk else ilk).save(y, quality=85, optimize=True, progressive=True)
+    if not (c.get("w") and c.get("h")):
+        with Image.open(e) as im:
+            c["w"], c["h"] = im.size
+    return True
+
+
 def build_eski_yeni(H, ciftler):
     """/eski-ve-yeni/: kaydırmalı karşılaştırma."""
     E, MEDYA, kisalt = H["E"], H["MEDYA"], H["kisalt"]
     bulunan = {f["id"]: (f, a) for a in H["ALB"] for f in a["foto"]}
     kartlar = []
     for c in ciftler:
+        if c.get("id") not in bulunan or not ey_hazirla(H, c):
+            continue  # fotoğraf arşivde yok (silinmiş) ya da görseli hazırlanamadı
         f, a = bulunan[c["id"]]
         kartlar.append(f"""<figure class="ey" style="--oran:{c['w']}/{c['h']}">
   <div class="ey-alan">

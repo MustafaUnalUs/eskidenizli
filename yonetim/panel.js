@@ -279,6 +279,9 @@
     if (i.tur === "foto" && i.alan === "dondur") return `No. ${i.no} ${i.deger}° döndürüldü`;
     if (i.tur === "foto" && i.alan === "kirp") return `No. ${i.no} ${i.deger ? "kırpıldı" : "kırpması kaldırıldı"}`;
     if (i.tur === "video_bilgi") return i.alan === "sil" ? `Video okur bilgisi kaldırıldı: “${(i.once || "").slice(0, 80)}”` : `Video okur bilgisi düzeltildi: “${(i.deger || "").slice(0, 80)}”`;
+    if (i.tur === "veri") return `${i.deger} güncellendi`;
+    if (i.tur === "vekil") return `Vekil kaydı düzeltildi: ${i.deger}`;
+    if (i.tur === "kopya") return `No. ${i.no}, No. ${i.deger} ile birleştirildi`;
     if (i.tur === "arastirma") return `Araştırma dosyası ${i.alan === "ekle" ? "eklendi" : "düzenlendi"}: ${i.deger} (${i.no})`;
     if (i.tur === "duyuru") return i.alan === "sil" ? `Duyuru kaldırıldı: ${i.once}` : `Duyuru eklendi: ${i.deger}`;
     if (i.tur === "sehit") return i.alan === "ekle" ? `Şehit kaydı eklendi: ${i.deger} (${i.no})` : `Şehit kaydı düzeltildi: ${i.deger} (${i.no})`;
@@ -336,6 +339,11 @@
     if (ad === "arastirma" && !AR && !AR_L) arYukle();
     if (ad === "yayin") stYukle();
     if (ad === "duyuru") duYukle();
+    if (ad === "mekan" && !MK) mkYukle();
+    if (ad === "kopya") kopyaCiz();
+    if (ad === "eskiyeni" && !EY) eyYukle();
+    if (ad === "vekil" && !VK) vkYukle();
+    if (ad === "katki" && !KT) ktYukle();
     if (ad === "sehit" && !SH) shYukle();
     if (ad === "yukle") $("#y-album").innerHTML = albumSecenek("okurlardan");
     if (ad === "hafiza" && typeof hfCiz === "function") hfCiz();
@@ -595,22 +603,31 @@
     $("#bul").close(); fotoCiz(); bildir(`${L.length} açıklama düzeltildi (kaydedince yayına girer).`);
   });
 
-  /* ---------- olası kopyalar ---------- */
+  /* ---------- kopyalar: birleştir (data/tekrarlar.json) ya da "farklı" (data/benzer-farkli.json) ---------- */
+  const kopyaListe = () => BENZER.filter(([x, y]) => FOTO.get(x) && FOTO.get(y) && !FOTO.get(x).sil && !FOTO.get(y).sil);
+  function kopyaSay() { const n = kopyaListe().length; $("#kopya-sayi").textContent = n ? `(${n})` : ""; $("#k-say").textContent = n ? `(${n})` : ""; }
   function kopyaCiz() {
-    const L = BENZER.filter(([x, y]) => FOTO.get(x) && FOTO.get(y) && !FOTO.get(x).sil && !FOTO.get(y).sil);
+    const L = kopyaListe();
     $("#k-liste").innerHTML = L.map(([x, y]) => { const a = FOTO.get(x), b = FOTO.get(y);
       const fig = (f) => `<figure><img src="${M}/k/${f.id}.webp" alt="" loading="lazy"><figcaption><b>No. ${f.no}</b> · ${esc(albumAd(f.album))}<br>${esc(f.a.slice(0, 120)) || "<i>Açıklama yok</i>"}</figcaption></figure>`;
-      return `<div class="cift" data-x="${x}" data-y="${y}">${fig(a)}${fig(b)}<p class="dugmeler"><button type="button" class="tehlike" data-silk="${x}">No. ${x}'i sil</button><button type="button" class="tehlike" data-silk="${y}">No. ${y}'i sil</button><button type="button" class="ince" data-farkli>Farklı</button></p></div>`; }).join("") || "<p>Olası kopya kalmadı.</p>";
+      return `<div class="cift" data-x="${x}" data-y="${y}">${fig(a)}${fig(b)}<p class="dugmeler"><button type="button" data-tut="${x}" data-kaldir="${y}">No. ${x} kalsın</button><button type="button" data-tut="${y}" data-kaldir="${x}">No. ${y} kalsın</button><button type="button" class="ince" data-farkli>Farklı fotoğraflar</button></p><p class="durum"></p></div>`; }).join("") || "<p>Olası kopya kalmadı.</p>";
+    kopyaSay();
   }
-  $("#ac-kopya").addEventListener("click", () => { kopyaCiz(); $("#kopya").showModal(); });
-  $("#k-liste").addEventListener("click", (e) => {
-    const c = e.target.closest(".cift"); if (!c) return;
-    if (e.target.dataset.silk) { sil([e.target.dataset.silk]); c.remove(); }
-    if (e.target.dataset.farkli !== undefined) {
-      const k = c.dataset.x + "-" + c.dataset.y; try { localStorage.setItem("yonetim-farkli", JSON.stringify(farkli().concat([k]))); } catch { /* yok */ }
-      BENZER = BENZER.filter(([x, y]) => x + "-" + y !== k); c.remove();
-    }
-    $("#kopya-sayi").textContent = BENZER.length ? `(${BENZER.length})` : "";
+  $("#ac-kopya").addEventListener("click", () => sekme("kopya"));
+  $("#k-liste").addEventListener("click", async (e) => {
+    const c = e.target.closest(".cift"), b = e.target.closest("button"); if (!c || !b) return;
+    const birlestir = b.dataset.tut, d = c.querySelector(".durum");
+    if (birlestir && !confirm(`No. ${b.dataset.kaldir} sitede ayrıca görünmeyecek; bağlantısı ve okur bilgileri No. ${b.dataset.tut}'e gidecek. Birleştirilsin mi?`)) return;
+    if (!birlestir && b.dataset.farkli === undefined) return;
+    c.querySelectorAll("button").forEach((x) => (x.disabled = true)); d.textContent = "Kaydediliyor…";
+    try {
+      await veriYaz(birlestir ? { islem: "birlestir", kaldir: b.dataset.kaldir, tut: b.dataset.tut } : { islem: "farkli", x: c.dataset.x, y: c.dataset.y });
+      const k = c.dataset.x + "-" + c.dataset.y;
+      if (!birlestir) { try { localStorage.setItem("yonetim-farkli", JSON.stringify(farkli().concat([k]))); } catch { /* yok */ } }
+      BENZER = BENZER.filter(([x, y]) => x + "-" + y !== k); c.remove(); kopyaSay();
+      if (!$("#k-liste .cift")) $("#k-liste").innerHTML = "<p>Olası kopya kalmadı.</p>";
+      bildir(birlestir ? `Birleştirildi; 1–2 dakika içinde sitede.` : "Kaydedildi: bu ikisi bir daha sorulmaz.");
+    } catch (err) { d.textContent = err.message; c.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
   });
 
   /* ---------- okur bilgileri ---------- */
@@ -811,6 +828,176 @@
     e.target.disabled = false;
   });
 
+  /* ---------- küçük veri dosyaları (/yonetim/api/veri) ---------- */
+  async function veriAl(d) { const j = await (await yfetch(`/yonetim/api/veri?dosya=${d}`, { cache: "no-store" })).json(); if (!j.ok) throw new Error(j.hata || "Okunamadı."); return j; }
+  async function veriYaz(govde) {
+    const r = await yfetch("/yonetim/api/veri", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify(govde) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.hata || "Olmadı."); return j;
+  }
+  const degisti = new Set();  // kaydedilmemiş değişikliği olan bölümler
+  window.addEventListener("beforeunload", (e) => { if (degisti.size) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* mekânlar */
+  let MK = null, MK_SHA = null;
+  const MK_TUR = { sehir: "Şehir içi", ilce: "İlçe", antik: "Antik kent" };
+  function mkCiz() {
+    const q = kucuk($("#mk-ara").value.trim());
+    $("#mk-say").textContent = `(${MK.length})`;
+    $("#mk-liste").innerHTML = MK.map((m, i) => [m, i]).filter(([m]) => !q || kucuk(m.ad + " " + m.ara.join(" ")).includes(q)).map(([m, i]) => `<div class="bilgi-kart" data-i="${i}" style="grid-template-columns:1fr"><div class="alan">
+      <p class="no">${esc(m.ad) || "Yeni mekân"} <small>/mekan/${esc(m.slug) || "…"}/</small></p>
+      <div class="mk-alanlar">
+        <label>Ad<input data-k="ad" value="${esc(m.ad)}" maxlength="80"></label>
+        <label>Tür<select data-k="tur">${Object.entries(MK_TUR).map(([k, a]) => `<option value="${k}"${m.tur === k ? " selected" : ""}>${a}</option>`).join("")}</select></label>
+        <label>Arama kelimeleri <small>(virgülle; açıklamada geçen yazılışlar)</small><input data-k="ara" value="${esc(m.ara.join(", "))}"></label>
+        <label>Konum <small>(enlem, boylam)</small><input data-k="konum" value="${m.konum ? m.konum.join(", ") : ""}" placeholder="Örn. 37.7765, 29.0864" inputmode="decimal"></label>
+        <label>Albüm <small>(isteğe bağlı)</small><select data-k="album"><option value="">—</option>${ALB.map((a) => `<option value="${esc(a.slug)}"${m.album === a.slug ? " selected" : ""}>${esc(a.ad)}</option>`).join("")}</select></label>
+      </div>
+      <label>Kısa not<input data-k="not" value="${esc(m.not || "")}" maxlength="400"></label>
+      <p class="dugmeler"><button type="button" class="tehlike ince" data-mksil>Mekânı kaldır</button></p></div></div>`).join("") || "<p>Eşleşen mekân yok.</p>";
+  }
+  async function mkYukle() { try { const j = await veriAl("mekanlar"); MK = j.veri; MK_SHA = j.sha; mkCiz(); } catch (e) { $("#mk-liste").innerHTML = `<p>Okunamadı: ${esc(e.message)}</p>`; } }
+  const mkDegisti = () => { degisti.add("mekan"); $("#mk-kaydet").disabled = false; $("#mk-durum").textContent = "Kaydedilmemiş değişiklik var."; };
+  $("#mk-ara").addEventListener("input", () => MK && mkCiz());
+  $("#mk-liste").addEventListener("input", (e) => {
+    const k = e.target.dataset.k, kart = e.target.closest("[data-i]"); if (!k || !kart) return;
+    const m = MK[+kart.dataset.i], v = e.target.value;
+    if (k === "ara") m.ara = v.split(",").map((x) => x.trim()).filter(Boolean);
+    else if (k === "konum") { const n = v.split(/[,\s]+/).map(Number).filter((x) => !isNaN(x)); if (n.length === 2) m.konum = n; else if (!v.trim()) delete m.konum; }
+    else if (k === "album" || k === "not") { if (v.trim()) m[k] = v.trim(); else delete m[k]; }
+    else m[k] = k === "ad" ? v : v;
+    if (k === "ad" && m._yeni) m.slug = slugla(v);
+    mkDegisti();
+  });
+  $("#mk-liste").addEventListener("change", (e) => { if (e.target.dataset.k === "tur") { MK[+e.target.closest("[data-i]").dataset.i].tur = e.target.value; mkDegisti(); } });
+  $("#mk-liste").addEventListener("click", (e) => {
+    if (e.target.dataset.mksil === undefined) return; const i = +e.target.closest("[data-i]").dataset.i;
+    if (!confirm(`“${MK[i].ad}” mekânı kaldırılsın mı? Fotoğraflar silinmez, yalnız bu mekâna bağlanmaz.`)) return;
+    MK.splice(i, 1); mkDegisti(); mkCiz();
+  });
+  $("#mk-yeni").addEventListener("click", () => { if (!MK) return; $("#mk-ara").value = ""; MK.unshift({ slug: "", ad: "", tur: "sehir", ara: [], _yeni: true }); mkDegisti(); mkCiz(); $("#mk-liste input")?.focus(); });
+  $("#mk-kaydet").addEventListener("click", async (e) => {
+    const veri = MK.map(({ _yeni, ...m }) => m), d = $("#mk-durum");
+    const bos = veri.find((m) => !m.ad.trim() || !m.slug || !m.ara.length); if (bos) { d.textContent = `“${bos.ad || "Yeni mekân"}”: ad ve en az bir arama kelimesi gerekli.`; return; }
+    e.target.disabled = true; d.textContent = "Kaydediliyor…";
+    try { const j = await veriYaz({ dosya: "mekanlar", veri, sha: MK_SHA }); MK_SHA = j.sha; MK.forEach((m) => delete m._yeni); degisti.delete("mekan"); d.textContent = "Kaydedildi; 1–2 dakika içinde sitede."; mkCiz(); }
+    catch (err) { d.textContent = err.message; e.target.disabled = false; }
+  });
+
+  /* eski ve yeni */
+  let EY = null, EY_SHA = null;
+  const idNo = (id) => { for (const f of FOTO.values()) if (f.id === id) return f.no; return ""; };
+  function eyEskiSecenek() {
+    const yan = $("#ey-bolme").value === "yan";
+    $("#ey-eski").innerHTML = yan ? '<option value="sol">Solda</option><option value="sag">Sağda</option>' : '<option value="ust">Üstte</option><option value="alt">Altta</option>';
+  }
+  function eyOnizle() {
+    const f = FOTO.get($("#ey-no").value.trim().padStart(4, "0")); const o = $("#ey-onizle");
+    if (!f) { o.innerHTML = ""; return; }
+    const yan = $("#ey-bolme").value === "yan", eskiIlk = ["sol", "ust"].includes($("#ey-eski").value);
+    const oran = yan ? `${f.w / 2} / ${f.h}` : `${f.w} / ${f.h / 2}`, boyut = yan ? "200% 100%" : "100% 200%";
+    const yer = (ilk) => (ilk ? "0 0" : yan ? "100% 0" : "0 100%");
+    o.innerHTML = `<figure><div style="--o:${oran};background-image:url(${M}/b/${f.id}.jpg);background-size:${boyut};background-position:${yer(eskiIlk)}"></div><figcaption>Eskiden</figcaption></figure>`
+      + `<figure><div style="--o:${oran};background-image:url(${M}/b/${f.id}.jpg);background-size:${boyut};background-position:${yer(!eskiIlk)}"></div><figcaption>Bugün</figcaption></figure>`;
+    if (!$("#ey-baslik").value) $("#ey-baslik").value = (f.a || "").split("\n")[0].slice(0, 160);
+  }
+  function eyCiz() {
+    $("#ey-liste").innerHTML = EY.map((c, i) => { const no = idNo(c.id);
+      return `<li data-i="${i}"><img src="${c.bolme && !c._kayitli ? `${M}/k/${c.id}.webp` : `${M}/ey/${c.id}-e.jpg`}" alt="" loading="lazy" onerror="this.src='${M}/k/${c.id}.webp'">
+      <div><input data-k="baslik" value="${esc(c.baslik)}" aria-label="Başlık"><small>${no ? `Fotoğraf No. ${no}` : "Fotoğraf arşivde yok: sitede gösterilmez"}${c.bolme && !c._kayitli ? " · yeni (kaydedince bölünür)" : ""}</small></div>
+      <p class="dugmeler"><button type="button" class="ince" data-yukari ${i ? "" : "disabled"} aria-label="Yukarı">↑</button><button type="button" class="ince" data-asagi ${i < EY.length - 1 ? "" : "disabled"} aria-label="Aşağı">↓</button><button type="button" class="tehlike ince" data-eysil>Kaldır</button></p></li>`; }).join("") || "<li>Karşılaştırma yok.</li>";
+  }
+  async function eyYukle() { try { const j = await veriAl("eski-yeni"); EY = j.veri.map((c) => Object.assign(c, { _kayitli: true })); EY_SHA = j.sha; eyCiz(); } catch (e) { $("#ey-liste").innerHTML = `<li>Okunamadı: ${esc(e.message)}</li>`; } }
+  const eyDegisti = () => { degisti.add("eskiyeni"); $("#ey-kaydet").disabled = false; $("#ey-durum").textContent = "Kaydedilmemiş değişiklik var."; };
+  $("#ey-bolme").addEventListener("change", () => { eyEskiSecenek(); eyOnizle(); }); $("#ey-eski").addEventListener("change", eyOnizle);
+  $("#ey-no").addEventListener("input", eyOnizle); eyEskiSecenek();
+  $("#ey-ekle").addEventListener("click", () => {
+    const no = $("#ey-no").value.trim().padStart(4, "0"), f = FOTO.get(no), baslik = $("#ey-baslik").value.trim();
+    if (!f) { bildir(`No. ${no} arşivde yok.`, true); return; } if (!baslik) { $("#ey-baslik").focus(); return; }
+    if (EY.some((c) => c.id === f.id)) { bildir("Bu fotoğraf zaten listede.", true); return; }
+    EY.unshift({ id: f.id, baslik, bolme: $("#ey-bolme").value, eski: $("#ey-eski").value });
+    $("#ey-no").value = ""; $("#ey-baslik").value = ""; eyOnizle(); eyDegisti(); eyCiz();
+  });
+  $("#ey-liste").addEventListener("input", (e) => { if (e.target.dataset.k === "baslik") { EY[+e.target.closest("[data-i]").dataset.i].baslik = e.target.value; eyDegisti(); } });
+  $("#ey-liste").addEventListener("click", (e) => {
+    const li = e.target.closest("[data-i]"); if (!li) return; const i = +li.dataset.i;
+    if (e.target.dataset.eysil !== undefined) { if (!confirm("Bu karşılaştırma sayfadan kaldırılsın mı?")) return; EY.splice(i, 1); }
+    else if (e.target.dataset.yukari !== undefined && i > 0) [EY[i - 1], EY[i]] = [EY[i], EY[i - 1]];
+    else if (e.target.dataset.asagi !== undefined && i < EY.length - 1) [EY[i + 1], EY[i]] = [EY[i], EY[i + 1]];
+    else return;
+    eyDegisti(); eyCiz();
+  });
+  $("#ey-kaydet").addEventListener("click", async (e) => {
+    const d = $("#ey-durum"); if (EY.some((c) => !c.baslik.trim())) { d.textContent = "Başlığı boş karşılaştırma var."; return; }
+    e.target.disabled = true; d.textContent = "Kaydediliyor…";
+    try { const j = await veriYaz({ dosya: "eski-yeni", veri: EY.map(({ _kayitli, ...c }) => c), sha: EY_SHA }); EY_SHA = j.sha; degisti.delete("eskiyeni"); d.textContent = "Kaydedildi; yeni karşılaştırmalar 1–2 dakika içinde bölünüp sitede."; }
+    catch (err) { d.textContent = err.message; e.target.disabled = false; }
+  });
+
+  /* vekiller */
+  let VK = null;
+  const VK_ALAN = [["ad", "Ad soyad"], ["parti", "Parti"], ["donem", "Dönem"], ["dogum_yeri", "Doğum yeri"], ["dogum_yili", "Doğum yılı"], ["olum", "Ölüm"]];
+  function vkCiz() {
+    const q = kucuk($("#vk-ara").value.trim());
+    $("#vk-say").textContent = `(${VK.length} kayıt)`;
+    if (q.length < 2) { $("#vk-liste").innerHTML = "<p>Aramak için en az iki harf yazın.</p>"; return; }
+    const L = VK.filter((v) => kucuk([v.ad, v.parti, v.donem, v.dogum_yeri].join(" ")).includes(q));
+    $("#vk-liste").innerHTML = L.slice(0, 12).map((v) => `<div class="bilgi-kart" data-sira="${v.sira}"><img src="${v.id ? `${M}/k/${v.id}.webp` : ""}" alt="" loading="lazy">
+      <div class="alan"><p class="no">${esc(v.ad)}</p><div class="mk-alanlar">${VK_ALAN.map(([k, a]) => `<label>${a}<input data-k="${k}" value="${esc(v[k] || "")}"></label>`).join("")}</div>
+      <label>Özgeçmiş<textarea data-k="ozgecmis" rows="4">${esc(v.ozgecmis || "")}</textarea></label>
+      <p class="dugmeler"><button type="button" class="ince" data-vkkaydet>Düzeltmeyi kaydet</button></p><p class="durum"></p></div></div>`).join("")
+      + (L.length > 12 ? `<p>${L.length} kayıt bulundu; ilk 12’si gösteriliyor.</p>` : L.length ? "" : "<p>Kayıt bulunamadı.</p>");
+  }
+  async function vkYukle() { $("#vk-liste").innerHTML = "<p>Yükleniyor…</p>"; try { VK = (await veriAl("vekiller")).veri; vkCiz(); } catch (e) { $("#vk-liste").innerHTML = `<p>Okunamadı: ${esc(e.message)}</p>`; } }
+  $("#vk-ara").addEventListener("input", () => VK && vkCiz());
+  $("#vk-liste").addEventListener("click", async (e) => {
+    if (e.target.dataset.vkkaydet === undefined) return;
+    const k = e.target.closest("[data-sira]"), v = VK.find((x) => String(x.sira) === k.dataset.sira), d = k.querySelector(".durum");
+    const yeni = {}, eski = {}; for (const [a] of VK_ALAN.concat([["ozgecmis"]])) { yeni[a] = k.querySelector(`[data-k="${a}"]`).value.trim(); eski[a] = v[a] ?? ""; }
+    if (Object.keys(yeni).every((a) => yeni[a] === (v[a] ?? ""))) { d.textContent = "Değişiklik yok."; return; }
+    e.target.disabled = true; d.textContent = "Kaydediliyor…";
+    try { const j = await veriYaz({ islem: "vekil", sira: v.sira, eski, yeni }); Object.assign(v, j.kayit); k.querySelector(".no").textContent = v.ad; d.textContent = "Kaydedildi; 1–2 dakika içinde sitede."; }
+    catch (err) { d.textContent = err.message; }
+    e.target.disabled = false;
+  });
+
+  /* katkıda bulunanlar */
+  let KT = null, KT_SHA = null;
+  async function ktYukle() {
+    try { const j = await veriAl("katki-ek"); KT = j.veri; KT_SHA = j.sha; $("#kt-adlar").value = (KT.adlar || []).join("\n"); $("#kt-mod").value = (KT.moderatorler || []).join("\n"); }
+    catch (e) { $("#kt-durum").textContent = "Okunamadı: " + e.message; }
+  }
+  $("#kt-kaydet").addEventListener("click", async (e) => {
+    const satir = (t) => [...new Set(t.split("\n").map((x) => x.trim()).filter(Boolean))], d = $("#kt-durum");
+    const veri = Object.assign({}, KT, { adlar: satir($("#kt-adlar").value), moderatorler: satir($("#kt-mod").value) });
+    e.target.disabled = true; d.textContent = "Kaydediliyor…";
+    try { const j = await veriYaz({ dosya: "katki-ek", veri, sha: KT_SHA }); KT = veri; KT_SHA = j.sha; d.textContent = j.degismedi ? "Değişiklik yok." : "Kaydedildi; 1–2 dakika içinde sitede."; }
+    catch (err) { d.textContent = err.message; }
+    e.target.disabled = false;
+  });
+
+  /* araştırma okumaları: "## Grup" ve "- Başlık | adres" satırları */
+  let OK_SHA = null;
+  $("#ok-kutu").addEventListener("toggle", async () => {
+    if (!$("#ok-kutu").open || OK_SHA) return;
+    try { const j = await veriAl("arastirma-okumalar"); OK_SHA = j.sha;
+      $("#ok-metin").value = (j.veri || []).map((g) => `## ${g.baslik}\n` + g.baglantilar.map((b) => `- ${b.ad} | ${b.adres}`).join("\n")).join("\n\n"); }
+    catch (e) { $("#ok-durum").textContent = "Okunamadı: " + e.message; }
+  });
+  $("#ok-kaydet").addEventListener("click", async (e) => {
+    const veri = [], d = $("#ok-durum"); let g = null;
+    for (const [i, s0] of $("#ok-metin").value.split("\n").entries()) {
+      const s = s0.trim(); if (!s) continue;
+      if (s.startsWith("## ")) { g = { baslik: s.slice(3).trim(), baglantilar: [] }; veri.push(g); continue; }
+      const m = s.match(/^-\s*(.+?)\s*\|\s*(\S+)$/);
+      if (!m || !g) { d.textContent = `${i + 1}. satır anlaşılmadı: “${s.slice(0, 60)}”`; return; }
+      g.baglantilar.push({ ad: m[1], adres: m[2] });
+    }
+    e.target.disabled = true; d.textContent = "Kaydediliyor…";
+    try { const j = await veriYaz({ dosya: "arastirma-okumalar", veri, sha: OK_SHA }); OK_SHA = j.sha; d.textContent = j.degismedi ? "Değişiklik yok." : "Kaydedildi; 1–2 dakika içinde sitede."; }
+    catch (err) { d.textContent = err.message; }
+    e.target.disabled = false;
+  });
+
   /* ---------- Site sekmesi: yayın durumu, duyurular, şehit kayıtları ---------- */
   const sitePost = async (govde) => {
     const r = await yfetch("/yonetim/api/site", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify(govde) });
@@ -963,7 +1150,7 @@
     V = d; M = d.m; FOTO = new Map(); SECILI.clear();
     for (const [no, id, album, a, w, h, yil, mekan, elle, dondur, kirp] of d.foto) FOTO.set(no, { no, id, album, a: a || "", w, h, yil: yil || "", mekan: mekan || [], elleMekan: !!(elle && elle[1]), dondur: dondur || 0, kirp: kirp || null });
     MEKAN = d.mekanlar || []; BENZER = (d.benzer || []).filter(([x, y]) => !farkli().includes(x + "-" + y));
-    $("#kopya-sayi").textContent = BENZER.length ? `(${BENZER.length})` : "";
+    kopyaSay();
     ALB = d.albumler.map(([slug, ad, grup, aciklama, n, kapak]) => ({ slug, ad, grup, aciklama, n, kapak }));
     COP = d.cop.map(([no, id, a, album]) => ({ no, id, a, album }));
     ILK_GECMIS = d.gecmis[0] ? d.gecmis[0].zaman : "";
