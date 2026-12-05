@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-05T23:31:26.068Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "Pamukkale ve antik kentler: kapak No. 1803",
+  "islemler": [
+   {
+    "tur": "album",
+    "slug": "pamukkale-ve-antik-kentler",
+    "alan": "kapak",
+    "deger": "1803",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-05T23:30:20.736Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 1802 açıklaması",
