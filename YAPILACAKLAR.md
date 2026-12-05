@@ -31,12 +31,14 @@ Her yeni çalışmada önce buraya bakılır.
 
 ## Sonraya bırakılan geliştirmeler
 - [ ] Cloudflare Turnstile (forma görünmez robot denetimi): Turnstile'da site anahtarı oluşturulmalı (sahip).
-- [ ] İstatistik sekmesi: Cloudflare Web Analytics açılmalı (sahip), sonra panelde en çok bakılan fotoğraflar.
+- [~] İstatistik: sahip Analytics'i açtı (5 Aralık 2026). Canlı sayfada Web Analytics betiği görünmüyor; sayfa bazında sayı için
+      Cloudflare Web Analytics betiği (site etiketi) siteye eklenmeli. Panelde "en çok bakılan fotoğraflar" için Pages'e
+      Account Analytics: Read izinli bir Cloudflare anahtarı (gizli değişken) gerekir.
 - [ ] Otomatik aylık yedek (arşiv zip'i → Google Drive): Drive bağlantısı gerekli.
 - [ ] Aylık e-posta bülteni ("bu ay eklenenler"): e-posta gönderme hizmeti gerekli.
 - [ ] Çoklu yönetici ve roller (yalnız açıklama düzeltebilen editör): Access kuralına e-posta eklemek + panelde rol.
 - [ ] Panelde kırpma (döndürme var).
-- [ ] Google Search Console kaydı (sahibin Google hesabıyla).
+- [x] Google Search Console kaydı (sahip açtı, 5 Aralık 2026).
 - [ ] Aynı panel acipayam.com ve mustafaunal.tr için.
 - [ ] Sesli hatıralar: okurdan gelen ses kayıtları fotoğraf sayfasına.
 
@@ -73,4 +75,4 @@ Her yeni çalışmada önce buraya bakılır.
 ## Durum (2 Aralık 2026)
 - Bütün fotoğrafların açıklaması yazıldı; bütün albümlerin tanıtım yazısı var.
 - Ana sayfada her açılışta rastgele bir albüm ("49 albümden biri").
-- Bekleyenler: Atatürk dosyasının eksik sayfaları (sahip gönderecek), kitabın matbaa sırt kalınlığı, 3 başlıksız YouTube videosu, aylık Facebook Insights ile yeni katkıcı adları, elektrik bültenindeki 8 gazete kupürü (sahip karar vermedi).
+- Bekleyenler: Atatürk dosyasının eksik sayfaları (sahip gönderecek), kitabın matbaa sırt kalınlığı, 3 başlıksız YouTube videosu (sitede yok, başlık bekleniyor), YouTube'a yüklenmemiş 35 video, aylık Facebook Insights ile yeni katkıcı adları, elektrik bültenindeki 8 gazete kupürü (sahip karar vermedi).
