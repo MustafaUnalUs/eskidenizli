@@ -36,7 +36,7 @@ Her yeni çalışmada önce buraya bakılır.
 - [ ] Otomatik aylık yedek (arşiv zip'i → Google Drive): Drive bağlantısı gerekli.
 - [ ] Aylık e-posta bülteni ("bu ay eklenenler"): e-posta gönderme hizmeti gerekli.
 - [ ] Çoklu yönetici ve roller (yalnız açıklama düzeltebilen editör): Access kuralına e-posta eklemek + panelde rol.
-- [ ] Panelde kırpma (döndürme var).
+- [x] Panelde kırpma ve döndürme (Fotoğraflar → düzenle → "Döndür ve kırp").
 - [x] Google Search Console kaydı (sahip açtı, 5 Aralık 2026).
 - [ ] Aynı panel acipayam.com ve mustafaunal.tr için.
 - [ ] Sesli hatıralar: okurdan gelen ses kayıtları fotoğraf sayfasına.
