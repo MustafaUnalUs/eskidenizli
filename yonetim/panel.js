@@ -249,7 +249,7 @@
 
   /* ---------- çöp kutusu ve geçmiş ---------- */
   function copCiz() {
-    $("#cop-sayi").textContent = COP.length ? `(${COP.length})` : "";
+    $("#cop-sayi").textContent = COP.length || "";
     $("#c-izgara").innerHTML = COP.map((c) => `<div class="kart" data-cop="${c.no}"><img src="${c.yeni ? `${M}/k/${c.id}.webp` : `/yonetim/api/kucuk/${c.id}`}" alt="" loading="lazy">
       <div class="bilgi"><b>No. ${c.no}</b> <span>${esc(c.a) || "<i>Açıklama yok</i>"}</span><small>${esc(albumAd(c.album))}</small>
       <button class="ince" data-geri="${c.no}" type="button">Geri al</button></div></div>`).join("") || "<p>Çöp kutusu boş.</p>";
@@ -318,18 +318,93 @@
   });
 
   /* ---------- sekmeler, seçim, olaylar ---------- */
+  const ESKI_AD = { site: "yayin" };  // eski sekme adları (kayıtlı oturumlar, bağlantılar)
   function sekme(ad) {
+    ad = ESKI_AD[ad] || ad;
+    if (!document.getElementById("s-" + ad)) ad = "basla";
+    const dugme = $(`.sekmeler button[data-sekme="${ad}"]`);
+    if (dugme) $("#bolum-ad").textContent = dugme.firstChild.textContent.trim();
+    menuKapat();
     $$(".sekmeler button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.sekme === ad)));
     $$(".sekme").forEach((s) => (s.hidden = s.id !== "s-" + ad));
     $("#secim").hidden = ad !== "foto" || !SECILI.size;
     try { sessionStorage.setItem("yonetim-sekme", ad); } catch { /* yok */ }
-    if (ad === "bilgi") { bilgiYukle(); yillarYukle(); if (!YB) ybYukle(); }
+    if (ad === "bilgi") { bilgiYukle(); yillarYukle(); }
+    if (ad === "yayindaki" && !YB) ybYukle();
+    if (ad === "basla") baslaCiz();
+    window.scrollTo(0, 0);
     if (ad === "arastirma" && !AR && !AR_L) arYukle();
-    if (ad === "site") { stYukle(); duYukle(); if (!SH) shYukle(); }
+    if (ad === "yayin") stYukle();
+    if (ad === "duyuru") duYukle();
+    if (ad === "sehit" && !SH) shYukle();
     if (ad === "yukle") $("#y-album").innerHTML = albumSecenek("okurlardan");
     if (ad === "hafiza" && typeof hfCiz === "function") hfCiz();
     if (ad === "video" && typeof vdCiz === "function") vdCiz();
   }
+  function menuKapat() { $("#yan").classList.remove("acik"); $("#menu-ac").setAttribute("aria-expanded", "false"); }
+  $("#menu-ac").addEventListener("click", (e) => { e.stopPropagation(); const a = $("#yan").classList.toggle("acik"); $("#menu-ac").setAttribute("aria-expanded", String(a)); });
+  document.addEventListener("click", (e) => { if ($("#yan").classList.contains("acik") && !e.target.closest("#yan")) menuKapat(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") menuKapat(); });
+  let ST_SON = null;
+  function baslaCiz() {
+    const nb = BILGI.length; $("#pb-bilgi").textContent = nb; $("#pb-bilgi").classList.toggle("uyari", nb > 0);
+    const y = ST_SON; $("#pb-yayin").textContent = y ? ({ basarili: "Yayında", hata: "Hata", suruyor: "Sürüyor" }[y.durum] || "?") : "…";
+    $("#pb-yayin").classList.toggle("uyari", !!y && y.durum === "hata");
+    const g = (V && V.gecmis || [])[0]; $("#pb-gecmis").textContent = g ? new Date(g.zaman).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) : "—";
+  }
+  /* ---------- bildirimler: zil, menü sayıları, sekme başlığı, isteğe bağlı masaüstü bildirimi ---------- */
+  let GELEN_N = null, ONCEKI_TOPLAM = null;
+  const BASLIK = document.title;
+  async function gelenSay() {
+    try { const j = await (await yfetch("/yonetim/api/bildirim", { cache: "no-store" })).json(); if (j.ok) GELEN_N = j.gelen; } catch { /* sayılamadı */ }
+  }
+  function bildirimCiz() {
+    const nb = BILGI.length, ng = GELEN_N || 0, hata = !!ST_SON && ST_SON.durum === "hata", nt = (typeof TAHMIN !== "undefined" ? TAHMIN.length : 0), nq = Q.length;
+    const O = [];
+    if (nb) O.push(["bilgi", `${nb} okur bilgisi onay bekliyor`, nb]);
+    if (ng) O.push(["gelen", `${ng} okur fotoğrafı onay bekliyor`, ng]);
+    if (hata) O.push(["yayin", "Son değişiklik yayına alınamadı", "!"]);
+    if (nq) O.push(["foto", `${nq} değişiklik kaydedilmeyi bekliyor`, nq]);
+    if (nt) O.push(["bilgi", `${nt} fotoğrafa okurlar yıl tahmini verdi`, nt]);
+    const toplam = nb + ng + (hata ? 1 : 0);
+    $("#zil-sayi").textContent = toplam || "";
+    $("#gelen-sayi").textContent = ng || "";
+    $("#zil-ogeler").innerHTML = O.map(([k, m, n]) => `<li><button type="button" data-git="${k}">${esc(m)} <span class="rozet${k === "bilgi" && m.includes("yıl") ? " soluk" : ""}">${n}</span></button></li>`).join("") || '<li class="bos">Bekleyen bir şey yok.</li>';
+    $("#zil-zaman").textContent = "Son bakış " + new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    document.title = (toplam ? `(${toplam}) ` : "") + BASLIK;
+    if (GELEN_N !== null) { $("#pb-gelen").textContent = ng; $("#pb-gelen").classList.toggle("uyari", ng > 0); }
+    if (ONCEKI_TOPLAM !== null && toplam > ONCEKI_TOPLAM) {
+      const yeni = toplam - ONCEKI_TOPLAM, m = `${yeni} yeni bildirim: ${O.filter((o) => o[0] !== "foto").map((o) => o[1]).join(", ")}`;
+      bildir(m);
+      if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
+        try { const n = new Notification("Eski Denizli yönetim", { body: m, icon: "/img/logo-kucuk.svg", tag: "ed-yonetim" }); n.onclick = () => { window.focus(); sekme(O[0][0]); n.close(); }; } catch { /* yok */ }
+      }
+    }
+    ONCEKI_TOPLAM = toplam;
+    $("#zil-masa").hidden = !("Notification" in window) || Notification.permission !== "default";
+  }
+  async function bildirimYenile() {
+    await Promise.all([bilgiYukle(true), gelenSay(), stYukle(), typeof yillarYukle === "function" ? yillarYukle(true) : null]);
+    bildirimCiz(); if (!$("#s-basla").hidden) baslaCiz();
+  }
+  setInterval(() => { if (!document.hidden) bildirimYenile(); }, 3 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) bildirimYenile(); });
+  $("#zil").addEventListener("click", (e) => {
+    e.stopPropagation(); const l = $("#zil-liste"); l.hidden = !l.hidden; $("#zil").setAttribute("aria-expanded", String(!l.hidden));
+    if (!l.hidden) bildirimCiz();
+  });
+  $("#zil-liste").addEventListener("click", (e) => { const b = e.target.closest("[data-git]"); if (b) { $("#zil-liste").hidden = true; sekme(b.dataset.git); } });
+  document.addEventListener("click", (e) => { if (!$("#zil-liste").hidden && !e.target.closest(".zil-kutu")) $("#zil-liste").hidden = true; });
+  $("#zil-masa").addEventListener("click", async () => {
+    const r = await Notification.requestPermission(); $("#zil-masa").hidden = r !== "default";
+    bildir(r === "granted" ? "Masaüstü bildirimleri açık: panel açık durdukça yeni bir şey gelince haber verilir." : "Masaüstü bildirimlerine izin verilmedi.", r !== "granted");
+  });
+  window.addEventListener("hashchange", () => { if (location.hash.length > 1) sekme(location.hash.slice(1)); });
+  $("#s-basla").addEventListener("click", (e) => { const b = e.target.closest("[data-git]"); if (b) sekme(b.dataset.git); });
+  $("#pb-ara").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const q = $("#pb-ara").value.trim(); sekme("foto"); $("#f-ara").value = q; $("#f-ara").dispatchEvent(new Event("input", { bubbles: true })); $("#f-ara").focus();
+  });
   $(".sekmeler").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) sekme(b.dataset.sekme); });
   $("#f-izgara").addEventListener("click", (e) => {
     const d = e.target.closest("[data-duzenle]"); if (d) { duzenle(d.dataset.duzenle); return; }
@@ -515,7 +590,9 @@
   let BILGI = [];
   async function bilgiYukle(sessiz) {
     try { BILGI = await (await yfetch("/yonetim/api/bilgiler", { cache: "no-store" })).json(); } catch { BILGI = []; }
-    $("#bilgi-sayi").textContent = BILGI.length ? `(${BILGI.length})` : "";
+    $("#bilgi-sayi").textContent = BILGI.length || "";
+    if (ONCEKI_TOPLAM !== null) bildirimCiz();
+    if (!$("#s-basla").hidden) baslaCiz();
     if (sessiz) return;
     $("#b-liste").innerHTML = BILGI.map((b) => { const f = FOTO.get(b.no) || {};
       return `<div class="bilgi-kart" data-id="${esc(b.id)}"><a href="/foto/${esc(b.no)}/" target="_blank"><img src="${f.id ? `${M}/k/${f.id}.webp` : ""}" alt=""></a>
@@ -536,7 +613,7 @@
       ? { islem: "onay", id, fid: f.id, metin: k.querySelector("[data-metin]").value, gonderen: k.querySelector("[data-gonderen]").value, aciklamaYap: !!(k.querySelector("[data-aciklama]") || {}).checked }
       : { islem: "sil", id }) });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.ok) { k.remove(); BILGI = BILGI.filter((x) => x.id !== id); $("#bilgi-sayi").textContent = BILGI.length ? `(${BILGI.length})` : ""; if (onay) bildir("Bilgi onaylandı; 1–2 dakika içinde fotoğrafın sayfasında görünür."); }
+    if (r.ok && j.ok) { k.remove(); BILGI = BILGI.filter((x) => x.id !== id); $("#bilgi-sayi").textContent = BILGI.length || ""; bildirimCiz(); if (onay) bildir("Bilgi onaylandı; 1–2 dakika içinde fotoğrafın sayfasında görünür."); }
     else { d.textContent = j.hata || "Olmadı."; e.target.disabled = false; }
   });
 
@@ -719,7 +796,7 @@
       const j = await (await yfetch("/yonetim/api/site?yayin=1", { cache: "no-store" })).json(); if (!j.ok) throw new Error(j.hata);
       $("#st-liste").innerHTML = j.liste.map((c) => `<li><b>${new Date(c.zaman).toLocaleString("tr-TR")}</b> <small>${esc(c.kim)} · ${esc(c.sha)}</small><br>${esc(c.mesaj)}<br>
         <span class="st-${esc(c.durum)}">${esc(ST_AD[c.durum] || c.durum)}</span>${c.adres && c.durum === "hata" ? ` · <a href="${esc(c.adres)}" target="_blank" rel="noopener">ayrıntı</a>` : ""}</li>`).join("");
-      const son = j.liste[0]; $("#site-uyari").textContent = son && son.durum === "hata" ? "(!)" : "";
+      const son = j.liste[0]; ST_SON = son || null; $("#site-uyari").textContent = son && son.durum === "hata" ? "!" : ""; if (!$("#s-basla").hidden) baslaCiz();
       if (j.liste.some((c) => c.durum === "suruyor")) { clearTimeout(stYukle.z); stYukle.z = setTimeout(() => { if (!$("#s-site").hidden) stYukle(); }, 30000); }
     } catch (e) { $("#st-liste").innerHTML = `<li>Okunamadı: ${esc(e.message)}</li>`; }
   }
@@ -867,9 +944,9 @@
   }
   fetch("veri.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((d) => {
     yukle(d);
-    let s = "foto"; try { s = sessionStorage.getItem("yonetim-sekme") || "foto"; } catch { /* yok */ }
+    let s = "basla"; try { s = sessionStorage.getItem("yonetim-sekme") || "basla"; } catch { /* yok */ }
     if (location.hash.length > 1) s = location.hash.slice(1);
-    bilgiYukle(true); yillarYukle(true); stYukle();  // son yayın hatalıysa "Site" sekmesinde (!) görünür
+    bildirimYenile();  // menüdeki sayılar, zil ve sekme başlığı
     sekme(s);
   }).catch(() => bildir("Veri yüklenemedi. Sayfayı yenileyin.", true));
 
