@@ -237,3 +237,9 @@ details summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
 .ey-liste-panel .dugmeler { margin: 0; }
 .ar-okuma { margin-top: 1.4rem; } .ar-okuma textarea { font: .85rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
 @media (max-width: 600px) { .ey-liste-panel li { grid-template-columns: 80px 1fr; } .ey-liste-panel li .dugmeler { grid-column: 1 / -1; } .ey-liste-panel img { width: 80px; height: 60px; } }
+
+.pb-populer { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .5rem; }
+.pb-populer li { display: grid; grid-template-columns: 64px 1fr auto; gap: .6rem; align-items: center; background: #fff; border: 1px solid var(--cizgi); border-radius: 12px; padding: .4rem .6rem .4rem .4rem; }
+.pb-populer img { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; background: #E8EDEC; }
+.pb-populer small { color: var(--soluk); } .pb-populer b { color: var(--tk); white-space: nowrap; }
+a.pano-kart { text-decoration: none; }

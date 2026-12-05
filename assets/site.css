@@ -515,3 +515,12 @@ a.tema { text-decoration: none; color: inherit; }
 .cerez p { margin: 0; } .cerez a { color: inherit; }
 .cerez-dugme { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem !important; }
 .cerez .dugme { min-height: 40px; }
+
+/* bu hafta en çok bakılanlar */
+.pop-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: .8rem; }
+.pop-kart { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--baski); border: 1px solid var(--cizgi); border-radius: 12px; overflow: hidden; text-decoration: none; color: var(--murekkep); }
+.pop-kart img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--kagit-2); }
+.pop-yazi { padding: .5rem .65rem .7rem; font-size: .88rem; line-height: 1.35; }
+.pop-yazi > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pop-yazi small { display: block; color: var(--soluk); font-size: .72rem; margin-bottom: .15rem; }
+.pop-sira { position: absolute; top: 8px; left: 8px; min-width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: var(--murekkep); color: var(--kagit); font-weight: 700; font-size: .85rem; }

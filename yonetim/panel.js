@@ -334,7 +334,7 @@
     try { sessionStorage.setItem("yonetim-sekme", ad); } catch { /* yok */ }
     if (ad === "bilgi") { bilgiYukle(); yillarYukle(); }
     if (ad === "yayindaki" && !YB) ybYukle();
-    if (ad === "basla") baslaCiz();
+    if (ad === "basla") { baslaCiz(); populerYukle(); }
     window.scrollTo(0, 0);
     if (ad === "arastirma" && !AR && !AR_L) arYukle();
     if (ad === "yayin") stYukle();
@@ -435,6 +435,18 @@
     bildir(r === "granted" ? "Masaüstü bildirimleri açık: panel açık durdukça yeni bir şey gelince haber verilir." : "Masaüstü bildirimlerine izin verilmedi.", r !== "granted");
   });
   window.addEventListener("hashchange", () => { if (location.hash.length > 1) sekme(location.hash.slice(1)); });
+  let POP = null;
+  async function populerYukle() {
+    if (POP) return;
+    try {
+      const d = await (await fetch("/api/populer", { cache: "no-store" })).json(); if (!d.ok) throw new Error(d.hata || "veri yok");
+      POP = d;
+      $("#pb-ziyaret").textContent = d.ziyaretci30.toLocaleString("tr-TR");
+      $("#pb-populer").innerHTML = d.foto.slice(0, 10).map((f) => `<li><img src="${M}/k/${esc(f.id)}.webp" alt="" loading="lazy"><span><small>No. ${esc(f.no)}</small><br>${esc((f.a || "Açıklama yok").slice(0, 70))}</span><b>${f.goruntu.toLocaleString("tr-TR")}</b></li>`).join("")
+        || "<li>Henüz yeterli veri yok; birkaç gün içinde dolar.</li>";
+      $("#pb-pop-not").textContent = `Son güncelleme: ${new Date(d.guncel).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. Yalnız sitedeki istatistik iznini kabul eden ziyaretçiler sayılır; sağdaki sayı son 7 gündeki görüntülenme.`;
+    } catch (e) { $("#pb-ziyaret").textContent = "—"; $("#pb-populer").innerHTML = `<li>Google Analytics verisi alınamadı: ${esc(e.message)}</li>`; }
+  }
   $("#s-basla").addEventListener("click", (e) => { const b = e.target.closest("[data-git]"); if (b) sekme(b.dataset.git); });
   $("#pb-ara").addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return;

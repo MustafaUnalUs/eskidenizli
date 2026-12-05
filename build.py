@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "89"
+ASSET_V = "90"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -334,12 +334,17 @@ def build_home():
     <img class="profil-rozet" src="/img/logo-yazi.svg?v={ASSET_V}" alt="" width="200" height="200">
     <h1 id="g-ad" class="gorunmez">Eski Denizli</h1>
     <p class="profil-soz">Denizli’nin ortak hafızası.</p>
-    <p class="profil-sayi"><b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm · <b>50 B</b> takipçi</p>
+    <p class="profil-sayi"><b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm · <b>50 B</b> takipçi<span id="ziyaretci-sayi" hidden> · <b></b> ziyaretçi <small>(son 30 gün)</small></span></p>
     <p class="profil-alt">Aile albümlerinden, kartpostallardan ve belgelerden binlerce fotoğraf. 2014’ten beri sizlerle birlikte biriktiriyoruz.</p>
     <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
   </div>
 </section>
 {vitrin_alb}
+<section class="ana-blok populer" id="populer" data-medya="{MEDYA}" aria-labelledby="pop-baslik" hidden>
+  <h2 id="pop-baslik">Bu hafta en çok bakılanlar</h2>
+  <p>Ziyaretçilerin son yedi günde en çok açtığı fotoğraflar.</p>
+  <div class="pop-liste"></div>
+</section>
 {sayfalar.gunun_kutusu({"E": E, "MEDYA": MEDYA, "IC": IC, "AY": AY}, GUNUN)}
 {sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
 <section class="ana-blok" aria-labelledby="a-baslik">
