@@ -508,3 +508,10 @@ a.tema { text-decoration: none; color: inherit; }
 .yt textarea { font: 400 .95rem/1.45 var(--sans); padding: .6rem; border: 1px solid rgba(0,0,0,.15); background: #fff; color: #1f2630; text-transform: none; }
 .yt .dugme { justify-self: start; }
 .yt-var { color: #1f7a4d; font-weight: 600; margin-left: .4rem; }
+
+/* istatistik izni şeridi */
+.cerez { position: fixed; z-index: 90; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto;
+  background: var(--baski, #fbf8f1); color: #1f2630; border-radius: 14px; box-shadow: 0 10px 34px rgba(0, 0, 0, .28); padding: .9rem 1rem; font-size: .92rem; line-height: 1.45; }
+.cerez p { margin: 0; } .cerez a { color: inherit; }
+.cerez-dugme { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem !important; }
+.cerez .dugme { min-height: 40px; }

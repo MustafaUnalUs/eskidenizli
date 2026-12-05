@@ -735,3 +735,42 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     catch (e) { window.open("https://wa.me/?text=" + encodeURIComponent(baslik + " " + url), "_blank", "noopener"); }
   });
 })();
+
+/* istatistik: Google Analytics yalnız ziyaretçi kabul ederse yüklenir (KVKK); tercih Künye sayfasından değiştirilebilir */
+(() => {
+  const ID = "G-X6GFHX103K", K = "ed-istatistik";
+  const oku = () => { try { return localStorage.getItem(K); } catch { return null; } };
+  const yaz = (v) => { try { if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch { /* yok */ } };
+  function yukle() {
+    window["ga-disable-" + ID] = false;
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.append(sc);
+  }
+  function kapat() {  // kabulden vazgeçen: ölçümü durdur, çerezleri sil
+    window["ga-disable-" + ID] = true;
+    document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((c) => /^_ga/.test(c))
+      .forEach((c) => { for (const d of ["", "; domain=." + location.hostname.replace(/^www\./, "")]) document.cookie = c + "=; Max-Age=0; path=/" + d; });
+  }
+  function sor() {
+    if (document.querySelector(".cerez")) return;
+    const k = document.createElement("div"); k.className = "cerez"; k.setAttribute("role", "dialog"); k.setAttribute("aria-label", "İstatistik izni");
+    k.innerHTML = '<p>Siteyi kaç kişinin ziyaret ettiğini ve hangi fotoğraflara bakıldığını ölçmek için Google Analytics çerezi kullanmak istiyoruz. Reklam yok, kimliğiniz paylaşılmaz. <a href="/kunye/#istatistik">Ayrıntı</a></p>'
+      + '<p class="cerez-dugme"><button type="button" class="dugme" data-cerez="evet">Kabul ediyorum</button><button type="button" class="dugme dugme-cizgi" data-cerez="hayir">Hayır</button></p>';
+    k.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cerez]"); if (!b) return;
+      yaz(b.dataset.cerez); if (b.dataset.cerez === "evet") yukle(); else kapat();
+      k.remove(); const t = document.querySelector("[data-istatistik-durum]"); if (t) t.textContent = durumMetni();
+    });
+    document.body.append(k);
+  }
+  const durumMetni = () => ({ evet: "Şu an: ölçüme izin verdiniz.", hayir: "Şu an: ölçüme izin vermediniz." }[oku()] || "Şu an: henüz bir tercih yapmadınız.");
+  if (location.pathname.startsWith("/yonetim") || location.pathname.startsWith("/gelen")) return;
+  const t = oku();
+  if (t === "evet") yukle(); else if (t !== "hayir") setTimeout(sor, 1200);
+  const d = document.querySelector("[data-istatistik-durum]"); if (d) d.textContent = durumMetni();
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-istatistik-tercih]")) { yaz(null); kapat(); sor(); } });
+})();

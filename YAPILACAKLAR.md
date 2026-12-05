@@ -31,9 +31,8 @@ Her yeni çalışmada önce buraya bakılır.
 
 ## Sonraya bırakılan geliştirmeler
 - [ ] Cloudflare Turnstile (forma görünmez robot denetimi): Turnstile'da site anahtarı oluşturulmalı (sahip).
-- [~] İstatistik: sahip Analytics'i açtı (5 Aralık 2026). Canlı sayfada Web Analytics betiği görünmüyor; sayfa bazında sayı için
-      Cloudflare Web Analytics betiği (site etiketi) siteye eklenmeli. Panelde "en çok bakılan fotoğraflar" için Pages'e
-      Account Analytics: Read izinli bir Cloudflare anahtarı (gizli değişken) gerekir.
+- [x] İstatistik: Google Analytics (G-X6GFHX103K) 5 Aralık 2026'da siteye eklendi; yalnız ziyaretçi izin verirse yüklenir
+      (assets/site.js, alttaki şerit; Künye'de “İstatistik ve çerezler” ve tercih değiştirme). Reklam/Google sinyalleri kapalı; panel ölçülmez.
 - [ ] Otomatik aylık yedek (arşiv zip'i → Google Drive): Drive bağlantısı gerekli.
 - [ ] Aylık e-posta bülteni ("bu ay eklenenler"): e-posta gönderme hizmeti gerekli.
 - [ ] Çoklu yönetici ve roller (yalnız açıklama düzeltebilen editör): Access kuralına e-posta eklemek + panelde rol.

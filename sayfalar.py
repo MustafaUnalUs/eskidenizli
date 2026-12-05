@@ -407,6 +407,9 @@ def build_kunye(H):
       <p>Kardeş siteler: <a href="https://acipayam.com/" rel="noopener">acipayam.com</a>, <a href="https://mustafaunal.tr/" rel="noopener">mustafaunal.tr</a></p>
       <h2>Şehit Bilgi Kapısı</h2>
       <p>Kayıtlar, T.C. Millî Savunma Bakanlığı’nın <a href="{S['sehit']['kaynak'][1]}" rel="noopener">{E(S['sehit']['kaynak'][0])}</a> verisinden derlenmiştir; özgün yazımı korunmuştur.</p>
+      <h2 id="istatistik">İstatistik ve çerezler</h2>
+      <p>Siteyi kaç kişinin ziyaret ettiğini ve hangi sayfalara bakıldığını ölçmek için, yalnızca izin verirseniz Google Analytics kullanıyoruz. Reklam ve kişiselleştirme kapalıdır; adınız, e-postanız gibi bilgiler toplanmaz. İzin vermezseniz hiçbir ölçüm çerezi yüklenmez.</p>
+      <p><span data-istatistik-durum></span> <button type="button" class="dugme dugme-cizgi" data-istatistik-tercih>Tercihimi değiştir</button></p>
     </div>
     <div>
       <h2>Fotoğraflar ve haklar</h2>
