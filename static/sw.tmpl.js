@@ -9,6 +9,8 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin || r.headers.has("range")) return;
+  // yönetim paneli, gelen kutusu ve canlı veriler hiç saklanmaz: her zaman en yeni hali gelsin
+  if (/^\/(yonetim|gelen|api)(\/|$)/.test(u.pathname)) return;
   // sayfalar ve veri dosyaları: önce ağ, olmazsa saklanan
   if (r.mode === "navigate" || u.pathname.startsWith("/veri/")) {
     e.respondWith(fetch(r).then((res) => { if (res.ok) { const k = res.clone(); caches.open(SURUM).then((c) => c.put(r, k)); } return res; })
