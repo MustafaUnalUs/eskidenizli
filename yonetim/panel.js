@@ -443,9 +443,9 @@
       POP = d;
       $("#pb-ziyaret").textContent = d.ziyaretci30.toLocaleString("tr-TR");
       $("#pb-populer").innerHTML = d.foto.slice(0, 10).map((f) => `<li><img src="${M}/k/${esc(f.id)}.webp" alt="" loading="lazy"><span><small>No. ${esc(f.no)}</small><br>${esc((f.a || "Açıklama yok").slice(0, 70))}</span><b>${f.goruntu.toLocaleString("tr-TR")}</b></li>`).join("")
-        || "<li>Henüz yeterli veri yok; birkaç gün içinde dolar.</li>";
+        || "<li class=\"bos\">Henüz yeterli veri yok; birkaç gün içinde dolar.</li>";
       $("#pb-pop-not").textContent = `Son güncelleme: ${new Date(d.guncel).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}. Yalnız sitedeki istatistik iznini kabul eden ziyaretçiler sayılır; sağdaki sayı son 7 gündeki görüntülenme.`;
-    } catch (e) { $("#pb-ziyaret").textContent = "—"; $("#pb-populer").innerHTML = `<li>Google Analytics verisi alınamadı: ${esc(e.message)}</li>`; }
+    } catch (e) { $("#pb-ziyaret").textContent = "—"; $("#pb-populer").innerHTML = `<li class="bos">Google Analytics verisi şu an alınamadı.</li>`; }
   }
   $("#s-basla").addEventListener("click", (e) => { const b = e.target.closest("[data-git]"); if (b) sekme(b.dataset.git); });
   $("#pb-ara").addEventListener("keydown", (e) => {

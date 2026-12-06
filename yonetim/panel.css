@@ -243,3 +243,15 @@ details summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
 .pb-populer img { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; background: #E8EDEC; }
 .pb-populer small { color: var(--soluk); } .pb-populer b { color: var(--tk); white-space: nowrap; }
 a.pano-kart { text-decoration: none; }
+
+/* telefonda üst çubuk tek satır: menü düğmesi | logo | zil; bildirim listesi ekrana sığar */
+@media (max-width: 999px) {
+  .ust { flex-wrap: nowrap; gap: .5rem; padding: .5rem .7rem; }
+  .menu-ac { flex: 1 1 auto; min-width: 0; justify-content: flex-start; }
+  .menu-ac span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .marka { flex: none; order: 0; } .zil-kutu { flex: none; order: 1; }
+  .zil-liste { position: fixed; left: .5rem; right: .5rem; top: 62px; width: auto; max-height: calc(100dvh - 80px); overflow-y: auto; }
+}
+@media (max-width: 480px) { .marka span { display: none; } }
+@media (max-width: 600px) { .pano { grid-template-columns: 1fr 1fr; gap: .5rem; } .pano-kart { min-height: 0; padding: .7rem .8rem; } .pano-kart b { font-size: 1.35rem; } .pano-kart span { font-size: .8rem; line-height: 1.3; } }
+.pb-populer li.bos { display: block; color: var(--soluk); grid-column: 1 / -1; }
