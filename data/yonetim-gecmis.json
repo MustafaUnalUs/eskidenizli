@@ -1,5 +1,68 @@
 [
  {
+  "zaman": "2026-12-08T17:10:38.829Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0054 yılı: 1960 (okur tahmini); No. 0793 yılı: 1990 (okur tahmini); No. 1255 yılı: 1950 (okur tahmini)",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0054",
+    "alan": "yil",
+    "deger": "1960",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0793",
+    "alan": "yil",
+    "deger": "1990",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "1255",
+    "alan": "yil",
+    "deger": "1950",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "3377",
+    "alan": "yil",
+    "deger": "1990",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "3576",
+    "alan": "yil",
+    "deger": "1970",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "3611",
+    "alan": "yil",
+    "deger": "1980",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "3621",
+    "alan": "yil",
+    "deger": "1970",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "3683",
+    "alan": "yil",
+    "deger": "1970",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-08T17:09:59.532Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 0024 yılı: 1960 (okur tahmini)",
