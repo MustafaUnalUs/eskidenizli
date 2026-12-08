@@ -914,3 +914,13 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
   .gz-serit { font-size: .82rem; margin-bottom: 1rem; }
 }
 .gz-www { font-style: normal; font-weight: 700; letter-spacing: .04em; }
+
+/* ---------- Manşet: ikinci renk (gazete kırmızısı) ---------- */
+:root { --gk: #B3261E; }
+:root[data-tema="koyu"] { --gk: #E5675C; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="acik"]) { --gk: #E5675C; } }
+.gz-bas { border-top-color: var(--gk); }
+.gz-kulak { color: var(--gk); border-color: var(--gk); outline-color: var(--gk); }
+.gazete .gz-ust-baslik { color: var(--gk); }
+.gz-slogan { background: var(--gk); color: #fff; padding: .3rem .5rem; margin: .3rem 0 .5rem; }
+.gz-serit { border-bottom-color: var(--gk); }
