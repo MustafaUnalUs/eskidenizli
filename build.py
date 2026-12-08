@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "91"
+ASSET_V = "92"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -328,9 +328,10 @@ def build_home():
     vitrin_alb = (f'<section class="va" aria-labelledby="va-b" data-va><header class="va-bas"><h2 id="va-b">{len(ALB)} albümden biri</h2>'
                   f'<p>Sayfayı her açtığınızda arşivden rastgele bir albüm karşınıza çıkar.</p></header>{_va_html(va0)}'
                   f'<script type="application/json" id="va-veri">{json.dumps(VA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script></section>')
+    GZ_YAZI = (ROOT / "static/img/eski-denizli-yazi.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ', 1).replace(' role="img" aria-label="Eski Denizli"', "")
     body = f"""<section class="gazete" aria-labelledby="g-ad">
   <div class="gz-kunye"><span>Denizli’nin ortak hafızası</span><span>2014’ten beri · <b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm<span id="ziyaretci-sayi" hidden> · <b></b> ziyaretçi <small>(son 30 gün)</small></span></span></div>
-  <h1 id="g-ad" class="gz-baslik">Eski Denizli</h1>
+  <h1 id="g-ad" class="gz-baslik"><span class="gorunmez">Eski Denizli</span>{GZ_YAZI}</h1>
   <p class="gz-alt">Aile albümlerinden, kartpostallardan, belgelerden: şehrin eski hâli</p>
   <div class="gz-izgara">
     <figure class="gz-mansat">

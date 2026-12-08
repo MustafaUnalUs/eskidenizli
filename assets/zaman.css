@@ -829,7 +829,8 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
   font: 600 .78rem/1.3 "Archivo", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--murekkep); }
 .gz-kunye b { color: var(--vurgu); }
 .gz-kunye small { text-transform: none; letter-spacing: 0; font-weight: 400; }
-.gz-baslik { margin: .7rem 0 .2rem; text-align: center; font: 900 clamp(2.9rem, 10vw, 6.6rem)/.95 "Playfair", Georgia, serif; font-stretch: 100%; letter-spacing: .01em; text-transform: uppercase; color: var(--murekkep); }
+.gz-baslik { margin: 1rem 0 .5rem; text-align: center; line-height: 0; color: var(--murekkep); }
+.gz-baslik svg { display: inline-block; width: min(640px, 88%); height: auto; }
 .gz-alt { margin: 0 0 1.2rem; padding-bottom: .9rem; text-align: center; font: italic 400 clamp(1.05rem, 2.2vw, 1.35rem)/1.4 "Old Standard", Georgia, serif; color: var(--murekkep); border-bottom: 4px double var(--murekkep); }
 .gz-izgara { display: grid; gap: 1.6rem 2rem; }
 @media (min-width: 900px) { .gz-izgara { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } .defter { border-left: 1px solid var(--murekkep); padding-left: 1.8rem; } }
