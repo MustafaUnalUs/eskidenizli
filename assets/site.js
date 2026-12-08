@@ -842,6 +842,10 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   m.querySelector("[data-gz-k]").textContent = f.k;
   m.querySelector("[data-gz-no]").textContent = "No. " + f.no;
   m.querySelector("[data-gz-link]").href = "/foto/" + f.no + "/";
+  const sy = document.querySelector("[data-gz-sayi]");
+  if (sy) sy.textContent = "Sayı " + (Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(2014, 10, 2)) / 864e5) + 1).toLocaleString("tr-TR");
+  const yl = document.querySelector("[data-gz-yil]");
+  if (yl) yl.textContent = "Yıl " + (b.getFullYear() - 2014 + ((b.getMonth() > 10 || (b.getMonth() === 10 && b.getDate() >= 2)) ? 1 : 0));
   const t = document.querySelector("[data-gz-tarih]");
   if (t) t.textContent = b.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" }).replace(/,/g, "");
 })();

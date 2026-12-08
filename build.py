@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "94"
+ASSET_V = "96"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -331,7 +331,8 @@ def build_home():
     _ay = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
     _gun = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
     _b = date.today()
-    GZ_TARIH, GZ_YIL = f"{_b.day} {_ay[_b.month-1]} {_b.year} {_gun[_b.weekday()]}", _b.year - 2013
+    GZ_TARIH, GZ_YIL = f"{_b.day} {_ay[_b.month-1]} {_b.year} {_gun[_b.weekday()]}", _b.year - 2014 + (1 if (_b.month, _b.day) >= (11, 2) else 0)
+    GZ_SAYI = (_b - date(2014, 11, 2)).days + 1
     _f = {f["no"]: f for f, _ in TEKIL}
     GM = [{"no": no, "id": _f[no]["id"], "w": _f[no]["w"], "h": _f[no]["h"], "b": bas, "k": k, "a": (_f[no]["a"] or bas).split("\n")[0]}
           for no, bas, k in J("manset.json") if no in _f]
@@ -339,12 +340,12 @@ def build_home():
     GZ_YAZI = (ROOT / "static/img/eski-denizli-yazi.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ', 1).replace(' role="img" aria-label="Eski Denizli"', "")
     body = f"""<section class="gazete" aria-labelledby="g-ad">
   <div class="gz-bas">
-    <div class="gz-kulak"><span>Kuruluşu</span><b>2014</b><span>Denizli</span></div>
+    <div class="gz-kulak"><span>Kuruluşu</span><b>2014</b><span>2 Kasım</span></div>
     <h1 id="g-ad" class="gz-baslik"><span class="gorunmez">Eski Denizli</span>{GZ_YAZI}</h1>
     <div class="gz-kulak"><span>Arşivde</span><b>{nokta(len(TEKIL))}</b><span>fotoğraf</span></div>
   </div>
   <p class="gz-slogan">Denizli’nin ortak hafızası<span class="gz-s2"> · Fotoğraf, hatıra ve havadis</span></p>
-  <div class="gz-serit"><span data-gz-tarih>{GZ_TARIH}</span><span>Yıl {GZ_YIL} · {len(ALB)} albüm<span id="ziyaretci-sayi" hidden> · <b></b> okur</span></span><span class="gz-www">www.eskidenizli.com</span></div>
+  <div class="gz-serit"><span data-gz-tarih>{GZ_TARIH}</span><span class="gz-sayi"><span data-gz-yil>Yıl {GZ_YIL}</span> · <span data-gz-sayi>Sayı {nokta(GZ_SAYI)}</span></span><span class="gz-www">www.eskidenizli.com</span></div>
   <div class="gz-izgara">
     <figure class="gz-mansat" data-gz-manset>
       <p class="gz-ust-baslik">Günün fotoğrafı · <span data-gz-no>No. {gm["no"]}</span></p>

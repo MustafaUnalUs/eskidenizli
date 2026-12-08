@@ -899,7 +899,6 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 @media (max-width: 899px) {
   .defter { order: 0; border-top: 3px double var(--murekkep); border-bottom: 0; padding-top: 1rem; }
   .gz-serit { justify-content: center; text-align: center; }
-  .gz-serit > span:nth-child(2) { display: none; }
   .gz-serit { gap: .3rem 1.4rem; }
 }
 @media (max-width: 640px) {
