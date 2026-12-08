@@ -1,0 +1,39 @@
+name: Günün manşeti Facebook'ta
+
+on:
+  schedule:
+    - cron: "52 5 * * *"   # her gün 08.52 (Türkiye saati); GitHub birkaç dakika geç başlatabilir
+  workflow_dispatch:
+    inputs:
+      dene:
+        description: "Deneme (Facebook'a gönderme, yalnız resmi hazırla)"
+        type: boolean
+        default: true
+
+concurrency: fb-manset
+
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/fb_manset_paylas.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.49.1 && python -m playwright install --with-deps chromium
+      - name: Manşeti hazırla ve paylaş
+        env:
+          FB_SAYFA_ANAHTARI: ${{ secrets.FB_SAYFA_ANAHTARI }}
+          DENE: ${{ github.event_name == 'workflow_dispatch' && inputs.dene && '1' || '0' }}
+        run: python tools/fb_manset_paylas.py
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.dene }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: manset-deneme
+          path: |
+            manset.jpg
+            manset.txt
