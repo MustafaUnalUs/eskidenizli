@@ -858,27 +858,53 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   const b = new Date(), bu = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()), gun = Math.round((bu - Date.UTC(2026, 0, 1)) / 864e5);
   const sec = (L, n) => L[((n % L.length) + L.length) % L.length];
   const k = (id) => D.medya + "/k/" + id + ".webp";
-  // Takvim: bugüne denk gelen ya da bu hafta içindeki tarih; yoksa zaman çizelgesinden bir an
+  // Takvim: bugüne denk gelen yerel olay; yoksa Vikipedi'den Denizli, Türkiye ya da dünyadan bir olay; o da olmazsa zaman çizelgesi
   const tk = document.querySelector("[data-gz-takvim]");
   if (tk) {
-    const yilGun = (a, g) => Math.round((Date.UTC(2001, a - 1, g) - Date.UTC(2001, 0, 1)) / 864e5);
-    const bugun = yilGun(b.getMonth() + 1, b.getDate());
-    let en = null, enFark = 99;
-    (D.takvim || []).forEach((x) => { let f = yilGun(x[0], x[1]) - bugun; if (f > 182) f -= 365; if (f < -182) f += 365; if (Math.abs(f) < Math.abs(enFark) || (Math.abs(f) === Math.abs(enFark) && f === 0)) { en = x; enFark = f; } });
-    const q = (s) => tk.querySelector(s);
-    if (en && Math.abs(enFark) <= 7) {
-      q("[data-tk-ust]").textContent = enFark === 0 ? "Tarihte bugün" : "Takvimden bir yaprak · " + (enFark < 0 ? Math.abs(enFark) + " gün önce" : enFark + " gün sonra");
-      q("[data-tk-baslik]").textContent = en[1] + " " + AY[en[0] - 1] + " " + en[2];
-      q("[data-tk-not]").textContent = en[5] + ".";
-      q("[data-tk-img]").src = k(en[4]); q("[data-tk-link]").href = "/foto/" + en[3] + "/";
-    } else if ((D.zaman || []).length) {
-      const z = sec(D.zaman, gun);
-      q("[data-tk-ust]").textContent = "Şehrin zamanından";
-      q("[data-tk-baslik]").textContent = z[0] + ": " + z[1];
-      q("[data-tk-not]").textContent = z[2] || "";
-      q("[data-tk-img]").src = k(z[4]); q("[data-tk-link]").href = "/zaman-cizelgesi/";
+    const q = (s) => tk.querySelector(s), ay = b.getMonth() + 1, gn = b.getDate();
+    const goster = (ust, baslik, not, img, link, kaynak) => {
+      q("[data-tk-ust]").textContent = ust; q("[data-tk-baslik]").textContent = baslik; q("[data-tk-not]").textContent = not;
+      const im = q("[data-tk-img]"); if (img) { im.src = img; im.hidden = false; } else { im.removeAttribute("src"); im.hidden = true; }
+      q("[data-tk-link]").href = link; q("[data-tk-link]").classList.toggle("resimsiz", !img);
+      let k = q("[data-tk-kaynak]"); if (k) k.hidden = !kaynak;
+      tk.hidden = false;
+    };
+    const yerel = (D.takvim || []).filter((x) => x[0] === ay && x[1] === gn);
+    const zamandan = () => { const z = sec(D.zaman || [], gun); if (z) goster("Şehrin zamanından", z[0] + ": " + z[1], z[2] || "", k(z[4]), "/zaman-cizelgesi/", false); };
+    if (yerel.length) {
+      const x = sec(yerel, b.getFullYear());
+      goster("Tarihte bugün · Denizli", x[1] + " " + AY[x[0] - 1] + " " + x[2], x[5] + ".", k(x[4]), "/foto/" + x[3] + "/", false);
+    } else {
+      const sayfa = gn + " " + AY[ay - 1], anahtar = "tb:" + sayfa;
+      const temizle = (s) => s.replace(/<ref[^>]*\/>/g, "").replace(/<ref[\s\S]*?<\/ref>/g, "").replace(/\{\{[^}]*\}\}/g, "")
+        .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/'{2,}/g, "").replace(/&nbsp;/g, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      const KOTU = /savaş|ayaklan|öldür|öldü|katl|saldır|bomba|darbe|idam|terör|hapis|çatışma|işgal|soykırım|suikast|kaza|yangın|patlama|deprem|isyan|infaz|esir|asker|dava|sanık|parti|hükûmet|hükümet|kabine|seçim|güvenlik|başbakan|bakan|ordu|genelkurmay|mahkeme|tutukla|sıkıyönetim|muhtıra/i;
+      const TR = /türk|osmanlı|ankara|istanbul|izmir|atatürk|cumhuriyet|tbmm|anadolu|bursa|konya|trabzon|edirne/i;
+      const sec2 = (L) => L.length ? L[(gun % L.length + L.length) % L.length] : null;
+      const isle = (w) => {
+        const i = w.indexOf("== Olaylar =="), s = i < 0 ? "" : w.slice(i + 13), son = s.search(/\n==[^=]/), blok = son < 0 ? s : s.slice(0, son);
+        const L = [];
+        blok.split("\n").forEach((l) => {
+          const m = l.match(/^\*\s*\[\[(\d{3,4})\]\]\s*[-–—:]\s*(.+)$/); if (!m) return;
+          const y = +m[1], t = temizle(m[2]); if (y < 1800 || y > 2005 || !t || t.length > 240 || KOTU.test(t)) return;
+          L.push([y, t]);
+        });
+        const dz = L.filter((x) => /denizli|pamukkale/i.test(x[1])), tr = L.filter((x) => TR.test(x[1]));
+        let x, ust;
+        if ((x = sec2(dz))) ust = "Tarihte bugün · Denizli"; else if ((x = sec2(tr))) ust = "Tarihte bugün · Türkiye"; else if ((x = sec2(L))) ust = "Tarihte bugün · Dünya";
+        if (!x) return zamandan();
+        goster(ust, sayfa + " " + x[0], x[1].replace(/[.\s]*$/, "") + ".", null, "https://tr.wikipedia.org/wiki/" + encodeURIComponent(sayfa.replace(/ /g, "_")), true);
+      };
+      let onbellek = null; try { onbellek = localStorage.getItem(anahtar); } catch (e) { /* yok */ }
+      if (onbellek) isle(onbellek);
+      else fetch("https://tr.wikipedia.org/w/api.php?action=parse&page=" + encodeURIComponent(sayfa) + "&prop=wikitext&format=json&formatversion=2&origin=*")
+        .then((r) => (r.ok ? r.json() : null)).then((d) => {
+          const w = d && d.parse && d.parse.wikitext; if (!w) return zamandan();
+          const i = w.indexOf("== Olaylar =="), kisa = i < 0 ? "" : w.slice(i, i + 20000);
+          try { localStorage.setItem(anahtar, kisa); } catch (e) { /* yok */ }
+          isle(kisa);
+        }).catch(zamandan);
     }
-    tk.hidden = false;
   }
   // Okura soru: yılı bilinmeyen fotoğraf
   const bl = document.querySelector("[data-gz-bilmece]");

@@ -958,3 +958,5 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .gz-yil .yo-dugmeler button { min-height: 34px; padding: 0 .7rem; font-size: .85rem; }
 .gz-yil .yo-durum:empty { display: none; }
 @media (max-width: 899px) { .gz-yil .yo-dugmeler button { min-height: 40px; } }
+.gz-kutu-ic.resimsiz { grid-template-columns: 1fr; }
+.gz-kaynak { margin: .4rem 0 0; font: 400 .78rem "Archivo", sans-serif; color: var(--soluk); }

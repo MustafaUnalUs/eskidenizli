@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "97"
+ASSET_V = "98"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -385,6 +385,7 @@ def build_home():
       <p class="gz-ust-baslik" data-tk-ust>Takvimden bir yaprak</p>
       <h2 id="tk-b" data-tk-baslik></h2>
       <a class="gz-kutu-ic" data-tk-link href="/"><img alt="" data-tk-img loading="lazy" width="120" height="90"><span data-tk-not></span></a>
+      <p class="gz-kaynak" data-tk-kaynak hidden>Kaynak: Vikipedi</p>
     </section>
     <section class="gz-kutu gz-bilmece" data-gz-bilmece aria-labelledby="bl-b" hidden>
       <p class="gz-ust-baslik">Okura soru</p>
