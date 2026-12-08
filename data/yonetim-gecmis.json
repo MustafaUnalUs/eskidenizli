@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-08T17:09:59.532Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0024 yılı: 1960 (okur tahmini)",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0024",
+    "alan": "yil",
+    "deger": "1960",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-08T00:19:49.999Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 0730 yılı: 1920 (okur tahmini)",
