@@ -334,6 +334,7 @@
     try { sessionStorage.setItem("yonetim-sekme", ad); } catch { /* yok */ }
     if (ad === "bilgi") { bilgiYukle(); yillarYukle(); }
     if (ad === "yayindaki" && !YB) ybYukle();
+    if (ad === "defter") dfYukle();
     if (ad === "basla") { baslaCiz(); populerYukle(); }
     window.scrollTo(0, 0);
     if (ad === "arastirma" && !AR && !AR_L) arYukle();
@@ -683,6 +684,34 @@
     const j = await r.json().catch(() => ({}));
     e.target.disabled = false; e.target.textContent = "Görünenlerin hepsini onayla";
     if (r.ok && j.ok) { bildir(`${j.sayi} bilgi onaylandı; 1–2 dakika içinde sitede.`); bilgiYukle(); } else bildir(j.hata || "Onaylanamadı.", true);
+  });
+
+  /* ---------- ziyaretçi defteri: mesajlar doğrudan yayında, burada silinir ---------- */
+  let DF = [];
+  async function dfYukle() {
+    $("#df-liste").innerHTML = "<p>Yükleniyor…</p>";
+    try { DF = await (await yfetch("/yonetim/api/defter", { cache: "no-store" })).json(); } catch (e) { $("#df-liste").innerHTML = `<p>${esc(e.message)}</p>`; return; }
+    dfCiz();
+  }
+  function dfCiz() {
+    const q = kucuk($("#df-ara").value.trim());
+    const L = DF.filter((m) => !q || kucuk(`${m.ad} ${m.yer} ${m.metin}`).includes(q));
+    $("#df-say").textContent = DF.length ? `(${DF.length} mesaj)` : "";
+    $("#defter-sayi").textContent = DF.length || "";
+    $("#df-liste").innerHTML = L.map((m) => `<div class="df-kart" data-id="${esc(m.id)}"><p class="df-ust"><b>${esc(m.ad || "Adsız")}</b>${m.yer ? " · " + esc(m.yer) : ""} <small>${new Date(m.tarih).toLocaleString("tr-TR")}</small></p>
+      <p class="df-metin">${esc(m.metin)}</p><button type="button" class="tehlike" data-dfsil>Sil</button></div>`).join("") || "<p>Defterde mesaj yok.</p>";
+  }
+  $("#df-ara").addEventListener("input", dfCiz);
+  $("#df-yukle").addEventListener("click", dfYukle);
+  $("#df-liste").addEventListener("click", async (e) => {
+    if (e.target.dataset.dfsil === undefined) return;
+    const k = e.target.closest(".df-kart"), id = k.dataset.id;
+    if (!confirm("Bu mesaj defterden silinsin mi? Sitede hemen kaybolur.")) return;
+    e.target.disabled = true;
+    const r = await yfetch("/yonetim/api/defter", { method: "POST", headers: { "content-type": "application/json", "x-gelen": "1" }, body: JSON.stringify({ islem: "sil", id }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) { DF = DF.filter((x) => x.id !== id); dfCiz(); bildir("Mesaj silindi."); }
+    else { e.target.disabled = false; bildir(j.hata || "Silinemedi.", true); }
   });
 
   /* ---------- yayındaki okur bilgileri: fotoğraf numarasına ya da videoya göre denetim ---------- */

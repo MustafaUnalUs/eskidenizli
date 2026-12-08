@@ -53,6 +53,7 @@
   <button role="tab" data-sekme="vekil" data-ipucu="Denizli’nin vekilleri sayfasındaki kayıtlar: ad, parti, dönem, doğum, ölüm, özgeçmiş düzeltme.">Vekiller<small class="yan-acik">Denizli’nin vekilleri sayfasındaki kayıtlar: ad, parti, dönem, doğum, ölüm, özgeçmiş düzeltme.</small></button>
   <button role="tab" data-sekme="katki" data-ipucu="Künye ve Katkıda bulunanlar sayfasındaki ek adlar ve grup yöneticileri.">Katkıda bulunanlar<small class="yan-acik">Künye ve Katkıda bulunanlar sayfasındaki ek adlar ve grup yöneticileri.</small></button>
   <p class="yan-bas">Denetim</p>
+  <button role="tab" data-sekme="defter" data-ipucu="Ana sayfadaki ziyaretçi defteri: mesajlar hemen yayına girer, uygunsuz olanı buradan tek dokunuşla silersiniz.">Ziyaretçi defteri <span class="rozet soluk" id="defter-sayi"></span><small class="yan-acik">Ana sayfadaki ziyaretçi defteri: mesajlar hemen yayına girer, uygunsuz olanı buradan tek dokunuşla silersiniz.</small></button>
   <button role="tab" data-sekme="yayindaki" data-ipucu="Sitede yayında olan okur bilgilerini (fotoğraf ve video) düzeltin ya da kaldırın.">Yayındaki okur bilgileri<small class="yan-acik">Sitede yayında olan okur bilgilerini (fotoğraf ve video) düzeltin ya da kaldırın.</small></button>
   <button role="tab" data-sekme="yayin" data-ipucu="Son değişiklikler sitede yayına girdi mi? Yayına alınamayan bir değişiklik olursa burada görünür.">Yayın durumu <span class="rozet" id="site-uyari"></span><small class="yan-acik">Son değişiklikler sitede yayına girdi mi? Yayına alınamayan bir değişiklik olursa burada görünür.</small></button>
   <button role="tab" data-sekme="gecmis" data-ipucu="Panelde kimin neyi ne zaman değiştirdiği; gerekirse bir kaydı geri alma.">Geçmiş<small class="yan-acik">Panelde kimin neyi ne zaman değiştirdiği; gerekirse bir kaydı geri alma.</small></button>
@@ -221,6 +222,12 @@
     </div>
   </section>
 
+  <section id="s-defter" class="sekme" hidden>
+    <h2>Ziyaretçi defteri <small id="df-say"></small></h2>
+    <p>Ana sayfanın tepesindeki defter. Mesajlar yazıldığı anda yayına girer; uygunsuz olanı <b>Sil</b> ile kaldırın, sitede hemen kaybolur. Bağlantı ve kaba söz içeren mesajlar zaten kabul edilmez; bir kişi günde en fazla 3 mesaj yazabilir.</p>
+    <div class="yb-araclar"><input id="df-ara" type="search" placeholder="Ad, yer ya da kelime" aria-label="Defterde ara"><button type="button" class="ince" id="df-yukle">Listeyi yenile</button></div>
+    <div id="df-liste" class="df-liste"></div>
+  </section>
   <section id="s-yayindaki" class="sekme" hidden>
     <h2>Yayındaki okur bilgileri <small id="yb-say"></small></h2>
     <p>Fotoğrafların ve videoların altında yayında olan bilgiler (Facebook yorumlarından aktarılanlar dahil), fotoğraf numarasına ya da videoya göre. Uygunsuz olanı kaldırın, yanlış yazılanı düzeltin; değişiklik 1–2 dakika içinde sitede.</p>

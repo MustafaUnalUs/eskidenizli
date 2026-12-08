@@ -790,3 +790,41 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     yer.hidden = false;
   }).catch(() => {});
 })();
+
+/* ziyaretçi defteri: ana sayfanın tepesinde; mesajlar hemen yayına girer (panelden silinebilir) */
+(() => {
+  const kutu = document.querySelector("[data-defter]"); if (!kutu) return;
+  const liste = kutu.querySelector(".df-liste"), tumu = kutu.querySelector("[data-df-tumu]"), form = kutu.querySelector("[data-df-form]");
+  const durum = form.querySelector(".df-durum");
+  const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ne = (t) => { const g = (Date.now() - new Date(t)) / 864e5;
+    if (g < 1) return new Date(t).toDateString() === new Date().toDateString() ? "bugün" : "dün";
+    if (g < 2) return "dün"; if (g < 30) return Math.floor(g) + " gün önce";
+    return new Date(t).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }); };
+  const li = (m, yeni) => `<li${yeni ? ' class="df-yeni"' : ""}>“${esc(m.metin)}”<span class="df-kim"><b>${esc(m.ad || "Bir ziyaretçi")}</b>${m.yer ? ", " + esc(m.yer) : ""} · ${ne(m.tarih)}</span></li>`;
+  let toplam = 0;
+  const ciz = (L) => {
+    liste.innerHTML = L.length ? L.map((m) => li(m)).join("") : '<li class="df-bos">Defterin ilk sayfası boş. İlk satırı siz yazın.</li>';
+    liste.classList.add("kisa"); liste.classList.remove("acik");
+    const gorunen = matchMedia("(max-width: 899px)").matches ? 2 : 4;
+    tumu.hidden = L.length <= gorunen; tumu.textContent = `Bütün mesajlar (${toplam || L.length})`;
+  };
+  fetch("/api/defter").then((r) => r.json()).then((j) => { toplam = j.toplam || 0; ciz(j.mesajlar || []); }).catch(() => { liste.innerHTML = '<li class="df-bos">Mesajlar şu an yüklenemedi.</li>'; });
+  tumu.addEventListener("click", () => { liste.classList.remove("kisa"); liste.classList.add("acik"); tumu.hidden = true; });
+  const NEDEN = { kisa: "Mesajınız çok kısa.", baglanti: "Mesajda bağlantı (internet adresi) olamaz.", kaba: "Mesajda uygun olmayan bir söz var.", sinir: "Bugün için mesaj sınırına ulaştınız; yarın yeniden yazabilirsiniz." };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(form)), b = form.querySelector("button[type=submit]");
+    b.disabled = true; durum.textContent = "Gönderiliyor…";
+    try {
+      const r = await fetch("/api/defter", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(v) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) {
+        if (j.mesaj) { const bos = liste.querySelector(".df-bos"); if (bos) bos.remove(); liste.insertAdjacentHTML("afterbegin", li(j.mesaj, true)); }
+        form.reset(); durum.textContent = "Teşekkürler, mesajınız deftere yazıldı.";
+        setTimeout(() => { form.closest("details").open = false; durum.textContent = ""; }, 2500);
+      } else durum.textContent = NEDEN[j.neden] || "Gönderilemedi, biraz sonra yeniden deneyin.";
+    } catch { durum.textContent = "Bağlantı sorunu; biraz sonra yeniden deneyin."; }
+    b.disabled = false;
+  });
+})();

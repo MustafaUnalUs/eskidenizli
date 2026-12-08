@@ -255,3 +255,9 @@ a.pano-kart { text-decoration: none; }
 @media (max-width: 480px) { .marka span { display: none; } }
 @media (max-width: 600px) { .pano { grid-template-columns: 1fr 1fr; gap: .5rem; } .pano-kart { min-height: 0; padding: .7rem .8rem; } .pano-kart b { font-size: 1.35rem; } .pano-kart span { font-size: .8rem; line-height: 1.3; } }
 .pb-populer li.bos { display: block; color: var(--soluk); grid-column: 1 / -1; }
+
+.df-liste { display: grid; gap: .6rem; margin-top: 1rem; }
+.df-kart { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-items: start; background: #fff; border: 1px solid var(--cizgi); border-radius: 12px; padding: .8rem 1rem; }
+.df-kart .df-ust { margin: 0; grid-column: 1; } .df-kart .df-ust small { color: #777; margin-left: .4rem; }
+.df-kart .df-metin { margin: 0; grid-column: 1; white-space: pre-wrap; }
+.df-kart button { grid-column: 2; grid-row: 1 / span 2; align-self: center; }

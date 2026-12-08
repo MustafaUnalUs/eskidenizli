@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "90"
+ASSET_V = "91"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -328,15 +328,32 @@ def build_home():
     vitrin_alb = (f'<section class="va" aria-labelledby="va-b" data-va><header class="va-bas"><h2 id="va-b">{len(ALB)} albümden biri</h2>'
                   f'<p>Sayfayı her açtığınızda arşivden rastgele bir albüm karşınıza çıkar.</p></header>{_va_html(va0)}'
                   f'<script type="application/json" id="va-veri">{json.dumps(VA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script></section>')
-    body = f"""<section class="profil" aria-labelledby="g-ad">
-  <picture class="kapak-foto"><source media="(min-width: 701px)" srcset="/img/giris-catalcesme-g.jpg?v={ASSET_V}"><source media="(max-width: 700px)" srcset="/img/giris-catalcesme-k.jpg?v={ASSET_V}"><img src="/img/giris-catalcesme.jpg?v={ASSET_V}" alt="Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar" width="2000" height="1000"></picture>
-  <div class="profil-ic">
-    <img class="profil-rozet" src="/img/logo-yazi.svg?v={ASSET_V}" alt="" width="200" height="200">
-    <h1 id="g-ad" class="gorunmez">Eski Denizli</h1>
-    <p class="profil-soz">Denizli’nin ortak hafızası.</p>
-    <p class="profil-sayi"><b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm · <b>50 B</b> takipçi<span id="ziyaretci-sayi" hidden> · <b></b> ziyaretçi <small>(son 30 gün)</small></span></p>
-    <p class="profil-alt">Aile albümlerinden, kartpostallardan ve belgelerden binlerce fotoğraf. 2014’ten beri sizlerle birlikte biriktiriyoruz.</p>
-    <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
+    body = f"""<section class="gazete" aria-labelledby="g-ad">
+  <div class="gz-kunye"><span>Denizli’nin ortak hafızası</span><span>2014’ten beri · <b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm<span id="ziyaretci-sayi" hidden> · <b></b> ziyaretçi <small>(son 30 gün)</small></span></span></div>
+  <h1 id="g-ad" class="gz-baslik">Eski Denizli</h1>
+  <p class="gz-alt">Aile albümlerinden, kartpostallardan, belgelerden: şehrin eski hâli</p>
+  <div class="gz-izgara">
+    <figure class="gz-mansat">
+      <picture class="gz-foto"><source media="(min-width: 701px)" srcset="/img/giris-catalcesme-g.jpg?v={ASSET_V}"><source media="(max-width: 700px)" srcset="/img/giris-catalcesme-k.jpg?v={ASSET_V}"><img src="/img/giris-catalcesme.jpg?v={ASSET_V}" alt="Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar" width="2000" height="1000"></picture>
+      <figcaption>Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar. Binlerce fotoğrafı 2014’ten beri sizlerle birlikte biriktiriyoruz.</figcaption>
+      <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
+    </figure>
+    <aside class="defter" aria-labelledby="df-b" data-defter>
+      <h2 id="df-b">Ziyaretçi Defteri</h2>
+      <p class="df-giris">Bir hatıranızı, bir selamınızı bırakın.</p>
+      <ol class="df-liste" aria-live="polite"><li class="df-bos">Mesajlar yükleniyor…</li></ol>
+      <button type="button" class="df-tumu" data-df-tumu hidden>Bütün mesajlar</button>
+      <details class="df-yaz"><summary class="dugme">Deftere yazın</summary>
+        <form class="df-form" data-df-form>
+          <label>Mesajınız<textarea name="metin" rows="3" maxlength="600" required placeholder="Hatıranız, selamınız, teşekkürünüz…"></textarea></label>
+          <div class="df-iki"><label>Adınız <small>(isteğe bağlı)</small><input name="ad" maxlength="40" autocomplete="name"></label>
+          <label>Nereden <small>(isteğe bağlı)</small><input name="yer" maxlength="40" placeholder="Denizli, İzmir…"></label></div>
+          <label class="tuzak" aria-hidden="true">Web sitesi<input name="web_sitesi" tabindex="-1" autocomplete="off"></label>
+          <p class="df-not">Mesajınız hemen yayımlanır. Bağlantı ve kaba söz içeren mesajlar kabul edilmez.</p>
+          <p><button type="submit" class="dugme">Gönder</button> <span class="df-durum" role="status"></span></p>
+        </form>
+      </details>
+    </aside>
   </div>
 </section>
 {vitrin_alb}

@@ -821,3 +821,53 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .sh-arastirma{grid-column:1/-1}
 .sh-arastirma b{color:var(--vurgu)}
 @media (max-width:640px){.sh-etiketler{grid-template-columns:1fr;gap:.6rem}}
+
+/* ---------- Ana sayfa üstü: gazete manşeti ve ziyaretçi defteri ---------- */
+.ana main > .gazete:first-child { margin-top: 0; }
+.gazete { max-width: 1240px; margin: 0 auto; padding: 1.4rem 1.25rem 2rem; }
+.gz-kunye { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; padding: .45rem 0; border-top: 3px solid var(--murekkep); border-bottom: 1px solid var(--murekkep);
+  font: 600 .78rem/1.3 "Archivo", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--murekkep); }
+.gz-kunye b { color: var(--vurgu); }
+.gz-kunye small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.gz-baslik { margin: .7rem 0 .2rem; text-align: center; font: 900 clamp(2.9rem, 10vw, 6.6rem)/.95 "Playfair", Georgia, serif; font-stretch: 100%; letter-spacing: .01em; text-transform: uppercase; color: var(--murekkep); }
+.gz-alt { margin: 0 0 1.2rem; padding-bottom: .9rem; text-align: center; font: italic 400 clamp(1.05rem, 2.2vw, 1.35rem)/1.4 "Old Standard", Georgia, serif; color: var(--murekkep); border-bottom: 4px double var(--murekkep); }
+.gz-izgara { display: grid; gap: 1.6rem 2rem; }
+@media (min-width: 900px) { .gz-izgara { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } .defter { border-left: 1px solid var(--murekkep); padding-left: 1.8rem; } }
+.gz-mansat { margin: 0; }
+.gz-foto img { display: block; width: 100%; height: auto; border: 1px solid var(--murekkep); filter: grayscale(.25); }
+.gz-mansat figcaption { margin: .5rem 0 .9rem; font: italic 400 1rem/1.45 "Old Standard", Georgia, serif; color: var(--soluk); }
+.gz-mansat .dugmeler { margin: 0; }
+.defter h2 { margin: 0; font: 900 1.55rem/1.1 "Playfair", Georgia, serif; font-stretch: 100%; text-transform: uppercase; letter-spacing: .03em; }
+.df-giris { margin: .25rem 0 .6rem; font: italic 400 1rem "Old Standard", Georgia, serif; color: var(--soluk); }
+.df-liste { list-style: none; margin: 0; padding: 0; }
+.df-liste li { padding: .7rem 0; border-bottom: 1px dotted var(--murekkep); font: 400 1.06rem/1.5 "Old Standard", Georgia, serif; overflow-wrap: anywhere; }
+.df-liste li:first-child { padding-top: .2rem; }
+.df-liste .df-kim { display: block; margin-top: .2rem; font: 600 .8rem "Archivo", sans-serif; color: var(--soluk); }
+.df-liste .df-kim b { color: var(--murekkep); }
+.df-liste .df-yeni { animation: df-gel .6s ease; }
+@keyframes df-gel { from { background: var(--vurgu-ac); } to { background: transparent; } }
+.df-bos { color: var(--soluk); font-style: italic; }
+.df-liste.kisa li:nth-child(n+5) { display: none; }
+.df-tumu { all: unset; cursor: pointer; display: inline-block; margin: .6rem 0 0; font: 700 .9rem "Archivo", sans-serif; color: var(--vurgu); border-bottom: 1px solid currentColor; }
+.df-liste.acik { max-height: 26rem; overflow-y: auto; padding-right: .4rem; }
+.df-yaz { margin-top: 1rem; }
+.df-yaz > summary { list-style: none; display: inline-flex; cursor: pointer; }
+.df-yaz > summary::-webkit-details-marker { display: none; }
+.df-yaz[open] > summary { display: none; }
+.df-form { display: grid; gap: .6rem; margin-top: .2rem; }
+.df-form label { display: grid; gap: .25rem; font: 600 .85rem "Archivo", sans-serif; }
+.df-form label small { font-weight: 400; color: var(--soluk); }
+.df-form textarea, .df-form input { box-sizing: border-box; width: 100%; min-width: 0; font: 400 1rem/1.4 "Archivo", sans-serif; padding: .55rem .7rem; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--baski); color: var(--murekkep); }
+.df-form textarea:focus, .df-form input:focus { outline: 2px solid var(--vurgu); outline-offset: 1px; }
+.df-iki { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
+.defter { min-width: 0; }
+.df-form .tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.df-not { margin: 0; font-size: .8rem; color: var(--soluk); }
+.df-form p { margin: 0; }
+.df-durum { font: 600 .9rem "Archivo", sans-serif; color: var(--vurgu); }
+@media (max-width: 899px) {
+  .gz-izgara { display: flex; flex-direction: column; }
+  .defter { order: -1; border-bottom: 3px double var(--murekkep); padding-bottom: 1.2rem; }
+  .df-liste.kisa li:nth-child(n+3) { display: none; }
+  .gz-kunye { justify-content: center; text-align: center; }
+}
