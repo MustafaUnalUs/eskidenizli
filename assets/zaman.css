@@ -973,9 +973,11 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 @media print {
   @page { size: A4; margin: 11mm 12mm; }
   html, body { background: #fff !important; }
-  :root { --murekkep: #16243A; --soluk: #3b4250; --gk: #B3261E; }
+  html, html[data-tema] { --kagit: #fff !important; --kagit-2: #fff !important; --baski: #fff !important; --murekkep: #16243A !important; --lacivert: #16243A !important; --soluk: #3b4250 !important;
+    --gk: #B3261E !important; --vurgu: #2F8F8B !important; --tk: #1F6F6B !important; --cizgi: #c9ced6 !important; --cizgi-ince: #dde1e6 !important; color-scheme: light !important; color: #16243A !important; }
+  .gazete a { color: inherit; }
   body * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .atla, .ust, .alt, .cerez, main > :not(.gazete), .gazete .dugmeler, .gz-araclar, .df-yaz, .df-tumu, .gz-bilmece .yil-oy, .gz-bilmece .gz-kutu-alt, script { display: none !important; }
+  .atla, .ust, .alt, .cerez, main > :not(.gazete), .gazete .dugmeler, .gz-araclar, .df-yaz, .df-tumu, .gz-bilmece, script { display: none !important; }
   .gz-bilmece .gz-bl-not::after { content: " Yılını biliyorsanız eskidenizli.com’a yazın."; }
   .gz-onceki { margin-top: 5mm; break-inside: avoid; }
   .gz-onceki ol { display: grid !important; grid-template-columns: repeat(6, 1fr) !important; gap: 3mm; }
@@ -996,8 +998,8 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
   .defter { order: 0 !important; border: 0 !important; padding: 0 !important; }
   .gz-manset { font-size: 22pt; }
   .gazete .gz-foto img { aspect-ratio: 4 / 3 !important; }
-  .df-liste.kisa li:nth-child(n+3) { display: list-item !important; }
-  .df-liste li:nth-child(n+5) { display: none !important; }
+  .df-liste li:nth-child(n+3), .df-liste.kisa li:nth-child(n+3) { display: none !important; }
+  .gazete .gz-foto img { aspect-ratio: 3 / 2 !important; }
   .df-liste li { font-size: 10.5pt; padding: 2mm 0; }
   .gz-kutu-ic img { width: 30mm; height: 22mm; }
   .gz-kunye-alt { margin-top: 5mm; }

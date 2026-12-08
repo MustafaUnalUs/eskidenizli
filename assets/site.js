@@ -936,8 +936,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
 // Ana sayfa: manşeti gazete sayfası görünümünde resim olarak paylaş; bu sayıyı yazdır
 (function () {
   const pb = document.querySelector("[data-gz-paylas]"), yb = document.querySelector("[data-gz-yazdir]"), du = document.querySelector(".gz-pdurum");
-  if (yb) yb.addEventListener("click", () => window.print());
-  if (!pb) return;
+  if (!pb && !yb) return;
   const metin = (s) => (s || "").trim();
   const sar = (c, t, x, y, gen, sat, enCok) => {  // metni satırlara böl, yaz; son y'yi döndür
     const k = t.split(/\s+/); let l = "", n = 0;
@@ -988,6 +987,75 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.font = "700 30px 'Old Standard'"; c.textAlign = "center"; c.letterSpacing = "2px"; c.fillText("www.eskidenizli.com", W / 2, H - 52); c.letterSpacing = "0px";
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", .9));
   }
+
+  // Yazdır: bilgisayarda tarayıcının yazdırma penceresi; telefonda (iPhone'da uygulama içinde yazdırma çalışmaz) A4 resmi paylaş menüsüne gider, oradan Yazdır seçilir
+  async function yapA4() {
+    const W = 1240, H = 1754, P = 70, KR = "#B3261E", LV = "#16243A", SL = "#4A5363";
+    const m = document.querySelector("[data-gz-manset]");
+    const bas = metin(m.querySelector("[data-gz-baslik]").textContent), alt = metin(m.querySelector("[data-gz-k]").textContent);
+    const no = metin(m.querySelector("[data-gz-no]").textContent), img = m.querySelector("[data-gz-img]");
+    const tarih = metin((document.querySelector("[data-gz-tarih]") || {}).textContent), sayi = metin((document.querySelector(".gz-sayi") || {}).textContent);
+    await Promise.all(["900 60px Playfair", "400 30px 'Old Standard'", "italic 400 30px 'Old Standard'", "700 30px 'Old Standard'", "700 24px Archivo"].map((f) => document.fonts.load(f, "ÇŞİĞÜÖçşığüö").catch(() => null)));
+    const svg = document.querySelector(".gz-baslik svg"); let logo = null;
+    if (svg) { const k = svg.cloneNode(true); k.setAttribute("xmlns", "http://www.w3.org/2000/svg"); logo = await resim("data:image/svg+xml;charset=utf-8," + encodeURIComponent(k.outerHTML.replace(/currentColor/g, LV))).catch(() => null); }
+    const foto = await resim(img.currentSrc || img.src).catch(() => null);
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+    c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
+    c.fillStyle = KR; c.fillRect(P, 50, W - 2 * P, 9);
+    let y = 76;
+    if (logo) { const lw = 680, lh = lw * (logo.height / logo.width || .22); c.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh + 14; }
+    c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 46);
+    c.fillStyle = "#fff"; c.font = "700 22px 'Old Standard'"; c.textAlign = "center"; c.letterSpacing = "6px";
+    c.fillText("DENİZLİ’NİN ORTAK HAFIZASI · FOTOĞRAF, HATIRA VE HAVADİS", W / 2, y + 31); c.letterSpacing = "0px"; y += 46 + 12;
+    c.fillStyle = LV; c.fillRect(P, y, W - 2 * P, 2); y += 36;
+    c.font = "italic 400 26px 'Old Standard'"; c.textAlign = "left"; c.fillText(tarih, P, y);
+    c.textAlign = "center"; c.fillText(sayi, W / 2, y); c.textAlign = "right"; c.font = "700 24px 'Old Standard'"; c.fillText("www.eskidenizli.com", W - P, y); y += 16;
+    c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 2); c.fillRect(P, y + 6, W - 2 * P, 2); y += 50;
+    c.textAlign = "left"; c.fillStyle = KR; c.font = "700 22px Archivo"; c.letterSpacing = "5px"; c.fillText(("Günün fotoğrafı · " + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 18;
+    c.fillStyle = LV; c.font = "900 64px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 74, 2) + 10; c.textBaseline = "alphabetic";
+    const fh = 640;
+    if (foto) {
+      const r = (W - 2 * P) / fh, ir = foto.width / foto.height; let sx = 0, sy = 0, sw = foto.width, sh = foto.height;
+      if (ir > r) { sw = foto.height * r; sx = (foto.width - sw) / 2; } else { sh = foto.width / r; sy = (foto.height - sh) / 2; }
+      c.filter = "grayscale(1) contrast(1.05)"; c.drawImage(foto, sx, sy, sw, sh, P, y, W - 2 * P, fh); c.filter = "none";
+      c.strokeStyle = LV; c.lineWidth = 2; c.strokeRect(P, y, W - 2 * P, fh);
+    }
+    y += fh + 40; c.fillStyle = SL; c.font = "italic 400 26px 'Old Standard'"; y = sar(c, alt + ".", P, y, W - 2 * P, 34, 2) + 10;
+    c.fillStyle = LV; c.fillRect(P, y, W - 2 * P, 3); c.fillRect(P, y + 7, W - 2 * P, 1); y += 50;
+    // iki sütun: okuyucu mektupları ve tarihte bugün
+    const sg = (W - 2 * P - 50) / 2, x2 = P + sg + 50, y0 = y;
+    c.fillStyle = KR; c.font = "700 20px Archivo"; c.letterSpacing = "4px"; c.fillText("ZİYARETÇİ DEFTERİ", P, y); c.fillText("TARİHTE BUGÜN", x2, y); c.letterSpacing = "0px";
+    c.fillStyle = LV; c.font = "900 40px Playfair"; c.fillText("Okuyucu Mektupları", P, y + 48);
+    let y1 = y + 100;
+    document.querySelectorAll(".df-liste li:not(.df-bos)").forEach((li, i) => {
+      if (i > 1 || y1 > H - 200) return;
+      const kim = metin((li.querySelector(".df-kim") || {}).textContent), t = metin(li.textContent.replace(kim, ""));
+      c.fillStyle = LV; c.font = "400 26px 'Old Standard'"; y1 = sar(c, t, P, y1, sg, 34, 4);
+      c.fillStyle = SL; c.font = "italic 400 22px 'Old Standard'"; c.fillText("— " + kim, P, y1); y1 += 46;
+    });
+    const tk = document.querySelector("[data-gz-takvim]");
+    if (tk && !tk.hidden) {
+      c.fillStyle = LV; c.font = "900 40px Playfair"; c.fillText(metin(tk.querySelector("[data-tk-baslik]").textContent), x2, y + 48);
+      c.font = "400 26px 'Old Standard'"; sar(c, metin(tk.querySelector("[data-tk-not]").textContent), x2, y + 100, sg, 34, 6);
+    }
+    c.fillStyle = LV; c.fillRect(P + sg + 24, y0 - 24, 1, H - 130 - y0);
+    c.fillRect(P, H - 110, W - 2 * P, 1);
+    c.fillStyle = SL; c.font = "italic 400 20px 'Old Standard'"; c.textAlign = "center";
+    c.fillText("Sahibi ve yazı işleri: Mustafa Ünal · Acıpayam Kültür Yayınları · Kuruluşu 2 Kasım 2014, Denizli", W / 2, H - 72);
+    return new Promise((ok) => cv.toBlob(ok, "image/jpeg", .92));
+  }
+  const dokunmatik = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Twitter|LinkedInApp|GSA\/|Claude|wv\)/i.test(navigator.userAgent);  // yazdırmanın açılmadığı yerler: ana ekran simgesi, uygulama içi tarayıcılar
+  if (yb) yb.addEventListener("click", async () => {
+    if (!dokunmatik) { window.print(); return; }
+    yb.disabled = true; if (du) du.textContent = "Sayfa hazırlanıyor…";
+    try {
+      const b = await yapA4(), ad = "eski-denizli-gunun-sayisi.jpg", f = new File([b], ad, { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); if (du) du.textContent = ""; }
+      else { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = ad; document.body.appendChild(a); a.click(); a.remove(); if (du) du.textContent = "Sayfa indirildi, oradan yazdırabilirsiniz."; }
+    } catch (e) { if (du) du.textContent = e && e.name === "AbortError" ? "" : "Sayfa hazırlanamadı."; }
+    yb.disabled = false;
+  });
+  if (!pb) return;
   pb.addEventListener("click", async () => {
     pb.disabled = true; if (du) du.textContent = "Hazırlanıyor…";
     try {
