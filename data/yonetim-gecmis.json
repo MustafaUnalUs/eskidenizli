@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-08T00:19:49.999Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0730 yılı: 1920 (okur tahmini)",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0730",
+    "alan": "yil",
+    "deger": "1920",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-05T23:31:26.068Z",
   "kim": "gameks@gmail.com",
   "aciklama": "Pamukkale ve antik kentler: kapak No. 1803",
