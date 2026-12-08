@@ -849,3 +849,60 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   const t = document.querySelector("[data-gz-tarih]");
   if (t) t.textContent = b.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" }).replace(/,/g, "");
 })();
+
+// Ana sayfa: takvimden bir yaprak, burası neresi, önceki sayıların manşetleri
+(function () {
+  const v = document.getElementById("gz-ek"); if (!v) return;
+  let D; try { D = JSON.parse(v.textContent); } catch (e) { return; }
+  const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const b = new Date(), bu = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()), gun = Math.round((bu - Date.UTC(2026, 0, 1)) / 864e5);
+  const sec = (L, n) => L[((n % L.length) + L.length) % L.length];
+  const k = (id) => D.medya + "/k/" + id + ".webp";
+  // Takvim: bugüne denk gelen ya da bu hafta içindeki tarih; yoksa zaman çizelgesinden bir an
+  const tk = document.querySelector("[data-gz-takvim]");
+  if (tk) {
+    const yilGun = (a, g) => Math.round((Date.UTC(2001, a - 1, g) - Date.UTC(2001, 0, 1)) / 864e5);
+    const bugun = yilGun(b.getMonth() + 1, b.getDate());
+    let en = null, enFark = 99;
+    (D.takvim || []).forEach((x) => { let f = yilGun(x[0], x[1]) - bugun; if (f > 182) f -= 365; if (f < -182) f += 365; if (Math.abs(f) < Math.abs(enFark) || (Math.abs(f) === Math.abs(enFark) && f === 0)) { en = x; enFark = f; } });
+    const q = (s) => tk.querySelector(s);
+    if (en && Math.abs(enFark) <= 7) {
+      q("[data-tk-ust]").textContent = enFark === 0 ? "Tarihte bugün" : "Takvimden bir yaprak · " + (enFark < 0 ? Math.abs(enFark) + " gün önce" : enFark + " gün sonra");
+      q("[data-tk-baslik]").textContent = en[1] + " " + AY[en[0] - 1] + " " + en[2];
+      q("[data-tk-not]").textContent = en[5] + ".";
+      q("[data-tk-img]").src = k(en[4]); q("[data-tk-link]").href = "/foto/" + en[3] + "/";
+    } else if ((D.zaman || []).length) {
+      const z = sec(D.zaman, gun);
+      q("[data-tk-ust]").textContent = "Şehrin zamanından";
+      q("[data-tk-baslik]").textContent = z[0] + ": " + z[1];
+      q("[data-tk-not]").textContent = z[2] || "";
+      q("[data-tk-img]").src = k(z[4]); q("[data-tk-link]").href = "/zaman-cizelgesi/";
+    }
+    tk.hidden = false;
+  }
+  // Okura soru: yılı bilinmeyen fotoğraf
+  const bl = document.querySelector("[data-gz-bilmece]");
+  if (bl && (D.bilmece || []).length) {
+    const x = sec(D.bilmece, gun * 7);
+    bl.querySelector("[data-bl-img]").src = D.medya + "/b/" + x[1] + ".jpg";
+    bl.querySelector("[data-bl-not]").textContent = x[2] ? x[2].replace(/[.\s]+$/, "") + "." : "";
+    bl.querySelector("[data-bl-no]").textContent = "Fotoğraf No. " + x[0];
+    bl.querySelector("[data-bl-link]").href = bl.querySelector("[data-bl-yaz]").href = "/foto/" + x[0] + "/";
+    const yk = bl.querySelector(".yil-oy"); if (yk) { yk.dataset.no = x[0]; if (typeof yoHazirla === "function") yoHazirla(yk); }
+    bl.hidden = false;
+  }
+  // Önceki sayıların manşetleri
+  const on = document.querySelector("[data-gz-onceki]"), mv = document.getElementById("gz-veri");
+  if (on && mv) {
+    let M; try { M = JSON.parse(mv.textContent); } catch (e) { M = []; }
+    if (M.length > 7) {
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      let h = "";
+      for (let i = 1; i <= 6; i++) {
+        const f = sec(M, gun - i), t = new Date(bu - i * 864e5);
+        h += `<li><a href="/foto/${esc(f.no)}/"><img src="${k(esc(f.id))}" alt="" loading="lazy"><small>${t.getUTCDate()} ${AY[t.getUTCMonth()]}</small><span>${esc(f.b)}</span></a></li>`;
+      }
+      on.querySelector("ol").innerHTML = h; on.hidden = false;
+    }
+  }
+})();

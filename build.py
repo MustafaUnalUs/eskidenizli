@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "96"
+ASSET_V = "97"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -337,6 +337,15 @@ def build_home():
     GM = [{"no": no, "id": _f[no]["id"], "w": _f[no]["w"], "h": _f[no]["h"], "b": bas, "k": k, "a": (_f[no]["a"] or bas).split("\n")[0]}
           for no, bas, k in J("manset.json") if no in _f]
     gm = GM[(_b - date(2026, 1, 1)).days % len(GM)]
+    _bilmece_alb = {"manzara-ve-mimari", "bayram-toren-secim", "otomobil-otobus-kamyon", "gundelik-hayat", "cemiyet-ve-ticaret", "yakin-zaman",
+                    "acipayam-ve-cameli", "babadag", "cal-baklan-bekilli", "civril", "tavas-kale-beyagac", "buldan-ve-guney", "okul-hatiralari"}
+    _zd = J("sehir.json")["zaman"]
+    GZ_EK = {
+        "takvim": [[a, g, y, no, _f[no]["id"], t] for a, g, y, no, t in J("takvim.json") if no in _f],
+        "zaman": [[x["yil"], x["baslik"], x["not"], x["foto"][0], _f[x["foto"][0]]["id"]] for x in _zd if x["foto"] and x["foto"][0] in _f],
+        "bilmece": [[f["no"], f["id"], (f["a"] or "").split("\n")[0][:110]] for f, a in TEKIL if a["slug"] in _bilmece_alb and f["w"] >= f["h"] * 1.2 and not sayfalar.yil_belli(f, a)],
+        "medya": MEDYA,
+    }
     GZ_YAZI = (ROOT / "static/img/eski-denizli-yazi.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ', 1).replace(' role="img" aria-label="Eski Denizli"', "")
     body = f"""<section class="gazete" aria-labelledby="g-ad">
   <div class="gz-bas">
@@ -355,6 +364,7 @@ def build_home():
       <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
       <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
     </figure>
+    <div class="gz-sag">
     <aside class="defter" aria-labelledby="df-b" data-defter>
       <p class="gz-ust-baslik">Ziyaretçi defteri</p>
       <h2 id="df-b">Okuyucu Mektupları</h2>
@@ -371,7 +381,26 @@ def build_home():
         </form>
       </details>
     </aside>
+    <section class="gz-kutu" data-gz-takvim aria-labelledby="tk-b" hidden>
+      <p class="gz-ust-baslik" data-tk-ust>Takvimden bir yaprak</p>
+      <h2 id="tk-b" data-tk-baslik></h2>
+      <a class="gz-kutu-ic" data-tk-link href="/"><img alt="" data-tk-img loading="lazy" width="120" height="90"><span data-tk-not></span></a>
+    </section>
+    <section class="gz-kutu gz-bilmece" data-gz-bilmece aria-labelledby="bl-b" hidden>
+      <p class="gz-ust-baslik">Okura soru</p>
+      <h2 id="bl-b">Bu fotoğraf hangi yıllardan?</h2>
+      <a class="gz-bl-foto" data-bl-link href="/"><img alt="Yılı bilinmeyen fotoğraf" data-bl-img loading="lazy"></a>
+      <p class="gz-bl-not"><span data-bl-not></span> <b data-bl-no></b></p>
+      {sayfalar.yil_kutusu("0000").replace('class="yil-oy"', 'class="yil-oy gz-yil"')}
+      <p class="gz-kutu-alt"><a data-bl-yaz href="/">Yerini ya da içindekileri biliyorum</a> <a href="/taniyor-musunuz/">Başka sorular</a></p>
+    </section>
+    </div>
   </div>
+  <section class="gz-onceki" data-gz-onceki aria-labelledby="on-b" hidden>
+    <h2 id="on-b">Önceki sayıların manşetleri</h2>
+    <ol></ol>
+  </section>
+  <script type="application/json" id="gz-ek">{json.dumps(GZ_EK, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </section>
 {vitrin_alb}
 <section class="ana-blok populer" id="populer" data-medya="{MEDYA}" aria-labelledby="pop-baslik" hidden>
