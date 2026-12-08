@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "99"
+ASSET_V = "100"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -362,6 +362,7 @@ def build_home():
       <a class="gz-foto" href="/foto/{gm["no"]}/" data-gz-link><img src="{MEDYA}/b/{gm["id"]}.jpg" alt="{E(gm["a"])}" width="{gm["w"]}" height="{gm["h"]}" data-gz-img></a>
       <figcaption><span data-gz-k>{E(gm["k"])}</span>. Her gün arşivden başka bir fotoğraf manşette.</figcaption>
       <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
+      <p class="gz-araclar"><button type="button" data-gz-paylas>Manşeti paylaş</button><button type="button" data-gz-yazdir>Bu sayıyı yazdır</button><span class="gz-pdurum" role="status" aria-live="polite"></span></p>
       <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
     </figure>
     <div class="gz-sag">
@@ -401,6 +402,7 @@ def build_home():
     <h2 id="on-b">Önceki sayıların manşetleri</h2>
     <ol></ol>
   </section>
+  <p class="gz-kunye-alt">Sahibi ve yazı işleri: Mustafa Ünal · Acıpayam Kültür Yayınları · Kuruluşu 2 Kasım 2014, Denizli · Fotoğraflar okurlarımızın aile albümlerinden derlenmiştir.</p>
   <script type="application/json" id="gz-ek">{json.dumps(GZ_EK, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </section>
 {vitrin_alb}

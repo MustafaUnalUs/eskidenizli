@@ -932,3 +932,71 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     }
   }
 })();
+
+// Ana sayfa: manşeti gazete sayfası görünümünde resim olarak paylaş; bu sayıyı yazdır
+(function () {
+  const pb = document.querySelector("[data-gz-paylas]"), yb = document.querySelector("[data-gz-yazdir]"), du = document.querySelector(".gz-pdurum");
+  if (yb) yb.addEventListener("click", () => window.print());
+  if (!pb) return;
+  const metin = (s) => (s || "").trim();
+  const sar = (c, t, x, y, gen, sat, enCok) => {  // metni satırlara böl, yaz; son y'yi döndür
+    const k = t.split(/\s+/); let l = "", n = 0;
+    for (let i = 0; i < k.length; i++) {
+      const d = l ? l + " " + k[i] : k[i];
+      if (c.measureText(d).width > gen && l) { c.fillText(l, x, y); y += sat; l = k[i]; if (++n >= enCok - 1) { l = k.slice(i).join(" "); while (c.measureText(l + "…").width > gen && l.length) l = l.slice(0, -1); if (i < k.length - 1 || c.measureText(k.slice(i).join(" ")).width > gen) l += "…"; break; } }
+      else l = d;
+    }
+    if (l) { c.fillText(l, x, y); y += sat; }
+    return y;
+  };
+  const resim = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  async function yap() {
+    const W = 1080, H = 1350, P = 64, KR = "#B3261E", LV = "#16243A", KG = "#F4F1EA";
+    const m = document.querySelector("[data-gz-manset]");
+    const bas = metin(m.querySelector("[data-gz-baslik]").textContent), alt = metin(m.querySelector("[data-gz-k]").textContent);
+    const no = metin(m.querySelector("[data-gz-no]").textContent), img = m.querySelector("[data-gz-img]");
+    const tarih = metin((document.querySelector("[data-gz-tarih]") || {}).textContent), sayi = metin((document.querySelector(".gz-sayi") || {}).textContent);
+    await Promise.all(["900 60px Playfair", "400 30px 'Old Standard'", "italic 400 30px 'Old Standard'", "700 30px 'Old Standard'", "700 24px Archivo"].map((f) => document.fonts.load(f, "ÇŞİĞÜÖçşığüö").catch(() => null)));
+    const svg = document.querySelector(".gz-baslik svg");
+    let logo = null;
+    if (svg) { const k = svg.cloneNode(true); k.setAttribute("fill", LV); k.setAttribute("xmlns", "http://www.w3.org/2000/svg"); logo = await resim("data:image/svg+xml;charset=utf-8," + encodeURIComponent(k.outerHTML.replace(/currentColor/g, LV))).catch(() => null); }
+    const foto = await resim(img.currentSrc || img.src).catch(() => null);
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+    c.fillStyle = KG; c.fillRect(0, 0, W, H);
+    c.fillStyle = KR; c.fillRect(P, 48, W - 2 * P, 10);
+    let y = 78;
+    if (logo) { const lw = 640, lh = lw * (logo.height / logo.width || .22); c.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh + 16; } else { c.fillStyle = LV; c.font = "900 110px Playfair"; c.textAlign = "center"; c.fillText("Eski Denizli", W / 2, y + 100); y += 130; }
+    c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 50);
+    c.fillStyle = "#fff"; c.font = "700 24px 'Old Standard'"; c.textAlign = "center"; c.letterSpacing = "6px";
+    c.fillText("DENİZLİ’NİN ORTAK HAFIZASI", W / 2, y + 34); c.letterSpacing = "0px"; y += 50 + 14;
+    c.fillStyle = LV; c.fillRect(P, y, W - 2 * P, 2); y += 40;
+    c.font = "italic 400 28px 'Old Standard'"; c.textAlign = "left"; c.fillText(tarih, P, y);
+    c.textAlign = "right"; c.fillText(sayi, W - P, y); y += 18;
+    c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 2); c.fillRect(P, y + 6, W - 2 * P, 2); y += 52;
+    c.textAlign = "left"; c.fillStyle = KR; c.font = "700 24px Archivo"; c.letterSpacing = "5px"; c.fillText(("Günün fotoğrafı · " + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 22;
+    c.fillStyle = LV; c.font = "900 68px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 78, 2) + 12; c.textBaseline = "alphabetic";
+    const fh = H - y - 190;
+    if (foto) {
+      const r = (W - 2 * P) / fh, ir = foto.width / foto.height; let sx = 0, sy = 0, sw = foto.width, sh = foto.height;
+      if (ir > r) { sw = foto.height * r; sx = (foto.width - sw) / 2; } else { sh = foto.width / r; sy = (foto.height - sh) / 2; }
+      c.filter = "grayscale(1) contrast(1.05)"; c.drawImage(foto, sx, sy, sw, sh, P, y, W - 2 * P, fh); c.filter = "none";
+      c.strokeStyle = LV; c.lineWidth = 2; c.strokeRect(P, y, W - 2 * P, fh);
+    }
+    y += fh + 46;
+    c.fillStyle = "#4A5363"; c.font = "italic 400 30px 'Old Standard'"; y = sar(c, alt + ".", P, y, W - 2 * P, 38, 2);
+    c.fillStyle = LV; c.fillRect(P, H - 96, W - 2 * P, 2);
+    c.font = "700 30px 'Old Standard'"; c.textAlign = "center"; c.letterSpacing = "2px"; c.fillText("www.eskidenizli.com", W / 2, H - 52); c.letterSpacing = "0px";
+    return new Promise((ok) => cv.toBlob(ok, "image/jpeg", .9));
+  }
+  pb.addEventListener("click", async () => {
+    pb.disabled = true; if (du) du.textContent = "Hazırlanıyor…";
+    try {
+      const b = await yap(), ad = "eski-denizli-manset.jpg", f = new File([b], ad, { type: "image/jpeg" });
+      const m = document.querySelector("[data-gz-manset]"), url = new URL(m.querySelector("[data-gz-link]").getAttribute("href"), location.href).href;
+      const yazi = "Eski Denizli, günün manşeti: " + metin(m.querySelector("[data-gz-baslik]").textContent) + " " + url;
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: yazi }); if (du) du.textContent = ""; }
+      else { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); if (du) du.textContent = "Resim indirildi."; }
+    } catch (e) { if (du) du.textContent = e && e.name === "AbortError" ? "" : "Resim hazırlanamadı."; }
+    pb.disabled = false;
+  });
+})();

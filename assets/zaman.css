@@ -962,3 +962,44 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 .gz-kaynak { margin: .4rem 0 0; font: 400 .78rem "Archivo", sans-serif; color: var(--soluk); }
 .pop-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 700px) { .pop-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Manşet: paylaş, yazdır, künye ---------- */
+.gz-araclar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; margin: .8rem 0 0; }
+.gz-araclar button { all: unset; cursor: pointer; font: 700 .9rem "Archivo", sans-serif; color: var(--gk); border-bottom: 1px solid currentColor; }
+.gz-araclar button:disabled { opacity: .5; cursor: default; }
+.gz-pdurum { font: 600 .85rem "Archivo", sans-serif; color: var(--soluk); }
+.gz-kunye-alt { margin: 1.4rem 0 0; padding-top: .6rem; border-top: 1px solid var(--murekkep); text-align: center; font: italic 400 .88rem/1.5 "Old Standard", Georgia, serif; color: var(--soluk); }
+
+@media print {
+  @page { size: A4; margin: 11mm 12mm; }
+  html, body { background: #fff !important; }
+  :root { --murekkep: #16243A; --soluk: #3b4250; --gk: #B3261E; }
+  body * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .atla, .ust, .alt, .cerez, main > :not(.gazete), .gazete .dugmeler, .gz-araclar, .df-yaz, .df-tumu, .gz-bilmece .yil-oy, .gz-bilmece .gz-kutu-alt, script { display: none !important; }
+  .gz-bilmece .gz-bl-not::after { content: " Yılını biliyorsanız eskidenizli.com’a yazın."; }
+  .gz-onceki { margin-top: 5mm; break-inside: avoid; }
+  .gz-onceki ol { display: grid !important; grid-template-columns: repeat(6, 1fr) !important; gap: 3mm; }
+  .gz-onceki li { padding-left: 3mm !important; }
+  .gz-onceki span { font-size: 9pt; }
+  .gz-bl-foto img { aspect-ratio: auto !important; height: 38mm; }
+  .gz-onceki img { aspect-ratio: 3 / 2 !important; }
+  .gz-sag { gap: 4mm !important; }
+  .gz-kutu { padding-top: 2mm; }
+  .gz-kutu h2, .defter h2 { font-size: 15pt !important; }
+  .gz-bas { padding-top: 0; }
+  .gz-serit { margin-bottom: 4mm !important; }
+  .gz-onceki small { font-size: 8pt; }
+  .gazete { max-width: none; padding: 0; zoom: .93; }
+  .gz-bas .gz-baslik svg { width: 105mm; }
+  .gz-izgara { display: grid !important; grid-template-columns: 1.75fr 1fr !important; gap: 0 7mm; }
+  .gz-sag { display: flex !important; border-left: 1px solid #16243A; padding-left: 6mm; }
+  .defter { order: 0 !important; border: 0 !important; padding: 0 !important; }
+  .gz-manset { font-size: 22pt; }
+  .gazete .gz-foto img { aspect-ratio: 4 / 3 !important; }
+  .df-liste.kisa li:nth-child(n+3) { display: list-item !important; }
+  .df-liste li:nth-child(n+5) { display: none !important; }
+  .df-liste li { font-size: 10.5pt; padding: 2mm 0; }
+  .gz-kutu-ic img { width: 30mm; height: 22mm; }
+  .gz-kunye-alt { margin-top: 5mm; }
+  .gz-serit > span { display: inline !important; }
+}
