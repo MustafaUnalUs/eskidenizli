@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "92"
+ASSET_V = "93"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -328,20 +328,35 @@ def build_home():
     vitrin_alb = (f'<section class="va" aria-labelledby="va-b" data-va><header class="va-bas"><h2 id="va-b">{len(ALB)} albümden biri</h2>'
                   f'<p>Sayfayı her açtığınızda arşivden rastgele bir albüm karşınıza çıkar.</p></header>{_va_html(va0)}'
                   f'<script type="application/json" id="va-veri">{json.dumps(VA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script></section>')
+    _ay = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
+    _gun = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
+    _b = date.today()
+    GZ_TARIH, GZ_YIL = f"{_b.day} {_ay[_b.month-1]} {_b.year} {_gun[_b.weekday()]}", _b.year - 2013
+    _f = {f["no"]: f for f, _ in TEKIL}
+    GM = [{"no": no, "id": _f[no]["id"], "w": _f[no]["w"], "h": _f[no]["h"], "b": bas, "k": k, "a": (_f[no]["a"] or bas).split("\n")[0]}
+          for no, bas, k in J("manset.json") if no in _f]
+    gm = GM[(_b - date(2026, 1, 1)).days % len(GM)]
     GZ_YAZI = (ROOT / "static/img/eski-denizli-yazi.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ', 1).replace(' role="img" aria-label="Eski Denizli"', "")
     body = f"""<section class="gazete" aria-labelledby="g-ad">
-  <div class="gz-kunye"><span>Denizli’nin ortak hafızası</span><span>2014’ten beri · <b>{nokta(len(TEKIL))}</b> fotoğraf · <b>{len(ALB)}</b> albüm<span id="ziyaretci-sayi" hidden> · <b></b> ziyaretçi <small>(son 30 gün)</small></span></span></div>
-  <h1 id="g-ad" class="gz-baslik"><span class="gorunmez">Eski Denizli</span>{GZ_YAZI}</h1>
-  <p class="gz-alt">Aile albümlerinden, kartpostallardan, belgelerden: şehrin eski hâli</p>
+  <div class="gz-bas">
+    <div class="gz-kulak"><span>Kuruluşu</span><b>2014</b><span>Denizli</span></div>
+    <h1 id="g-ad" class="gz-baslik"><span class="gorunmez">Eski Denizli</span>{GZ_YAZI}</h1>
+    <div class="gz-kulak"><span>Arşivde</span><b>{nokta(len(TEKIL))}</b><span>fotoğraf</span></div>
+  </div>
+  <p class="gz-slogan">Denizli’nin ortak hafızası<span class="gz-s2"> · Fotoğraf, hatıra ve havadis</span></p>
+  <div class="gz-serit"><span data-gz-tarih>{GZ_TARIH}</span><span>Yıl {GZ_YIL} · {len(ALB)} albüm<span id="ziyaretci-sayi" hidden> · <b></b> okur</span></span><span class="gz-www">www.eskidenizli.com</span></div>
   <div class="gz-izgara">
-    <figure class="gz-mansat">
-      <picture class="gz-foto"><source media="(min-width: 701px)" srcset="/img/giris-catalcesme-g.jpg?v={ASSET_V}"><source media="(max-width: 700px)" srcset="/img/giris-catalcesme-k.jpg?v={ASSET_V}"><img src="/img/giris-catalcesme.jpg?v={ASSET_V}" alt="Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar" width="2000" height="1000"></picture>
-      <figcaption>Çatalçeşme Pazarı önünde iki beyefendi, 1930’lar. Binlerce fotoğrafı 2014’ten beri sizlerle birlikte biriktiriyoruz.</figcaption>
+    <figure class="gz-mansat" data-gz-manset>
+      <p class="gz-ust-baslik">Günün fotoğrafı · <span data-gz-no>No. {gm["no"]}</span></p>
+      <h2 class="gz-manset" data-gz-baslik>{E(gm["b"])}</h2>
+      <a class="gz-foto" href="/foto/{gm["no"]}/" data-gz-link><img src="{MEDYA}/b/{gm["id"]}.jpg" alt="{E(gm["a"])}" width="{gm["w"]}" height="{gm["h"]}" data-gz-img></a>
+      <figcaption><span data-gz-k>{E(gm["k"])}</span>. Her gün arşivden başka bir fotoğraf manşette.</figcaption>
       <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
+      <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
     </figure>
     <aside class="defter" aria-labelledby="df-b" data-defter>
-      <h2 id="df-b">Ziyaretçi Defteri</h2>
-      <p class="df-giris">Bir hatıranızı, bir selamınızı bırakın.</p>
+      <p class="gz-ust-baslik">Ziyaretçi defteri</p>
+      <h2 id="df-b">Okuyucu Mektupları</h2>
       <ol class="df-liste" aria-live="polite"><li class="df-bos">Mesajlar yükleniyor…</li></ol>
       <button type="button" class="df-tumu" data-df-tumu hidden>Bütün mesajlar</button>
       <details class="df-yaz"><summary class="dugme">Deftere yazın</summary>

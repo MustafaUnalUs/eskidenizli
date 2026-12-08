@@ -828,3 +828,20 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     b.disabled = false;
   });
 })();
+
+
+// Ana sayfa: her gün başka bir manşet fotoğrafı
+(function () {
+  const v = document.getElementById("gz-veri"), m = document.querySelector("[data-gz-manset]"); if (!v || !m) return;
+  let L; try { L = JSON.parse(v.textContent); } catch (e) { return; }
+  const b = new Date(), g = Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(2026, 0, 1)) / 864e5);
+  const f = L[((g % L.length) + L.length) % L.length]; if (!f) return;
+  const img = m.querySelector("[data-gz-img]"), src = img.src.replace(/\/b\/[^/]+\.jpg.*$/, "/b/" + f.id + ".jpg");
+  if (img.src !== src) { img.src = src; img.width = f.w; img.height = f.h; img.alt = f.a; }
+  m.querySelector("[data-gz-baslik]").textContent = f.b;
+  m.querySelector("[data-gz-k]").textContent = f.k;
+  m.querySelector("[data-gz-no]").textContent = "No. " + f.no;
+  m.querySelector("[data-gz-link]").href = "/foto/" + f.no + "/";
+  const t = document.querySelector("[data-gz-tarih]");
+  if (t) t.textContent = b.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" }).replace(/,/g, "");
+})();
