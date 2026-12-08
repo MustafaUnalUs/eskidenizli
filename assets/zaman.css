@@ -960,3 +960,5 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 @media (max-width: 899px) { .gz-yil .yo-dugmeler button { min-height: 40px; } }
 .gz-kutu-ic.resimsiz { grid-template-columns: 1fr; }
 .gz-kaynak { margin: .4rem 0 0; font: 400 .78rem "Archivo", sans-serif; color: var(--soluk); }
+.pop-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 700px) { .pop-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -783,7 +783,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   fetch("/api/populer").then((r) => (r.ok ? r.json() : null)).then((d) => {
     if (!d || !d.ok) return;
     if (zs && d.ziyaretci30 >= 100) { zs.querySelector("b").textContent = d.ziyaretci30.toLocaleString("tr-TR"); zs.hidden = false; }
-    const L = (d.foto || []).slice(0, 8), M = yer && yer.dataset.medya;
+    const L = (d.foto || []).slice(0, 4), M = yer && yer.dataset.medya;
     if (!yer || L.length < 4) return;  // az veriyle şerit gösterilmez
     yer.querySelector(".pop-liste").innerHTML = L.map((f, i) => `<a class="pop-kart" href="/foto/${esc(f.no)}/"><span class="pop-sira">${i + 1}</span>`
       + `<img src="${M}/k/${esc(f.id)}.webp" alt="" loading="lazy"><span class="pop-yazi"><small>No. ${esc(f.no)}</small><span>${esc(f.a || "Tanıyor musunuz?")}</span></span></a>`).join("");
