@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "115"
+ASSET_V = "116"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -116,7 +116,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     <div class="ust-araclar"><button type="button" class="tema paylas-dugme" id="paylas-dugme" aria-label="Bu sayfayı paylaş" title="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></button><button type="button" class="tema yazi-dugme" id="yazi-dugme" aria-pressed="false" aria-label="Yazıları büyüt" title="Yazıları büyüt"><span aria-hidden="true">A<small>A</small></span></button><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button>
     <button type="button" class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="tum-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button></div>
-    {geri}<a class="marka" href="/"><img src="/img/logo-muhur-128.webp?v={ASSET_V}" srcset="/img/logo-muhur-128.webp?v={ASSET_V} 1x, /img/logo-muhur-256.webp?v={ASSET_V} 2x" alt="" width="56" height="56"><span>Eski Denizli</span></a>
+    {geri}<a class="marka" href="/"><img src="/img/logo-objektif-128.webp?v={ASSET_V}" srcset="/img/logo-objektif-128.webp?v={ASSET_V} 1x, /img/logo-objektif-256.webp?v={ASSET_V} 2x" alt="" width="56" height="56"><span>Eski Denizli</span></a>
     <nav class="menu" aria-label="Ana menü">{nav}</nav>
   </div>
   <div class="tum-menu" id="tum-menu" hidden>

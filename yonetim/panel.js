@@ -413,7 +413,7 @@
       const yeni = toplam - ONCEKI_TOPLAM, m = `${yeni} yeni bildirim: ${O.filter((o) => o[0] !== "foto").map((o) => o[1]).join(", ")}`;
       bildir(m);
       if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
-        try { const n = new Notification("Eski Denizli yönetim", { body: m, icon: "/img/logo-muhur-128.webp", tag: "ed-yonetim" }); n.onclick = () => { window.focus(); sekme(O[0][0]); n.close(); }; } catch { /* yok */ }
+        try { const n = new Notification("Eski Denizli yönetim", { body: m, icon: "/img/logo-objektif-128.webp", tag: "ed-yonetim" }); n.onclick = () => { window.focus(); sekme(O[0][0]); n.close(); }; } catch { /* yok */ }
       }
     }
     ONCEKI_TOPLAM = toplam;
