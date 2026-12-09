@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "106"
+ASSET_V = "108"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -347,6 +347,25 @@ def build_home():
         "bilmece": [[f["no"], f["id"], (f["a"] or "").split("\n")[0][:110]] for f, a in TEKIL if a["slug"] in _bilmece_alb and f["w"] >= f["h"] * 1.2 and not sayfalar.yil_belli(f, a)],
         "medya": MEDYA,
     }
+    _ey = [c for c in J("eski-yeni.json") if c.get("id") in {f["id"] for f, _ in TEKIL}]
+    _eyno = {f["id"]: f["no"] for f, _ in TEKIL}
+    EY_L = [{"id": c["id"], "no": _eyno[c["id"]], "b": c["baslik"], "w": c["w"], "h": c["h"]} for c in _ey]
+    _e0 = EY_L[(_b - date(2026, 1, 1)).days % len(EY_L)] if EY_L else None
+    EY_ANA = "" if not _e0 else f"""<section class="ana-blok ey-ana" aria-labelledby="ey-baslik" data-ey-ana>
+  <div class="ar-ana-bas"><h2 id="ey-baslik">Aynı yer, iki zaman</h2><a href="/eski-ve-yeni/">Hepsi →</a></div>
+  <p>Ortadaki çizgiyi parmağınızla sağa sola kaydırın: bir yanda eski Denizli, öbür yanda bugünü.</p>
+  <figure class="ey" style="--oran:{_e0['w']}/{_e0['h']}">
+    <div class="ey-alan">
+      <img src="{MEDYA}/ey/{_e0['id']}-y.jpg" alt="Bugün: {E(_e0['b'])}" loading="lazy" width="{_e0['w']}" height="{_e0['h']}" data-ey-y>
+      <img class="ey-eski" src="{MEDYA}/ey/{_e0['id']}-e.jpg" alt="Eskiden: {E(_e0['b'])}" loading="lazy" width="{_e0['w']}" height="{_e0['h']}" data-ey-e>
+      <span class="ey-cizgi" aria-hidden="true"></span>
+      <span class="ey-etiket ey-e" aria-hidden="true">Eskiden</span><span class="ey-etiket ey-y" aria-hidden="true">Bugün</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Eski ve yeni arasında kaydırın">
+    </div>
+    <figcaption><b data-ey-b>{E(_e0['b'])}</b><a href="/foto/{_e0['no']}/" data-ey-link>Fotoğraf No. {_e0['no']}</a></figcaption>
+  </figure>
+  <script type="application/json" id="ey-veri">{json.dumps(EY_L, ensure_ascii=False, separators=(",", ":"))}</script>
+</section>"""
     GZ_YAZI = (ROOT / "static/img/eski-denizli-yazi.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ', 1).replace(' role="img" aria-label="Eski Denizli"', "")
     body = f"""<section class="gazete" aria-labelledby="g-ad">
   <div class="gz-bas">
@@ -355,7 +374,7 @@ def build_home():
     <div class="gz-kulak"><span>Arşivde</span><b>{nokta(len(TEKIL))}</b><span>fotoğraf</span></div>
   </div>
   <p class="gz-slogan">Denizli’nin ortak hafızası<span class="gz-s2"> · Fotoğraf, hatıra ve havadis</span></p>
-  <div class="gz-serit"><span data-gz-tarih>{GZ_TARIH}</span><span class="gz-sayi"><span data-gz-yil>Yıl {GZ_YIL}</span> · <span data-gz-sayi>Sayı {nokta(GZ_SAYI)}</span></span><span class="gz-www">www.eskidenizli.com</span></div>
+  <div class="gz-serit"><span data-gz-tarih>{GZ_TARIH}</span><span class="gz-sayi"><span data-gz-yil>Yıl {GZ_YIL}</span> · <span data-gz-sayi>Sayı {nokta(GZ_SAYI)}</span></span><span class="gz-hava" data-gz-hava hidden></span><span class="gz-www">www.eskidenizli.com</span></div>
   <div class="gz-izgara">
     <figure class="gz-mansat" data-gz-manset>
       <p class="gz-ust-baslik">Günün fotoğrafı · <span data-gz-no>No. {gm["no"]}</span></p>
@@ -366,6 +385,10 @@ def build_home():
       <p class="gz-araclar"><button type="button" data-gz-paylas>Manşeti paylaş</button><button type="button" data-gz-yazdir>Bu sayıyı yazdır</button><span class="gz-pdurum" role="status" aria-live="polite"></span></p>
       <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
     </figure>
+    <section class="gz-onceki" data-gz-onceki aria-labelledby="on-b" hidden>
+    <h2 id="on-b">Önceki sayıların manşetleri</h2>
+    <ol></ol>
+  </section>
     <div class="gz-sag">
     <aside class="defter" aria-labelledby="df-b" data-defter>
       <p class="gz-ust-baslik">Ziyaretçi defteri</p>
@@ -399,14 +422,10 @@ def build_home():
     </section>
     </div>
   </div>
-  <section class="gz-onceki" data-gz-onceki aria-labelledby="on-b" hidden>
-    <h2 id="on-b">Önceki sayıların manşetleri</h2>
-    <ol></ol>
-  </section>
   <p class="gz-kunye-alt">Sahibi ve yazı işleri: Mustafa Ünal · Acıpayam Kültür Yayınları · Kuruluşu 2 Kasım 2014, Denizli · Fotoğraflar okurlarımızın aile albümlerinden derlenmiştir.</p>
   <script type="application/json" id="gz-ek">{json.dumps(GZ_EK, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </section>
-{vitrin_alb}
+{EY_ANA}
 <section class="ana-blok populer" id="populer" data-medya="{MEDYA}" aria-labelledby="pop-baslik" hidden>
   <h2 id="pop-baslik">Bu hafta en çok bakılanlar</h2>
   <p>Ziyaretçilerin son yedi günde en çok açtığı fotoğraflar.</p>
@@ -417,11 +436,6 @@ def build_home():
   <h2 id="a-baslik">Albümler</h2>
   <ul class="dizin">{dizin}</ul>
   <p><a class="ok-link" href="/fotograflar/">{len(ALB)} albümün hepsi</a></p>
-</section>
-<section class="takvim" aria-labelledby="c-baslik">
-  <h2 id="c-baslik">Yıllara göre</h2>
-  <p>Fotoğrafları onyıllara göre görün. Altındaki sayı, o yıllardan kaç fotoğraf olduğunu gösteriyor.</p>
-  <ol>{cetvel}</ol>
 </section>
 <section class="ana-blok" aria-labelledby="m-baslik">
   <h2 id="m-baslik">Mekânlar</h2>

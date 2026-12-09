@@ -952,7 +952,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.strokeStyle = KR; c.lineWidth = 2; c.strokeRect(x, y, w, h); c.strokeRect(x + 7, y + 7, w - 14, h - 14);
     c.fillStyle = KR; c.textAlign = "center"; const o = x + w / 2;
     c.font = "400 " + Math.round(h * .15) + "px 'Old Standard'"; c.letterSpacing = "3px"; c.fillText(s[0], o, y + h * .32); c.fillText(s[2], o, y + h * .82);
-    c.font = "700 " + Math.round(h * .27) + "px Playfair"; c.letterSpacing = "0px"; c.fillText(s[1], o, y + h * .6);
+    c.fillStyle = "#16243A"; c.font = "700 " + Math.round(h * .27) + "px Playfair"; c.letterSpacing = "0px"; c.fillText(s[1], o, y + h * .6);
   };
   const kulakYazi = () => [...document.querySelectorAll(".gz-kulak")].map((k) => [...k.children].map((e) => metin(e.textContent).toLocaleUpperCase("tr")));
   const resim = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -1081,4 +1081,29 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     } catch (e) { if (du) du.textContent = e && e.name === "AbortError" ? "" : "Resim hazırlanamadı."; }
     pb.disabled = false;
   });
+})();
+
+// Ana sayfa: her gün başka bir eski-yeni çifti; künye şeridinde Denizli hava durumu (Open-Meteo)
+(function () {
+  const v = document.getElementById("ey-veri"), k = document.querySelector("[data-ey-ana]");
+  if (v && k) {
+    let L = []; try { L = JSON.parse(v.textContent); } catch (e) { /* yok */ }
+    const b = new Date(), g = Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(2026, 0, 1)) / 864e5);
+    const c = L.length ? L[((g % L.length) + L.length) % L.length] : null, y = k.querySelector("[data-ey-y]"), e = k.querySelector("[data-ey-e]");
+    if (c && y && !y.src.includes("/" + c.id + "-y.")) {
+      const m = y.src.replace(/\/ey\/[^/]+$/, "/ey/");
+      k.querySelector(".ey").style.setProperty("--oran", c.w + "/" + c.h);
+      [y, e].forEach((i) => { i.width = c.w; i.height = c.h; });
+      y.src = m + c.id + "-y.jpg"; e.src = m + c.id + "-e.jpg"; y.alt = "Bugün: " + c.b; e.alt = "Eskiden: " + c.b;
+      k.querySelector("[data-ey-b]").textContent = c.b;
+      const a = k.querySelector("[data-ey-link]"); a.href = "/foto/" + c.no + "/"; a.textContent = "Fotoğraf No. " + c.no;
+    }
+  }
+  const h = document.querySelector("[data-gz-hava]"); if (!h) return;
+  const DURUM = (k) => k === 0 ? "açık" : k <= 2 ? "az bulutlu" : k === 3 ? "kapalı" : k <= 48 ? "sisli" : k <= 57 ? "çiseliyor" : k <= 67 ? "yağmurlu" : k <= 77 ? "karlı" : k <= 82 ? "sağanak" : k <= 86 ? "kar sağanağı" : "gök gürültülü";
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=37.776&longitude=29.086&current=temperature_2m,weather_code&timezone=Europe%2FIstanbul")
+    .then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const c = d && d.current; if (!c || typeof c.temperature_2m !== "number") return;
+      h.textContent = "Denizli: " + Math.round(c.temperature_2m) + "°, " + DURUM(c.weather_code); h.hidden = false;
+    }).catch(() => {});
 })();

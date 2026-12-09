@@ -78,8 +78,6 @@ def ana_blok(D, no_id, MEDYA, E):
             "adlar": "Orkul Parkı, Şeytan Pazarı ve bugünkü adları",
             "carsi": "Sinemalar, pazarlar, oteller, kahveler"}
     sat = "".join(satir(yol, KAPAK.get(k, ""), ad, kisa.get(k, alt)) for k, yol, ad, alt in SAYFALAR)
-    sat += satir("/arastirma/", DOSYALAR[0][2], "Araştırma dosyaları",
-                 f"{len(DOSYALAR)} dosya: " + ", ".join(t.split(":")[0] for _, t, _, _ in DOSYALAR[:3]) + "…", " sh-arastirma")
     return f"""<section class="ana-blok sehir-blok" aria-labelledby="sh-baslik">
   <h2 id="sh-baslik">Şehrin hafızası</h2>
   <div class="sh-etiketler">{sat}</div>
@@ -97,9 +95,9 @@ def dosya_blok(no_id, MEDYA, E):
     from arastirma import DOSYALAR
     kart = "".join(f'<a class="ar-ana-kart" href="{u}"><img src="{MEDYA}/k/{no_id[n]}.webp" alt="" loading="lazy">'
                    f'<span class="ar-ana-ic"><small>Araştırma dosyası</small><b>{E(t)}</b><span>{E(a)}</span></span></a>'
-                   for u, t, n, a in DOSYALAR if n in no_id)
+                   for u, t, n, a in [d for d in DOSYALAR if d[2] in no_id][:2])
     return f"""<section class="ana-blok ar-ana" aria-labelledby="ar-baslik">
-  <div class="ar-ana-bas"><h2 id="ar-baslik">Araştırma dosyaları</h2><a href="/arastirma/">Tümü →</a></div>
+  <div class="ar-ana-bas"><h2 id="ar-baslik">Araştırma dosyaları</h2><a href="/arastirma/">{len(DOSYALAR)} dosyanın hepsi →</a></div>
   <p class="ar-ana-giris">Kaybolan yapıların ve değişen sokakların hikâyesi; eski fotoğraflar, devlet belgeleri ve kaynaklarla.</p>
   <div class="ar-ana-kartlar">{kart}</div>
 </section>"""
