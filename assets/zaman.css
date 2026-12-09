@@ -1005,3 +1005,4 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
   .gz-kunye-alt { margin-top: 5mm; }
   .gz-serit > span { display: inline !important; }
 }
+@media (max-width: 640px) { .gz-mansat figcaption { text-align: left; hyphens: manual; } }

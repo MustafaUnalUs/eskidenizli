@@ -948,6 +948,13 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     if (l) { c.fillText(l, x, y); y += sat; }
     return y;
   };
+  const kulak = (c, x, y, w, h, s, KR) => {  // gazete kulağı: çift çerçeve, üç satır (sitedeki .gz-kulak)
+    c.strokeStyle = KR; c.lineWidth = 2; c.strokeRect(x, y, w, h); c.strokeRect(x + 7, y + 7, w - 14, h - 14);
+    c.fillStyle = KR; c.textAlign = "center"; const o = x + w / 2;
+    c.font = "400 " + Math.round(h * .15) + "px 'Old Standard'"; c.letterSpacing = "3px"; c.fillText(s[0], o, y + h * .32); c.fillText(s[2], o, y + h * .82);
+    c.font = "700 " + Math.round(h * .27) + "px Playfair"; c.letterSpacing = "0px"; c.fillText(s[1], o, y + h * .6);
+  };
+  const kulakYazi = () => [...document.querySelectorAll(".gz-kulak")].map((k) => [...k.children].map((e) => metin(e.textContent).toLocaleUpperCase("tr")));
   const resim = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   async function yap() {
     const W = 1080, H = 1350, P = 64, KR = "#B3261E", LV = "#16243A", KG = "#F4F1EA";
@@ -963,14 +970,18 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
     c.fillStyle = KG; c.fillRect(0, 0, W, H);
     c.fillStyle = KR; c.fillRect(P, 48, W - 2 * P, 10);
-    let y = 78;
-    if (logo) { const lw = 640, lh = lw * (logo.height / logo.width || .22); c.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh + 16; } else { c.fillStyle = LV; c.font = "900 110px Playfair"; c.textAlign = "center"; c.fillText("Eski Denizli", W / 2, y + 100); y += 130; }
+    let y = 80;
+    const kw = 168, kh = 132, K = kulakYazi();
+    if (logo) { const lw = W - 2 * P - 2 * kw - 40, lh = lw * (logo.height / logo.width || .22); c.drawImage(logo, (W - lw) / 2, y + (kh - lh) / 2, lw, lh); }
+    if (K[0]) kulak(c, P, y, kw, kh, K[0], KR); if (K[1]) kulak(c, W - P - kw, y, kw, kh, K[1], KR);
+    y += kh + 16;
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 50);
     c.fillStyle = "#fff"; c.font = "700 24px 'Old Standard'"; c.textAlign = "center"; c.letterSpacing = "6px";
     c.fillText("DENİZLİ’NİN ORTAK HAFIZASI", W / 2, y + 34); c.letterSpacing = "0px"; y += 50 + 14;
     c.fillStyle = LV; c.fillRect(P, y, W - 2 * P, 2); y += 40;
-    c.font = "italic 400 28px 'Old Standard'"; c.textAlign = "left"; c.fillText(tarih, P, y);
-    c.textAlign = "right"; c.fillText(sayi, W - P, y); y += 18;
+    c.font = "italic 400 26px 'Old Standard'"; c.textAlign = "left"; c.fillText(tarih, P, y);
+    c.textAlign = "center"; c.fillText(sayi, W / 2 + 40, y);
+    c.textAlign = "right"; c.font = "700 24px 'Old Standard'"; c.fillText("www.eskidenizli.com", W - P, y); y += 18;
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 2); c.fillRect(P, y + 6, W - 2 * P, 2); y += 52;
     c.textAlign = "left"; c.fillStyle = KR; c.font = "700 24px Archivo"; c.letterSpacing = "5px"; c.fillText(("Günün fotoğrafı · " + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 22;
     c.fillStyle = LV; c.font = "900 68px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 78, 2) + 12; c.textBaseline = "alphabetic";
@@ -984,7 +995,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     y += fh + 46;
     c.fillStyle = "#4A5363"; c.font = "italic 400 30px 'Old Standard'"; y = sar(c, alt + ".", P, y, W - 2 * P, 38, 2);
     c.fillStyle = LV; c.fillRect(P, H - 96, W - 2 * P, 2);
-    c.font = "700 30px 'Old Standard'"; c.textAlign = "center"; c.letterSpacing = "2px"; c.fillText("www.eskidenizli.com", W / 2, H - 52); c.letterSpacing = "0px";
+    c.fillStyle = "#4A5363"; c.font = "italic 400 22px 'Old Standard'"; c.textAlign = "center";
+    c.fillText("Sahibi ve yazı işleri: Mustafa Ünal · Kuruluşu 2 Kasım 2014, Denizli", W / 2, H - 58);
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", .9));
   }
 
@@ -1003,7 +1015,9 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
     c.fillStyle = KR; c.fillRect(P, 50, W - 2 * P, 9);
     let y = 76;
-    if (logo) { const lw = 680, lh = lw * (logo.height / logo.width || .22); c.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh + 14; }
+    { const kw = 190, kh = 150, K = kulakYazi(), lw = 680, lh = logo ? lw * (logo.height / logo.width || .22) : 0;
+      if (logo) c.drawImage(logo, (W - lw) / 2, y + (kh - lh) / 2, lw, lh);
+      if (K[0]) kulak(c, P, y, kw, kh, K[0], KR); if (K[1]) kulak(c, W - P - kw, y, kw, kh, K[1], KR); y += kh + 14; }
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 46);
     c.fillStyle = "#fff"; c.font = "700 22px 'Old Standard'"; c.textAlign = "center"; c.letterSpacing = "6px";
     c.fillText("DENİZLİ’NİN ORTAK HAFIZASI · FOTOĞRAF, HATIRA VE HAVADİS", W / 2, y + 31); c.letterSpacing = "0px"; y += 46 + 12;
