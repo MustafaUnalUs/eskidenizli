@@ -1016,3 +1016,9 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 @media (max-width: 899px) { .gz-onceki { order: 0; margin-top: 0; } }
 @media print { .gz-izgara > .gz-onceki { grid-column: 1 / -1 !important; grid-row: 2 !important; } }
 .gz-kulak b { color: var(--murekkep); }
+/* Araştırma dosyaları: yana kayan şerit */
+.ar-ana .ar-ana-kartlar { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.ar-ana .ar-ana-kartlar::-webkit-scrollbar { display: none; }
+.ar-ana .ar-ana-kart { flex: 0 0 min(300px, 30%); scroll-snap-align: start; }
+@media (max-width: 899px) { .ar-ana .ar-ana-kart { flex-basis: 44%; } }
+@media (max-width: 560px) { .ar-ana .ar-ana-kart { flex-basis: 62%; aspect-ratio: 4 / 5; } .ar-ana .ar-ana-ic span { display: block; } }
