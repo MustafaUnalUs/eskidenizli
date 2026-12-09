@@ -1,5 +1,40 @@
 [
  {
+  "zaman": "2026-12-09T21:11:40.268Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3688 → Gündelik hayat; No. 3689 → Pamukkale ve antik kentler; No. 3690 → Manzara ve mimari yapılar",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3688",
+    "alan": "album",
+    "deger": "gundelik-hayat",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3689",
+    "alan": "album",
+    "deger": "pamukkale-ve-antik-kentler",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3690",
+    "alan": "album",
+    "deger": "manzara-ve-mimari",
+    "once": "okurlardan"
+   },
+   {
+    "tur": "foto",
+    "no": "3691",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "okurlardan"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-08T18:02:43.852Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 0002 yılı: 1960 (okur tahmini); No. 0009 yılı: 1960 (okur tahmini); No. 0014 yılı: 1930 (okur tahmini)",
