@@ -1041,3 +1041,14 @@ main a:not(.dugme):not([class]):hover { color: var(--gk); }
 /* yeni mühür logo: biraz daha büyük */
 .marka img { width: 56px !important; height: 56px !important; }
 @media (max-width: 640px) { .marka img { width: 48px !important; height: 48px !important; } }
+/* Arşive yeni girenler: yana kayan şerit */
+.yn-liste { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.yn-liste::-webkit-scrollbar { display: none; }
+.yn-liste li { flex: 0 0 min(230px, 22%); scroll-snap-align: start; }
+.yn-liste a { display: grid; gap: .35rem; color: var(--murekkep); text-decoration: none; }
+.yn-liste img { width: 100%; height: auto !important; aspect-ratio: 4 / 3 !important; object-fit: cover; border: 1px solid var(--murekkep); background: var(--cizgi-ince); }
+.yn-liste small { font: 600 .78rem "Archivo", sans-serif; color: var(--gk); letter-spacing: .02em; }
+.yn-liste span { font: 400 .98rem/1.35 "Old Standard", Georgia, serif; }
+.yn-liste a:hover span { text-decoration: underline; }
+@media (max-width: 899px) { .yn-liste li { flex-basis: 40%; } }
+@media (max-width: 560px) { .yn-liste li { flex-basis: 58%; } }

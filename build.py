@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "116"
+ASSET_V = "117"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -366,6 +366,14 @@ def build_home():
   </figure>
   <script type="application/json" id="ey-veri">{json.dumps(EY_L, ensure_ascii=False, separators=(",", ":"))}</script>
 </section>"""
+    _kisa = lambda t, n=70: t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:(") + "…"
+    _yeni = sorted(TEKIL, key=lambda x: int(x[0]["no"]), reverse=True)[:10]
+    YENI_ANA = """<section class="ana-blok yeni-ana" aria-labelledby="yn-baslik">
+  <div class="ar-ana-bas"><h2 id="yn-baslik">Arşive yeni girenler</h2><a href="/fotograflar/">Bütün albümler →</a></div>
+  <ol class="yn-liste">""" + "".join(
+        f'<li><a href="/foto/{f["no"]}/"><img src="{MEDYA}/k/{f["id"]}.webp" alt="" loading="lazy" width="320" height="240">'
+        f'<small>No. {f["no"]} · {E(a["ad"].replace(" Eski Fotoğrafları", "").replace(" Eski Fotoğraflar", ""))}</small>'
+        f'<span>{E(_kisa((f["a"] or "").split(chr(10))[0] or "Bilgisi bekleniyor"))}</span></a></li>' for f, a in _yeni) + "</ol>\n</section>"
     GZ_YAZI = (ROOT / "static/img/eski-denizli-yazi.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ', 1).replace(' role="img" aria-label="Eski Denizli"', "")
     body = f"""<section class="gazete" aria-labelledby="g-ad">
   <div class="gz-bas">
@@ -425,6 +433,7 @@ def build_home():
   <p class="gz-kunye-alt">Sahibi ve yazı işleri: Mustafa Ünal · Acıpayam Kültür Yayınları · Kuruluşu 2 Kasım 2014, Denizli · Fotoğraflar okurlarımızın aile albümlerinden derlenmiştir.</p>
   <script type="application/json" id="gz-ek">{json.dumps(GZ_EK, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </section>
+{YENI_ANA}
 {EY_ANA}
 <section class="ana-blok populer" id="populer" data-medya="{MEDYA}" aria-labelledby="pop-baslik" hidden>
   <h2 id="pop-baslik">Bu hafta en çok bakılanlar</h2>
