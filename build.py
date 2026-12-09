@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "111"
+ASSET_V = "112"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -95,7 +95,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <meta property="og:url" content="{ORIGIN}{path}">
 {og_meta}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2EBD9">
+<meta name="theme-color" content="#F5F0E3">
 <script>(function(){{var t,y;try{{t=localStorage.getItem("tema");y=localStorage.getItem("yazi")}}catch(e){{}}if(t!=="koyu"&&t!=="acik")t=matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";document.documentElement.dataset.tema=t;if(y==="buyuk")document.documentElement.dataset.yazi="buyuk"}})()</script>
 <link rel="icon" href="/img/favicon.png?v={ASSET_V}" type="image/png">
 <link rel="apple-touch-icon" href="/img/simge-180.png?v={ASSET_V}">
