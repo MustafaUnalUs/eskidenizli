@@ -1038,3 +1038,6 @@ button.kb-kapak, button.kitabimiz-kapak { padding: 0; border: 0; background: non
 main a:not(.dugme):not([class]):hover { color: var(--gk); }
 .ar-ana-kart { border-radius: 0; box-shadow: none; }
 .ar-ana-ic small { font-family: "Old Standard", Georgia, serif; letter-spacing: .14em; }
+/* yeni mühür logo: biraz daha büyük */
+.marka img { width: 56px !important; height: 56px !important; }
+@media (max-width: 640px) { .marka img { width: 48px !important; height: 48px !important; } }
