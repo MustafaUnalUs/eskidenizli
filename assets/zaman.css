@@ -1,11 +1,11 @@
 /* ============================================================
    Eski Denizli · "Zaman" teması
-   Traverten beyazı, logo laciverdi, Pamukkale turkuazı. Tek yazı ailesi: Archivo (genişlik ekseniyle).
+   Gazete kâğıdı rengi (#F0E7CF), logo laciverdi, Pamukkale turkuazı. Tek yazı ailesi: Archivo (genişlik ekseniyle).
    site.css'in üstüne yüklenir; eski albüm süslerini (eğik baskı, köşelik, kâğıt dokusu) kaldırır.
    ============================================================ */
 :root, :root[data-tema="acik"] {
-  --kagit: #F3F5F4; --kagit-2: #E8EDEC; --baski: #FFFFFF; --murekkep: #16243A; --soluk: #5C6B78; --lacivert: #16243A;
-  --vurgu: #2F8F8B; --vurgu-ac: #DDEFEE; --wa: #1f7a4d; --cizgi: #D5DDDC; --cizgi-ince: #E2E8E7; --golge: none; --koselik: transparent; --dok: none;
+  --kagit: #F0E7CF; --kagit-2: #E8DCBE; --baski: #F6F0DF; --murekkep: #2A231C; --soluk: #5C4F3A; --lacivert: #16243A;
+  --vurgu: #2F8F8B; --vurgu-ac: #DDEFEE; --wa: #1f7a4d; --cizgi: #D0BF9A; --cizgi-ince: #DDD0B0; --golge: none; --koselik: transparent; --dok: none;
   --serif: "Archivo", system-ui, sans-serif; --sans: "Archivo", system-ui, sans-serif; --mono: "Archivo", system-ui, sans-serif;
   --perde: rgba(22, 36, 58, .42); --kose: 6px; color-scheme: light;
 }
@@ -284,7 +284,7 @@ input[type="search"]:focus { border-color: var(--vurgu); outline: none; box-shad
   .profil-alt { margin-top: .3rem; }
 }
 /* bölümler: kenardan kenara renk bantları, birbirinden ayırt edilsin */
-:root { --bant-1: #FFFFFF; --bant-2: #E3EDEB; --bant-3: #16243A; }
+:root { --bant-1: #F6F0DF; --bant-2: #E8DCBE; --bant-3: #16243A; }
 :root[data-tema="koyu"] { --bant-1: #142235; --bant-2: #0B1522; --bant-3: #1B3A44; }
 .cetvel, .ana-blok { position: relative; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 3rem !important; padding-bottom: 3rem !important;
   box-shadow: 0 0 0 100vmax var(--bant); clip-path: inset(0 -100vmax); background: var(--bant); }
