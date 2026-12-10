@@ -105,6 +105,19 @@ async def hazirla():
           return { baslik: t("[data-gz-baslik]", m), alt: t("[data-gz-k]", m), no: t("[data-gz-no]", m),
                    link: m.querySelector("[data-gz-link]").href, tarih: t("[data-gz-tarih]"), sayi: t(".gz-sayi") };
         }""")
+        bilgi["gun"] = await pg.evaluate(r"""async () => {
+          const t = (s, k = document) => ((k.querySelector(s) || {}).textContent || "").replace(/\s+/g, " ").trim();
+          const j = (u) => fetch(u).then((r) => r.ok ? r.json() : null).catch(() => null);
+          const b = new Date(), iso = b.getFullYear() + "-" + String(b.getMonth() + 1).padStart(2, "0") + "-" + String(b.getDate()).padStart(2, "0");
+          const tk = document.querySelector("[data-gz-takvim]"), hv = document.querySelector("[data-gz-hava]"), mk = document.querySelector(".df-liste li:not(.df-bos)");
+          const bl = document.querySelector("[data-gz-bilmece]:not([hidden])");
+          return { iso,
+            tarihte_bugun: tk && !tk.hidden ? { ust: t("[data-tk-ust]", tk), baslik: t("[data-tk-baslik]", tk), metin: t("[data-tk-not]", tk) } : null,
+            hava: hv && !hv.hidden ? { ...hv.dataset, metin: t("[data-gz-hava]") } : null,
+            gundem: await j("/api/gundem"), fiyat: await j("/api/fiyat"),
+            defter: mk ? { metin: (mk.childNodes[0] || {}).textContent || "", kim: t(".df-kim", mk) } : null,
+            okura_soru: bl ? t("[data-bl-no]", bl) : null };
+        }""")
         async with pg.expect_download(timeout=60000) as d:
             await pg.click("[data-gz-paylas]")
         yol = await (await d.value).path()
@@ -141,6 +154,31 @@ def gonder(resim, yazi):
     ekler(resim, yazi, anahtar)
 
 
+def arsivle(bilgi, resim):
+    """Günün sayfasını kitap ve "Geçmiş sayılar" için saklar: static/manset-arsiv/<gün>.jpg (+ küçük resim) ve data/manset-arsiv/<gün>.json.
+    Ayın ilk günü, önceki ayın sayfalarından 13,5 x 21 cm oranında bir PDF üretir."""
+    import datetime, glob
+    kok = os.environ.get("DEPO", ".")
+    g = bilgi["gun"]; iso = g["iso"]
+    rd, dd = os.path.join(kok, "static", "manset-arsiv"), os.path.join(kok, "data", "manset-arsiv")
+    os.makedirs(os.path.join(rd, "k"), exist_ok=True); os.makedirs(dd, exist_ok=True)
+    im = Image.open(io.BytesIO(resim)).convert("RGB")
+    im.save(os.path.join(rd, iso + ".jpg"), "JPEG", quality=84, optimize=True)
+    k = im.copy(); k.thumbnail((300, 470)); k.save(os.path.join(rd, "k", iso + ".webp"), "WEBP", quality=72)
+    kayit = {k2: bilgi[k2] for k2 in ("tarih", "sayi", "baslik", "alt", "no", "link")} | {k2: v for k2, v in g.items() if k2 != "iso"}
+    kayit["gun"] = iso
+    json.dump(kayit, open(os.path.join(dd, iso + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    gun = datetime.date.fromisoformat(iso)
+    if gun.day == 1:  # geçen ayın PDF'i
+        once = gun - datetime.timedelta(days=1); ay = f"{once.year}-{once.month:02d}"
+        sayfalar = [Image.open(f).convert("RGB") for f in sorted(glob.glob(os.path.join(rd, ay + "-*.jpg")))]
+        if sayfalar:
+            os.makedirs(os.path.join(rd, "pdf"), exist_ok=True)
+            # 1080 piksel genişlik = 13,5 cm → yaklaşık 203 dpi
+            sayfalar[0].save(os.path.join(rd, "pdf", ay + ".pdf"), "PDF", save_all=True, append_images=sayfalar[1:], resolution=203.2)
+    print("Arşive kaydedildi:", iso)
+
+
 def main():
     bilgi, resim = asyncio.run(hazirla())
     if not bilgi["baslik"] or len(resim) < 50000:
@@ -152,8 +190,13 @@ def main():
         open("manset.txt", "w", encoding="utf-8").write(yazi)
         open("hikaye.jpg", "wb").write(cerceve(resim, 1080, 1920, "GÜNÜN SAYISI", "eskidenizli.com"))
         open("instagram.jpg", "wb").write(cerceve(resim, 1080, 1350))
+        json.dump(bilgi, open("manset.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("Deneme: Facebook'a gönderilmedi.")
         return
+    try:
+        arsivle(bilgi, resim)  # önce arşiv: paylaşım aksasa da günün sayfası kaybolmasın
+    except Exception as e:
+        print("Arşive kaydedilemedi:", e)
     gonder(resim, yazi)
 
 

@@ -12,6 +12,9 @@ on:
 
 concurrency: fb-manset
 
+permissions:
+  contents: write
+
 jobs:
   paylas:
     runs-on: ubuntu-latest
@@ -19,7 +22,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/fb_manset_paylas.py
+          sparse-checkout: |
+            tools/fb_manset_paylas.py
+            static/manset-arsiv
+            data/manset-arsiv
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -31,6 +37,15 @@ jobs:
           IG_HESAP: ${{ vars.IG_HESAP }}
           DENE: ${{ github.event_name == 'workflow_dispatch' && inputs.dene && '1' || '0' }}
         run: python tools/fb_manset_paylas.py
+      - name: Günün sayfasını arşive kaydet
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dene) }}
+        run: |
+          git config user.name "Mustafa Ünal"
+          git config user.email "MustafaUnalUs@users.noreply.github.com"
+          git add --sparse static/manset-arsiv data/manset-arsiv 2>/dev/null || true
+          git diff --cached --quiet && { echo "Arşivde değişiklik yok."; exit 0; }
+          git commit -m "Geçmiş sayılar: $(date -u -d '+3 hour' +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
       - if: ${{ github.event_name == 'workflow_dispatch' && inputs.dene }}
         uses: actions/upload-artifact@v4
         with:
@@ -38,5 +53,6 @@ jobs:
           path: |
             manset.jpg
             manset.txt
+            manset.json
             hikaye.jpg
             instagram.jpg

@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "127"
+ASSET_V = "128"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -390,7 +390,7 @@ def build_home():
       <a class="gz-foto" href="/foto/{gm["no"]}/" data-gz-link><img src="{MEDYA}/b/{gm["id"]}.jpg" alt="{E(gm["a"])}" width="{gm["w"]}" height="{gm["h"]}" data-gz-img></a>
       <figcaption><span data-gz-k>{E(gm["k"])}</span>. Her gün arşivden başka bir fotoğraf manşette.</figcaption>
       <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
-      <p class="gz-araclar"><button type="button" data-gz-paylas>Manşeti paylaş</button><button type="button" data-gz-yazdir>Bu sayıyı yazdır</button><span class="gz-pdurum" role="status" aria-live="polite"></span></p>
+      <p class="gz-araclar"><button type="button" data-gz-paylas>Manşeti paylaş</button><button type="button" data-gz-yazdir>Bu sayıyı yazdır</button><a href="/gecmis-sayilar/">Geçmiş sayılar</a><span class="gz-pdurum" role="status" aria-live="polite"></span></p>
       <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
     </figure>
     <section class="gz-onceki" data-gz-onceki aria-labelledby="on-b" hidden>
@@ -749,6 +749,47 @@ def build_cevrimdisi():
     PAGES.remove("/cevrimdisi")
 
 
+def build_gecmis():
+    """/gecmis-sayilar/: her sabah paylaşılan gazete sayfalarının arşivi (tools/fb_manset_paylas.py kaydeder)."""
+    kayitlar = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (DATA / "manset-arsiv").glob("*.json")), key=lambda k: k["gun"], reverse=True) if (DATA / "manset-arsiv").exists() else []
+    kayitlar = [k for k in kayitlar if (STATIC / "manset-arsiv" / (k["gun"] + ".jpg")).exists()]
+    if not kayitlar:
+        return
+    def gun_adi(k):
+        y, a, g = map(int, k["gun"].split("-")); return f"{g} {AY[a - 1]} {y}"
+    veri = [{"g": k["gun"], "t": k.get("tarih") or gun_adi(k), "s": k.get("sayi", ""), "b": k.get("baslik", ""), "l": k.get("link", "")} for k in kayitlar]
+    ilk = kayitlar[0]
+    aylar = {}
+    for k in kayitlar:
+        aylar.setdefault(k["gun"][:7], []).append(k)
+    ay_html = ""
+    for ay, L in aylar.items():
+        y, a = map(int, ay.split("-"))
+        pdf = STATIC / "manset-arsiv" / "pdf" / f"{ay}.pdf"
+        pdf_l = (f' <a class="gs-pdf" href="/manset-arsiv/pdf/{ay}.pdf" download>Ayın bütün sayıları (PDF)</a>' if pdf.exists() else ' <span class="gs-pdf">Ayın PDF’i ay bitince hazırlanır</span>')
+        ogeler = "".join(f'<li><a href="#{k["gun"]}" data-gs-git="{k["gun"]}"><img src="/manset-arsiv/k/{k["gun"]}.webp" alt="" loading="lazy" width="150" height="233"><span>{int(k["gun"][8:])} {AY[a - 1]}</span></a></li>' for k in L)
+        ay_html += f'<section class="gs-ay"><h2>{AY[a - 1]} {y}{pdf_l}</h2><ol class="gs-liste">{ogeler}</ol></section>'
+    body = f"""<header class="sayfa-bas">
+  <p class="dosya">Gazete arşivi</p>
+  <h1>Geçmiş <em>sayılar</em></h1>
+  <p class="giris">Eski Denizli her sabah arşivden bir fotoğrafla yeni bir sayı çıkarıyor; o günün havası, gündemi ve fiyatlarıyla. Bütün sayılar burada. İleri geri gezebilir, istediğinizi indirebilirsiniz.</p>
+</header>
+<section class="bolum ust-yok gs" data-gs>
+  <div class="gs-ust">
+    <button type="button" class="dugme dugme-cizgi" data-gs-onceki aria-label="Bir önceki gün">‹ Önceki gün</button>
+    <p class="gs-bilgi"><b data-gs-tarih>{E(veri[0]["t"])}</b><span data-gs-sayi>{E(veri[0]["s"])}</span></p>
+    <button type="button" class="dugme dugme-cizgi" data-gs-sonraki aria-label="Bir sonraki gün">Sonraki gün ›</button>
+  </div>
+  <figure class="gs-sayfa"><img data-gs-img src="/manset-arsiv/{ilk["gun"]}.jpg" alt="{E(gun_adi(ilk))} tarihli Eski Denizli sayısı" width="1080" height="1680"></figure>
+  <p class="gs-alt"><span>Manşet: <b data-gs-manset>{E(veri[0]["b"])}</b></span>
+    <a data-gs-foto href="{E(veri[0]["l"])}">Fotoğrafın sayfası</a>
+    <a data-gs-indir href="/manset-arsiv/{ilk["gun"]}.jpg" download>Bu sayıyı indir</a></p>
+  <script type="application/json" id="gs-veri">{json.dumps(veri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
+</section>
+<div class="bolum gs-aylar">{ay_html}</div>"""
+    write("/gecmis-sayilar/", layout("/gecmis-sayilar/", "Geçmiş sayılar", body, desc="Eski Denizli’nin her sabah çıkan gazete sayfaları: arşivden günün fotoğrafı, tarihte bugün, hava, gündem ve fiyatlarla.", cls="gecmis-s"))
+
+
 def build_404():
     body = """<header class="sayfa-bas"><p class="dosya">Dosya bulunamadı</p><h1>Bu fotoğraf albümden düşmüş</h1>
 <p class="giris">Aradığınız sayfa burada yok. Ana sayfadan devam edebilirsiniz.</p><p class="dugmeler"><a class="dugme" href="/">Ana sayfa</a> <a class="dugme dugme-cizgi" href="/fotograflar/">Albüm</a></p></header>"""
@@ -805,7 +846,7 @@ def main():
     (OUT / "veri").mkdir(parents=True, exist_ok=True)
     (OUT / "veri" / "son.json").write_text(json.dumps({"no": max(int(f["no"]) for a in ALB for f in a["foto"])}), encoding="utf-8")
     (OUT / "veri" / "gunun.json").write_text(json.dumps(GUNUN, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    build_home(); build_gonder(); build_album(); build_sehit(); build_404(); build_cevrimdisi()
+    build_home(); build_gonder(); build_gecmis(); build_album(); build_sehit(); build_404(); build_cevrimdisi()
     H = yardim()
     sayfalar.build_eski_yeni(H, J("eski-yeni.json"))
     sayfalar.build_kunye(H)

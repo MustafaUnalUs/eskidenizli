@@ -1052,3 +1052,25 @@ main a:not(.dugme):not([class]):hover { color: var(--gk); }
 .yn-liste a:hover span { text-decoration: underline; }
 @media (max-width: 899px) { .yn-liste li { flex-basis: 40%; } }
 @media (max-width: 560px) { .yn-liste li { flex-basis: 58%; } }
+
+/* Geçmiş sayılar: her sabahın gazete sayfası, ileri geri gezilir */
+.gz-araclar a, .gz-mansat .gz-araclar a { font: 700 .9rem "Archivo", sans-serif; color: var(--gk) !important; text-decoration: none; border-bottom: 1px solid currentColor; }
+.gs-ust { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; max-width: 720px; margin: 0 auto 1rem; }
+.gs-bilgi { margin: 0; text-align: center; display: grid; gap: .15rem; }
+.gs-bilgi b { font: 900 clamp(1.15rem, 3.4vw, 1.6rem)/1.15 "Playfair Display", Georgia, serif; }
+.gs-bilgi span { font: italic 400 .95rem "Old Standard TT", Georgia, serif; color: var(--ikincil, #4A5363); }
+.gs-ust .dugme { white-space: nowrap; }
+.gs-ust .dugme:disabled { opacity: .35; pointer-events: none; }
+.gs-sayfa { margin: 0 auto; max-width: 720px; touch-action: pan-y; }
+.gs-sayfa img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1680; background: #EDE6D4; box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 14px 34px -18px rgba(0,0,0,.45); }
+.gs-alt { max-width: 720px; margin: .9rem auto 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: baseline; font: .95rem "Archivo", sans-serif; }
+.gs-alt a { color: var(--gk); font-weight: 700; }
+.gs-alt span { flex: 1 1 100%; }
+.gs-ay h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; border-top: 2px solid currentColor; padding-top: .6rem; }
+.gs-pdf { font: 700 .85rem "Archivo", sans-serif; color: var(--gk); }
+span.gs-pdf { color: var(--ikincil, #4A5363); font-weight: 400; font-style: italic; }
+.gs-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 1rem .8rem; }
+.gs-liste a { display: grid; gap: .3rem; text-decoration: none; color: inherit; font: 700 .85rem "Archivo", sans-serif; text-align: center; }
+.gs-liste img { width: 100%; height: auto; aspect-ratio: 1080 / 1680; object-fit: cover; outline: 1px solid rgba(0,0,0,.15); }
+.gs-liste a[aria-current] img { outline: 3px solid var(--gk); }
+@media (max-width: 520px) { .gs-ust { grid-template-columns: 1fr 1fr; } .gs-bilgi { grid-column: 1 / -1; grid-row: 1; } }

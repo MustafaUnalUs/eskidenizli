@@ -1205,3 +1205,42 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
       const g = d.daily; if (g && g.temperature_2m_max) { h.dataset.en = Math.round(g.temperature_2m_max[0]); h.dataset.ek = Math.round(g.temperature_2m_min[0]); h.dataset.d = DURUM(g.weather_code[0]); if (g.sunrise) { h.dataset.dg = String(g.sunrise[0]).slice(11, 16); h.dataset.bt = String(g.sunset[0]).slice(11, 16); } }
     }).catch(() => {});
 })();
+
+/* Geçmiş sayılar: oklarla, klavyeyle ve parmakla ileri geri; adres #YYYY-AA-GG */
+(() => {
+  const k = document.querySelector("[data-gs]"), v = document.getElementById("gs-veri");
+  if (!k || !v) return;
+  let L; try { L = JSON.parse(v.textContent); } catch { return; }
+  if (!L.length) return;
+  const $ = (s) => k.querySelector(s), img = $("[data-gs-img]"), onc = $("[data-gs-onceki]"), son = $("[data-gs-sonraki]");
+  const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  let i = 0;
+  const goster = (n, gecmis) => {
+    i = Math.max(0, Math.min(L.length - 1, n)); const x = L[i], [y, a, g] = x.g.split("-").map(Number);
+    img.src = "/manset-arsiv/" + x.g + ".jpg"; img.alt = g + " " + AY[a - 1] + " " + y + " tarihli Eski Denizli sayısı";
+    $("[data-gs-tarih]").textContent = x.t; $("[data-gs-sayi]").textContent = x.s; $("[data-gs-manset]").textContent = x.b;
+    const f = $("[data-gs-foto]"); f.href = x.l || "#"; f.hidden = !x.l;
+    $("[data-gs-indir]").href = "/manset-arsiv/" + x.g + ".jpg"; $("[data-gs-indir]").setAttribute("download", "eski-denizli-" + x.g + ".jpg");
+    onc.disabled = i >= L.length - 1; son.disabled = i <= 0;  // liste yeniden eskiye sıralı
+    document.querySelectorAll("[data-gs-git]").forEach((e) => e.toggleAttribute("aria-current", e.dataset.gsGit === x.g));
+    [L[i + 1], L[i - 1]].forEach((z) => { if (z) new Image().src = "/manset-arsiv/" + z.g + ".jpg"; });  // komşuları önceden yükle
+    if (gecmis !== false) history.replaceState(null, "", "#" + x.g);
+  };
+  onc.addEventListener("click", () => goster(i + 1));
+  son.addEventListener("click", () => goster(i - 1));
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea")) return;
+    if (e.key === "ArrowLeft") goster(i + 1); else if (e.key === "ArrowRight") goster(i - 1);
+  });
+  document.querySelectorAll("[data-gs-git]").forEach((e) => e.addEventListener("click", (ev) => {
+    ev.preventDefault(); goster(L.findIndex((x) => x.g === e.dataset.gsGit)); k.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  let x0 = null;
+  img.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener("touchend", (e) => {
+    if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 50) goster(d > 0 ? i + 1 : i - 1);  // sağa kaydır: önceki gün
+  });
+  const h = location.hash.slice(1), n = L.findIndex((x) => x.g === h);
+  goster(n >= 0 ? n : 0, n >= 0);
+})();
