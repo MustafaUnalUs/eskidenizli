@@ -954,8 +954,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   const resim = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   const bekle = async () => {  // hava ve tarihte bugün kutusu dolsun (en çok 5 sn)
     for (let i = 0; i < 25; i++) {
-      const h = document.querySelector("[data-gz-hava]"), t = document.querySelector("[data-gz-takvim]");
-      if ((!h || !h.hidden) && (!t || !t.hidden)) return; await new Promise((r) => setTimeout(r, 200));
+      const h = document.querySelector("[data-gz-hava]"), t = document.querySelector("[data-gz-takvim]"), d = document.querySelector(".df-liste .df-bos");
+      if ((!h || !h.hidden) && (!t || !t.hidden) && !d) return; await new Promise((r) => setTimeout(r, 200));
     }
   };
   async function yap() {
@@ -1004,10 +1004,10 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.textAlign = "left"; c.fillStyle = "#4A5363"; c.font = "italic 400 27px 'Old Standard'"; yl = sar(c, alt + ".", P, yl, LW, 35, 3) + 6;
     const etiket = (t, x, yy) => { c.fillStyle = KR; c.font = "700 18px Archivo"; c.letterSpacing = "4px"; c.fillText(t.toLocaleUpperCase("tr"), x, yy); c.letterSpacing = "0px"; };
     // önceki sayıların manşetleri
-    const onc = [...document.querySelectorAll("[data-gz-onceki]:not([hidden]) li")].slice(0, 6);
+    const onc = [...document.querySelectorAll("[data-gz-onceki]:not([hidden]) li")].slice(0, 6), mk = document.querySelector(".df-liste li:not(.df-bos)");
     if (onc.length >= 3 && yb - yl > 250) {
       c.fillStyle = LV; c.fillRect(P, yl, LW, 2); yl += 38; etiket("Önceki sayıların manşetleri", P, yl); yl += 18;
-      const tw = (LW - 32) / 3, sira = onc.length === 6 && yb - yl > 2 * (tw * .5 + 92) ? 2 : 1, th = Math.min(tw * .75, (yb - yl - 6) / sira - 92);
+      const tw = (LW - 32) / 3, sira = !mk && onc.length === 6 && yb - yl > 2 * (tw * .5 + 92) ? 2 : 1, th = Math.max(mk ? 100 : 60, Math.min(tw * .75, (yb - yl - 6 - (mk ? 250 : 0)) / sira - 92));
       const im = await Promise.all(onc.map((li) => resim(li.querySelector("img").src).catch(() => null)));
       onc.slice(0, sira * 3).forEach((li, j) => {
         const i = j % 3, yl2 = yl + Math.floor(j / 3) * (th + 92), x = P + i * (tw + 16), f = im[j];
@@ -1017,6 +1017,15 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
         c.fillStyle = "#4A5363"; c.font = "italic 400 19px 'Old Standard'"; c.fillText(metin((li.querySelector("small") || {}).textContent), x, yl2 + th + 26);
         c.fillStyle = LV; c.font = "700 20px Playfair"; sar(c, metin((li.querySelector("span") || {}).textContent), x, yl2 + th + 52, tw, 24, 2);
       });
+      yl += sira * (th + 92) - (mk ? 12 : 0);
+    }
+    if (mk && yb - yl > 150) {  // okuyucu mektubu (ziyaretçi defterindeki en son mesaj)
+      const kb = mk.querySelector(".df-kim b"), kim = metin(kb ? kb.textContent : ""), ky = metin(((mk.querySelector(".df-kim") || {}).textContent || "").split("·")[0]).replace(kim, "").replace(/^,\s*/, "");
+      const t = metin(mk.childNodes[0] ? mk.childNodes[0].textContent : "").replace(/^[“"]|[”"]$/g, "");
+      c.fillStyle = LV; c.fillRect(P, yl, LW, 2); yl += 34; etiket("Ziyaretçi defterinden", P, yl); yl += 36;
+      const sat = Math.max(1, Math.min(5, Math.floor((yb - yl - 34) / 31)));
+      c.fillStyle = LV; c.font = "italic 400 24px 'Old Standard'"; yl = sar(c, "“" + t + "”", P, yl, LW, 31, sat);
+      c.textAlign = "right"; c.font = "700 20px 'Old Standard'"; c.fillText("— " + kim + (ky ? ", " + ky : ""), P + LW, yl + 2); c.textAlign = "left";
     }
     // sağ sütun
     let yr = y0 + 22;
