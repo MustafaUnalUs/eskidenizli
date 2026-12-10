@@ -694,25 +694,21 @@ document.querySelectorAll(".yil-oy:not(.tn-yil)").forEach(yoHazirla);
   const p = new URLSearchParams(location.search).get("q"); if (p) { q.value = p; q.dispatchEvent(new Event("input")); }
 })();
 
-/* Ana sayfa: her açılışta rastgele bir albüm, tanıtım yazısıyla */
+/* Ana sayfa: haftanın albümü (her pazartesi, ziyaretçinin yerel tarihine göre) */
 (() => {
   const k = document.querySelector("[data-va]"), v = document.getElementById("va-veri");
   if (!k || !v) return;
   let L; try { L = JSON.parse(v.textContent); } catch { return; }
   if (!L.length) return;
   const M = (k.querySelector(".va-kolaj img") || {}).src?.replace(/\/k\/[^/]+$/, "") || "/medya";
-  let son = -1;
-  const goster = () => {
-    let i; do { i = Math.floor(Math.random() * L.length); } while (L.length > 1 && i === son);
-    son = i; const a = L[i], u = "/fotograflar/" + a.s + "/";
-    k.querySelectorAll("[data-va-link]").forEach((x) => { x.href = u; });
-    k.querySelector("[data-va-ad]").textContent = a.a;
-    k.querySelector("[data-va-t]").textContent = a.t;
-    k.querySelector("[data-va-n]").textContent = a.n;
-    k.querySelector(".va-kolaj").replaceChildren(...a.f.map((id) => { const im = new Image(); im.src = M + "/k/" + id + ".webp"; im.alt = ""; im.loading = "lazy"; return im; }));
-  };
-  goster();
-  k.querySelector("[data-va-baska]")?.addEventListener("click", goster);
+  const b = new Date(), bu = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()), bas = Date.UTC(2025, 11, 29);
+  const a = L[Math.floor((bu - bas) / 864e5 / 7) % L.length], u = "/fotograflar/" + a.s + "/";
+  if (k.querySelector("[data-va-ad]").textContent === a.a) return;
+  k.querySelectorAll("[data-va-link]").forEach((x) => { x.href = u; });
+  k.querySelector("[data-va-ad]").textContent = a.a;
+  k.querySelector("[data-va-t]").textContent = a.t;
+  k.querySelector("[data-va-n]").textContent = a.n;
+  k.querySelector(".va-kolaj").replaceChildren(...a.f.map((id) => { const im = new Image(); im.src = M + "/k/" + id + ".webp"; im.alt = ""; im.loading = "lazy"; return im; }));
 })();
 // Geri düğmesi: siteden gelindiyse bir önceki sayfaya döner, değilse albümlere/ana sayfaya gider
 (function(){var g=document.getElementById('geri-dugme');if(!g)return;

@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "117"
+ASSET_V = "118"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -319,15 +319,15 @@ def build_home():
             out.append({"s": a["slug"], "a": a["ad"], "t": ac, "n": len(a["foto"]), "f": sec})
         return out
     VA = _vitrin_alb()
-    va0 = VA[(date.today().toordinal()) % len(VA)]
+    va0 = VA[((date.today() - date(2025, 12, 29)).days // 7) % len(VA)]  # her pazartesi değişir
     def _va_html(v):
         k = "".join(f'<img src="{MEDYA}/k/{i}.webp" alt="" loading="lazy">' for i in v["f"])
         return (f'<a class="va-kolaj" href="/fotograflar/{v["s"]}/" data-va-link tabindex="-1" aria-hidden="true">{k}</a>'
                 f'<div class="va-yazi"><h3><a href="/fotograflar/{v["s"]}/" data-va-link data-va-ad>{E(v["a"])}</a></h3>'
                 f'<p class="va-t" data-va-t>{E(v["t"])}</p><p class="dugmeler"><a class="dugme" href="/fotograflar/{v["s"]}/" data-va-link><span><span data-va-n>{v["n"]}</span> fotoğrafı görün</span></a>'
-                f'<button type="button" class="dugme dugme-cizgi" data-va-baska>Başka bir albüm</button></p></div>')
-    vitrin_alb = (f'<section class="va" aria-labelledby="va-b" data-va><header class="va-bas"><h2 id="va-b">{len(ALB)} albümden biri</h2>'
-                  f'<p>Sayfayı her açtığınızda arşivden rastgele bir albüm karşınıza çıkar.</p></header>{_va_html(va0)}'
+                f'</p></div>')
+    vitrin_alb = (f'<section class="va" aria-labelledby="va-b" data-va><header class="va-bas"><h2 id="va-b">Haftanın albümü</h2>'
+                  f'<p>Her pazartesi {len(ALB)} albümden biri bir hafta boyunca burada.</p></header>{_va_html(va0)}'
                   f'<script type="application/json" id="va-veri">{json.dumps(VA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script></section>')
     _ay = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
     _gun = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
@@ -435,6 +435,7 @@ def build_home():
 </section>
 {YENI_ANA}
 {EY_ANA}
+{vitrin_alb}
 <section class="ana-blok populer" id="populer" data-medya="{MEDYA}" aria-labelledby="pop-baslik" hidden>
   <h2 id="pop-baslik">Bu hafta en çok bakılanlar</h2>
   <p>Ziyaretçilerin son yedi günde en çok açtığı fotoğraflar.</p>
