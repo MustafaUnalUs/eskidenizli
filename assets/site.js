@@ -992,7 +992,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.fillStyle = "#4A5363"; c.font = "italic 400 30px 'Old Standard'"; y = sar(c, alt + ".", P, y, W - 2 * P, 38, 2);
     c.fillStyle = LV; c.fillRect(P, H - 96, W - 2 * P, 2);
     c.fillStyle = "#4A5363"; c.font = "italic 400 22px 'Old Standard'"; c.textAlign = "center";
-    c.fillText("Sahibi ve yazı işleri: Mustafa Ünal · Kuruluşu 2 Kasım 2014, Denizli", W / 2, H - 58);
+    c.fillText("Kuruluşu 2 Kasım 2014, Denizli", W / 2, H - 58);
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", .9));
   }
 
