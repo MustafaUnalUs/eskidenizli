@@ -952,13 +952,22 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   };
   const kulakYazi = () => [...document.querySelectorAll(".gz-kulak")].map((k) => [...k.children].map((e) => metin(e.textContent).toLocaleUpperCase("tr")));
   const resim = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  const bekle = async () => {  // hava ve tarihte bugün kutusu dolsun (en çok 5 sn)
+    for (let i = 0; i < 25; i++) {
+      const h = document.querySelector("[data-gz-hava]"), t = document.querySelector("[data-gz-takvim]");
+      if ((!h || !h.hidden) && (!t || !t.hidden)) return; await new Promise((r) => setTimeout(r, 200));
+    }
+  };
   async function yap() {
-    const W = 1080, H = 1350, P = 64, KR = "#B3261E", LV = "#16243A", KG = "#F4F1EA";
+    const W = 1080, H = 1680, P = 64, KR = "#B3261E", LV = "#16243A", KG = "#F4F1EA";
     const m = document.querySelector("[data-gz-manset]");
     const bas = metin(m.querySelector("[data-gz-baslik]").textContent), alt = metin(m.querySelector("[data-gz-k]").textContent);
     const no = metin(m.querySelector("[data-gz-no]").textContent), img = m.querySelector("[data-gz-img]");
     const tarih = metin((document.querySelector("[data-gz-tarih]") || {}).textContent), sayi = metin((document.querySelector(".gz-sayi") || {}).textContent);
     await Promise.all(["900 60px Playfair", "400 30px 'Old Standard'", "italic 400 30px 'Old Standard'", "700 30px 'Old Standard'", "700 24px Archivo"].map((f) => document.fonts.load(f, "ÇŞİĞÜÖçşığüö").catch(() => null)));
+    await bekle();
+    const hv = document.querySelector("[data-gz-hava]"), tk = document.querySelector("[data-gz-takvim]");
+    const hava = hv && !hv.hidden ? hv : null, tb = tk && !tk.hidden ? { u: metin(tk.querySelector("[data-tk-ust]").textContent), b: metin(tk.querySelector("[data-tk-baslik]").textContent), n: metin(tk.querySelector("[data-tk-not]").textContent) } : null;
     const svg = document.querySelector(".gz-baslik svg");
     let logo = null;
     if (svg) { const k = svg.cloneNode(true); k.setAttribute("fill", LV); k.setAttribute("xmlns", "http://www.w3.org/2000/svg"); logo = await resim("data:image/svg+xml;charset=utf-8," + encodeURIComponent(k.outerHTML.replace(/currentColor/g, LV))).catch(() => null); }
@@ -981,18 +990,69 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 2); c.fillRect(P, y + 6, W - 2 * P, 2); y += 52;
     c.textAlign = "left"; c.fillStyle = KR; c.font = "700 24px Archivo"; c.letterSpacing = "5px"; c.fillText(("Günün fotoğrafı · " + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 22;
     c.fillStyle = LV; c.font = "900 68px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 78, 2) + 12; c.textBaseline = "alphabetic";
-    const fh = H - y - 190;
+    // iki sütun: solda fotoğraf, altı ve önceki manşetler; sağda tarihte bugün, hava, okura soru
+    const yb = H - 124, LW = 600, AR = 44, RW = W - 2 * P - LW - AR, xR = P + LW + AR, y0 = y;
+    c.fillStyle = LV; c.fillRect(xR - AR / 2, y0, 1, yb - y0);
+    let yl = y0;
     if (foto) {
-      const r = (W - 2 * P) / fh, ir = foto.width / foto.height; let sx = 0, sy = 0, sw = foto.width, sh = foto.height;
+      const ir = foto.width / foto.height, fr = Math.min(1.3, Math.max(.8, ir)), fh = Math.min(LW / fr, yb - y0 - 330);
+      const r = LW / fh; let sx = 0, sy = 0, sw = foto.width, sh = foto.height;
       if (ir > r) { sw = foto.height * r; sx = (foto.width - sw) / 2; } else { sh = foto.width / r; sy = (foto.height - sh) / 2; }
-      c.filter = "grayscale(1) contrast(1.05)"; c.drawImage(foto, sx, sy, sw, sh, P, y, W - 2 * P, fh); c.filter = "none";
-      c.strokeStyle = LV; c.lineWidth = 2; c.strokeRect(P, y, W - 2 * P, fh);
+      c.filter = "grayscale(1) contrast(1.05)"; c.drawImage(foto, sx, sy, sw, sh, P, yl, LW, fh); c.filter = "none";
+      c.strokeStyle = LV; c.lineWidth = 2; c.strokeRect(P, yl, LW, fh); yl += fh + 40;
     }
-    y += fh + 46;
-    c.fillStyle = "#4A5363"; c.font = "italic 400 30px 'Old Standard'"; y = sar(c, alt + ".", P, y, W - 2 * P, 38, 2);
-    c.fillStyle = LV; c.fillRect(P, H - 96, W - 2 * P, 2);
-    c.fillStyle = "#4A5363"; c.font = "italic 400 22px 'Old Standard'"; c.textAlign = "center";
-    c.fillText("Kuruluşu 2 Kasım 2014, Denizli", W / 2, H - 58);
+    c.textAlign = "left"; c.fillStyle = "#4A5363"; c.font = "italic 400 27px 'Old Standard'"; yl = sar(c, alt + ".", P, yl, LW, 35, 3) + 6;
+    const etiket = (t, x, yy) => { c.fillStyle = KR; c.font = "700 18px Archivo"; c.letterSpacing = "4px"; c.fillText(t.toLocaleUpperCase("tr"), x, yy); c.letterSpacing = "0px"; };
+    // önceki sayıların manşetleri
+    const onc = [...document.querySelectorAll("[data-gz-onceki]:not([hidden]) li")].slice(0, 6);
+    if (onc.length >= 3 && yb - yl > 250) {
+      c.fillStyle = LV; c.fillRect(P, yl, LW, 2); yl += 38; etiket("Önceki sayıların manşetleri", P, yl); yl += 18;
+      const tw = (LW - 32) / 3, sira = onc.length === 6 && yb - yl > 2 * (tw * .5 + 92) ? 2 : 1, th = Math.min(tw * .75, (yb - yl - 6) / sira - 92);
+      const im = await Promise.all(onc.map((li) => resim(li.querySelector("img").src).catch(() => null)));
+      onc.slice(0, sira * 3).forEach((li, j) => {
+        const i = j % 3, yl2 = yl + Math.floor(j / 3) * (th + 92), x = P + i * (tw + 16), f = im[j];
+        if (f) { const r = tw / th, ir = f.width / f.height; let sx = 0, sy = 0, sw = f.width, sh = f.height;
+          if (ir > r) { sw = f.height * r; sx = (f.width - sw) / 2; } else { sh = f.width / r; sy = (f.height - sh) / 2; }
+          c.filter = "grayscale(1)"; c.drawImage(f, sx, sy, sw, sh, x, yl2, tw, th); c.filter = "none"; c.strokeStyle = LV; c.lineWidth = 1; c.strokeRect(x, yl2, tw, th); }
+        c.fillStyle = "#4A5363"; c.font = "italic 400 19px 'Old Standard'"; c.fillText(metin((li.querySelector("small") || {}).textContent), x, yl2 + th + 26);
+        c.fillStyle = LV; c.font = "700 20px Playfair"; sar(c, metin((li.querySelector("span") || {}).textContent), x, yl2 + th + 52, tw, 24, 2);
+      });
+    }
+    // sağ sütun
+    let yr = y0 + 22;
+    if (tb) {
+      etiket(tb.u || "Tarihte bugün", xR, yr); yr += 46;
+      c.fillStyle = LV; c.font = "900 30px Playfair"; yr = sar(c, tb.b, xR, yr, RW, 36, 3) + 4;
+      c.font = "400 22px 'Old Standard'"; yr = sar(c, tb.n, xR, yr, RW, 29, 6) + 8;
+      c.fillStyle = LV; c.fillRect(xR, yr, RW, 1); yr += 42;
+    }
+    if (hava) {
+      etiket("Bugün Denizli’de", xR, yr); yr += 66;
+      const en = hava.dataset.en, ek = hava.dataset.ek, d = hava.dataset.d || (metin(hava.textContent).split(",")[1] || "").trim();
+      c.fillStyle = LV; c.font = "900 54px Playfair";
+      if (en !== undefined) { c.fillText(en + "°", xR, yr); const g = c.measureText(en + "°").width + 14; c.fillStyle = "#4A5363"; c.font = "italic 400 22px 'Old Standard'"; c.fillText("en yüksek", xR + g, yr - 8); }
+      else c.fillText(metin(hava.textContent).replace(/^Denizli:\s*/, "").split(",")[0], xR, yr);
+      yr += 38; c.fillStyle = "#4A5363"; c.font = "italic 400 23px 'Old Standard'";
+      yr = sar(c, en !== undefined ? "En düşük " + ek + "°" + (d ? ", " + d : "") : (d ? d.charAt(0).toLocaleUpperCase("tr") + d.slice(1) : ""), xR, yr, RW, 29, 2) + 8;
+      c.fillStyle = LV; c.fillRect(xR, yr, RW, 1); yr += 42;
+    }
+    const bl = document.querySelector("[data-gz-bilmece]:not([hidden])");
+    if (bl && yb - yr > 300) {
+      etiket("Okura soru", xR, yr); yr += 44;
+      c.fillStyle = LV; c.font = "900 28px Playfair"; yr = sar(c, "Bu fotoğraf hangi yıllardan?", xR, yr, RW, 34, 2) + 6;
+      const bi = await resim(bl.querySelector("[data-bl-img]").src).catch(() => null);
+      if (bi) { const bh = Math.max(RW * .6, Math.min(RW / .75, yb - yr - 110)), r = RW / bh, ir = bi.width / bi.height; let sx = 0, sy = 0, sw = bi.width, sh = bi.height;
+        if (ir > r) { sw = bi.height * r; sx = (bi.width - sw) / 2; } else { sh = bi.width / r; sy = (bi.height - sh) / 2; }
+        c.filter = "grayscale(1)"; c.drawImage(bi, sx, sy, sw, sh, xR, yr, RW, bh); c.filter = "none"; c.strokeStyle = LV; c.lineWidth = 1; c.strokeRect(xR, yr, RW, bh); yr += bh + 30; }
+      c.fillStyle = "#4A5363"; c.font = "italic 400 21px 'Old Standard'"; sar(c, "Tahmininizi eskidenizli.com’da yazın · " + metin(bl.querySelector("[data-bl-no]").textContent), xR, yr, RW, 27, 3);
+    }
+    c.fillStyle = LV; c.fillRect(P, H - 100, W - 2 * P, 2);
+    const lg = await resim("/img/logo-objektif-256.webp").catch(() => null), lx = lg ? P + 66 : P;
+    if (lg) c.drawImage(lg, P, H - 86, 52, 52);
+    c.textAlign = "left"; c.fillStyle = LV; c.font = "700 19px 'Old Standard'"; c.fillText("Eski Denizli · Kuruluşu 2 Kasım 2014, Denizli · www.eskidenizli.com", lx, H - 64);
+    c.fillStyle = "#4A5363"; c.font = "italic 400 16px 'Old Standard'";
+    c.fillText("Bu sayfa basılı bir gazete değildir. Eski Denizli fotoğraf arşivi her gün arşivden bir fotoğrafı", lx, H - 42);
+    c.fillText("bu eski gazete görünümüyle paylaşır. Fotoğraflar okurlarımızın katkılarıyla derlenmiştir.", lx, H - 22);
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", .9));
   }
 
@@ -1097,9 +1157,10 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   }
   const h = document.querySelector("[data-gz-hava]"); if (!h) return;
   const DURUM = (k) => k === 0 ? "açık" : k <= 2 ? "az bulutlu" : k === 3 ? "kapalı" : k <= 48 ? "sisli" : k <= 57 ? "çiseliyor" : k <= 67 ? "yağmurlu" : k <= 77 ? "karlı" : k <= 82 ? "sağanak" : k <= 86 ? "kar sağanağı" : "gök gürültülü";
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=37.776&longitude=29.086&current=temperature_2m,weather_code&timezone=Europe%2FIstanbul")
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=37.776&longitude=29.086&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=1&timezone=Europe%2FIstanbul")
     .then((r) => (r.ok ? r.json() : null)).then((d) => {
       const c = d && d.current; if (!c || typeof c.temperature_2m !== "number") return;
       h.textContent = "Denizli: " + Math.round(c.temperature_2m) + "°, " + DURUM(c.weather_code); h.hidden = false;
+      const g = d.daily; if (g && g.temperature_2m_max) { h.dataset.en = Math.round(g.temperature_2m_max[0]); h.dataset.ek = Math.round(g.temperature_2m_min[0]); h.dataset.d = DURUM(g.weather_code[0]); }
     }).catch(() => {});
 })();
