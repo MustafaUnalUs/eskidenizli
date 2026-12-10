@@ -12,7 +12,7 @@ Kullanım:  python3 tools/fb_yorum_cek.py            (kuyruğa yazar, data/fb-du
 - Panelden kalıcı silinmiş fotoğraflar (data/yonetim.json "sil") atlanır; birleştirilmiş tekrarlar tutulan numaraya gider.
 - Hiçbir yorum onaysız yayımlanmaz: panelde Bilgiler sekmesinde "Facebook yorumu" olarak bekler.
 """
-import json, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -38,8 +38,13 @@ def baglam():
 CTX = baglam()
 
 
+ANAHTAR = os.environ.get("FB_SAYFA_ANAHTARI", "").strip()  # GitHub'da gizli anahtardan gelir; yerelde ortamın ağ ayarı kullanılır
+
+
 def al(yol_ya_da_url, **q):
     u = yol_ya_da_url if yol_ya_da_url.startswith("http") else GRAPH + yol_ya_da_url + "?" + urllib.parse.urlencode(q)
+    if ANAHTAR and "access_token=" not in u:
+        u += ("&" if "?" in u else "?") + "access_token=" + urllib.parse.quote(ANAHTAR)
     for k in range(5):
         try:
             return json.load(urllib.request.urlopen(u, timeout=90, context=CTX))
@@ -49,7 +54,7 @@ def al(yol_ya_da_url, **q):
             time.sleep(10 * (k + 1))
         except Exception:  # noqa: BLE001
             time.sleep(10 * (k + 1))
-    raise SystemExit("Facebook'a ulaşılamadı: " + u[:120])
+    raise SystemExit("Facebook'a ulaşılamadı: " + u.split("access_token")[0][:120])
 
 
 def oku(p, varsayilan):
@@ -83,7 +88,7 @@ def main():
     # 1) gönderiler: yalnız "son"dan sonra yorumu olabilecekler için yorumlara bakılır (bütün gönderiler taranır; yeni yorum eski gönderiye de gelir)
     sayac = {"gonderi": 0, "eslesmeyen_yorumlu": 0, "yeni_yorum": 0, "eklenen": 0, "elenen": {}, "silinmis_foto": 0}
     yeni_kayit = []
-    u = GRAPH + "me/posts?" + urllib.parse.urlencode({"fields": "id,attachments{target{id},type},comments.limit(1).summary(true).order(reverse_chronological){created_time}", "limit": "50"})
+    u = GRAPH + "me/posts?" + urllib.parse.urlencode({"fields": "id,message,attachments{target{id},type},comments.limit(1).summary(true).order(reverse_chronological){created_time}", "limit": "50"})
     while u:
         d = al(u)
         for p in d.get("data", []):
@@ -96,6 +101,9 @@ def main():
             if not no:
                 t = (((p.get("attachments") or {}).get("data") or [{}])[0].get("target") or {}).get("id")
                 no = id_no.get(t)
+                if not no:  # günün manşeti gönderileri: yazıdaki eskidenizli.com/foto/NNNN/ bağlantısından
+                    m_ = re.search(r"eskidenizli\.com/foto/(\d{4})/", p.get("message") or "")
+                    no = m_.group(1) if m_ else None
                 if no and not DENE:
                     durum["gonderi"][p["id"]] = no
             if not no:

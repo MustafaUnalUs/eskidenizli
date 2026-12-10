@@ -1,0 +1,45 @@
+name: Facebook yorumlarını panele al
+
+on:
+  schedule:
+    - cron: "13 0 * * *"   # her gece 03.13 (Türkiye saati)
+  workflow_dispatch:
+    inputs:
+      dene:
+        description: "Deneme (hiçbir dosyaya yazma, yalnız ne geleceğini göster)"
+        type: boolean
+        default: true
+
+concurrency: fb-yorum
+
+permissions:
+  contents: write
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Yeni yorumları çek ve süz
+        env:
+          FB_SAYFA_ANAHTARI: ${{ secrets.FB_SAYFA_ANAHTARI }}
+        run: |
+          if [ -z "$FB_SAYFA_ANAHTARI" ]; then echo "FB_SAYFA_ANAHTARI tanımlı değil."; exit 0; fi
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.dene }}" = "true" ]; then
+            python tools/fb_yorum_cek.py --dene
+          else
+            python tools/fb_yorum_cek.py
+          fi
+      - name: Onay kuyruğunu kaydet
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dene) }}
+        run: |
+          git config user.name "Mustafa Ünal"
+          git config user.email "MustafaUnalUs@users.noreply.github.com"
+          git add data/fb-bekleyen.json data/fb-durum.json
+          git diff --cached --quiet && { echo "Değişiklik yok."; exit 0; }
+          git commit -m "Facebook yorumları onay kuyruğuna alındı"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
