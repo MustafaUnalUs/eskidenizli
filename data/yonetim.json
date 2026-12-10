@@ -977,7 +977,8 @@
    "a": "Acıpayam: bir ağacın yanında, elinde şapkasıyla poz veren takım elbiseli bir adam; arkada kasaba."
   },
   "1923": {
-   "a": "Acıpayam: ortası fıskiyeli yuvarlak havuz ve çevresindeki ağaçlar. “Manzara, Foto Cemal(?)”."
+   "a": "Acıpayam: ortası fıskiyeli yuvarlak havuz ve çevresindeki ağaçlar. “Manzara, Foto Cemal(?)”.",
+   "yil": 1960
   },
   "1924": {
    "a": "Acıpayam ya da bir köyü: dere kenarında evler ve ağaçlar; arkada tepeler."
@@ -4363,7 +4364,8 @@
    "album": "pamukkale-ve-antik-kentler"
   },
   "3690": {
-   "album": "manzara-ve-mimari"
+   "album": "manzara-ve-mimari",
+   "yil": 1980
   },
   "3691": {
    "album": "babadag"

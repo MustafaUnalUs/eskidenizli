@@ -1,5 +1,26 @@
 [
  {
+  "zaman": "2026-12-10T20:31:25.831Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3690 yılı: 1980 (okur tahmini); No. 1923 yılı: 1960 (okur tahmini)",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3690",
+    "alan": "yil",
+    "deger": "1980",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "1923",
+    "alan": "yil",
+    "deger": "1960",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-09T21:11:40.268Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 3688 → Gündelik hayat; No. 3689 → Pamukkale ve antik kentler; No. 3690 → Manzara ve mimari yapılar",
