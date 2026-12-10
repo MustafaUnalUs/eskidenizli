@@ -2,7 +2,7 @@
 // Kaynak: Google Haberler RSS (Denizli araması ve Türkiye manşetleri). Kaza, suç, ölüm, siyasi tartışma, magazin vb. elenir;
 // kültür, şehir, hizmet, ekonomi (faiz, asgari ücret), hava, spor başarısı gibi kalıcı değeri olan haberler öne alınır.
 // Sonuç 3 saat önbellekte tutulur (KV: GELEN, anahtar "gundem2:<gün>").
-const yanit = (v) => new Response(JSON.stringify(v), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=900" } });
+const yanit = (v) => new Response(JSON.stringify(v), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": (v.denizli || []).length ? "public, max-age=900" : "no-store" } });
 const ORTAK_KOTU = "öl(dü|üm|ü\\b|üsü)|hayatını kaybet|cinayet|ceset|cesed|bıçak|silah|kurşun|gözaltı|tutukla|yaralı|yaralan|intihar|uyuşturucu|hırsız|dolandır|kavga|darp|taciz|istismar|tecavüz|kaza|devrildi|çarpış|yangın|operasyon|firari|şüpheli|zehirlen|terör|chp|akp|ak parti|mhp|dem parti|iyi parti|seçim|istifa|tepki|skandal|soruşturma|mahkeme|dava|hapis|ceza|vefat|cenaze|şehit|deprem|milletvekili|parti\\b|partisi|genel başkan|başbakan|bakan\\b|çağrı|iddia|görevden|kazan kaynıyor|tartışma|yalanla|eleştiri";
 const KOTU_DNZ = new RegExp("(" + ORTAK_KOTU + "|kesinti|uyarı|kayıp|hayvan(lar)?ı? bulundu)", "i");
 const KOTU_TR = new RegExp("(" + ORTAK_KOTU + "|erdoğan|cumhurbaşkan|trump|netanyahu|israil|iran|rusya|ukrayna|gazze|savaş|meclis|bakanlığı?|mesaj|açıklama|canlı|son dakika|masterchef|survivor|evlili|aşk|boşan|maaş|apple|samsung|galaxy|iphone|playstation|huawei|nvidia|güncelleme|inceleme|vaka|virüs|kovid|covid|nedeni|tehdit)", "i");
@@ -42,15 +42,7 @@ async function sec(urller, { yerel, kotu, iyi, adet }) {
   return s;
 }
 
-export async function onRequestGet({ env, request }) {
-  if (new URL(request.url).searchParams.get("tani")) {  // geçici tanı: kaynakların verdiği cevap
-    const out = [];
-    for (const u of ["https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr", "https://www.bing.com/news/search?q=Denizli&format=rss&setlang=tr&cc=TR"]) {
-      try { const r = await fetch(u, { headers: UA }); const t = await r.text(); out.push({ u, durum: r.status, son: r.url, boy: t.length, haber: (t.match(/<item>/g) || []).length, bas: t.slice(0, 200) }); }
-      catch (e) { out.push({ u, hata: String(e) }); }
-    }
-    return yanit(out);
-  }
+export async function onRequestGet({ env }) {
   const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), ak = "gundem2:" + gun;
   if (env.GELEN) { const v = await env.GELEN.get(ak); if (v) return yanit(JSON.parse(v)); }
   const [denizli, turkiye] = await Promise.all([
