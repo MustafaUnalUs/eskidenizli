@@ -16,12 +16,18 @@ const cumle = (t) => { let s = t.toLocaleLowerCase("tr"); s = s.charAt(0).toLoca
   for (const o of OZEL) s = s.replace(new RegExp("(^|[^a-zçğıöşü])" + o.toLocaleLowerCase("tr"), "g"), (m, a) => a + o);
   return s.replace(/\bpaü\b/g, "PAÜ").replace(/\bdeski\b/g, "DESKİ"); };
 
-async function sec(url, { yerel, kotu, iyi, adet }) {
-  let xml = "";
-  try { xml = await (await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (eskidenizli.com gundem)" } })).text(); } catch (e) { return []; }
+const UA = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "accept-language": "tr-TR,tr;q=0.9" };
+async function getir(urller) {  // sırayla dene; içinde haber olan ilk cevabı kullan (Google, olmazsa Bing)
+  for (const u of urller) {
+    try { const t = await (await fetch(u, { headers: UA })).text(); if (t.includes("<item>")) return t; } catch (e) { /* sıradaki */ }
+  }
+  return "";
+}
+async function sec(urller, { yerel, kotu, iyi, adet }) {
+  const xml = await getir(urller); if (!xml) return [];
   const simdi = Date.now(), gorulen = new Set(), L = [];
   for (const x of xml.split("<item>").slice(1)) {
-    let baslik = al(x, "title"), kaynak = al(x, "source"); const zaman = Date.parse(al(x, "pubDate")) || 0;
+    let baslik = al(x, "title"), kaynak = al(x, "source") || al(x, "News:Source"); const zaman = Date.parse(al(x, "pubDate")) || 0;
     if (kaynak && baslik.endsWith(" - " + kaynak)) baslik = baslik.slice(0, -(kaynak.length + 3));
     baslik = baslik.replace(/\s+-\s+[A-ZÇĞİÖŞÜ ]{3,}$/, "").replace(/\s+/g, " ").trim();
     if (!baslik || (yerel && !ILCE.test(baslik)) || kotu.test(baslik) || simdi - zaman > 40 * 3600e3 || baslik.includes("?")) continue;
@@ -36,12 +42,20 @@ async function sec(url, { yerel, kotu, iyi, adet }) {
   return s;
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ env, request }) {
+  if (new URL(request.url).searchParams.get("tani")) {  // geçici tanı: kaynakların verdiği cevap
+    const out = [];
+    for (const u of ["https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr", "https://www.bing.com/news/search?q=Denizli&format=rss&setlang=tr&cc=TR"]) {
+      try { const r = await fetch(u, { headers: UA }); const t = await r.text(); out.push({ u, durum: r.status, son: r.url, boy: t.length, haber: (t.match(/<item>/g) || []).length, bas: t.slice(0, 200) }); }
+      catch (e) { out.push({ u, hata: String(e) }); }
+    }
+    return yanit(out);
+  }
   const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), ak = "gundem2:" + gun;
   if (env.GELEN) { const v = await env.GELEN.get(ak); if (v) return yanit(JSON.parse(v)); }
   const [denizli, turkiye] = await Promise.all([
-    sec("https://news.google.com/rss/search?q=Denizli+when:2d&hl=tr&gl=TR&ceid=TR:tr", { yerel: true, kotu: KOTU_DNZ, iyi: IYI_DNZ, adet: 2 }),
-    sec("https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr", { yerel: false, kotu: KOTU_TR, iyi: IYI_TR, adet: 2 }),
+    sec(["https://news.google.com/rss/search?q=Denizli+when:2d&hl=tr&gl=TR&ceid=TR:tr", "https://www.bing.com/news/search?q=Denizli&format=rss&setlang=tr&cc=TR"], { yerel: true, kotu: KOTU_DNZ, iyi: IYI_DNZ, adet: 2 }),
+    sec(["https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr", "https://www.bing.com/news/search?q=T%C3%BCrkiye&format=rss&setlang=tr&cc=TR"], { yerel: false, kotu: KOTU_TR, iyi: IYI_TR, adet: 2 }),
   ]);
   const v = { gun, denizli, turkiye };
   if (env.GELEN && denizli.length && turkiye.length) await env.GELEN.put(ak, JSON.stringify(v), { expirationTtl: 3 * 3600 });
