@@ -36,7 +36,7 @@ Denizli ve ilçeleri, duvarları kalem işi (boyalı nakış) ile süslenmiş ca
 
 Ayakta kalan ve bilinen örneklerden bazıları:
 
-- **Yazır Camii** (Acıpayam, Yazır): 1797–99’da Hacı Ömer Ağa yaptırmış. İlin en bilinen boyalı camisi; duvarları baştan sona çiçek ve gül nakışlı. Ayakta kalan ve onarılan örneklerin başında geliyor.
+- **Yazır Camii** (Acıpayam, Yazır): 1797–99’da Hacı Ömer Ağa yaptırmış. İlin en bilinen boyalı nakışlı camisi; duvarları baştan sona çiçek ve gül nakışlı. Ayakta kalan ve onarılan örneklerin başında geliyor.
 - **Boğaziçi Camii** (Baklan): Tavanı, kemerleri ve minberindeki kalem işleriyle tanınıyor. Kaynaklarda yapım tarihi 1771 olarak geçiyor.
 - **Savranşah Camii** (Çivril, Savran): 1882’de yapılmış; mihrabında ve direklerinde kalem işi var.
 - **Belenardıç / Akköy** camisi: son cemaat yeri ve harim duvarlarının tamamı nakışlı.

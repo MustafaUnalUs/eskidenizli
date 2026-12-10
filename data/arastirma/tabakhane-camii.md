@@ -1,5 +1,5 @@
-baslik: Tabakhane Camii: boyalı bir cami
-vurgu: boyalı
+baslik: Tabakhane Camii: boyalı nakışlı bir cami
+vurgu: boyalı nakışlı
 ust: kaybolan
 kart: 0426
 paylasim: 0388
@@ -58,7 +58,7 @@ Sütunlar dalgalı, kaş biçimli kemerlerle birbirine bağlanıyor. Kemerlerin 
 
 <figure class="ar-foto ar-genis"><img src="/img/arastirma/tb-revak2.jpg" alt="Revakın bütünü" width="1200" height="587" loading="lazy"><figcaption>Revakın bütünü; boyalı köşelikler, kutu frizi, servili alt panolar ve korkuluklar. (No. 0426)</figcaption></figure>
 
-Vazodan çıkan çiçek demetleri, servi ağaçları ve üç boyutlu görünen bantlar 18. ve 19. yüzyıl Anadolu kalem işi camilerinde sık görülen motiflerdir. Denizli’de bugün tescilli on beş kadar kalem işi cami olduğu, bunların bitki boyalarıyla yapılmış duvar resimleri taşıdığı biliniyor. Tabakhane Camii bu geleneğin şehir merkezindeki örneklerinden biriydi. Fotoğraflar siyah-beyaz olduğu için renkler bilinmiyor; caminin içini gösteren bir fotoğraf da bulamadık. Denizli’nin öteki boyalı camileri ve evlerin renkleri için: [Siyah-beyazın altındaki renkler](/arastirma/denizlinin-renkleri/).
+Vazodan çıkan çiçek demetleri, servi ağaçları ve üç boyutlu görünen bantlar 18. ve 19. yüzyıl Anadolu kalem işi camilerinde sık görülen motiflerdir. Denizli’de bugün tescilli on beş kadar kalem işi cami olduğu, bunların bitki boyalarıyla yapılmış duvar resimleri taşıdığı biliniyor. Tabakhane Camii bu geleneğin şehir merkezindeki örneklerinden biriydi. Fotoğraflar siyah-beyaz olduğu için renkler bilinmiyor; caminin içini gösteren bir fotoğraf da bulamadık. Denizli’nin öteki boyalı nakışlı camileri ve evlerin renkleri için: [Siyah-beyazın altındaki renkler](/arastirma/denizlinin-renkleri/).
 
 ## 3. Fevzi Çakmak müzenin kapısında (1938)
 
