@@ -24,10 +24,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright==1.49.1 && python -m playwright install --with-deps chromium
+      - run: pip install playwright==1.49.1 pillow && python -m playwright install --with-deps chromium
       - name: Manşeti hazırla ve paylaş
         env:
           FB_SAYFA_ANAHTARI: ${{ secrets.FB_SAYFA_ANAHTARI }}
+          IG_HESAP: ${{ vars.IG_HESAP }}
           DENE: ${{ github.event_name == 'workflow_dispatch' && inputs.dene && '1' || '0' }}
         run: python tools/fb_manset_paylas.py
       - if: ${{ github.event_name == 'workflow_dispatch' && inputs.dene }}
@@ -37,3 +38,5 @@ jobs:
           path: |
             manset.jpg
             manset.txt
+            hikaye.jpg
+            instagram.jpg
