@@ -8,7 +8,11 @@ const KOTU_DNZ = new RegExp("(" + ORTAK_KOTU + "|kesinti|uyarı|kayıp|hayvan(la
 const KOTU_TR = new RegExp("(" + ORTAK_KOTU + "|erdoğan|cumhurbaşkan|trump|netanyahu|israil|iran|rusya|ukrayna|gazze|savaş|meclis|bakanlığı?|mesaj|açıklama|canlı|son dakika|masterchef|survivor|evlili|aşk|boşan|maaş|apple|samsung|galaxy|iphone|playstation|huawei|nvidia|güncelleme|inceleme|vaka|virüs|kovid|covid|nedeni|tehdit)", "i");
 const IYI_DNZ = /(festival|konser|sergi|müze|kültür|sanat|tarih|antik|laodikya|hierapolis|pamukkale|tripolis|kale|cami|kitap|tiyatro|açıldı|açılış|hizmet|park|yol|tarım|hasat|üretici|ihracat|tekstil|üniversite|paü|öğrenci|kar\b|yağış|yağmur|doğa|kampanya|ödül|şampiyon|bayram|yatırım|restorasyon)/i;
 const IYI_TR = /(merkez bankası|faiz kararı|asgari ücret|enflasyon|kandil|bayram|meteoroloji|kar yağışı|kar uyarısı|vizesiz|şampiyon|milli takım|final|kültür|sergi|festival|ödül|keşif|rekor|tarihi)/i;
-const coz = (s) => String(s || "").replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
+const coz = (s) => { let t = String(s || "").replace(/<!\[CDATA\[|\]\]>/g, "");
+  for (let i = 0; i < 2; i++)  // Bing/MSN başlıkları bazen iki kez kodlanmış geliyor (&amp;#231;)
+    t = t.replace(/&amp;/g, "&").replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16)))
+      .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ");
+  return t.trim(); };
 const al = (x, t) => coz((x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]);
 const ILCE = /denizli|pamukkale|merkezefendi|acıpayam|çivril|tavas|buldan|sarayköy|honaz|çal\b|bozkurt|çameli|serinhisar|babadağ|baklan|beyağaç|bekilli|çardak/i;
 const OZEL = ["Denizli", "Pamukkale", "Merkezefendi", "Acıpayam", "Çivril", "Tavas", "Buldan", "Sarayköy", "Honaz", "Laodikya", "Hierapolis", "Tripolis", "Lykos", "Türkiye", "Avrupa", "Büyükşehir", "Belediyesi", "Ankara", "İzmir", "İstanbul", "Merkez Bankası", "Meteoroloji", "Basket", "Şeb-i Arus"];
@@ -27,7 +31,7 @@ async function sec(urller, { yerel, kotu, iyi, adet }) {
   const xml = await getir(urller); if (!xml) return [];
   const simdi = Date.now(), gorulen = new Set(), L = [];
   for (const x of xml.split("<item>").slice(1)) {
-    let baslik = al(x, "title"), kaynak = al(x, "source") || al(x, "News:Source"); const zaman = Date.parse(al(x, "pubDate")) || 0;
+    let baslik = al(x, "title"), kaynak = (al(x, "source") || al(x, "News:Source")).replace(/\s+on MSN$/i, ""); const zaman = Date.parse(al(x, "pubDate")) || 0;
     if (kaynak && baslik.endsWith(" - " + kaynak)) baslik = baslik.slice(0, -(kaynak.length + 3));
     baslik = baslik.replace(/\s+-\s+[A-ZÇĞİÖŞÜ ]{3,}$/, "").replace(/\s+/g, " ").trim();
     if (!baslik || (yerel && !ILCE.test(baslik)) || kotu.test(baslik) || simdi - zaman > 40 * 3600e3 || baslik.includes("?")) continue;
@@ -43,7 +47,7 @@ async function sec(urller, { yerel, kotu, iyi, adet }) {
 }
 
 export async function onRequestGet({ env }) {
-  const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), ak = "gundem2:" + gun;
+  const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), ak = "gundem3:" + gun;
   if (env.GELEN) { const v = await env.GELEN.get(ak); if (v) return yanit(JSON.parse(v)); }
   const [denizli, turkiye] = await Promise.all([
     sec(["https://news.google.com/rss/search?q=Denizli+when:2d&hl=tr&gl=TR&ceid=TR:tr", "https://www.bing.com/news/search?q=Denizli&format=rss&setlang=tr&cc=TR"], { yerel: true, kotu: KOTU_DNZ, iyi: IYI_DNZ, adet: 2 }),
