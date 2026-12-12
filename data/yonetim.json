@@ -5276,7 +5276,8 @@
    "a": "“Doğan Şarapları Bayii, Hüseyin Topbaş” tabelasını boyayan bir tabelacı."
   },
   "0743": {
-   "a": "“Kalkan Tuhafiye Pazarı, Osman Kalkan ve Oğulları” tabelası ve önündeki gençler."
+   "a": "“Kalkan Tuhafiye Pazarı, Osman Kalkan ve Oğulları” tabelası ve önündeki gençler.",
+   "yil": 1960
   },
   "0744": {
    "a": "“İstiklal, Denizli, 1936” yazılı bir hatıra fotoğrafı; oturan ve ayakta duran erkekler."
@@ -5356,6 +5357,9 @@
   },
   "0014": {
    "yil": 1930
+  },
+  "0773": {
+   "yil": 1970
   }
  },
  "album": {

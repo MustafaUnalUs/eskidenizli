@@ -1,5 +1,26 @@
 [
  {
+  "zaman": "2026-12-12T21:37:45.239Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0743 yılı: 1960 (okur tahmini); No. 0773 yılı: 1970 (okur tahmini)",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0743",
+    "alan": "yil",
+    "deger": "1960",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "0773",
+    "alan": "yil",
+    "deger": "1970",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-10T20:31:25.831Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 3690 yılı: 1980 (okur tahmini); No. 1923 yılı: 1960 (okur tahmini)",
