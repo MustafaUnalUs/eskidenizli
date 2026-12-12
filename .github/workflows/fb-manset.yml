@@ -9,6 +9,10 @@ on:
         description: "Deneme (Facebook'a gönderme, yalnız resmi hazırla)"
         type: boolean
         default: true
+      yalniz_hikaye:
+        description: "Yalnız bugünün hikâyelerini (müzikli video) paylaş; gönderi ve arşiv yok"
+        type: boolean
+        default: false
 
 concurrency: fb-manset
 
@@ -39,9 +43,10 @@ jobs:
           FB_SAYFA_ANAHTARI: ${{ secrets.FB_SAYFA_ANAHTARI }}
           IG_HESAP: ${{ vars.IG_HESAP }}
           DENE: ${{ github.event_name == 'workflow_dispatch' && inputs.dene && '1' || '0' }}
+          YALNIZ_HIKAYE: ${{ github.event_name == 'workflow_dispatch' && inputs.yalniz_hikaye && '1' || '0' }}
         run: python tools/fb_manset_paylas.py
       - name: Günün sayfasını arşive kaydet
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dene) }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.dene || inputs.yalniz_hikaye)) }}
         run: |
           git config user.name "Mustafa Ünal"
           git config user.email "MustafaUnalUs@users.noreply.github.com"

@@ -116,7 +116,7 @@ def ig_video_hikaye(video, anahtar):
     return _istek(f"/{IG}/media_publish", {"access_token": anahtar, "creation_id": kap["id"]})
 
 
-def ekler(resim, yazi, anahtar, gun_iso=None):
+def ekler(resim, yazi, anahtar, gun_iso=None, sadece_hikaye=False):
     """Ana paylaşımdan sonra: Facebook hikâyesi, Instagram gönderisi ve hikâyesi. Biri olmazsa diğerleri sürer.
     Hikâyeler 45 saniyelik müzikli video olarak gider; video olmazsa eskisi gibi resim gider."""
     video = hikaye_videosu(resim, gun_iso)
@@ -136,6 +136,8 @@ def ekler(resim, yazi, anahtar, gun_iso=None):
     if not IG:
         print("IG_HESAP tanımlı değil; Instagram atlandı."); return
     try:
+        if sadece_hikaye:
+            raise RuntimeError("yalnız hikâye istendi, gönderi atlandı")
         _, ig_url = yayinsiz_yukle(cerceve(resim, 1080, 1350), anahtar)
         kap = _istek(f"/{IG}/media", {"access_token": anahtar, "image_url": ig_url, "caption": yazi.replace("Fotoğrafın sayfası, bilgisi ve yorumları: ", "Fotoğrafın sayfası: ")})
         print("Instagram gönderisi:", _istek(f"/{IG}/media_publish", {"access_token": anahtar, "creation_id": kap["id"]}))
@@ -196,7 +198,7 @@ def metin(b):
             f"Her gün arşivden yeni bir manşet: {ADRES}/")
 
 
-def gonder(resim, yazi):
+def gonder(resim, yazi, gun_iso=None):
     anahtar = os.environ.get("FB_SAYFA_ANAHTARI", "").strip()
     if not anahtar:
         print("FB_SAYFA_ANAHTARI henüz tanımlı değil; bugün paylaşılmadı (GitHub deposunun gizli anahtarlarına eklenmeli).")
@@ -214,7 +216,7 @@ def gonder(resim, yazi):
     except urllib.error.HTTPError as e:
         raise SystemExit(f"Facebook paylaşımı reddetti ({e.code}): {e.read()[:400].decode('utf-8', 'replace')}")
     print("Paylaşıldı:", cevap)
-    ekler(resim, yazi, anahtar, (bilgi.get("gun") or {}).get("iso"))
+    ekler(resim, yazi, anahtar, gun_iso)
 
 
 def arsivle(bilgi, resim):
@@ -242,7 +244,20 @@ def arsivle(bilgi, resim):
     print("Arşive kaydedildi:", iso)
 
 
+def yalniz_hikaye():
+    """Günün arşivdeki sayfasından yalnız Facebook ve Instagram hikâyelerini (müzikli video) paylaşır; gönderi ve arşiv yok."""
+    import datetime
+    iso = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).date().isoformat()
+    yol = os.path.join(os.environ.get("DEPO", "."), "static", "manset-arsiv", iso + ".jpg")
+    if not os.path.exists(yol):
+        raise SystemExit("Bugünün sayfası arşivde yok: " + yol)
+    anahtar = os.environ.get("FB_SAYFA_ANAHTARI", "").strip()
+    ekler(open(yol, "rb").read(), "", anahtar, iso, sadece_hikaye=True)
+
+
 def main():
+    if os.environ.get("YALNIZ_HIKAYE") == "1":
+        return yalniz_hikaye()
     bilgi, resim = asyncio.run(hazirla())
     if not bilgi["baslik"] or len(resim) < 50000:
         raise SystemExit("Manşet ya da resim alınamadı: " + json.dumps(bilgi, ensure_ascii=False))
@@ -262,7 +277,7 @@ def main():
         arsivle(bilgi, resim)  # önce arşiv: paylaşım aksasa da günün sayfası kaybolmasın
     except Exception as e:
         print("Arşive kaydedilemedi:", e)
-    gonder(resim, yazi)
+    gonder(resim, yazi, (bilgi.get("gun") or {}).get("iso"))
 
 
 if __name__ == "__main__":
