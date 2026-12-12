@@ -69,14 +69,70 @@ def yayinsiz_yukle(resim, anahtar):
     return fid, (max(resimler, key=lambda r: r.get("width", 0))["source"] if resimler else None)
 
 
-def ekler(resim, yazi, anahtar):
-    """Ana paylaşımdan sonra: Facebook hikâyesi, Instagram gönderisi ve hikâyesi. Biri olmazsa diğerleri sürer."""
-    hikaye = cerceve(resim, 1080, 1920, "GÜNÜN SAYISI", "eskidenizli.com")
+def hikaye_videosu(resim, gun_iso=None):
+    """45 saniyelik müzikli hikâye videosu (tools/hikaye_video.py). Olmazsa None döner."""
+    import datetime, tempfile
     try:
-        fid, hikaye_url = yayinsiz_yukle(hikaye, anahtar)
-        print("Facebook hikâyesi:", _istek(f"/{SAYFA}/photo_stories", {"access_token": anahtar, "photo_id": fid}))
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import hikaye_video
+        d = tempfile.mkdtemp(); sayfa = os.path.join(d, "sayfa.jpg"); cikti = os.path.join(d, "hikaye.mp4")
+        open(sayfa, "wb").write(resim)
+        kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        gun = datetime.date.fromisoformat(gun_iso) if gun_iso else None
+        hikaye_video.uret(sayfa, cikti, os.path.join(kok, "static", "img", "logo-objektif-512.webp"), gun)
+        return open(cikti, "rb").read()
     except Exception as e:
-        hikaye_url = None; print("Facebook hikâyesi paylaşılamadı:", e)
+        print("Hikâye videosu üretilemedi, resimli hikâyeye dönülecek:", e)
+        return None
+
+
+def _ham_yukle(url, veri, anahtar, ek_baslik=None):
+    """Meta'nın yükleme sunucusuna (rupload) videoyu tek parça gönderir."""
+    b = {"Authorization": f"OAuth {anahtar}", "offset": "0", "file_size": str(len(veri)), "Content-Type": "application/octet-stream"}
+    b.update(ek_baslik or {})
+    try:
+        return json.load(urllib.request.urlopen(urllib.request.Request(url, data=veri, headers=b, method="POST"), timeout=300))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Yükleme reddedildi ({e.code}): {e.read()[:400].decode('utf-8', 'replace')}")
+
+
+def fb_video_hikaye(video, anahtar):
+    bas = _istek(f"/{SAYFA}/video_stories", {"access_token": anahtar, "upload_phase": "start"})
+    _ham_yukle(bas["upload_url"], video, anahtar)
+    return _istek(f"/{SAYFA}/video_stories", {"access_token": anahtar, "upload_phase": "finish", "video_id": bas["video_id"]})
+
+
+def ig_video_hikaye(video, anahtar):
+    import time
+    kap = _istek(f"/{IG}/media", {"access_token": anahtar, "media_type": "STORIES", "upload_type": "resumable"})
+    _ham_yukle(kap.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{kap['id']}", video, anahtar)
+    for _ in range(40):  # Instagram videoyu işleyene kadar bekle (en çok ~4 dk)
+        durum = _al(f"/{kap['id']}", fields="status_code", access_token=anahtar).get("status_code")
+        if durum == "FINISHED":
+            break
+        if durum == "ERROR":
+            raise RuntimeError("Instagram videoyu işleyemedi")
+        time.sleep(6)
+    return _istek(f"/{IG}/media_publish", {"access_token": anahtar, "creation_id": kap["id"]})
+
+
+def ekler(resim, yazi, anahtar, gun_iso=None):
+    """Ana paylaşımdan sonra: Facebook hikâyesi, Instagram gönderisi ve hikâyesi. Biri olmazsa diğerleri sürer.
+    Hikâyeler 45 saniyelik müzikli video olarak gider; video olmazsa eskisi gibi resim gider."""
+    video = hikaye_videosu(resim, gun_iso)
+    hikaye = cerceve(resim, 1080, 1920, "GÜNÜN SAYISI", "eskidenizli.com")
+    hikaye_url = None
+    try:
+        if not video:
+            raise RuntimeError("video yok")
+        print("Facebook video hikâyesi:", fb_video_hikaye(video, anahtar))
+    except Exception as e:
+        print("Facebook video hikâyesi olmadı, resim deneniyor:", e)
+        try:
+            fid, hikaye_url = yayinsiz_yukle(hikaye, anahtar)
+            print("Facebook hikâyesi:", _istek(f"/{SAYFA}/photo_stories", {"access_token": anahtar, "photo_id": fid}))
+        except Exception as e2:
+            print("Facebook hikâyesi paylaşılamadı:", e2)
     if not IG:
         print("IG_HESAP tanımlı değil; Instagram atlandı."); return
     try:
@@ -86,11 +142,18 @@ def ekler(resim, yazi, anahtar):
     except Exception as e:
         print("Instagram gönderisi paylaşılamadı:", e)
     try:
-        if hikaye_url:
+        if not video:
+            raise RuntimeError("video yok")
+        print("Instagram video hikâyesi:", ig_video_hikaye(video, anahtar))
+    except Exception as e:
+        print("Instagram video hikâyesi olmadı, resim deneniyor:", e)
+        try:
+            if not hikaye_url:
+                _, hikaye_url = yayinsiz_yukle(hikaye, anahtar)
             kap = _istek(f"/{IG}/media", {"access_token": anahtar, "image_url": hikaye_url, "media_type": "STORIES"})
             print("Instagram hikâyesi:", _istek(f"/{IG}/media_publish", {"access_token": anahtar, "creation_id": kap["id"]}))
-    except Exception as e:
-        print("Instagram hikâyesi paylaşılamadı:", e)
+        except Exception as e2:
+            print("Instagram hikâyesi paylaşılamadı:", e2)
 
 
 async def hazirla():
@@ -151,7 +214,7 @@ def gonder(resim, yazi):
     except urllib.error.HTTPError as e:
         raise SystemExit(f"Facebook paylaşımı reddetti ({e.code}): {e.read()[:400].decode('utf-8', 'replace')}")
     print("Paylaşıldı:", cevap)
-    ekler(resim, yazi, anahtar)
+    ekler(resim, yazi, anahtar, (bilgi.get("gun") or {}).get("iso"))
 
 
 def arsivle(bilgi, resim):
@@ -190,6 +253,8 @@ def main():
         open("manset.txt", "w", encoding="utf-8").write(yazi)
         open("hikaye.jpg", "wb").write(cerceve(resim, 1080, 1920, "GÜNÜN SAYISI", "eskidenizli.com"))
         open("instagram.jpg", "wb").write(cerceve(resim, 1080, 1350))
+        v = hikaye_videosu(resim, (bilgi.get("gun") or {}).get("iso"))
+        if v: open("hikaye.mp4", "wb").write(v)
         json.dump(bilgi, open("manset.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("Deneme: Facebook'a gönderilmedi.")
         return

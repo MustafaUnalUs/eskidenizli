@@ -24,13 +24,16 @@ jobs:
         with:
           sparse-checkout: |
             tools/fb_manset_paylas.py
+            tools/hikaye_video.py
+            tools/muzik
+            static/img/logo-objektif-512.webp
             static/manset-arsiv
             data/manset-arsiv
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install playwright==1.49.1 pillow && python -m playwright install --with-deps chromium
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install playwright==1.49.1 pillow && python -m playwright install --with-deps chromium
       - name: Manşeti hazırla ve paylaş
         env:
           FB_SAYFA_ANAHTARI: ${{ secrets.FB_SAYFA_ANAHTARI }}
@@ -55,4 +58,5 @@ jobs:
             manset.txt
             manset.json
             hikaye.jpg
+            hikaye.mp4
             instagram.jpg
