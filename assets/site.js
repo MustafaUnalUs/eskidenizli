@@ -237,11 +237,11 @@ window.addEventListener("load", () => {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(h);
-  const renk = { sehir: "#a8432a", antik: "#1d3349", ilce: "#6c5a3d" };
+  const renk = { sehir: "#B51F25", antik: "#1d3349", ilce: "#6c5a3d" };
   const sinir = [];
   pinler.forEach((p) => {
     const r = Math.max(7, Math.min(18, 5 + Math.sqrt(p.n) * 1.1));
-    const m = L.circleMarker(p.k, { radius: r, color: "#fff", weight: 2, fillColor: renk[p.t] || "#a8432a", fillOpacity: .9 }).addTo(h);
+    const m = L.circleMarker(p.k, { radius: r, color: "#fff", weight: 2, fillColor: renk[p.t] || "#B51F25", fillOpacity: .9 }).addTo(h);
     const a = document.createElement("a");
     a.href = p.u; a.textContent = `${p.ad} · ${p.n} fotoğraf →`;
     m.bindPopup(a);
@@ -959,7 +959,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     }
   };
   async function yap() {
-    const W = 1080, H = 1680, P = 64, KR = "#B3261E", LV = "#16243A", KG = "#F4F1EA";
+    const W = 1080, H = 1680, P = 64, KR = "#B51F25", LV = "#16243A", KG = "#F4F1EA";
     const m = document.querySelector("[data-gz-manset]");
     const bas = metin(m.querySelector("[data-gz-baslik]").textContent), alt = metin(m.querySelector("[data-gz-k]").textContent);
     const no = metin(m.querySelector("[data-gz-no]").textContent), img = m.querySelector("[data-gz-img]");
@@ -1099,7 +1099,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
 
   // Yazdır: bilgisayarda tarayıcının yazdırma penceresi; telefonda (iPhone'da uygulama içinde yazdırma çalışmaz) A4 resmi paylaş menüsüne gider, oradan Yazdır seçilir
   async function yapA4() {
-    const W = 1240, H = 1754, P = 70, KR = "#B3261E", LV = "#16243A", SL = "#4A5363";
+    const W = 1240, H = 1754, P = 70, KR = "#B51F25", LV = "#16243A", SL = "#4A5363";
     const m = document.querySelector("[data-gz-manset]");
     const bas = metin(m.querySelector("[data-gz-baslik]").textContent), alt = metin(m.querySelector("[data-gz-k]").textContent);
     const no = metin(m.querySelector("[data-gz-no]").textContent), img = m.querySelector("[data-gz-img]");
