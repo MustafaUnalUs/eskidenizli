@@ -1074,3 +1074,12 @@ span.gs-pdf { color: var(--ikincil, #4A5363); font-weight: 400; font-style: ital
 .gs-liste img { width: 100%; height: auto; aspect-ratio: 1080 / 1680; object-fit: cover; outline: 1px solid rgba(0,0,0,.15); }
 .gs-liste a[aria-current] img { outline: 3px solid var(--gk); }
 @media (max-width: 520px) { .gs-ust { grid-template-columns: 1fr 1fr; } .gs-bilgi { grid-column: 1 / -1; grid-row: 1; } }
+
+/* Koyu mod: logo kırmızısıyla küçük başlıklar daha büyük ve kalın (okunurluk) */
+:root[data-tema="koyu"] .gz-ust-baslik, :root[data-tema="koyu"] .gz-onceki h2 { font-size: .86rem; font-weight: 800; letter-spacing: .16em; }
+:root[data-tema="koyu"] .gz-kulak { font-weight: 700; font-size: .82rem; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="acik"]) .gz-ust-baslik, :root:not([data-tema="acik"]) .gz-onceki h2 { font-size: .86rem; font-weight: 800; letter-spacing: .16em; }
+  :root:not([data-tema="acik"]) .gz-kulak { font-weight: 700; font-size: .82rem; }
+}
+@media (max-width: 640px) { :root .gz-kulak { font-size: .5rem !important; } }
