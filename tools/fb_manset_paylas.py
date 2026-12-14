@@ -51,11 +51,17 @@ def _istek(yol, alanlar, dosya=None):
     if dosya:
         parca.append(f'--{sinir}\r\nContent-Disposition: form-data; name="source"; filename="resim.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode() + dosya + b"\r\n")
     parca.append(f"--{sinir}--\r\n".encode())
-    istek = urllib.request.Request(GRAPH + yol, data=b"".join(parca), headers={"Content-Type": f"multipart/form-data; boundary={sinir}"}, method="POST")
-    try:
-        return json.load(urllib.request.urlopen(istek, timeout=120))
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Facebook reddetti ({e.code}): {e.read()[:400].decode('utf-8', 'replace')}")
+    import time
+    for deneme in range(3):  # Meta ara sıra "geçici hata" (500, is_transient) veriyor: 20 ve 40 sn sonra yeniden dener
+        istek = urllib.request.Request(GRAPH + yol, data=b"".join(parca), headers={"Content-Type": f"multipart/form-data; boundary={sinir}"}, method="POST")
+        try:
+            return json.load(urllib.request.urlopen(istek, timeout=120))
+        except urllib.error.HTTPError as e:
+            govde = e.read()[:400].decode("utf-8", "replace")
+            if deneme < 2 and (e.code >= 500 or '"is_transient":true' in govde):
+                print(f"Geçici Meta hatası ({e.code}), {20 * (deneme + 1)} sn sonra yeniden denenecek: {govde[:160]}")
+                time.sleep(20 * (deneme + 1)); continue
+            raise RuntimeError(f"Facebook reddetti ({e.code}): {govde}")
 
 
 def _al(yol, **q):
@@ -97,9 +103,26 @@ def _ham_yukle(url, veri, anahtar, ek_baslik=None):
 
 
 def fb_video_hikaye(video, anahtar):
+    """Videoyu Facebook hikâyesi olarak gönderir ve Facebook işleyip yayınlayana kadar bekler.
+    "Video is Processing" cevabı yayınlandı demek değil; işleme hata verirse istisna atar (resimli hikâyeye dönülür)."""
+    import time
     bas = _istek(f"/{SAYFA}/video_stories", {"access_token": anahtar, "upload_phase": "start"})
     _ham_yukle(bas["upload_url"], video, anahtar)
-    return _istek(f"/{SAYFA}/video_stories", {"access_token": anahtar, "upload_phase": "finish", "video_id": bas["video_id"]})
+    son = _istek(f"/{SAYFA}/video_stories", {"access_token": anahtar, "upload_phase": "finish", "video_id": bas["video_id"]})
+    durum = {}
+    for _ in range(30):  # en çok ~5 dk
+        time.sleep(10)
+        try:
+            durum = _al(f"/{bas['video_id']}", fields="status", access_token=anahtar).get("status") or {}
+        except Exception as e:
+            print("Video durumu okunamadı:", e); continue
+        vs = durum.get("video_status"); yay = (durum.get("publishing_phase") or {}).get("status")
+        if vs == "error" or yay == "error" or (durum.get("processing_phase") or {}).get("status") == "error":
+            raise RuntimeError(f"Facebook videoyu işleyemedi: {json.dumps(durum)[:300]}")
+        if vs == "ready" and yay in (None, "complete"):
+            print("Facebook video hikâyesi yayında."); return son
+    print("Facebook video hikâyesi hâlâ işleniyor (5 dk doldu); durum:", json.dumps(durum)[:300])
+    return son
 
 
 def ig_video_hikaye(video, anahtar):
@@ -119,20 +142,26 @@ def ig_video_hikaye(video, anahtar):
 def ekler(resim, yazi, anahtar, gun_iso=None, sadece_hikaye=False):
     """Ana paylaşımdan sonra: Facebook hikâyesi, Instagram gönderisi ve hikâyesi. Biri olmazsa diğerleri sürer.
     Hikâyeler 45 saniyelik müzikli video olarak gider; video olmazsa eskisi gibi resim gider."""
+    hedef = os.environ.get("HIKAYE_HEDEF", "ikisi")  # ikisi | facebook | instagram (yalnız hikâye modunda)
     video = hikaye_videosu(resim, gun_iso)
     hikaye = cerceve(resim, 1080, 1920, "GÜNÜN SAYISI", "eskidenizli.com")
     hikaye_url = None
-    try:
+    if sadece_hikaye and hedef == "instagram":
+        print("Facebook hikâyesi atlandı (yalnız Instagram istendi).")
+    else:
+      try:
         if not video:
             raise RuntimeError("video yok")
         print("Facebook video hikâyesi:", fb_video_hikaye(video, anahtar))
-    except Exception as e:
+      except Exception as e:
         print("Facebook video hikâyesi olmadı, resim deneniyor:", e)
         try:
             fid, hikaye_url = yayinsiz_yukle(hikaye, anahtar)
             print("Facebook hikâyesi:", _istek(f"/{SAYFA}/photo_stories", {"access_token": anahtar, "photo_id": fid}))
         except Exception as e2:
             print("Facebook hikâyesi paylaşılamadı:", e2)
+    if sadece_hikaye and hedef == "facebook":
+        print("Instagram atlandı (yalnız Facebook istendi)."); return
     if not IG:
         print("IG_HESAP tanımlı değil; Instagram atlandı."); return
     try:
@@ -255,7 +284,24 @@ def yalniz_hikaye():
     ekler(open(yol, "rb").read(), "", anahtar, iso, sadece_hikaye=True)
 
 
+def kontrol():
+    """Yalnız okur: sayfanın son hikâyelerini ve durumlarını yazar; hiçbir şey paylaşmaz."""
+    anahtar = os.environ.get("FB_SAYFA_ANAHTARI", "").strip()
+    try:
+        print("Facebook sayfa hikâyeleri:", json.dumps(_al(f"/{SAYFA}/stories", access_token=anahtar), ensure_ascii=False)[:1500])
+    except Exception as e:
+        print("Facebook hikâyeleri okunamadı:", e)
+    if IG:
+        try:
+            print("Instagram hikâyeleri:", json.dumps(_al(f"/{IG}/stories", fields="id,media_type,timestamp", access_token=anahtar), ensure_ascii=False)[:800])
+            print("Instagram son gönderiler:", json.dumps(_al(f"/{IG}/media", fields="id,timestamp,caption", limit=3, access_token=anahtar), ensure_ascii=False)[:800])
+        except Exception as e:
+            print("Instagram okunamadı:", e)
+
+
 def main():
+    if os.environ.get("KONTROL") == "1":
+        return kontrol()
     if os.environ.get("YALNIZ_HIKAYE") == "1":
         return yalniz_hikaye()
     bilgi, resim = asyncio.run(hazirla())

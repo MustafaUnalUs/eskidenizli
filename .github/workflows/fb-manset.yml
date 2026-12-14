@@ -13,6 +13,15 @@ on:
         description: "Yalnız bugünün hikâyelerini (müzikli video) paylaş; gönderi ve arşiv yok"
         type: boolean
         default: false
+      hedef:
+        description: "Yalnız hikâye modunda nereye: ikisi / facebook / instagram"
+        type: choice
+        options: [ikisi, facebook, instagram]
+        default: ikisi
+      kontrol:
+        description: "Yalnız kontrol: son hikâyeleri ve gönderileri listele, hiçbir şey paylaşma"
+        type: boolean
+        default: false
 
 concurrency: fb-manset
 
@@ -44,9 +53,11 @@ jobs:
           IG_HESAP: ${{ vars.IG_HESAP }}
           DENE: ${{ github.event_name == 'workflow_dispatch' && inputs.dene && '1' || '0' }}
           YALNIZ_HIKAYE: ${{ github.event_name == 'workflow_dispatch' && inputs.yalniz_hikaye && '1' || '0' }}
+          HIKAYE_HEDEF: ${{ github.event_name == 'workflow_dispatch' && inputs.hedef || 'ikisi' }}
+          KONTROL: ${{ github.event_name == 'workflow_dispatch' && inputs.kontrol && '1' || '0' }}
         run: python tools/fb_manset_paylas.py
       - name: Günün sayfasını arşive kaydet
-        if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.dene || inputs.yalniz_hikaye)) }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.dene || inputs.yalniz_hikaye || inputs.kontrol)) }}
         run: |
           git config user.name "Mustafa Ünal"
           git config user.email "MustafaUnalUs@users.noreply.github.com"
