@@ -119,7 +119,7 @@ def govde_html(d, foto, E):
     h1 = E(d["baslik"])
     if d.get("vurgu") and E(d["vurgu"]) in h1:
         h1 = h1.replace(E(d["vurgu"]), f"<em>{E(d['vurgu'])}</em>", 1)
-    return (f'<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya">{UST.get(d.get("ust"), UST["dizin"])}</p>\n  <h1>{h1}</h1>\n'
+    return (f'<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya">{UST.get(d.get("ust"), UST["dizin"])}</p>\n  <h1>{h1}</h1>\n  <p class="kucuk ar-kunye">Araştırma ve derleme: Eski Denizli | Yayına hazırlayan: Mustafa Ünal</p>\n'
             + "".join(x + "\n" for x in bas) + "</header>\n\n" + "\n\n".join("\n".join(s) + "\n</section>" for s in bolumler) + "\n")
 
 

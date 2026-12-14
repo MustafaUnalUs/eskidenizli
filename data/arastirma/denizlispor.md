@@ -50,11 +50,11 @@ Denizlispor 1982–83 sezonunun sonunda, o günün en üst kademesi olan Türkiy
 
 ## Stadın kapısı, tribün ve gazete
 
-1986 tarihli stat fotoğrafı, Denizlispor’un ilk üst lig dönemindeki evini gösteriyor. Bir başka karede takım tünelden çıkarken çevresinde bir kalabalık var. Foto Dursun imzalı maç fotoğrafında ise topla buluşan kalecinin arkasını tribünler dolduruyor. Maçların skoru unutulsa da bu üç fotoğraf, stattaki futbolun sahanın dışında nereye taştığını gösteriyor. [Kaynak 1](/fotograflar/denizlispor-ve-spor/)
+1986 tarihli stat fotoğrafı, Denizlispor’un ilk üst lig dönemindeki evini gösteriyor. Mustafa Ünal bu fotoğrafı 1986’da, lise öğrencisiyken kaldığı Vakıflar Öğrenci Yurdu’nun penceresinden çekti. Bir başka karede takım tünelden çıkarken çevresinde bir kalabalık var. Foto Dursun imzalı maç fotoğrafında ise topla buluşan kalecinin arkasını tribünler dolduruyor. Maçların skoru unutulsa da bu üç fotoğraf, stattaki futbolun sahanın dışında nereye taştığını gösteriyor. [Kaynak 1](/fotograflar/denizlispor-ve-spor/)
 
 Arşivde 10 Mart 1985 tarihli bir gazete kupürü de var: rakip Fenerbahçe, sonuç 0–0. 1990’ların Can Mensucat formalı takım fotoğrafı ile tarih verilmeyen tribün ve futbolcu posterleri karesi, kulüp tarihine başka bir gözle bakmayı sağlıyor. Bu malzeme bir araya gelince, kentin takımı yalnız lig cetvelinde değil; gazete sayfasında, yerel firma adında, oyuncunun posterinde ve maç günü biriken kalabalıkta da karşımıza çıkıyor. [Kaynak 1](/fotograflar/denizlispor-ve-spor/)
 
-[foto 0195: Denizli Atatürk Stadı, 1986.]
+[foto 0195: Denizli Atatürk Stadı, 1986. Vakıflar Öğrenci Yurdu’nun penceresinden. Fotoğraf: Mustafa Ünal.]
 [foto 1178: Sahaya çıkan Denizlispor oyuncuları ve tünel ağzındaki kalabalık, 1980’ler.]
 
 [foto 1180: Kaleci ve dolu tribünler. Foto Dursun, İzmir.]

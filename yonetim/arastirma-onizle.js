@@ -63,7 +63,7 @@
     if (acik) bolumler.push(acik);
     let h1 = E(d.baslik);
     if (d.vurgu && h1.includes(E(d.vurgu))) h1 = h1.replace(E(d.vurgu), `<em>${E(d.vurgu)}</em>`);
-    return `<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya">${UST[d.ust] || UST.dizin}</p>\n  <h1>${h1}</h1>\n`
+    return `<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya">${UST[d.ust] || UST.dizin}</p>\n  <h1>${h1}</h1>\n  <p class="kucuk ar-kunye">Araştırma ve derleme: Eski Denizli | Yayına hazırlayan: Mustafa Ünal</p>\n`
       + bas.map((x) => x + "\n").join("") + "</header>\n\n" + bolumler.map((s) => s.join("\n") + "\n</section>").join("\n\n") + "\n";
   }
 
