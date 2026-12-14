@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "134"
+ASSET_V = "135"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -386,6 +386,7 @@ def build_home():
   <p class="gz-slogan">Denizli’nin ortak hafızası<span class="gz-s2"> · Fotoğraf, hatıra ve havadis</span></p>
   <div class="gz-serit"><span data-gz-tarih>{GZ_TARIH}</span><span class="gz-sayi"><span data-gz-yil>Yıl {GZ_YIL}</span> · <span data-gz-sayi>Sayı {nokta(GZ_SAYI)}</span></span><span class="gz-hava" data-gz-hava hidden></span><span class="gz-www">www.eskidenizli.com</span></div>
   <div class="gz-izgara">
+    <div class="gz-sol">
     <figure class="gz-mansat" data-gz-manset>
       <p class="gz-ust-baslik">Günün fotoğrafı · <span data-gz-no>No. {gm["no"]}</span></p>
       <h2 class="gz-manset" data-gz-baslik>{E(gm["b"])}</h2>
@@ -395,6 +396,8 @@ def build_home():
       <p class="gz-araclar"><button type="button" data-gz-paylas>Manşeti paylaş</button><button type="button" data-gz-yazdir>Bu sayıyı yazdır</button><a href="/gecmis-sayilar/">Geçmiş sayılar</a><span class="gz-pdurum" role="status" aria-live="polite"></span></p>
       <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
     </figure>
+    {sehir.dosya_blok({f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
+    </div>
     <section class="gz-onceki" data-gz-onceki aria-labelledby="on-b" hidden>
     <h2 id="on-b">Önceki sayıların manşetleri</h2>
     <ol></ol>

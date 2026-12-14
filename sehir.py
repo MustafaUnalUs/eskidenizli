@@ -69,7 +69,6 @@ ILLUS = {
 
 def ana_blok(D, no_id, MEDYA, E):
     """Ana sayfa: kısa, fotoğraflı içindekiler listesi (sepya küçük resim + başlık + tek satır)."""
-    from arastirma import DOSYALAR
     def satir(yol, no, ad, alt, ek=""):
         img = f'<img src="{MEDYA}/k/{no_id[no]}.webp" alt="" loading="lazy">' if no in no_id else ""
         return (f'<a class="sh-etiket{ek}" href="{yol}"><span class="sh-yazi"><b>{E(ad)}</b><span>{E(alt)}</span></span>{img}</a>')
@@ -81,8 +80,7 @@ def ana_blok(D, no_id, MEDYA, E):
     return f"""<section class="ana-blok sehir-blok" aria-labelledby="sh-baslik">
   <h2 id="sh-baslik">Şehrin hafızası</h2>
   <div class="sh-etiketler">{sat}</div>
-</section>
-{dosya_blok(no_id, MEDYA, E)}"""
+</section>"""
 
 
 def dosya_seridi(E, haric=None):
@@ -96,7 +94,7 @@ def dosya_blok(no_id, MEDYA, E):
     kart = "".join(f'<a class="ar-ana-kart" href="{u}"><img src="{MEDYA}/k/{no_id[n]}.webp" alt="" loading="lazy">'
                    f'<span class="ar-ana-ic"><small>Araştırma dosyası</small><b>{E(t)}</b><span>{E(a)}</span></span></a>'
                    for u, t, n, a in reversed(DOSYALAR) if n in no_id)
-    return f"""<section class="ana-blok ar-ana" aria-labelledby="ar-baslik">
+    return f"""<section class="ar-ana gz-arastirma" aria-labelledby="ar-baslik">
   <div class="ar-ana-bas"><h2 id="ar-baslik">Araştırma dosyaları</h2><a href="/arastirma/">{len(DOSYALAR)} dosyanın hepsi →</a></div>
   <p class="ar-ana-giris">Kaybolan yapıların ve değişen sokakların hikâyesi; eski fotoğraflar, devlet belgeleri ve kaynaklarla.</p>
   <div class="ar-ana-kartlar">{kart}</div>
