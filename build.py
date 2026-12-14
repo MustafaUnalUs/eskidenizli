@@ -398,11 +398,7 @@ def build_home():
     </figure>
     {sehir.dosya_blok({f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
     </div>
-    <section class="gz-onceki" data-gz-onceki aria-labelledby="on-b" hidden>
-    <h2 id="on-b">Önceki sayıların manşetleri</h2>
-    {sehir.kart_gezinme("onceki-manset-kartlar", "manşet")}
-    <ol id="onceki-manset-kartlar" class="yatay-kartlar" tabindex="0" aria-label="Yatay kaydırılabilir eski manşetler"></ol>
-  </section>
+    {ana_gecmis_gazeteler(_b)}
     <div class="gz-sag">
     <aside class="defter" aria-labelledby="df-b" data-defter>
       <p class="gz-ust-baslik">Ziyaretçi defteri</p>
@@ -759,10 +755,34 @@ def build_cevrimdisi():
     PAGES.remove("/cevrimdisi")
 
 
+def manset_arsiv_kayitlari():
+    kayitlar = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (DATA / "manset-arsiv").glob("*.json")), key=lambda k: k["gun"], reverse=True) if (DATA / "manset-arsiv").exists() else []
+    return [k for k in kayitlar if (STATIC / "manset-arsiv" / (k["gun"] + ".jpg")).exists()]
+
+
+def ana_gecmis_gazeteler(bugun):
+    kayitlar = [k for k in manset_arsiv_kayitlari() if k["gun"] < bugun.isoformat()][:6]
+    if not kayitlar:
+        return ""
+    kartlar = []
+    for k in kayitlar:
+        gun = k["gun"]
+        y, a, g = map(int, gun.split("-"))
+        tarih = f"{g} {AY[a - 1]} {y}"
+        kapak = f"/manset-arsiv/k/{gun}.webp"
+        if not (STATIC / kapak.lstrip("/")).exists():
+            kapak = f"/manset-arsiv/{gun}.jpg"
+        kartlar.append(f'<li><a href="/gecmis-sayilar/#{gun}"><img src="{kapak}" alt="{tarih} tarihli Eski Denizli gazete sayfası" loading="lazy" width="150" height="233"><small>{tarih}</small><span>{E(k.get("baslik") or "Gazeteyi aç")}</span></a></li>')
+    return f"""<section class="gz-onceki gz-gazete-arsivi" aria-labelledby="on-b">
+    <div class="ar-ana-bas"><h2 id="on-b">Önceki sayıların manşetleri</h2><a href="/gecmis-sayilar/">Bütün sayılar →</a></div>
+    {sehir.kart_gezinme("onceki-manset-kartlar", "gazete sayfası")}
+    <ol id="onceki-manset-kartlar" class="yatay-kartlar" tabindex="0" aria-label="Yatay kaydırılabilir gazete sayfaları">{"".join(kartlar)}</ol>
+  </section>"""
+
+
 def build_gecmis():
     """/gecmis-sayilar/: her sabah paylaşılan gazete sayfalarının arşivi (tools/fb_manset_paylas.py kaydeder)."""
-    kayitlar = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (DATA / "manset-arsiv").glob("*.json")), key=lambda k: k["gun"], reverse=True) if (DATA / "manset-arsiv").exists() else []
-    kayitlar = [k for k in kayitlar if (STATIC / "manset-arsiv" / (k["gun"] + ".jpg")).exists()]
+    kayitlar = manset_arsiv_kayitlari()
     if not kayitlar:
         return
     def gun_adi(k):

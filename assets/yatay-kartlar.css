@@ -20,3 +20,7 @@
 @media screen and (max-width:899px) { .gz-onceki .yatay-kartlar li { flex-basis:44%; } }
 @media screen and (max-width:560px) { .gz-onceki .yatay-kartlar li { flex-basis:62%; } }
 @media print { .ar-ana-gezinme { display:none !important; } }
+
+.gz-gazete-arsivi .yatay-kartlar img { display:block; width:100%; height:auto; aspect-ratio:1080 / 1680 !important; object-fit:contain; filter:none; background:var(--kagit); }
+.gz-gazete-arsivi .ar-ana-bas { margin-bottom:.45rem; }
+.gz-gazete-arsivi .ar-ana-bas a { font-size:.9rem; }
