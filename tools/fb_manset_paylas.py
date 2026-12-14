@@ -58,7 +58,9 @@ def _istek(yol, alanlar, dosya=None):
             return json.load(urllib.request.urlopen(istek, timeout=120))
         except urllib.error.HTTPError as e:
             govde = e.read()[:400].decode("utf-8", "replace")
-            if deneme < 2 and (e.code >= 500 or '"is_transient":true' in govde):
+            # Yayınlayan çağrılar yeniden denenmez: Meta 500 verip yine de yayınlayabiliyor (çift paylaşım olmasın)
+            yayinlar = yol.endswith(("media_publish", "photo_stories", "video_stories"))
+            if deneme < 2 and not yayinlar and (e.code >= 500 or '"is_transient":true' in govde):
                 print(f"Geçici Meta hatası ({e.code}), {20 * (deneme + 1)} sn sonra yeniden denenecek: {govde[:160]}")
                 time.sleep(20 * (deneme + 1)); continue
             raise RuntimeError(f"Facebook reddetti ({e.code}): {govde}")
