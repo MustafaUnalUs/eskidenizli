@@ -726,9 +726,19 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   b.addEventListener("click", async () => {
     const url = location.href.split("#")[0];
     const baslik = document.title;
-    if (navigator.share) { try { await navigator.share({ title: baslik, url: url }); } catch (e) {} return; }
-    try { await navigator.clipboard.writeText(url); bildir("Bağlantı kopyalandı. İstediğiniz yere yapıştırabilirsiniz."); }
-    catch (e) { window.open("https://wa.me/?text=" + encodeURIComponent(baslik + " " + url), "_blank", "noopener"); }
+    const etiket = b.dataset.paylasEtiketi;
+    const metin = etiket ? etiket + "\n\n" + baslik : "";
+    const kopya = metin ? metin + "\n" + url : url;
+    if (navigator.share) {
+      try { await navigator.share(metin ? { title: baslik, text: metin, url } : { title: baslik, url }); } catch (e) {}
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(kopya);
+      bildir(metin ? "Paylaşım metni ve bağlantı kopyalandı." : "Bağlantı kopyalandı. İstediğiniz yere yapıştırabilirsiniz.");
+    } catch (e) {
+      window.open("https://wa.me/?text=" + encodeURIComponent(metin ? kopya : baslik + " " + url), "_blank", "noopener");
+    }
   });
 })();
 

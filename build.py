@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "130"
+ASSET_V = "131"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -65,6 +65,8 @@ def foto_ad(f):
 
 def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_bas="", lang="tr"):
     full = title if title == S["baslik"] else f"{title} · {S['baslik']}"
+    paylas_etiketi = "ARAŞTIRMA DOSYASI" if path.startswith("/arastirma/") and path != "/arastirma/" else ""
+    paylas_basligi = f"{paylas_etiketi} · {full}" if paylas_etiketi else full
     desc = desc or S["aciklama"]
     geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Geri</span></a>')
@@ -90,7 +92,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{"en_GB" if lang == "en" else "tr_TR"}">
 <meta property="og:site_name" content="Eski Denizli">
-<meta property="og:title" content="{E(full)}">
+<meta property="og:title" content="{E(paylas_basligi)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{ORIGIN}{path}">
 {og_meta}
@@ -113,7 +115,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust">
   <div class="ust-ic">
-    <div class="ust-araclar"><button type="button" class="tema paylas-dugme" id="paylas-dugme" aria-label="Bu sayfayı paylaş" title="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></button><button type="button" class="tema yazi-dugme" id="yazi-dugme" aria-pressed="false" aria-label="Yazıları büyüt" title="Yazıları büyüt"><span aria-hidden="true">A<small>A</small></span></button><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
+    <div class="ust-araclar"><button type="button" class="tema paylas-dugme" id="paylas-dugme" data-paylas-etiketi="{E(paylas_etiketi)}" aria-label="Bu sayfayı paylaş" title="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></button><button type="button" class="tema yazi-dugme" id="yazi-dugme" aria-pressed="false" aria-label="Yazıları büyüt" title="Yazıları büyüt"><span aria-hidden="true">A<small>A</small></span></button><a class="tema" href="/ara/" aria-label="Arşivde ara" title="Arşivde ara">{IC['ara']}</a>
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button>
     <button type="button" class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="tum-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button></div>
     {geri}<a class="marka" href="/"><img src="/img/logo-objektif-128.webp?v={ASSET_V}" srcset="/img/logo-objektif-128.webp?v={ASSET_V} 1x, /img/logo-objektif-256.webp?v={ASSET_V} 2x" alt="" width="56" height="56"><span>Eski Denizli</span></a>
