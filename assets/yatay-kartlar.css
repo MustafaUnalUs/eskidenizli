@@ -10,3 +10,13 @@
 .yatay-kartlar:focus-visible { outline:2px solid var(--vurgu); outline-offset:2px; }
 @media (max-width:899px) { .pop-liste.yatay-kartlar .pop-kart { flex-basis:44%; } }
 @media (max-width:560px) { .pop-liste.yatay-kartlar .pop-kart { flex-basis:62%; } }
+
+@media screen {
+  .gz-onceki { min-width:0; }
+  .gz-onceki .yatay-kartlar { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; gap:14px; padding-bottom:4px; }
+  .gz-onceki .yatay-kartlar::-webkit-scrollbar { display:none; }
+  .gz-onceki .yatay-kartlar li { flex:0 0 31%; min-width:0; padding-left:0; border-left:0; scroll-snap-align:start; }
+}
+@media screen and (max-width:899px) { .gz-onceki .yatay-kartlar li { flex-basis:44%; } }
+@media screen and (max-width:560px) { .gz-onceki .yatay-kartlar li { flex-basis:62%; } }
+@media print { .ar-ana-gezinme { display:none !important; } }

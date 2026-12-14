@@ -400,7 +400,8 @@ def build_home():
     </div>
     <section class="gz-onceki" data-gz-onceki aria-labelledby="on-b" hidden>
     <h2 id="on-b">Önceki sayıların manşetleri</h2>
-    <ol></ol>
+    {sehir.kart_gezinme("onceki-manset-kartlar", "manşet")}
+    <ol id="onceki-manset-kartlar" class="yatay-kartlar" tabindex="0" aria-label="Yatay kaydırılabilir eski manşetler"></ol>
   </section>
     <div class="gz-sag">
     <aside class="defter" aria-labelledby="df-b" data-defter>
