@@ -1084,3 +1084,18 @@ span.gs-pdf { color: var(--ikincil, #4A5363); font-weight: 400; font-style: ital
   :root:not([data-tema="acik"]) .gz-kulak { font-weight: 700; font-size: .82rem; }
 }
 @media (max-width: 640px) { :root .gz-kulak { font-size: .5rem !important; } }
+
+/* Ana sayfadaki kitaplık kartı: kapaklara metin bindirilmez. */
+#mustafa-unal-kitaplari{scroll-margin-top:6rem}
+.ana-yayin-kart{display:grid;grid-template-columns:minmax(110px,176px) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:center;padding:clamp(1rem,3vw,2rem);border:1px solid var(--cizgi);border-left:4px solid var(--vurgu);background:var(--kagit);color:var(--murekkep);text-decoration:none}
+.ana-yayin-kart:hover,.ana-yayin-kart:focus-visible{color:var(--murekkep)}
+.ana-yayin-portre img{display:block;width:100%;height:auto;border:1px solid var(--cizgi);border-radius:4px}
+.ana-yayin-metin h2{margin:.2rem 0 .45rem}
+.ana-yayin-metin h2::before{display:none}
+.ana-yayin-metin p{margin:0 0 .65rem;max-width:58ch}
+.ana-yayin-metin p:not(.dosya):not(.ana-yayin-git){color:var(--soluk)}
+.ana-yayin-metin .ana-yayin-git{font-weight:750;margin:0;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:650px){.ana-yayin-kart{grid-template-columns:86px minmax(0,1fr);gap:.8rem;align-items:start}.ana-yayin-metin h2{font-size:clamp(1.2rem,5vw,1.6rem)}}
+@media(max-width:350px){.ana-yayin-kart{grid-template-columns:64px minmax(0,1fr)}}
+
+.yy-bas .yy-bio{margin:.15rem 0 .85rem;color:var(--murekkep);line-height:1.6}

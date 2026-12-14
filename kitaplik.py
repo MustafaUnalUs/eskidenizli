@@ -30,26 +30,50 @@ YAYINLAR = [
      "1990’da Ankara-Akyurt’ta geçen yedi ay ve otuz beş yıl sonra yeniden açılan bir hayat.", False),
     ("uslu-dusler", "US’lu Düşler", "Mustafa Ünal · US’lu Anlatılar III", "Kısa yazılar",
      "Aç, oku, bitir: zihni dürtmeyi sürdüren küçük bir beyin jimnastiği.", False),
+    ("adi-konmamis-islere-don-bicen-adam", "Adı Konmamış İşlere Don Biçen Adam", "Mustafa Ünal · US’lu Anlatılar IV", "Hazırlanıyor",
+     "GAMEKS’in kuruluşundan internet, e-ticaret ve tarıma: denenen, sürdürülen ve yarım kalan işlerin birinci elden anlatısı.", False, 6),
+    ("gonul-dostu", "Gönül Dostu: Sabit Kızılhan ile Yol Yürümek", "Mustafa Ünal · US’lu Anlatılar V", "Hazırlanıyor",
+     "Sabit Kızılhan’ın kültürel miras ve memleket için yürüttüğü gönüllü çalışmaları, yıllarca yanında yürüyen Mustafa Ünal’ın tanıklığıyla anlatıyor.", False, 6),
+    ("uslu-dimag", "US’lu Dimağ", "Mustafa Ünal · US’lu Anlatılar VI", "Hazırlanıyor",
+     "Davranıştan zamana, güvenden vedaya uzanan doksan kısa öğreti; yaşadıkça biçimlenen düşüncelerin kaydı.", False, 6),
 ]
 
 
 def yayinlar_html(E):
-    def kart(slug, ad, kim, tur, metin, buyuk):
+    def kart(slug, ad, kim, tur, metin, buyuk, kapak_surumu=None):
         u = f"{YAYIN}/kitaplar/{slug}/"
+        kapak = (f"{YAYIN}/img/kapak/{slug}.webp?v={kapak_surumu}" if kapak_surumu
+                 else f"/img/yayin/{slug}.webp?v=1")
+        dugme = "Kitabı tanı →" if kapak_surumu else "Oku, dinle, indir →"
         return (f'<article class="yy-kart{" yy-buyuk" if buyuk else ""}"><a class="yy-kapak" href="{u}" rel="noopener" tabindex="-1" aria-hidden="true">'
-                f'<img src="/img/yayin/{slug}.webp?v=1" alt="" loading="lazy" width="400" height="620"></a>'
+                f'<img src="{kapak}" alt="" loading="lazy" width="400" height="620"></a>'
                 f'<div class="yy-yazi"><p class="yy-tur">{E(tur)}</p><h3><a href="{u}" rel="noopener">{E(ad)}</a></h3><p class="yy-kim">{E(kim)}</p>'
-                f'<p>{E(metin)}</p><p class="yy-git"><a href="{u}" rel="noopener">Oku, dinle, indir →</a></p></div></article>')
+                f'<p>{E(metin)}</p><p class="yy-git"><a href="{u}" rel="noopener">{E(dugme)}</a></p></div></article>')
     yerel = "".join(kart(*x) for x in YAYINLAR if x[5])
     seri = "".join(kart(*x) for x in YAYINLAR if not x[5])
     return f"""<section class="bolum yayinlar" id="yayinlarimiz" aria-labelledby="yy-b">
   <div class="yy-bas"><p class="dosya">Bizim yayınlarımız</p><h2 id="yy-b">Mustafa Ünal’ın kitapları</h2>
-  <p>Eski Denizli’yi hazırlayan Mustafa Ünal’ın yazdığı ve yayına hazırladığı kitaplar. Hepsi ücretsiz: mustafaunal.tr’de bölüm bölüm okunabilir, sesli dinlenebilir, PDF olarak indirilebilir.</p></div>
+  <p class="yy-bio">Mustafa Ünal, 1969’da Balkıca’da doğdu. Çocukluk anılarından çalışma hayatına uzanan kitaplar yazıyor; Acıpayam köylerinin sözlü tarihini anlatan eserleri de yayına hazırlıyor. Acıpayam.com ve Eski Denizli’de fotoğraflarla, belgelerle ve tanıklıklarla bölgenin yerel hafızasını kayıt altına alıyor. <a href="{YAYIN}/#hakkimda" rel="noopener">Mustafa Ünal hakkında daha fazla →</a></p>
+  <p>Eski Denizli’yi hazırlayan Mustafa Ünal’ın yazdığı ve yayına hazırladığı kitaplar. Yayımlanmış kitaplar mustafaunal.tr’de ücretsiz okunabilir, dinlenebilir ve PDF olarak indirilebilir. Hazırlanan kitapların tanıtımlarını da burada bulabilirsiniz.</p></div>
   <h3 class="yy-ara">Acıpayam’ın hafızası</h3>
   <div class="yy-liste yy-iki">{yerel}</div>
-  <h3 class="yy-ara">US’lu Anlatılar serisi</h3>
+  <h3 class="yy-ara">US’lu Anlatılar · Altı kitaplık seri</h3>
   <div class="yy-liste">{seri}</div>
   <p class="dugmeler"><a class="dugme" href="{YAYIN}/#kitaplar" rel="noopener">Bütün kitaplar mustafaunal.tr’de</a></p>
+</section>"""
+
+
+def ana_yayinlar_html():
+    return """<section class="ana-blok ana-yayinlar" id="mustafa-unal-kitaplari" aria-labelledby="ana-yayinlar-baslik">
+  <a class="ana-yayin-kart" href="/kitaplik/#yayinlarimiz">
+    <div class="ana-yayin-portre"><img src="/img/yayin/mustafa-unal-portre.webp?v=1" alt="" width="520" height="520" loading="lazy"></div>
+    <div class="ana-yayin-metin">
+      <p class="dosya">Kitaplık</p>
+      <h2 id="ana-yayinlar-baslik">Mustafa Ünal’ın kitapları</h2>
+      <p>Altı kitaplık US’lu Anlatılar serisi ve yayına hazırladığı Acıpayam kitapları. Okumaya açık eserler ve hazırlanan kitapların tanıtımları bir arada.</p>
+      <p class="ana-yayin-git">Kitapları keşfet <span aria-hidden="true">→</span></p>
+    </div>
+  </a>
 </section>"""
 
 

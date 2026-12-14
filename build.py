@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "133"
+ASSET_V = "134"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -444,6 +444,7 @@ def build_home():
   <div class="pop-liste"></div>
 </section>
 {sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
+{kitaplik.ana_yayinlar_html()}
 <section class="ana-blok" aria-labelledby="a-baslik">
   <h2 id="a-baslik">Albümler</h2>
   <ul class="dizin">{dizin}</ul>
