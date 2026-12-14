@@ -89,6 +89,14 @@ def dosya_seridi(E, haric=None):
     return f'<p class="ar-serit"><b>Araştırma dosyaları:</b> {lnk} · <a href="/arastirma/">hepsi</a></p>'
 
 
+def kart_gezinme(kimlik, ad):
+    return f"""<div class="ar-ana-gezinme" data-yatay-kontrol hidden>
+    <button type="button" data-ar-adim="-1" aria-controls="{kimlik}" aria-label="Önceki {ad}">←</button>
+    <span>Kartları yana kaydırın</span>
+    <button type="button" data-ar-adim="1" aria-controls="{kimlik}" aria-label="Sonraki {ad}">→</button>
+  </div>"""
+
+
 def dosya_blok(no_id, MEDYA, E):
     from arastirma import DOSYALAR
     kart = "".join(f'<a class="ar-ana-kart" href="{u}"><img src="{MEDYA}/k/{no_id[n]}.webp" alt="" loading="lazy">'
@@ -97,14 +105,9 @@ def dosya_blok(no_id, MEDYA, E):
     return f"""<section class="ar-ana gz-arastirma" aria-labelledby="ar-baslik">
   <div class="ar-ana-bas"><h2 id="ar-baslik">Araştırma dosyaları</h2><a href="/arastirma/">{len(DOSYALAR)} dosyanın hepsi →</a></div>
   <p class="ar-ana-giris">Kaybolan yapıların ve değişen sokakların hikâyesi; eski fotoğraflar, devlet belgeleri ve kaynaklarla.</p>
-  <div class="ar-ana-gezinme" hidden>
-    <button type="button" data-ar-adim="-1" aria-controls="ar-kartlar" aria-label="Önceki araştırma dosyası">←</button>
-    <span>Kartları yana kaydırın</span>
-    <button type="button" data-ar-adim="1" aria-controls="ar-kartlar" aria-label="Sonraki araştırma dosyası">→</button>
-  </div>
+  {kart_gezinme("ar-kartlar", "araştırma dosyası")}
   <div class="ar-ana-kartlar" id="ar-kartlar" tabindex="0" role="group" aria-label="Yatay kaydırılabilir araştırma kartları">{kart}</div>
-</section>
-<script src="/assets/arastirma-kartlari.js" defer></script>"""
+</section>"""
 
 
 def _kucukler(H, F, n=8):

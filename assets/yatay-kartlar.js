@@ -1,11 +1,9 @@
 /* Ana sayfa araştırma dosyaları: dokunmatik kaydırmaya ek olarak ok düğmeleri. */
-(() => {
-  const liste = document.getElementById("ar-kartlar");
-  const nav = liste?.previousElementSibling;
+document.querySelectorAll("[data-yatay-kontrol]").forEach((nav) => {
+  const liste = nav.nextElementSibling;
   const sol = nav?.querySelector('[data-ar-adim="-1"]');
   const sag = nav?.querySelector('[data-ar-adim="1"]');
   if (!sol || !sag) return;
-  const kartlar = Array.from(liste.children);
   const sinir = () => Math.max(0, liste.scrollWidth - liste.clientWidth);
   const durum = () => {
     const en = sinir();
@@ -14,6 +12,8 @@
     sag.disabled = liste.scrollLeft >= en - 2;
   };
   const kaydir = (yon) => {
+    const kartlar = Array.from(liste.children);
+    if (!kartlar.length) return;
     const x = liste.scrollLeft;
     const ilk = kartlar[0].getBoundingClientRect().left;
     const duraklar = [...new Set(kartlar.map(kart => Math.min(sinir(), kart.getBoundingClientRect().left - ilk)))];
@@ -24,5 +24,6 @@
   sag.addEventListener("click", () => kaydir(1));
   liste.addEventListener("scroll", durum, { passive: true });
   new ResizeObserver(durum).observe(liste);
+  new MutationObserver(durum).observe(liste, { childList: true });
   durum();
-})();
+});
