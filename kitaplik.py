@@ -53,6 +53,7 @@ def yayinlar_html(E):
     seri = "".join(kart(*x) for x in YAYINLAR if not x[5])
     return f"""<section class="bolum yayinlar" id="yayinlarimiz" aria-labelledby="yy-b">
   <div class="yy-bas"><p class="dosya">Bizim yayınlarımız</p><h2 id="yy-b">Mustafa Ünal’ın kitapları</h2>
+  <h3 class="yy-ara" id="kurucumuz">Kurucumuz Mustafa Ünal kimdir?</h3>
   <p class="yy-bio">Mustafa Ünal, 1969’da Balkıca’da doğdu. Çocukluk anılarından çalışma hayatına uzanan kitaplar yazıyor; Acıpayam köylerinin sözlü tarihini anlatan eserleri de yayına hazırlıyor. Acıpayam.com ve Eski Denizli’de fotoğraflarla, belgelerle ve tanıklıklarla bölgenin yerel hafızasını kayıt altına alıyor. <a href="{YAYIN}/#hakkimda" rel="noopener">Mustafa Ünal hakkında daha fazla →</a></p>
   <p>Eski Denizli’yi hazırlayan Mustafa Ünal’ın yazdığı ve yayına hazırladığı kitaplar. Yayımlanmış kitaplar mustafaunal.tr’de ücretsiz okunabilir, dinlenebilir ve PDF olarak indirilebilir. Hazırlanan kitapların tanıtımlarını da burada bulabilirsiniz.</p></div>
   <h3 class="yy-ara">Acıpayam’ın hafızası</h3>
