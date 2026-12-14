@@ -103,7 +103,8 @@ def dosya_blok(no_id, MEDYA, E):
     <button type="button" data-ar-adim="1" aria-controls="ar-kartlar" aria-label="Sonraki araştırma dosyası">→</button>
   </div>
   <div class="ar-ana-kartlar" id="ar-kartlar" tabindex="0" role="group" aria-label="Yatay kaydırılabilir araştırma kartları">{kart}</div>
-</section>"""
+</section>
+<script src="/assets/arastirma-kartlari.js" defer></script>"""
 
 
 def _kucukler(H, F, n=8):
