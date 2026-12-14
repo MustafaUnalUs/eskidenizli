@@ -1105,3 +1105,9 @@ span.gs-pdf { color: var(--ikincil, #4A5363); font-weight: 400; font-style: ital
 .gz-arastirma { margin-top: 1.5rem; padding-top: 1rem; border-top: 3px double var(--murekkep); }
 .gz-arastirma h2 { margin: 0; }
 @media print { .gz-arastirma { display: none !important; } }
+
+.ar-ana-gezinme { display:flex; align-items:center; gap:.6rem; margin:0 0 .65rem; color:var(--soluk); font-size:.9rem; }
+.ar-ana-gezinme[hidden] { display:none; }
+.ar-ana-gezinme button { min-width:44px; min-height:44px; border:1px solid var(--cizgi); color:var(--murekkep); background:var(--kagit); font:inherit; font-size:1.2rem; cursor:pointer; }
+.ar-ana-gezinme button:disabled { opacity:.38; cursor:default; }
+.ar-ana-gezinme button:focus-visible, .ar-ana-kartlar:focus-visible { outline:2px solid var(--vurgu); outline-offset:2px; }

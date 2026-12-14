@@ -97,7 +97,12 @@ def dosya_blok(no_id, MEDYA, E):
     return f"""<section class="ar-ana gz-arastirma" aria-labelledby="ar-baslik">
   <div class="ar-ana-bas"><h2 id="ar-baslik">Araştırma dosyaları</h2><a href="/arastirma/">{len(DOSYALAR)} dosyanın hepsi →</a></div>
   <p class="ar-ana-giris">Kaybolan yapıların ve değişen sokakların hikâyesi; eski fotoğraflar, devlet belgeleri ve kaynaklarla.</p>
-  <div class="ar-ana-kartlar">{kart}</div>
+  <div class="ar-ana-gezinme" hidden>
+    <button type="button" data-ar-adim="-1" aria-controls="ar-kartlar" aria-label="Önceki araştırma dosyası">←</button>
+    <span>Kartları yana kaydırın</span>
+    <button type="button" data-ar-adim="1" aria-controls="ar-kartlar" aria-label="Sonraki araştırma dosyası">→</button>
+  </div>
+  <div class="ar-ana-kartlar" id="ar-kartlar" tabindex="0" role="group" aria-label="Yatay kaydırılabilir araştırma kartları">{kart}</div>
 </section>"""
 
 
