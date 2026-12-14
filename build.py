@@ -447,7 +447,8 @@ def build_home():
   {sehir.kart_gezinme("pop-kartlar", "fotoğraf")}
   <div class="pop-liste yatay-kartlar" id="pop-kartlar" tabindex="0" role="group" aria-label="Yatay kaydırılabilir popüler fotoğraflar"></div>
 </section>
-<script src="/assets/yatay-kartlar.js" defer></script>
+<style>{(ASSETS / "yatay-kartlar.css").read_text(encoding="utf-8")}</style>
+<script>{(ASSETS / "yatay-kartlar.js").read_text(encoding="utf-8")}</script>
 {sehir.ana_blok(sehir.veri(DATA), {f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
 {kitaplik.ana_yayinlar_html()}
 <section class="ana-blok" aria-labelledby="a-baslik">

@@ -1,0 +1,12 @@
+.ar-ana-gezinme { display:flex; align-items:center; gap:.6rem; margin:0 0 .65rem; color:var(--soluk); font-size:.9rem; }
+.ar-ana-gezinme[hidden] { display:none; }
+.ar-ana-gezinme button { min-width:44px; min-height:44px; border:1px solid var(--cizgi); color:var(--murekkep); background:var(--kagit); font:inherit; font-size:1.2rem; cursor:pointer; }
+.ar-ana-gezinme button:disabled { opacity:.38; cursor:default; }
+.ar-ana-gezinme button:focus-visible, .ar-ana-kartlar:focus-visible { outline:2px solid var(--vurgu); outline-offset:2px; }
+
+.pop-liste.yatay-kartlar { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:4px; }
+.pop-liste.yatay-kartlar::-webkit-scrollbar { display:none; }
+.pop-liste.yatay-kartlar .pop-kart { flex:0 0 28%; min-width:0; scroll-snap-align:start; }
+.yatay-kartlar:focus-visible { outline:2px solid var(--vurgu); outline-offset:2px; }
+@media (max-width:899px) { .pop-liste.yatay-kartlar .pop-kart { flex-basis:44%; } }
+@media (max-width:560px) { .pop-liste.yatay-kartlar .pop-kart { flex-basis:62%; } }
