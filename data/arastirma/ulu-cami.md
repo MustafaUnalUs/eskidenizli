@@ -81,7 +81,7 @@ Elinde belge, fotoğraf ya da hatıra olanlar [bize gönderebilir](/gonder/); ek
 ## Kaynaklar
 
 - Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Denizli Ulu Cami nasıl yıkıldı?” (1 Mayıs 2012) | https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/
-- Işıl Uçman (?), “Denizli Ulu Cami’nin Yıkımını Hafıza ve Kimlik Bağlamında Değerlendirmek” | https://www.researchgate.net/publication/380485529_Denizli_Ulu_Cami-nin_Yikimini_Hafiza_ve_Kimlik_Baglaminda_Degerlendirmek
+- Dilek Avsan Karaman, Gülçin Pulat Gökmen ve Işıl Uçman, “Denizli Ulu Cami’nin Yıkımını Hafıza ve Kimlik Bağlamında Değerlendirmek”, Ege Mimarlık 122 (2024/2), s. 54–63 | https://www.researchgate.net/publication/380485529_Denizli_Ulu_Cami-nin_Yikimini_Hafiza_ve_Kimlik_Baglaminda_Degerlendirmek
 - Denizli Haber (Kent Belleği), “Denizli Ulu Cami nasıl yıkıldı?” | https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/
 - Denizli24 Haber, “Ulu Cami nasıl yıkıldı?” | https://www.denizli24haber.com/amp/kultur-sanat/Ulu-Cami-Nasil-Yikildi/10185
 - Seval Uysal, “Ulu Camii neden yıkıldı?” (2022) | https://sevaluysal.com/2022/06/03/ulu-camii-neden-yikildi/
