@@ -44,7 +44,13 @@
     "besim-yazici": "The archive of art teacher Besim Yazıcı",
     "hasan-gonullu-belediye": "Municipal album from the Hasan Gönüllü years, 1974–1980",
     "kasikci-ailesi": "The Kaşıkçı family album",
-    "kasap-ismail-albas": "İsmail Albaş, our local butcher"
+    "kasap-ismail-albas": "İsmail Albaş, our local butcher",
+    "eski-belge-arsivi": "Historic documents archive",
+    "denizli-lisesi-goca-mektep-belge-arsivi": "Denizli High School (Goca Mektep): document archive",
+    "devlet-arsivinden-denizli": "Denizli in the State Archives",
+    "chp-denizli-talebe-yurdu": "Republican People’s Party student residence in Denizli, 1944–1945",
+    "denizli-halkevi-fotograflari": "Photographs of the Denizli People’s House",
+    "ibb-ataturk-kitapligi": "Denizli in Istanbul Metropolitan Municipality’s Atatürk Library"
   },
   "albums": {
     "gravurler": {
@@ -73,6 +79,55 @@
         "2562": "Hierapolis, from Léon de Laborde’s account of travels in Anatolia (1838). The archive entry questions the identification of the hillside theatre.",
         "2563": "Akdağ, from Léon de Laborde’s account of travels in Anatolia (1838).",
         "2564": "Akdağ, from Léon de Laborde’s account of travels in Anatolia (1838)."
+      }
+    },
+    "honaz": {
+      "intro": "Cherry harvests, civic celebrations and communal life in Honaz. Dates and contributor credits are included where the archive records them.",
+      "captions": {
+        "2241": "Cherry festival in Honaz, 1975. Photograph submitted by Tolga Bıçakçı.",
+        "2242": "Republic Day celebrations in Honaz Market Square, 29 October 1968.",
+        "2243": "Cooking pots set up for a charitable meal during a mevlid observance at Pınarbaşı Göz in Honaz, Denizli. Date unknown.",
+        "2244": "An old photograph from cherry-picking season in Honaz. In the accompanying recollection, İlknur Kıvrak remembers harvest festivals as occasions to celebrate, come together and give thanks. She recalls that fine local cherries became harder to find locally as they were sent for export. Date unknown.",
+        "3663": "Cherry picking in Honaz. Colourised photograph; date unknown."
+      }
+    },
+    "cengiz-bektas-1976-deprem": {
+      "intro": "The city after the August 1976 earthquake. The album draws on photographs by Cengiz Bektaş in the Cengiz Bektaş Archive at SALT Research. Open the original record for individual credits; No. 3179 is catalogued without a date or photographer in its individual caption.",
+      "captions": {
+        "3155": "A narrow street after the earthquake: cracked walls, fallen plaster and rubble piled in the road.",
+        "3156": "People walk along a street strewn with rubble.",
+        "3157": "Belongings set out in front of a damaged house, with cracked walls on nearby buildings.",
+        "3158": "Women wait by the rubble of a house that collapsed completely.",
+        "3159": "People pass ruined shops and debris in the bazaar.",
+        "3160": "A house with cracked walls next to a building that has collapsed.",
+        "3161": "A relatively new multi-storey apartment building with cracks at the corner.",
+        "3162": "A house with its roof and walls collapsed and its window openings empty.",
+        "3163": "Cracks in a two-storey building with a sign reading ‘Halk Eğitimi’ (Public Education).",
+        "3164": "A mudbrick house with one wall down and rubble in front.",
+        "3165": "The rubble of a mudbrick house that collapsed completely.",
+        "3166": "Tents and makeshift shelters put up after the earthquake, with poplars behind them.",
+        "3167": "Belongings recovered from the rubble are loaded onto a truck. An unfinished building stands behind.",
+        "3168": "Tents pitched in a square surrounded by damaged houses.",
+        "3169": "People gathering in front of what may be a mosque or a government building.",
+        "3170": "A domed mosque with cars parked outside.",
+        "3171": "Ruined shops and stones piled in the road.",
+        "3172": "A house with a wall down and a minaret in the background.",
+        "3173": "Beds and belongings have been taken outside a house; people lie down outdoors.",
+        "3174": "An older man passes a damaged two-storey house with fallen plaster.",
+        "3175": "A vendor sells vegetables in front of a damaged building.",
+        "3176": "Passers-by in front of a domed mosque.",
+        "3177": "Trucks carrying relief supplies and people gathered in a square.",
+        "3178": "A tractor and other vehicles carrying belongings in front of new apartment blocks.",
+        "3179": "The old Şeytan Pazarı market and the bathhouse in the street behind Hürriyet Primary School. The individual archive entry names neither the photographer nor the date.",
+        "3180": "Tents pitched in a park with new high-rise buildings behind them.",
+        "3181": "Rubble in a narrow street.",
+        "3182": "A street market in a narrow lane lined by damaged houses.",
+        "3183": "People gathered in the square in front of a mosque with a minaret.",
+        "3184": "Vegetable sellers and passers-by in front of a damaged house.",
+        "3185": "People sit and talk in a park with palm trees, waiting outdoors after the earthquake.",
+        "3186": "A crowd outside a building with an arched portico, possibly for the distribution of relief supplies.",
+        "3187": "A corner building with an ‘Akbank’ sign and its surroundings.",
+        "3188": "A drained pool and its statue, with multi-storey buildings behind them."
       }
     }
   }
