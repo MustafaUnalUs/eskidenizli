@@ -539,7 +539,6 @@ def build_home():
     </section>
     </div>
   </div>
-  <p class="gz-kunye-alt">Sahibi ve yazı işleri: Mustafa Ünal · Acıpayam Kültür Yayınları · Kuruluşu 2 Kasım 2014, Denizli · Fotoğraflar okurlarımızın aile albümlerinden derlenmiştir.</p>
   <script type="application/json" id="gz-ek">{json.dumps(GZ_EK, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </section>
 {YENI_ANA}
