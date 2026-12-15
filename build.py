@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "139"
+ASSET_V = "140"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -71,6 +71,11 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Geri</span></a>')
     nav = "".join(f'<a href="{h}"{" aria-current=page" if path == h else ""}>{t}</a>' for h, t in NAV)
+    dil_secici = (
+        '<span class="dil-secici" role="group" aria-label="Site dili / Site language">'
+        f'<a href="/" data-site-dil="tr" lang="tr" hreflang="tr" aria-label="Türkçe"{" aria-current=true" if lang == "tr" else ""}>TR</a>'
+        f'<a href="/en/" data-site-dil="en" lang="en" hreflang="en" aria-label="English"{" aria-current=true" if lang == "en" else ""}>EN</a></span>'
+    )
     PAGES.append(path)
     hreflang = (f'<link rel="alternate" hreflang="tr" href="{ORIGIN}/">\n<link rel="alternate" hreflang="en" href="{ORIGIN}/en/">'
                 if path in ("/", "/en/") else "")
@@ -98,6 +103,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 {og_meta}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F5F0E3">
+<script>(function(){{try{{if(location.pathname==="/"&&!location.search&&!location.hash&&localStorage.getItem("ed-site-dil")==="en")location.replace("/en/");}}catch(e){{}}document.addEventListener("click",function(e){{var a=e.target.closest("a[data-site-dil]");if(a)try{{localStorage.setItem("ed-site-dil",a.dataset.siteDil)}}catch(e){{}}}});}})()</script>
 <script>(function(){{var t,y;try{{t=localStorage.getItem("tema");y=localStorage.getItem("yazi")}}catch(e){{}}if(t!=="koyu"&&t!=="acik")t=matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";document.documentElement.dataset.tema=t;if(y==="buyuk")document.documentElement.dataset.yazi="buyuk"}})()</script>
 <link rel="icon" href="/img/favicon.png?v={ASSET_V}" type="image/png">
 <link rel="apple-touch-icon" href="/img/simge-180.png?v={ASSET_V}">
@@ -119,7 +125,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     <button type="button" class="tema" id="tema" aria-label="Karanlık oda / gün ışığı görünümü" title="Görünümü değiştir">{IC['ay']}{IC['gunes']}</button>
     <button type="button" class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="tum-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span></button></div>
     {geri}<a class="marka" href="/"><img src="/img/logo-objektif-128.webp?v={ASSET_V}" srcset="/img/logo-objektif-128.webp?v={ASSET_V} 1x, /img/logo-objektif-256.webp?v={ASSET_V} 2x" alt="" width="56" height="56"><span>Eski Denizli</span></a>
-    <nav class="menu" aria-label="Ana menü">{nav}</nav>
+    <nav class="menu" aria-label="Ana menü">{dil_secici}{nav}</nav>
   </div>
   <div class="tum-menu" id="tum-menu" hidden>
     <nav class="tum-menu-ic" aria-label="Bütün sayfalar">
