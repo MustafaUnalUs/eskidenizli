@@ -78,7 +78,7 @@ def satir_ici(t):
     return re.sub(r"\*(.+?)\*", r"<em>\1</em>", t)
 
 
-def govde_html(d, foto, E):
+def govde_html(d, foto, E, lang="tr"):
     """Dosya metnini makalenin HTML'ine çevirir (başlık bölümü dahil, şerit hariç)."""
     bloklar = [b.strip("\n") for b in re.split(r"\n\s*\n", d["govde"].strip("\n")) if b.strip()]
     bas, bolumler, acik, kaynak = [], [], None, False
@@ -88,7 +88,7 @@ def govde_html(d, foto, E):
             if acik is not None:
                 bolumler.append(acik)
             ad = b[3:].strip()
-            kaynak = ad.lower() == "kaynaklar"
+            kaynak = ad.lower() in ("kaynaklar", "sources")
             acik = [f'<section class="bolum ar-bolum{" ar-kaynak" if kaynak else ""}">', f"<h2>{satir_ici(ad)}</h2>"]
             continue
         if acik is None:  # giriş
@@ -140,7 +140,11 @@ def govde_html(d, foto, E):
     h1 = E(d["baslik"])
     if d.get("vurgu") and E(d["vurgu"]) in h1:
         h1 = h1.replace(E(d["vurgu"]), f"<em>{E(d['vurgu'])}</em>", 1)
-    return (f'<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya">{UST.get(d.get("ust"), UST["dizin"])}{(" · " + dosya_no(d)) if dosya_no(d) else ""}</p>\n  <h1>{h1}</h1>\n  <p class="kucuk ar-kunye">Araştırma ve derleme: Eski Denizli | Yayına hazırlayan: Mustafa Ünal</p>\n'
+    ust = ('<a href="/en/research/">Research files</a> · The city’s memory'
+           if lang == "en" else UST.get(d.get("ust"), UST["dizin"]))
+    kunye = ("Research and compilation: Eski Denizli | Prepared for publication by Mustafa Ünal"
+             if lang == "en" else "Araştırma ve derleme: Eski Denizli | Yayına hazırlayan: Mustafa Ünal")
+    return (f'<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya">{ust}{(" · " + dosya_no(d)) if dosya_no(d) else ""}</p>\n  <h1>{h1}</h1>\n  <p class="kucuk ar-kunye">{kunye}</p>\n'
             + "".join(x + "\n" for x in bas) + "</header>\n\n" + "\n\n".join("\n".join(s) + "\n</section>" for s in bolumler) + "\n")
 
 
@@ -164,7 +168,12 @@ def build_dosya(H, d):
             + '<p class="ar-serit"><a href="/arastirma/">Tüm araştırma dosyaları →</a></p>\n</article>')
     og_no = d.get("paylasim") or d.get("kart")
     og = f"{H['ORIGIN']}{MEDYA}/b/{no_f[og_no]['id']}.jpg" if og_no in no_f else None
-    H["write"](d["yol"], H["layout"](d["yol"], numarali_baslik(d), body, desc=d.get("aciklama", d.get("ozet", "")), og=og, cls="sehir-s"))
+    alt, en = "", None
+    if en_source(d):
+        en = en_path(d)
+        alt = en_meta(H, d["yol"], en)
+        body = body.replace("</article>", f'<p class="ar-serit"><a href="{en}" lang="en" hreflang="en">Read in English →</a></p></article>')
+    H["write"](d["yol"], H["layout"](d["yol"], numarali_baslik(d), body, desc=d.get("aciklama", d.get("ozet", "")), og=og, cls="sehir-s", ek_bas=alt, alternate_path=en))
 
 
 # sehir.py bunu okur: (yol, başlık, kart fotoğrafı, özet)
@@ -196,11 +205,72 @@ def build_dizin(H):
 <section class="bolum arastirma"><h2>Denizli Haber arşivinden okumalar</h2>
 <p>Bu dosyaları hazırlarken Denizli Haber’in arşivinden çok yararlandık. Araştırmacı yazar Hüsamettin Ataman’ın “Kent Belleği” yazıları ve gazeteci Seval Uysal’ın şehrin kaybolan yapıları için yazdıkları, eski Denizli’yi merak edenler için değerli bir kaynak.</p>
 {okuma}</section>"""
-    H["write"]("/arastirma/", H["layout"]("/arastirma/", "Araştırma dosyaları", body, desc="Eski Denizli araştırma dosyaları: " + ", ".join(d["kisa"] for d in OKU()) + ".", cls="sehir-s"))
+    H["write"]("/arastirma/", H["layout"]("/arastirma/", "Araştırma dosyaları", body, desc="Eski Denizli araştırma dosyaları: " + ", ".join(d["kisa"] for d in OKU()) + ".", cls="sehir-s", ek_bas=en_meta(H, "/arastirma/", "/en/research/")))
 
+
+
+EN_NAMES = dict([["hoyratca-yasanan-sehir","A City Treated Carelessly"],["caybasi","Çaybaşı: A Street Longing for Sunlight"],["ulu-cami","Ulu Cami: Seven Centuries Erased Overnight"],["tabakhane-camii","Tabakhane Mosque: A Painted Interior"],["denizlinin-renkleri","The Colours Beneath the Black and White"],["tas-atolyeler","The Stone Workshops: From Demolition Threat to Museum"],["memleket-hastanesi","Denizli’s Memleket Hospital: At the End of Doktorlar Street"],["yazlik-sinemalar","Denizli’s Open-Air Cinemas: Before the Curtain Rose"],["denizlispor","Denizlispor: Sixty Years of Horozigo"],["denizli-lisesi","Goca Mektep: The Story of Denizli High School"],["denizlinin-deprem-tarihi","Denizli’s Earthquake History: From Sarayköy to Acıpayam"],["kaleici-ve-bayramyeri","Kaleiçi and Bayramyeri: The Market Gate and the City Square"],["milli-mucadelede-denizli","Denizli in the National Struggle and the Denizli Incident"],["curuksu-vadisi-antik-kentleri","Ancient Cities of the Çürüksu Valley: Hierapolis, Laodikeia and Colossae"]])
+EN_DIR = KLASOR.parent / "research-en"
+
+
+def en_path(d):
+    return f'/en/research/{d["ad"]}/'
+
+
+def en_source(d):
+    p = EN_DIR / (d["ad"] + ".md")
+    return oku_dosya(p) if p.exists() else None
+
+
+def en_meta(H, tr, en):
+    o = H["E"](H["ORIGIN"])
+    return f'<link rel="alternate" hreflang="tr" href="{o}{tr}">\n<link rel="alternate" hreflang="en" href="{o}{en}">'
+
+
+def build_en_dizin(H, docs, en_docs):
+    E, MEDYA = H["E"], H["MEDYA"]
+    available, turkish = [], []
+    no_f, _ = _foto(H)
+    for d in reversed(docs):
+        ad = d["ad"]
+        translated = en_docs.get(ad)
+        title = EN_NAMES.get(ad, d["baslik"])
+        image = no_f.get(d.get("kart"))
+        thumb = f'<img src="{MEDYA}/k/{image["id"]}.webp" alt="" loading="lazy">' if image else ""
+        no = dosya_no(d)
+        name_lang = "" if ad in EN_NAMES else ' lang="tr"'
+        label = "Read in English" if translated else "Read the Turkish original"
+        url = en_path(d) if translated else d["yol"]
+        card = f'<a class="sh-kart ar-kart" href="{url}">{thumb}<b{name_lang}>{E(no + " · " if no else "")}{E(title)}</b><span>{label} →</span></a>'
+        (available if translated else turkish).append(card)
+    intro = '<header class="sayfa-bas"><p class="dosya">The city’s memory</p><h1>Research <em>files</em></h1><p class="giris">Explore Denizli’s history through photographs, official records and published research. English editions will appear here as they are ready.</p></header>'
+    files = ('<section class="bolum ust-yok"><h2>Available in English</h2><div class="ar-dizin">' + "".join(available) + "</div></section>") if available else ""
+    originals = ('<section class="bolum"><h2>Turkish originals</h2><div class="ar-dizin">' + "".join(turkish) + "</div></section>") if turkish else ""
+    path = "/en/research/"
+    H["write"](path, H["layout"](path, "Research files", intro + files + originals, lang="en", cls="sehir-s",
+                desc="Explore Eski Denizli’s research files and available English editions.",
+                ek_bas=en_meta(H, "/arastirma/", path)))
+
+
+def build_en_dosya(H, d, translation):
+    E, MEDYA = H["E"], H["MEDYA"]
+    no_f, foto = _foto(H)
+    path = en_path(d)
+    item = {**translation, "sira": d["sira"], "yol": path}
+    body = (govde_html(item, foto, E, lang="en")
+            + f'<p class="ar-serit"><a href="/en/research/">All research files →</a> · <a href="{d["yol"]}" lang="tr" hreflang="tr">Türkçe aslı</a></p>\n</article>')
+    img = no_f.get(d.get("paylasim") or d.get("kart"))
+    og = f"{H['ORIGIN']}{MEDYA}/b/{img['id']}.jpg" if img else "paylas-eski-denizli.jpg"
+    H["write"](path, H["layout"](path, numarali_baslik(item), body, lang="en", cls="sehir-s",
+                                    desc=item.get("aciklama", ""), og=og, ek_bas=en_meta(H, d["yol"], path), alternate_path=d["yol"]))
 
 
 def build(H):
-    for d in OKU():
+    docs = OKU()
+    en_docs = {d["ad"]: t for d in docs if (t := en_source(d))}
+    for d in docs:
         build_dosya(H, d)
+        if d["ad"] in en_docs:
+            build_en_dosya(H, d, en_docs[d["ad"]])
     build_dizin(H)
+    build_en_dizin(H, docs, en_docs)
