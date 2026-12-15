@@ -22,7 +22,7 @@
     const tokens = norm(q).split(/\s+/);
     let matches = rows.filter(r => exact ? r[0] === exact[1].padStart(4,"0") : tokens.every(t => r[6].includes(t)));
     if (!exact && /^\d{4}$/.test(q)) matches.sort((a,b) => Number(b[0] === q) - Number(a[0] === q));
-    results.replaceChildren(...matches.slice(0, 40).map(([no,id,en,tr,album,slug]) => {
+    results.replaceChildren(...matches.slice(0, 40).map(([no,id,en,tr,album,slug,mode]) => {
       const card = elt("figure"); card.className = "kare";
       const link = elt("a"); link.href = "/en/photo/" + encodeURIComponent(no) + "/";
       const img = elt("img"); img.src = "/medya/k/" + encodeURIComponent(id) + ".webp";
@@ -31,6 +31,7 @@
       const cap = elt("figcaption"); const tag = elt("span", "No. " + no); tag.className = "no";
       const description = elt("span", (en || tr || "No caption").slice(0, 180));
       if (!en && tr) { description.lang = "tr"; description.append(elt("small", " (in Turkish)")); }
+      if (mode === "machine" || mode === "partial") description.append(elt("small", " (automatic translation)"));
       const albumLink = elt("a", album); albumLink.href = "/en/albums/" + encodeURIComponent(slug) + "/";
       cap.append(tag, description, elt("br"), albumLink); card.append(link, cap); return card;
     }));

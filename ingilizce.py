@@ -1,6 +1,7 @@
 """English home, photo albums and credits for Eski Denizli."""
 import json
 import en_archive
+import en_city
 
 from functools import lru_cache
 from pathlib import Path
@@ -11,6 +12,8 @@ def translated_album_slugs():
     return set(json.loads(p.read_text(encoding="utf-8"))["titles"]) if p.exists() else set()
 
 def english_counterpart(path):
+    if path in en_city.ROUTES:
+        return en_city.ROUTES[path]
     if path == "/fotograflar/":
         return "/en/albums/"
     if path == "/kunye/":
@@ -71,11 +74,12 @@ def build(H):
         <li><a href="/en/search/">Search photographs</a> in English or Turkish. The <a href="/ara/">full Turkish search</a> also includes books, deputies and the memorial.</li>
         <li><a href="/mekanlar/">Mekânlar</a>: places on a map, from Pamukkale and Hierapolis to the town squares.</li>
         <li><a href="/yillar/">Yıllar</a>: a timeline of photographs by decade, from the 1890s to the 1990s.</li>
-        <li><a href="/eski-ve-yeni/">Eski ve yeni</a>: then-and-now comparisons with a slider.</li>
+        <li><a href="/en/then-and-now/">Then and now</a>: interactive comparisons.</li>
+        <li><a href="/en/historic-names/">Historic place names</a>: the earlier names of streets, buildings and towns.</li>
         <li><a href="/kitaplik/">Kitaplık</a>: old books and newspapers, page by page; the Eski Denizli photo book.</li>
         <li><a href="/videolar/">Videolar</a>: old films and footage of Denizli and Pamukkale from the 1950s onwards.</li>
         <li><a href="/vekiller/">Vekiller</a>: every member of parliament for Denizli since 1920, with biographies.</li>
-        <li><a href="/katkilar/">Katkılar</a>: the people who built this archive together.</li>
+        <li><a href="/en/contributors/">Contributors</a>: the people who built this archive together.</li>
         <li><a href="/sehit-bilgi-kapisi/">Şehit Bilgi Kapısı</a>: a searchable memorial of 3,290 soldiers from Denizli who died between 1853 and 1928.</li>
       </ul>
     </div>
@@ -95,6 +99,7 @@ def build(H):
     en_archive.photos(H, album_data(H)["titles"])
     en_archive.search(H)
     en_archive.contribute(H)
+    en_city.build(H)
 
 
 
@@ -124,7 +129,7 @@ def album_pages(H):
         lang = "en"
         cover = next((f for f in a["foto"] if f["no"] == a.get("kapak")), None) or next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])
         count = sum(bool(en_archive.translated(f) or editions.get(slug, {}).get("captions", {}).get(f["no"])) for f in a["foto"])
-        label = f"{count} English captions"
+        label = f"{count} captions with English text" if count else "Captions in Turkish"
         return (f'<a class="alb-kart" href="{E(href)}" hreflang="{lang}"><span class="alb-yigin"><img src="{MEDYA}/k/{cover["id"]}.webp" alt="" loading="lazy"></span>'
                 f'<b>{E(title(a))}</b><small>{len(a["foto"])} photographs · {label}</small></a>')
 
@@ -136,7 +141,7 @@ def album_pages(H):
             group_blocks.append(f'<section class="bolum alb-grup" id="{key}"><div class="bolum-bas"><h2>{heading}</h2></div><div class="alb-kartlar">{"".join(map(card, group))}</div></section>')
     nav = "".join(f'<a href="#{key}">{heading}</a>' for key, heading in ALBUM_GROUPS if any(a["grup"] == key for a in albums))
     index = (f'<header class="sayfa-bas"><p class="dosya">Photographic archive</p><h1>Photo <em>albums</em></h1><p class="giris">Browse {len(albums)} albums from Denizli and its districts. '
-             f'Each card shows how many captions are available in English. The original Turkish text remains on the photograph pages.</p><nav class="grup-nav" aria-label="Album groups">{nav}</nav></header>'
+             f'Each card shows how many captions have English text. Automatic translations are marked. The original Turkish text remains on the photograph pages.</p><nav class="grup-nav" aria-label="Album groups">{nav}</nav></header>'
              + "".join(group_blocks))
     def render(path, original, title, body, desc, **extra):
         links = (f'<link rel="alternate" hreflang="en" href="{H["ORIGIN"]}{path}">\n'
@@ -155,9 +160,11 @@ def album_pages(H):
         figures = []
         for f in a["foto"]:
             no = f["no"]
-            cap = translated.get(no) or en_archive.translated(f).replace("\n", " ")
+            cap = translated.get(no) or en_archive.translated(f).split("\n", 1)[0]
             if cap:
-                label = E(cap)
+                mode = en_archive.caption_mode(f) if no not in translated else "edited"
+                hint = "partial automatic translation" if mode == "partial" else "automatic translation" if mode == "machine" else ""
+                label = E(cap) + (f" <small>({hint})</small>" if hint else "")
             elif f["a"]:
                 label = f'<span lang="tr">{E(H["kisalt"](f["a"]))}</span> <small>(in Turkish)</small>'
             else:
@@ -205,7 +212,7 @@ def about_page(H):
 <p><a href="/kunye/" lang="tr" hreflang="tr">Contact details and original credits (in Turkish)</a></p>
 <h2>Moderators and contributors</h2>
 <p>Türkay Arkadaş, Selahattin Yılmazlı and Adil Yılmaz help review submissions, care for the community and share memories. The archive has grown through their work and the contributions of people who recognised a street, a face or a detail in a photograph.</p>
-<p>Many photographs shared with the Facebook group are not yet on the website. We hope to add more with the contributors’ permission. See the <a href="/katkilar/" hreflang="tr">contributors’ page (in Turkish)</a> and let us know if your name is missing.</p>
+<p>Many photographs shared with the Facebook group are not yet on the website. We hope to add more with the contributors’ permission. See the <a href="/en/contributors/">contributors’ page</a> and let us know if your name is missing.</p>
 <h2>Collection credits</h2><ul class="en-liste">{rows}</ul>
 <h2>Memorial records</h2>
 <p>The records were compiled from the Turkish Ministry of National Defence’s <a href="https://www.msb.gov.tr/SehitBilgiKapisi/SehitListesi">Martyrs Information Portal</a>. The original spellings have been retained.</p>

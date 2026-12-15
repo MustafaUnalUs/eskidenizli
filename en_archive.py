@@ -14,12 +14,17 @@ def captions():
         result.update(json.loads(path.read_text(encoding="utf-8")))
     return result
 
-def translated(f):
+def caption_entry(f):
     row = captions().get(f["no"])
-    return row[0] if row and row[1] == sha256(f["a"].encode()).hexdigest()[:16] else ""
+    return row if row and row[1] == sha256(f["a"].encode()).hexdigest()[:16] else None
 
-def photo_available(no):
-    return no in captions()
+def translated(f):
+    row = caption_entry(f)
+    return row[0] if row else ""
+
+def caption_mode(f):
+    row = caption_entry(f)
+    return row[2] if row and len(row) > 2 else "edited" if row else ""
 
 def render(H, path, original, title, body, desc, **kw):
     tags = "\n".join(f'<link rel="alternate" hreflang="{lang}" href="{H["ORIGIN"]}{p}">'
@@ -42,17 +47,22 @@ def photos(H, titles):
             original = f"/foto/{no}/"
             path = f"/en/photo/{no}/"
             english = translated(f)
+            mode = caption_mode(f)
             # A stale or still-pending record is accessible, but not passed off as English.
             heading = english.split("\n", 1)[0] if english else (
                 "Archive photograph" if f["a"] else "Do you recognise this photograph?")
             continuation = "".join(f'<p>{E(s)}</p>' for s in english.split("\n")[1:] if s.strip())
             if f["a"]:
-                source = ('<details class="aciklama-devam"><summary>Original caption (Turkish)</summary>'
+                opened = ' open' if mode in ('machine', 'partial') or not english else ''
+                source = (f'<details class="aciklama-devam"{opened}><summary>Original caption (Turkish)</summary>'
                           + "".join(f'<p lang="tr">{E(s)}</p>' for s in f["a"].splitlines() if s.strip()) + "</details>")
             else:
                 source = "<p>The archive has no original caption for this photograph.</p>"
-            lang_note = ("English reading translation. Please use the Turkish record when citing." if english
-                         else "The caption for this photograph is available in Turkish for now." if f["a"] else "Date and location may be unknown.")
+            lang_note = {
+                "edited": "English reading translation. Please use the Turkish record when citing.",
+                "machine": "Automatic translation. Names and historical details should be checked against the Turkish caption below.",
+                "partial": "Partial automatic translation. The complete Turkish caption is below.",
+            }.get(mode, "The caption for this photograph is available in Turkish for now." if f["a"] else "Date and location may be unknown.")
             neighbours = []
             for j, rel, label in ((i-1, "prev", "← Previous"), (i+1, "next", "Next →")):
                 neighbours.append(f'<a href="/en/photo/{a["foto"][j]["no"]}/" rel="{rel}">{label}</a>'
@@ -83,7 +93,7 @@ def photos(H, titles):
             render(H, path, original, f"{heading[:110]} · No. {no}", body,
                    (english or f"Photograph No. {no} from {album_name}.")[:150],
                    og=H["ORIGIN"] + media, cls="foto-s")
-            rows.append([no, f["id"], english, f["a"], album_name, a["slug"]])
+            rows.append([no, f["id"], english, f["a"], album_name, a["slug"], mode])
     (H["OUT"] / "veri" / "photos-en.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 def search(H):
@@ -94,7 +104,7 @@ def search(H):
 <p id="en-search-status" class="sayac" role="status" aria-live="polite"></p></header>
 <section class="bolum ust-yok album-sayfa" id="en-search-results"></section>
 <p class="kucuk">To search books, memorial records and biographies too, <a href="/ara/" hreflang="tr">use the full Turkish archive search</a>.</p>
-<script src="/assets/photo-search-en.js?v=1" defer></script>"""
+<script src="/assets/photo-search-en.js?v=2" defer></script>"""
     render(H, "/en/search/", "/ara/", "Search photographs", body,
            "Search photograph numbers and captions in English or Turkish.", cls="ara-s")
 
