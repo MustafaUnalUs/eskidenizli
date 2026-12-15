@@ -4,6 +4,8 @@ import en_archive
 import en_city
 import en_films
 import en_library
+import en_timeline
+import en_citystories
 
 from functools import lru_cache
 from pathlib import Path
@@ -23,6 +25,12 @@ def english_counterpart(path):
         return "/en/albums/"
     if path == "/kunye/":
         return "/en/about/"
+    if path == "/kaybolan-denizli/":
+        return "/en/lost-denizli/"
+    if path == "/carsi-ve-esnaf/":
+        return "/en/markets-and-trades/"
+    if path == "/zaman-cizelgesi/":
+        return "/en/timeline/"
     if path == "/kitaplik/":
         return "/en/library/"
     if path == "/videolar/":
@@ -84,6 +92,9 @@ def build(H):
         <li><a href="/en/places/">Places and map</a>: from Pamukkale and Hierapolis to the town squares.</li>
         <li><a href="/en/years/">By decade</a>: explore photographs by archival date.</li>
         <li><a href="/en/then-and-now/">Then and now</a>: interactive comparisons.</li>
+        <li><a href="/en/lost-denizli/">Lost Denizli</a>: photographs of buildings and streets that no longer survive.</li>
+        <li><a href="/en/markets-and-trades/">Markets and trades</a>: cinemas, coffeehouses, shops and factories.</li>
+        <li><a href="/en/timeline/">Timeline</a>: a photographic chronology of Denizli.</li>
         <li><a href="/en/historic-names/">Historic place names</a>: the earlier names of streets, buildings and towns.</li>
         <li><a href="/en/library/">Library</a>: historical books, the founder’s biography and his publications.</li>
         <li><a href="/en/films/">Films</a>: footage of Denizli and Pamukkale from the 1950s onwards.</li>
@@ -112,6 +123,8 @@ def build(H):
     en_city.geo(H, album_data(H)["titles"])
     en_films.build(H)
     en_library.build(H)
+    en_timeline.build(H)
+    en_citystories.build(H)
 
 
 

@@ -70,7 +70,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     paylas_etiketi = "ARAŞTIRMA DOSYASI" if path.startswith("/arastirma/") and path != "/arastirma/" else ""
     paylas_basligi = f"{paylas_etiketi} · {full}" if paylas_etiketi else full
     desc = desc or S["aciklama"]
-    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/en/" if path in ("/en/research/", "/en/albums/", "/en/about/", "/en/search/", "/en/contribute/", "/en/then-and-now/", "/en/historic-names/", "/en/contributors/", "/en/places/", "/en/years/", "/en/films/", "/en/library/") else "/en/albums/" if path.startswith(("/en/albums/", "/en/photo/")) else "/en/research/" if lang == "en" else "/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
+    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/en/" if path in ("/en/research/", "/en/albums/", "/en/about/", "/en/search/", "/en/contribute/", "/en/then-and-now/", "/en/historic-names/", "/en/contributors/", "/en/places/", "/en/years/", "/en/films/", "/en/library/", "/en/timeline/", "/en/lost-denizli/", "/en/markets-and-trades/") else "/en/albums/" if path.startswith(("/en/albums/", "/en/photo/")) else "/en/research/" if lang == "en" else "/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Geri</span></a>')
     tr_path = (alternate_path or ("/arastirma/" if path == "/en/research/" else "/")) if lang == "en" else (path if path == "/arastirma/" else "/")
     en_path = path if lang == "en" else (alternate_path or ("/en/research/" if path == "/arastirma/" else "/en/"))
@@ -223,10 +223,10 @@ def _english_chrome(markup):
         "Yıllara göre": "By decade",
         "Yeni eklenenler": "Recent additions (TR)",
         "Şehrin hafızası": "Memory of the city",
-        "Kaybolan Denizli": "Lost Denizli (TR)",
-        "Zaman çizelgesi": "Timeline (TR)",
+        "Kaybolan Denizli": "Lost Denizli",
+        "Zaman çizelgesi": "Timeline",
         "Eski adlar": "Historic names",
-        "Çarşı ve esnaf": "Markets and trades (TR)",
+        "Çarşı ve esnaf": "Markets and trades",
         "Araştırma dosyaları": "Research files",
         "Okuyun, izleyin": "Read and watch",
         "Fotoğraf kitabımız (hazırlanıyor)": "Our photo book (in preparation)",
@@ -273,7 +273,8 @@ def _english_chrome(markup):
     markup = markup.replace('href="/">Home<', 'href="/en/">Home<')
     for tr, en in (("/ara/", "/en/search/"), ("/gonder/", "/en/contribute/"),
                    ("/mekanlar/", "/en/places/"), ("/yillar/", "/en/years/"), ("/videolar/", "/en/films/"),
-                   ("/kitaplik/", "/en/library/"), ("/kitaplik/#yayinlarimiz", "/en/library/#yayinlarimiz"),
+                   ("/kitaplik/", "/en/library/"), ("/zaman-cizelgesi/", "/en/timeline/"),
+                   ("/kaybolan-denizli/", "/en/lost-denizli/"), ("/carsi-ve-esnaf/", "/en/markets-and-trades/"), ("/kitaplik/#yayinlarimiz", "/en/library/#yayinlarimiz"),
                    ("/kitaplik/#kitabimiz", "/en/library/#kitabimiz"),
                    ("/eski-ve-yeni/", "/en/then-and-now/"),
                    ("/eski-adlar/", "/en/historic-names/"), ("/katkilar/", "/en/contributors/")):
