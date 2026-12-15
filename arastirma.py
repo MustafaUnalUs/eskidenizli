@@ -104,10 +104,21 @@ def govde_html(d, foto, E):
             if kaynak:
                 li = []
                 for s in satirlar:
-                    t, ayr, u = s[2:].rpartition(" | ")
-                    t, u = (t, u.strip()) if ayr else (s[2:], "")
+                    line = s[2:].strip()
+                    md = re.fullmatch(r"\[([^\]]+)\]\((\S+)\)", line)
+                    if md:
+                        t, u = md.groups()
+                        t = re.sub(r"^\d+\.\s+", "", t)
+                    else:
+                        t, ayr, u = line.rpartition(" | ")
+                        t, u = (t, u.strip()) if ayr else (line, "")
+                    if not u.startswith(("https://", "http://", "/")):
+                        u = ""
                     li.append(f'<li><a href="{E(u)}"{" rel=\"noopener\"" if u.startswith("http") else ""}>{E(t.strip())}</a></li>' if u else f"<li>{E(t.strip())}</li>")
-                acik.append("<ol>" + "".join(li) + "</ol>")
+                if acik[-1].endswith("</ol>"):
+                    acik[-1] = acik[-1][:-5] + "".join(li) + "</ol>"
+                else:
+                    acik.append("<ol>" + "".join(li) + "</ol>")
             else:
                 acik.append('<ul class="ar-liste">\n' + "\n".join(f"  <li>{satir_ici(s[2:])}</li>" for s in satirlar) + "\n</ul>")
         elif all(s.startswith(">") for s in satirlar):
