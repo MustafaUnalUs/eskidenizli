@@ -694,16 +694,21 @@ document.querySelectorAll(".yil-oy:not(.tn-yil)").forEach(yoHazirla);
   const p = new URLSearchParams(location.search).get("q"); if (p) { q.value = p; q.dispatchEvent(new Event("input")); }
 })();
 
-/* Ana sayfa: haftanın albümü (her pazartesi, ziyaretçinin yerel tarihine göre) */
+/* Ana sayfa: her yenilemede önceki gösterimden farklı bir arşiv albümü */
 (() => {
   const k = document.querySelector("[data-va]"), v = document.getElementById("va-veri");
   if (!k || !v) return;
   let L; try { L = JSON.parse(v.textContent); } catch { return; }
   if (!L.length) return;
   const M = (k.querySelector(".va-kolaj img") || {}).src?.replace(/\/k\/[^/]+$/, "") || "/medya";
-  const b = new Date(), bu = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()), bas = Date.UTC(2025, 11, 29);
-  const a = L[Math.floor((bu - bas) / 864e5 / 7) % L.length], u = "/fotograflar/" + a.s + "/";
-  if (k.querySelector("[data-va-ad]").textContent === a.a) return;
+  const anahtar = "eski-denizli:son-album";
+  let onceki;
+  try { onceki = sessionStorage.getItem(anahtar); } catch {}
+  const adaylar = L.length > 1 ? L.filter((a) => a.s !== onceki) : L;
+  const a = adaylar[Math.floor(Math.random() * adaylar.length)];
+  const u = "/fotograflar/" + a.s + "/";
+  try { sessionStorage.setItem(anahtar, a.s); } catch {}
+  if (k.querySelector("[data-va-ad]").getAttribute("href") === u) return;
   k.querySelectorAll("[data-va-link]").forEach((x) => { x.href = u; });
   k.querySelector("[data-va-ad]").textContent = a.a;
   k.querySelector("[data-va-t]").textContent = a.t;
