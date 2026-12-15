@@ -1107,3 +1107,15 @@ span.gs-pdf { color: var(--ikincil, #4A5363); font-weight: 400; font-style: ital
 .gz-arastirma h2 { margin: 0; }
 @media print { .gz-arastirma { display: none !important; } }
 
+/* Telefondaki gazete logosu ile iki sayaç kutusu kendi sütununa sığmalı. */
+@media screen and (max-width: 640px) {
+  .gz-bas { grid-template-columns: clamp(4.5rem, 19vw, 5.1rem) minmax(0, 1fr) clamp(4.5rem, 19vw, 5.1rem); gap: .5rem; }
+  .gz-bas .gz-baslik svg { display: block; max-width: 100%; }
+  .gz-bas > .gz-kulak { box-sizing: border-box; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; }
+  .gz-bas > .gz-kulak span { max-width: 100%; overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 350px) {
+  .gz-bas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: .15rem; }
+  .gz-bas > .gz-baslik { grid-area: 1 / 1 / 2 / -1; justify-self: center; width: min(100%, 13rem); }
+  .gz-bas > .gz-kulak { width: min(100%, 6.5rem); }
+}
