@@ -105,7 +105,7 @@ def govde_html(d, foto, E):
                 li = []
                 for s in satirlar:
                     line = s[2:].strip()
-                    md = re.fullmatch(r"\[([^\]]+)\]\((\S+)\)", line)
+                    md = re.fullmatch(r"\[(.+)\]\(([^\s]+)\)", line)
                     if md:
                         t, u = md.groups()
                         t = re.sub(r"^\d+\.\s+", "", t)
