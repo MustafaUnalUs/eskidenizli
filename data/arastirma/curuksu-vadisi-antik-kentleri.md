@@ -50,6 +50,7 @@ UNESCO açıklaması, Hierapolis’in Helenistik dönem kentleşmesini Bergama�
 Bugün tanıdığımız kalıntıların büyük kısmı Roma ve sonraki dönemlere ait. MS 60 dolaylarındaki depremin ardından şehir yeniden kuruldu. Kuzey girişindeki Frontinus Kapısı, Roma döneminde ana aksın anıtsal eşiğiydi; daha geç sur sistemine ait Kuzey Bizans Kapısı’yla aynı yapı değil. Caddeye eklenen yapılar ve değişen kapılar, kent planının tek hamlede ortaya çıkmadığını gösteriyor. [Kaynak 1](https://whc.unesco.org/en/list/485/) · [Kaynak 5](https://muze.gov.tr/muze-detay?DistId=PMK&SectionId=PMK01&lang=tr) · [Kaynak 6](https://denizli.ktb.gov.tr/TR-211745/pamukkale-hierapolis.html)
 
 [foto 1677: Hierapolis’te Gertrude Bell’e atfedilen gezi karesi, arşiv yılı 1907. Bell’in fotoğrafı çektiğini değil, arşivde gezi bağlamında kaydedildiğini belirtiyoruz.]
+
 - [Arşiv kaydı 2977](/foto/2977/): Frontinus Caddesi. Cengiz Bektaş, 1989; SALT Araştırma, Cengiz Bektaş Arşivi.
 
 ! Gezginin notu: Gertrude Bell 24 Nisan 1907 günlüğünde kireçli çağlayanları, hamamları ve tiyatro frizini kayda geçirmiş. Bir mezarı arayıp göremediğini de yazmış: gezginin görmediği bir kalıntının yok olduğu sonucuna varamayız. [Kaynak 39](https://gertrudebell.ncl.ac.uk/d/GB-2-10-2-24)
