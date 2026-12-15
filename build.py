@@ -66,7 +66,7 @@ def foto_ad(f):
 def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_bas="", lang="tr", alternate_path=None):
     album_alt = ingilizce.english_counterpart(path) if lang == "tr" and not alternate_path else None
     alternate_path = alternate_path or album_alt
-    full = title if title == S["baslik"] else f"{title} · {S['baslik']}"
+    full = title if (title == S["baslik"] or path == "/en/") else f"{title} · {S['baslik']}"
     paylas_etiketi = "ARAŞTIRMA DOSYASI" if path.startswith("/arastirma/") and path != "/arastirma/" else ""
     paylas_basligi = f"{paylas_etiketi} · {full}" if paylas_etiketi else full
     desc = desc or S["aciklama"]
