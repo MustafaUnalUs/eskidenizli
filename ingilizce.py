@@ -200,9 +200,9 @@ def about_page(H):
 <h2>Collection credits</h2><ul class="en-liste">{rows}</ul>
 <h2>Memorial records</h2>
 <p>The records were compiled from the Turkish Ministry of National Defence’s <a href="https://www.msb.gov.tr/SehitBilgiKapisi/SehitListesi">Martyrs Information Portal</a>. The original spellings have been retained.</p>
-<h2>Analytics and cookies</h2>
+<h2 id="analytics">Analytics and cookies</h2>
 <p>Google Analytics measures visits and page use only if you opt in. Advertising and personalisation are disabled. The site does not send names or email addresses to analytics. If you decline, no analytics cookies are loaded.</p>
-<p><button type="button" class="dugme dugme-cizgi" data-istatistik-tercih>Change my analytics preference</button></p>
+<p><span data-istatistik-durum></span> <button type="button" class="dugme dugme-cizgi" data-istatistik-tercih>Change my analytics preference</button></p>
 </section>"""
     origin = H["ORIGIN"]
     meta = f'<link rel="alternate" hreflang="en" href="{origin}/en/about/">\n<link rel="alternate" hreflang="tr" href="{origin}/kunye/">'
