@@ -1,3 +1,5 @@
+const siteEnglish = document.documentElement.lang === "en";
+const siteLabel = (tr, en) => siteEnglish ? en : tr;
 /* fotoğraf numarası: "1579", "No. 1579", "no 15", "#15" → "1579" / "0015"; numara değilse null */
 function fotoNo(s) {
   const m = String(s || "").trim().match(/^(?:(?:foto(?:ğraf)?\s*)?no\s*[.:]?|#)?\s*(\d{1,4})$/i);
@@ -10,18 +12,18 @@ async function bilgiGonder(no, metin, ad, tuzak) {
   const r = await fetch("/api/bilgi", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ no, metin, ad, web_sitesi: tuzak || "" }) });
   const j = await r.json().catch(() => ({}));
   if (r.ok && j.ok) return null;
-  return j.neden === "sinir" ? "Bugün çok sayıda gönderim yapıldı; yarın yeniden deneyin." : "Gönderilemedi; biraz sonra yeniden deneyin.";
+  return j.neden === "sinir" ? siteLabel("Bugün çok sayıda gönderim yapıldı; yarın yeniden deneyin.", "Too many submissions today. Please try again tomorrow.") : siteLabel("Gönderilemedi; biraz sonra yeniden deneyin.", "Your note could not be sent. Try again in a little while.");
 }
 document.addEventListener("submit", async (e) => {
   const f = e.target.closest(".hizli-bilgi"); if (!f) return;
   e.preventDefault();
   const d = f.querySelector(".hb-durum"), b = f.querySelector("button[type=submit]"), metin = f.metin.value.trim();
-  if (metin.length < 3) { d.textContent = "Bildiğinizi kısaca yazın."; f.metin.focus(); return; }
-  b.disabled = true; d.textContent = "Gönderiliyor…";
+  if (metin.length < 3) { d.textContent = siteLabel("Bildiğinizi kısaca yazın.", "Tell us briefly what you know."); f.metin.focus(); return; }
+  b.disabled = true; d.textContent = siteLabel("Gönderiliyor…", "Sending…");
   const hata = await bilgiGonder(f.dataset.no, metin, f.ad.value.trim());
   b.disabled = false;
   if (hata) { d.textContent = hata; return; }
-  f.metin.value = ""; d.textContent = "Teşekkürler! Onaylanınca fotoğrafın altında adınızla görünecek.";
+  f.metin.value = ""; d.textContent = siteLabel("Teşekkürler! Onaylanınca fotoğrafın altında adınızla görünecek.", "Thank you. Your note will appear with your name once approved.");
   if (f.dataset.sonraki !== undefined) f.dispatchEvent(new CustomEvent("gonderildi"));
 });
 /* Eski Denizli — küçük yardımcılar */
@@ -553,7 +555,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     onizle.innerHTML = "";
     secilen.forEach((f, i) => {
       const k = document.createElement("figure"), im = document.createElement("img"), x = document.createElement("button");
-      im.src = URL.createObjectURL(f); im.alt = ""; x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Bu fotoğrafı çıkar");
+      im.src = URL.createObjectURL(f); im.alt = ""; x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", siteLabel("Bu fotoğrafı çıkar", "Remove this photograph"));
       x.addEventListener("click", () => { secilen.splice(i, 1); goster(); });
       k.append(im, x); onizle.append(k);
     });
@@ -575,22 +577,24 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     im.onerror = () => coz(f);
     im.src = URL.createObjectURL(f);
   });
-  const NEDEN = { "kurulmadi": "Siteden gönderme henüz açılmadı.", "foto-yok": "Lütfen en az bir fotoğraf seçin.", "cok-foto": "En fazla 6 fotoğraf gönderebilirsiniz.",
-    "tur": "Bu dosya türü desteklenmiyor; JPEG ya da PNG fotoğraf seçin.", "buyuk": "Fotoğraflardan biri çok büyük.", "sinir": "Bugün çok sayıda gönderim yapıldı; yarın yeniden deneyin." };
+  const NEDEN = { "kurulmadi": siteLabel("Siteden gönderme henüz açılmadı.", "Photo submissions are not available yet."), "foto-yok": siteLabel("Lütfen en az bir fotoğraf seçin.", "Choose at least one photograph."), "cok-foto": siteLabel("En fazla 6 fotoğraf gönderebilirsiniz.", "You can send up to 6 photographs."),
+    "tur": siteLabel("Bu dosya türü desteklenmiyor; JPEG ya da PNG fotoğraf seçin.", "This file type is not supported. Choose a JPEG or PNG image."), "buyuk": siteLabel("Fotoğraflardan biri çok büyük.", "One of the images is too large."), "sinir": siteLabel("Bugün çok sayıda gönderim yapıldı; yarın yeniden deneyin.", "Too many submissions today. Please try again tomorrow.") };
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!secilen.length) { durum.textContent = NEDEN["foto-yok"]; return; }
-    dugme.disabled = true; durum.textContent = "Fotoğraflar hazırlanıyor…";
+    if (siteEnglish && !form.izin.checked) { durum.textContent = "Please confirm that we may publish your photograph."; form.izin.focus(); return; }
+    dugme.disabled = true; durum.textContent = siteLabel("Fotoğraflar hazırlanıyor…", "Preparing photographs…");
     const v = new FormData(form); v.delete("foto");
     for (const f of await Promise.all(secilen.map(kucult))) v.append("foto", f);
-    durum.textContent = "Gönderiliyor… Bağlantınıza göre biraz sürebilir.";
+    durum.textContent = siteLabel("Gönderiliyor… Bağlantınıza göre biraz sürebilir.", "Sending… This may take a moment.");
     try {
       const r = await fetch("/api/gonder", { method: "POST", body: v });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { form.hidden = true; tamam.hidden = false; tamam.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-      durum.innerHTML = (NEDEN[j.neden] || "Gönderilemedi.") + " İsterseniz <a href=\"https://wa.me/mustafaunal_tr\" target=\"_blank\" rel=\"noopener\">WhatsApp’tan</a> gönderin.";
+      if (siteEnglish) durum.textContent = NEDEN[j.neden] || "Your photographs could not be sent. Please try again.";
+      else durum.innerHTML = (NEDEN[j.neden] || "Gönderilemedi.") + " İsterseniz <a href=\"https://wa.me/mustafaunal_tr\" target=\"_blank\" rel=\"noopener\">WhatsApp’tan</a> gönderin.";
     } catch (err) {
-      durum.textContent = "Bağlantı koptu; internetinizi kontrol edip yeniden deneyin.";
+      durum.textContent = siteLabel("Bağlantı koptu; internetinizi kontrol edip yeniden deneyin.", "The connection dropped. Check your internet connection and try again.");
     }
     dugme.disabled = false;
   });
@@ -601,13 +605,13 @@ document.querySelectorAll(".bilgi-form").forEach(adDoldur);
 document.querySelectorAll(".bilgi-form").forEach((form) => form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const d = form.querySelector(".bilgi-durum"), b = form.querySelector("button[type=submit]"), v = new FormData(form);
-  if ((v.get("metin") || "").trim().length < 3) { d.textContent = "Lütfen bildiklerinizi yazın."; form.querySelector("textarea").focus(); return; }
-  b.disabled = true; d.textContent = "Gönderiliyor…";
+  if ((v.get("metin") || "").trim().length < 3) { d.textContent = siteLabel("Lütfen bildiklerinizi yazın.", "Please tell us what you know."); form.querySelector("textarea").focus(); return; }
+  b.disabled = true; d.textContent = siteLabel("Gönderiliyor…", "Sending…");
   try {
     const hata = await bilgiGonder(form.dataset.no, v.get("metin"), (v.get("ad") || "").trim(), v.get("web_sitesi"));
-    if (!hata) { form.innerHTML = "<p class=\"bilgi-tamam\"><b>Teşekkürler!</b> Bilginiz bize ulaştı; onaylanınca bu fotoğrafın altında adınızla görünecek.</p>"; return; }
+    if (!hata) { form.innerHTML = siteEnglish ? "<p class=\"bilgi-tamam\"><b>Thank you.</b> Your note will appear here with your name once approved.</p>" : "<p class=\"bilgi-tamam\"><b>Teşekkürler!</b> Bilginiz bize ulaştı; onaylanınca bu fotoğrafın altında adınızla görünecek.</p>"; return; }
     d.textContent = hata;
-  } catch { d.textContent = "Bağlantı koptu; yeniden deneyin."; }
+  } catch { d.textContent = siteLabel("Bağlantı koptu; yeniden deneyin.", "The connection dropped. Please try again."); }
   b.disabled = false;
 }));
 
@@ -658,7 +662,7 @@ document.addEventListener("click", async (e) => {
   const b = e.target.closest(".yil-oy button[data-y]"); if (!b) return;
   const k = b.closest(".yil-oy"), no = k.dataset.no, y = Number(b.dataset.y), d = k.querySelector(".yo-durum");
   k.querySelectorAll("button[data-y]").forEach((x) => { x.disabled = true; x.setAttribute("aria-pressed", String(x === b)); });
-  d.textContent = "Gönderiliyor…";
+  d.textContent = siteLabel("Gönderiliyor…", "Sending…");
   try {
     const r = await fetch("/api/yil", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ no, y }) });
     const j = await r.json().catch(() => ({}));
@@ -667,7 +671,7 @@ document.addEventListener("click", async (e) => {
     yoSonuc(k, j.s || { [y]: 1 });
     k.dispatchEvent(new CustomEvent("yil-verildi", { bubbles: true }));
   } catch (e2) {
-    d.textContent = "Gönderilemedi; biraz sonra yeniden deneyin.";
+    d.textContent = siteLabel("Gönderilemedi; biraz sonra yeniden deneyin.", "Your note could not be sent. Try again in a little while.");
     k.querySelectorAll("button[data-y]").forEach((x) => { x.disabled = false; x.setAttribute("aria-pressed", "false"); });
   }
 });
@@ -832,7 +836,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const v = Object.fromEntries(new FormData(form)), b = form.querySelector("button[type=submit]");
-    b.disabled = true; durum.textContent = "Gönderiliyor…";
+    b.disabled = true; durum.textContent = siteLabel("Gönderiliyor…", "Sending…");
     try {
       const r = await fetch("/api/defter", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(v) });
       const j = await r.json().catch(() => ({}));

@@ -1,5 +1,6 @@
 """English home, photo albums and credits for Eski Denizli."""
 import json
+import en_archive
 
 from functools import lru_cache
 from pathlib import Path
@@ -7,13 +8,21 @@ from pathlib import Path
 @lru_cache(maxsize=1)
 def translated_album_slugs():
     p = Path(__file__).resolve().parent / "data" / "albums-en.json"
-    return set(json.loads(p.read_text(encoding="utf-8"))["albums"]) if p.exists() else set()
+    return set(json.loads(p.read_text(encoding="utf-8"))["titles"]) if p.exists() else set()
 
 def english_counterpart(path):
     if path == "/fotograflar/":
         return "/en/albums/"
     if path == "/kunye/":
         return "/en/about/"
+    if path == "/gonder/":
+        return "/en/contribute/"
+    if path == "/ara/":
+        return "/en/search/"
+    if path.startswith("/foto/"):
+        no = path[len("/foto/"):].strip("/")
+        if no.isascii() and no.isdigit():
+            return f"/en/photo/{no}/"
     if path.startswith("/fotograflar/"):
         slug = path[len("/fotograflar/"):].strip("/")
         if slug in translated_album_slugs():
@@ -25,17 +34,16 @@ def build(H):
     E, MEDYA, L, nokta = H["E"], H["MEDYA"], H["L"], H["nokta"]
     ALB = {a["slug"]: a for a in H["ALB"]}
     toplam = len(H["TEKIL"])
-    en_editions = album_data(H)["albums"]
 
     def kart(slug, baslik, alt):
         a = ALB.get(slug)
         if not a:
             return ""
         kapak = next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])
-        lang = "en" if slug in en_editions else "tr"
-        target = f"/en/albums/{slug}/" if lang == "en" else f"/fotograflar/{slug}/"
+        lang = "en"
+        target = f"/en/albums/{slug}/"
         return (f'<a class="alb-kart" href="{target}" hreflang="{lang}"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.webp" alt="" loading="lazy"></span>'
-                f'<b>{E(baslik)}</b><small>{E(alt)} · {len(a["foto"])} photos · {"English captions" if lang == "en" else "Captions in Turkish"}</small></a>')
+                f'<b>{E(baslik)}</b><small>{E(alt)} · {len(a["foto"])} photos</small></a>')
 
     kartlar = "".join([
         kart("pamukkale-ve-antik-kentler", "Pamukkale and the ancient cities", "Travertines, pools, Hierapolis and Laodikeia"),
@@ -53,14 +61,14 @@ def build(H):
   <p class="giris">Eski Denizli (“Old Denizli”) is a community archive of {nokta(toplam).replace(".", ",")} historical photographs from Denizli in south-western Türkiye. It brings together family albums and collections including photographs by Josephine Powell and Albert Eckstein, as well as the Yıldız albums of Sultan Abdülhamid II.</p>
   <p class="dugmeler"><a class="dugme" href="/en/research/">Read the research files</a> <a class="dugme dugme-cizgi" href="/en/albums/">Browse the photo albums</a></p>
 </header>
-<section id="explore-albums" class="bolum"><h2>Explore the photographs</h2><p>Each card tells you whether its captions are available in English. The original archive records remain in Turkish.</p><div class="alb-kartlar">{kartlar}</div></section>
+<section id="explore-albums" class="bolum"><h2>Explore the photographs</h2><p>Browse collections or <a href="/en/search/">search for a photograph</a>. Turkish captions remain available alongside the English reading edition.</p><div class="alb-kartlar">{kartlar}</div></section>
 <section class="bolum">
   <div class="kunye-izgara">
     <div>
       <h2>More of the Turkish archive</h2>
       <ul class="en-liste">
-        <li><a href="/en/albums/">Photo albums</a>: browse all {len(H["ALB"])} albums by theme and place. Use the original Turkish archive for the caption search.</li>
-        <li><a href="/ara/">Ara</a>: one search across photos, places, books, deputies and the memorial.</li>
+        <li><a href="/en/albums/">Photo albums</a>: browse all {len(H["ALB"])} albums by theme and place.</li>
+        <li><a href="/en/search/">Search photographs</a> in English or Turkish. The <a href="/ara/">full Turkish search</a> also includes books, deputies and the memorial.</li>
         <li><a href="/mekanlar/">Mekânlar</a>: places on a map, from Pamukkale and Hierapolis to the town squares.</li>
         <li><a href="/yillar/">Yıllar</a>: a timeline of photographs by decade, from the 1890s to the 1990s.</li>
         <li><a href="/eski-ve-yeni/">Eski ve yeni</a>: then-and-now comparisons with a slider.</li>
@@ -73,8 +81,8 @@ def build(H):
     </div>
     <div>
       <h2>Do you recognise a photo?</h2>
-      <p>Tap any photograph to enlarge it: under it there is a small box where you can write what you know, in English or Turkish. On <a href="/taniyor-musunuz/">Tanıyor musunuz?</a> (“Do you recognise it?”) the unidentified photos come one by one. If you have old photographs of Denizli or Pamukkale yourself, send them on <a href="/gonder/">Gönder</a> (send).</p>
-      <p class="dugmeler"><a class="dugme" href="/taniyor-musunuz/">Identify photos</a><a class="dugme dugme-cizgi" href="/gonder/">Send a photo</a></p>
+      <p>Tap any photograph to enlarge it: under it there is a small box where you can write what you know, in English or Turkish. On <a href="/taniyor-musunuz/">Tanıyor musunuz?</a> (“Do you recognise it?”) the unidentified photos come one by one. If you have old photographs of Denizli or Pamukkale yourself, send them on <a href="/en/contribute/">Share a photograph</a>.</p>
+      <p class="dugmeler"><a class="dugme" href="/taniyor-musunuz/">Identify photos</a><a class="dugme dugme-cizgi" href="/en/contribute/">Send a photo</a></p>
       <p class="kucuk">Photographs belong to their owners and are shared here for non-commercial, educational use. To request removal or to reuse a photo, please contact us first. See <a href="/en/about/">Credits and photograph rights</a>.</p>
     </div>
   </div>
@@ -84,6 +92,9 @@ def build(H):
                                     cls="en-s"))
     album_pages(H)
     about_page(H)
+    en_archive.photos(H, album_data(H)["titles"])
+    en_archive.search(H)
+    en_archive.contribute(H)
 
 
 
@@ -109,11 +120,11 @@ def album_pages(H):
 
     def card(a):
         slug = a["slug"]
-        is_english = slug in editions
-        href = f"{base}{slug}/" if is_english else f"/fotograflar/{slug}/"
-        lang = "en" if is_english else "tr"
+        href = f"{base}{slug}/"
+        lang = "en"
         cover = next((f for f in a["foto"] if f["no"] == a.get("kapak")), None) or next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])
-        label = "English captions" if is_english else "Captions in Turkish"
+        count = sum(bool(en_archive.translated(f) or editions.get(slug, {}).get("captions", {}).get(f["no"])) for f in a["foto"])
+        label = f"{count} English captions"
         return (f'<a class="alb-kart" href="{E(href)}" hreflang="{lang}"><span class="alb-yigin"><img src="{MEDYA}/k/{cover["id"]}.webp" alt="" loading="lazy"></span>'
                 f'<b>{E(title(a))}</b><small>{len(a["foto"])} photographs · {label}</small></a>')
 
@@ -125,7 +136,7 @@ def album_pages(H):
             group_blocks.append(f'<section class="bolum alb-grup" id="{key}"><div class="bolum-bas"><h2>{heading}</h2></div><div class="alb-kartlar">{"".join(map(card, group))}</div></section>')
     nav = "".join(f'<a href="#{key}">{heading}</a>' for key, heading in ALBUM_GROUPS if any(a["grup"] == key for a in albums))
     index = (f'<header class="sayfa-bas"><p class="dosya">Photographic archive</p><h1>Photo <em>albums</em></h1><p class="giris">Browse {len(albums)} albums from Denizli and its districts. '
-             f'Titles are available in English; each card shows whether its captions have been translated.</p><nav class="grup-nav" aria-label="Album groups">{nav}</nav></header>'
+             f'Each card shows how many captions are available in English. The original Turkish text remains on the photograph pages.</p><nav class="grup-nav" aria-label="Album groups">{nav}</nav></header>'
              + "".join(group_blocks))
     def render(path, original, title, body, desc, **extra):
         links = (f'<link rel="alternate" hreflang="en" href="{H["ORIGIN"]}{path}">\n'
@@ -136,9 +147,7 @@ def album_pages(H):
     render(base, "/fotograflar/", "Photo albums", index, "Browse the Old Denizli photographic archive by theme, place and collection.", cls="album")
     for a in albums:
         slug = a["slug"]
-        if slug not in editions:
-            continue
-        ed = editions[slug]
+        ed = editions.get(slug, {"intro": "Historical photographs from the Eski Denizli archive.", "captions": {}})
         translated = ed["captions"]
         p = f"{base}{slug}/"
         tr = f"/fotograflar/{slug}/"
@@ -146,18 +155,18 @@ def album_pages(H):
         figures = []
         for f in a["foto"]:
             no = f["no"]
-            cap = translated.get(no)
+            cap = translated.get(no) or en_archive.translated(f).replace("\n", " ")
             if cap:
                 label = E(cap)
             elif f["a"]:
                 label = f'<span lang="tr">{E(H["kisalt"](f["a"]))}</span> <small>(in Turkish)</small>'
             else:
                 label = "No caption is recorded in the archive."
-            figures.append(f'<figure class="kare" id="f{no}"><a href="/foto/{no}/" hreflang="tr" aria-label="Open original archive record, No. {no}">'
+            figures.append(f'<figure class="kare" id="f{no}"><a href="/en/photo/{no}/" hreflang="en" aria-label="Open photograph No. {no}">'
                            f'<img src="{MEDYA}/k/{f["id"]}.webp" alt="{E(cap or ("Archive photograph "+no))}" loading="lazy" decoding="async"></a>'
                            f'<figcaption><span class="no">No. {no}</span>{label}</figcaption></figure>')
         body = (f'<header class="sayfa-bas"><p class="dosya"><a href="{base}">Photo albums</a></p><h1>{E(name)}</h1>'
-                f'<p class="giris">{E(ed["intro"])}</p><p class="kucuk">Open a photograph for its original Turkish record, provenance and any reader contributions.</p></header>'
+                f'<p class="giris">{E(ed["intro"])}</p><p class="kucuk">Open a photograph for its full caption, Turkish original and any reader contributions.</p></header>'
                 f'<section class="bolum album-sayfa">{"".join(figures)}</section><p class="ar-serit"><a href="{base}">All albums →</a></p>')
         render(p, tr, name, body, ed["intro"], cls="album")
 
@@ -180,7 +189,7 @@ def about_page(H):
     )
     data = album_data(H)
     def collection_link(slug):
-        return f'/en/albums/{slug}/' if slug in data["albums"] else f'/fotograflar/{slug}/'
+        return f'/en/albums/{slug}/' if slug in data["titles"] else f'/fotograflar/{slug}/'
     rows = "".join(f'<li><a href="{collection_link(s)}">{E(t)}</a> — {E(d)}</li>' for s,t,d in album_rows)
     total = f'{len(H["TEKIL"]):,}'
     body = f"""<header class="sayfa-bas"><p class="dosya">About the archive</p>

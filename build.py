@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "141"
+ASSET_V = "142"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -70,7 +70,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     paylas_etiketi = "ARAŞTIRMA DOSYASI" if path.startswith("/arastirma/") and path != "/arastirma/" else ""
     paylas_basligi = f"{paylas_etiketi} · {full}" if paylas_etiketi else full
     desc = desc or S["aciklama"]
-    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/en/" if path in ("/en/research/", "/en/albums/", "/en/about/") else "/en/albums/" if path.startswith("/en/albums/") else "/en/research/" if lang == "en" else "/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
+    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/en/" if path in ("/en/research/", "/en/albums/", "/en/about/", "/en/search/", "/en/contribute/") else "/en/albums/" if path.startswith(("/en/albums/", "/en/photo/")) else "/en/research/" if lang == "en" else "/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Geri</span></a>')
     tr_path = (alternate_path or ("/arastirma/" if path == "/en/research/" else "/")) if lang == "en" else (path if path == "/arastirma/" else "/")
     en_path = path if lang == "en" else (alternate_path or ("/en/research/" if path == "/arastirma/" else "/en/"))
@@ -200,7 +200,7 @@ def _english_chrome(markup):
         "Bu sayfayı paylaş": "Share this page",
         "Paylaş": "Share",
         "Yazıları büyüt": "Increase text size",
-        "Arşivde ara": "Search the archive (TR)",
+        "Arşivde ara": "Search photographs",
         "Karanlık oda / gün ışığı görünümü": "Dark or light mode",
         "Görünümü değiştir": "Change appearance",
         "Menü": "Menu",
@@ -231,7 +231,7 @@ def _english_chrome(markup):
         "Denizli’nin vekilleri": "Denizli’s members of parliament (TR)",
         "Denizli Şehit Bilgi Kapısı": "Denizli memorial records (TR)",
         "Katılın": "Take part",
-        "Fotoğraf gönderin": "Share a photograph (TR)",
+        "Fotoğraf gönderin": "Share a photograph",
         "Tanıyor musunuz?": "Do you recognise it? (TR)",
         "Katkıda bulunanlar": "Contributors (TR)",
         "Facebook sayfası": "Facebook page",
@@ -266,6 +266,7 @@ def _english_chrome(markup):
     markup = markup.replace('href="/kunye/">Credits', 'href="/en/about/">Credits')
     if 'href="/en/albums/" data-site-dil="en"' in markup:
         markup = markup.replace('href="/en/albums/">Albums<', 'href="/en/albums/" aria-current="page">Albums<')
+    markup = markup.replace('href="/ara/"', 'href="/en/search/"').replace('href="/gonder/"', 'href="/en/contribute/"')
     markup = markup.replace('class="marka" href="/"', 'class="marka" href="/en/"')
     markup = markup.replace('href="/">Home<', 'href="/en/">Home<')
     return markup.replace(" · Fotoğrafların hakları sahiplerine aittir; kullanmak isterseniz bize yazın.", " · Photographs belong to their rights holders. Please contact us before reusing an image.")
@@ -1008,7 +1009,7 @@ def main():
         "icons": [{"src": f"/img/simge-192.png?v={ASSET_V}", "sizes": "192x192", "type": "image/png"},
                   {"src": f"/img/simge-512.png?v={ASSET_V}", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
     tekrar = J("tekrarlar.json") if (DATA / "tekrarlar.json").exists() else {}
-    (OUT / "_redirects").write_text("".join(f"/foto/{k}/ /foto/{v}/ 301\n" for k, v in tekrar.items()), encoding="utf-8")
+    (OUT / "_redirects").write_text("".join(f"/foto/{k}/ /foto/{v}/ 301\n/en/photo/{k}/ /en/photo/{v}/ 301\n" for k, v in tekrar.items()), encoding="utf-8")
     (OUT / "_headers").write_text("/sw.js\n  Cache-Control: no-cache\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n/veri/*\n  Cache-Control: public, max-age=86400\n/medya/*\n  Cache-Control: public, max-age=2592000\n", encoding="utf-8")
     print("tamam:", len(PAGES), "sayfa")
 
