@@ -64,11 +64,13 @@ def foto_ad(f):
 
 
 def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_bas="", lang="tr", alternate_path=None):
+    album_alt = ingilizce.english_counterpart(path) if lang == "tr" and not alternate_path else None
+    alternate_path = alternate_path or album_alt
     full = title if title == S["baslik"] else f"{title} · {S['baslik']}"
     paylas_etiketi = "ARAŞTIRMA DOSYASI" if path.startswith("/arastirma/") and path != "/arastirma/" else ""
     paylas_basligi = f"{paylas_etiketi} · {full}" if paylas_etiketi else full
     desc = desc or S["aciklama"]
-    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/en/" if path == "/en/research/" else "/en/research/" if lang == "en" else "/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
+    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/en/" if path in ("/en/research/", "/en/albums/", "/en/about/") else "/en/albums/" if path.startswith("/en/albums/") else "/en/research/" if lang == "en" else "/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Geri</span></a>')
     tr_path = (alternate_path or ("/arastirma/" if path == "/en/research/" else "/")) if lang == "en" else (path if path == "/arastirma/" else "/")
     en_path = path if lang == "en" else (alternate_path or ("/en/research/" if path == "/arastirma/" else "/en/"))
@@ -81,6 +83,8 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     PAGES.append(path)
     hreflang = (f'<link rel="alternate" hreflang="tr" href="{ORIGIN}/">\n<link rel="alternate" hreflang="en" href="{ORIGIN}/en/">'
                 if path in ("/", "/en/") else "")
+    if album_alt:
+        hreflang = f'<link rel="alternate" hreflang="tr" href="{ORIGIN}{path}">\n<link rel="alternate" hreflang="en" href="{ORIGIN}{album_alt}">'
     if og.startswith("http"):  # fotoğraf sayfası: fotoğrafın kendisi
         og_meta = f'<meta property="og:image" content="{E(og)}">'
     else:
@@ -203,7 +207,7 @@ def _english_chrome(markup):
         "Ana menü": "Main navigation",
         "Bütün sayfalar": "All pages",
         "Geri": "Back",
-        "Albüm": "Albums (TR)",
+        "Albüm": "Albums",
         "Mekânlar": "Places (TR)",
         "Yıllar": "Years (TR)",
         "Eski ve yeni": "Then and now (TR)",
@@ -211,7 +215,7 @@ def _english_chrome(markup):
         "Kitaplık": "Library (TR)",
         "Videolar": "Films (TR)",
         "Arşiv": "Archive",
-        "Fotoğraf albümü": "Photo albums (TR)",
+        "Fotoğraf albümü": "Photo albums",
         "Mekânlar ve harita": "Places and map (TR)",
         "Yıllara göre": "By decade (TR)",
         "Yeni eklenenler": "Recent additions (TR)",
@@ -232,7 +236,8 @@ def _english_chrome(markup):
         "Katkıda bulunanlar": "Contributors (TR)",
         "Facebook sayfası": "Facebook page",
         "Facebook grubu": "Facebook group",
-        "Künye ve haklar": "Credits and rights (TR)",
+        "Künye ve haklar": "Credits and rights",
+        "Künye, haklar ve kaldırma talebi": "Credits, rights and photo removal",
         "Ana sayfa": "Home",
         "Sayfalar": "Pages",
         "Kardeş siteler": "Sister sites",
@@ -256,6 +261,11 @@ def _english_chrome(markup):
     markup = markup.replace('href="/arastirma/" aria-current=page>Research', 'href="/en/research/" aria-current=page>Research')
     if 'href="/en/research/" data-site-dil="en"' in markup:
         markup = markup.replace('href="/en/research/">Research<', 'href="/en/research/" aria-current="page">Research<')
+    markup = markup.replace('href="/fotograflar/">Albums<', 'href="/en/albums/">Albums<')
+    markup = markup.replace('href="/fotograflar/">Photo albums<', 'href="/en/albums/">Photo albums<')
+    markup = markup.replace('href="/kunye/">Credits', 'href="/en/about/">Credits')
+    if 'href="/en/albums/" data-site-dil="en"' in markup:
+        markup = markup.replace('href="/en/albums/">Albums<', 'href="/en/albums/" aria-current="page">Albums<')
     markup = markup.replace('class="marka" href="/"', 'class="marka" href="/en/"')
     markup = markup.replace('href="/">Home<', 'href="/en/">Home<')
     return markup.replace(" · Fotoğrafların hakları sahiplerine aittir; kullanmak isterseniz bize yazın.", " · Photographs belong to their rights holders. Please contact us before reusing an image.")
