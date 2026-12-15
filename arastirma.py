@@ -11,7 +11,7 @@ Biçim (yonetim/panel.js içindeki önizleme aynı kuralları uygular; birini de
     ozet: …                                       dizin kartındaki kısa yazı
     aciklama: …                                   arama motorları için açıklama
     kisa: Çaybaşı                                 dizin sayfasının açıklamasındaki kısa ad
-    sira: 2                                       dizindeki sıra
+    sira: 2                                       kalıcı dosya numarası; yeni dosyaya sıradaki numarayı ver
     taslak: evet                                  (isteğe bağlı) yayımlanmaz
     ---
     İlk "##"dan önceki paragraflar giriştir; "!" ile başlayan paragraf not kutusudur.
@@ -43,9 +43,9 @@ def oku_dosya(p):
             d[k.strip()] = v.strip()
     d.setdefault("baslik", p.stem.replace("-", " ").capitalize())
     try:
-        d["sira"] = int(d.get("sira", 99))
-    except ValueError:
-        d["sira"] = 99
+        d["sira"] = int(d["sira"])
+    except (KeyError, ValueError):
+        d["sira"] = float("inf")
     d.setdefault("kisa", d["baslik"].split(":")[0])
     return d
 
@@ -54,6 +54,16 @@ def OKU():
     """Yayımlanacak dosyalar, sıraya göre."""
     L = [oku_dosya(p) for p in sorted(KLASOR.glob("*.md"))] if KLASOR.exists() else []
     return sorted([d for d in L if d.get("taslak", "").lower() not in ("evet", "1", "true")], key=lambda d: (d["sira"], d["ad"]))
+
+
+def dosya_no(d):
+    """Eksik/sayısal olmayan eski sıra alanını numara olarak gösterme."""
+    return f"No. {d['sira']:02d}" if isinstance(d["sira"], int) and d["sira"] > 0 else ""
+
+
+def numarali_baslik(d):
+    no = dosya_no(d)
+    return f"{no} · {d['baslik']}" if no else d["baslik"]
 
 
 def satir_ici(t):
@@ -119,7 +129,7 @@ def govde_html(d, foto, E):
     h1 = E(d["baslik"])
     if d.get("vurgu") and E(d["vurgu"]) in h1:
         h1 = h1.replace(E(d["vurgu"]), f"<em>{E(d['vurgu'])}</em>", 1)
-    return (f'<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya">{UST.get(d.get("ust"), UST["dizin"])}</p>\n  <h1>{h1}</h1>\n  <p class="kucuk ar-kunye">Araştırma ve derleme: Eski Denizli | Yayına hazırlayan: Mustafa Ünal</p>\n'
+    return (f'<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya">{UST.get(d.get("ust"), UST["dizin"])}{(" · " + dosya_no(d)) if dosya_no(d) else ""}</p>\n  <h1>{h1}</h1>\n  <p class="kucuk ar-kunye">Araştırma ve derleme: Eski Denizli | Yayına hazırlayan: Mustafa Ünal</p>\n'
             + "".join(x + "\n" for x in bas) + "</header>\n\n" + "\n\n".join("\n".join(s) + "\n</section>" for s in bolumler) + "\n")
 
 
@@ -142,11 +152,11 @@ def build_dosya(H, d):
     body = govde_html(d, foto, E) + __import__("sehir").dosya_seridi(E, d["yol"]) + "\n</article>"
     og_no = d.get("paylasim") or d.get("kart")
     og = f"{H['ORIGIN']}{MEDYA}/b/{no_f[og_no]['id']}.jpg" if og_no in no_f else None
-    H["write"](d["yol"], H["layout"](d["yol"], d["baslik"], body, desc=d.get("aciklama", d.get("ozet", "")), og=og, cls="sehir-s"))
+    H["write"](d["yol"], H["layout"](d["yol"], numarali_baslik(d), body, desc=d.get("aciklama", d.get("ozet", "")), og=og, cls="sehir-s"))
 
 
 # sehir.py bunu okur: (yol, başlık, kart fotoğrafı, özet)
-DOSYALAR = [(d["yol"], d["baslik"], d.get("kart", ""), d.get("ozet", "")) for d in OKU()]
+DOSYALAR = [(d["yol"], numarali_baslik(d), d.get("kart", ""), d.get("ozet", "")) for d in OKU()]
 
 
 def OKUMALAR():
