@@ -1,4 +1,4 @@
-"""eskidenizli.com/en/: short English introduction for visitors."""
+"""eskidenizli.com/en/: English home of the Eski Denizli archive."""
 
 
 def build(H):
@@ -15,7 +15,7 @@ def build(H):
                 f'<b>{E(baslik)}</b><small>{E(alt)} · {len(a["foto"])} photos</small></a>')
 
     kartlar = "".join([
-        kart("pamukkale-ve-antik-kentler", "Pamukkale and the ancient cities", "Travertines, pools, Hierapolis, Laodicea"),
+        kart("pamukkale-ve-antik-kentler", "Pamukkale and the ancient cities", "Travertines, pools, Hierapolis and Laodikeia"),
         kart("kartpostallar", "Old postcards", "Pamukkale and Denizli"),
         kart("cengiz-bektas-pamukkale-1989", "Pamukkale in 1989", "Photographs by architect Cengiz Bektaş"),
         kart("josephine-powell", "Josephine Powell in Denizli", "The American photographer’s Denizli archive"),
@@ -25,21 +25,21 @@ def build(H):
     body = f"""<header class="sayfa-bas">
   <p class="dosya">English</p>
   <h1>Old Denizli, <em>in photographs</em></h1>
-  <p class="giris">Eski Denizli (“Old Denizli”) is a community archive of {nokta(toplam).replace(".", ",")} historical photographs of Denizli, the city in south-western Türkiye that is home to Pamukkale and the ancient cities of Hierapolis and Laodicea. The photos come from family albums shared by the 50,000 followers of our Facebook page since 2014, and from collections such as those of Josephine Powell, Albert Eckstein and the Yıldız albums of Sultan Abdülhamid II.</p>
-  <p>The site is in Turkish, but photographs need no translation. Start here:</p>
+  <p class="giris">Eski Denizli (“Old Denizli”) is a community archive of {nokta(toplam).replace(".", ",")} historical photographs from Denizli in south-western Türkiye. It brings together family albums and collections including photographs by Josephine Powell and Albert Eckstein, as well as the Yıldız albums of Sultan Abdülhamid II.</p>
+  <p class="dugmeler"><a class="dugme" href="/en/research/">Read the research files</a> <a class="dugme dugme-cizgi" href="#explore-albums">Explore the photographs</a></p>
 </header>
-<section class="bolum ust-yok"><div class="alb-kartlar">{kartlar}</div></section>
+<section id="explore-albums" class="bolum"><h2>Explore the photographs</h2><p>These albums open in the Turkish archive. Their captions are not yet available in English.</p><div class="alb-kartlar">{kartlar}</div></section>
 <section class="bolum">
   <div class="kunye-izgara">
     <div>
-      <h2>Ways to explore</h2>
+      <h2>More of the Turkish archive</h2>
       <ul class="en-liste">
         <li><a href="/fotograflar/">Albüm</a>: all {len(H["ALB"])} albums, with a search box (try “Pamukkale”, “1960” or “postcard” – “kartpostal”).</li>
         <li><a href="/ara/">Ara</a>: one search across photos, places, books, deputies and the memorial.</li>
         <li><a href="/mekanlar/">Mekânlar</a>: places on a map, from Pamukkale and Hierapolis to the town squares.</li>
         <li><a href="/yillar/">Yıllar</a>: a timeline of photographs by decade, from the 1890s to the 1990s.</li>
         <li><a href="/eski-ve-yeni/">Eski ve yeni</a>: then-and-now comparisons with a slider.</li>
-        <li><a href="/kitaplik/">Kitaplık</a>: old books and newspapers, page by page; our own photo book “Bir Şehrin Albümü” is in preparation.</li>
+        <li><a href="/kitaplik/">Kitaplık</a>: old books and newspapers, page by page; the Eski Denizli photo book.</li>
         <li><a href="/videolar/">Videolar</a>: old films and footage of Denizli and Pamukkale from the 1950s onwards.</li>
         <li><a href="/vekiller/">Vekiller</a>: every member of parliament for Denizli since 1920, with biographies.</li>
         <li><a href="/katkilar/">Katkılar</a>: the people who built this archive together.</li>
