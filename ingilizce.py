@@ -7,6 +7,7 @@ import en_library
 import en_timeline
 import en_citystories
 import en_front
+import en_public
 
 from functools import lru_cache
 from pathlib import Path
@@ -17,6 +18,8 @@ def translated_album_slugs():
     return set(json.loads(p.read_text(encoding="utf-8"))["titles"]) if p.exists() else set()
 
 def english_counterpart(path):
+    if path in en_public.PATHS:
+        return en_public.PATHS[path]
     if path in en_city.ROUTES:
         return en_city.ROUTES[path]
     geo = en_city.extra_route(path)
@@ -56,6 +59,9 @@ def english_counterpart(path):
 def build(H):
     en_front.build(H, album_data(H))
     en_front.past_issues(H)
+    en_public.memorial(H)
+    en_public.identify(H, album_data(H)["titles"])
+    en_public.recent(H)
     album_pages(H)
     about_page(H)
     en_archive.photos(H, album_data(H)["titles"])

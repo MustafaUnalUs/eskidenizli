@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "144"
+ASSET_V = "145"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -221,7 +221,7 @@ def _english_chrome(markup):
         "Fotoğraf albümü": "Photo albums",
         "Mekânlar ve harita": "Places and map",
         "Yıllara göre": "By decade",
-        "Yeni eklenenler": "Recent additions (TR)",
+        "Yeni eklenenler": "Recent additions",
         "Şehrin hafızası": "Memory of the city",
         "Kaybolan Denizli": "Lost Denizli",
         "Zaman çizelgesi": "Timeline",
@@ -232,10 +232,10 @@ def _english_chrome(markup):
         "Fotoğraf kitabımız (hazırlanıyor)": "Our photo book (in preparation)",
         "Mustafa Ünal’ın kitapları": "Mustafa Ünal’s books",
         "Denizli’nin vekilleri": "Denizli’s members of parliament (TR)",
-        "Denizli Şehit Bilgi Kapısı": "Denizli memorial records (TR)",
+        "Denizli Şehit Bilgi Kapısı": "Denizli memorial records",
         "Katılın": "Take part",
         "Fotoğraf gönderin": "Share a photograph",
-        "Tanıyor musunuz?": "Do you recognise it? (TR)",
+        "Tanıyor musunuz?": "Do you recognise it?",
         "Katkıda bulunanlar": "Contributors",
         "Facebook sayfası": "Facebook page",
         "Facebook grubu": "Facebook group",
@@ -272,6 +272,7 @@ def _english_chrome(markup):
     markup = markup.replace('class="marka" href="/"', 'class="marka" href="/en/"')
     markup = markup.replace('href="/">Home<', 'href="/en/">Home<')
     for tr, en in (("/ara/", "/en/search/"), ("/gonder/", "/en/contribute/"),
+                   ("/yeni/", "/en/recent/"), ("/taniyor-musunuz/", "/en/identify/"), ("/sehit-bilgi-kapisi/", "/en/memorial/"),
                    ("/mekanlar/", "/en/places/"), ("/yillar/", "/en/years/"), ("/videolar/", "/en/films/"),
                    ("/kitaplik/", "/en/library/"), ("/zaman-cizelgesi/", "/en/timeline/"),
                    ("/kaybolan-denizli/", "/en/lost-denizli/"), ("/carsi-ve-esnaf/", "/en/markets-and-trades/"), ("/kitaplik/#yayinlarimiz", "/en/library/#yayinlarimiz"),

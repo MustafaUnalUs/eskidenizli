@@ -127,6 +127,7 @@ document.addEventListener("submit", async (e) => {
     });
   };
   const ALAN = ["BABA ADI", "LAKABI", "DOĞUM TARİHİ", "İLÇE", "MAHALLE - KÖY", "SINIF", "RÜTBE", "CEPHE", "ŞEHADET TARİHİ", "ŞEHADET YERİ", "BİRLİK", "KOLORDU", "FIRKA", "ALAY", "TABUR", "BÖLÜK"];
+  const EN_FIELD = {"BABA ADI":"Father’s name","LAKABI":"Byname","DOĞUM TARİHİ":"Date of birth","İLÇE":"District","MAHALLE - KÖY":"Neighbourhood or village","SINIF":"Branch of service","RÜTBE":"Rank","CEPHE":"Front","ŞEHADET TARİHİ":"Date of death","ŞEHADET YERİ":"Place of death","BİRLİK":"Unit","KOLORDU":"Corps","FIRKA":"Division","ALAY":"Regiment","TABUR":"Battalion","BÖLÜK":"Company"};
   const ciz = () => {
     const t = kucuk(q.value.trim());
     const ts = t ? [t].concat(ESKI[t] || []) : [];
@@ -138,19 +139,19 @@ document.addEventListener("submit", async (e) => {
     liste.innerHTML = bulunan.slice(0, gosterilen).map((i) => {
       const r = R[i];
       const yer = [v(r, "MAHALLE - KÖY"), v(r, "İLÇE")].filter(Boolean).map(guzel).join(", ") || "Denizli";
-      const dl = ALAN.map((f) => v(r, f) ? `<div><dt>${esc(guzel(f))}</dt><dd>${esc(v(r, f))}</dd></div>` : "").join("");
+      const dl = ALAN.map((f) => v(r, f) ? `<div><dt>${esc(siteEnglish ? (EN_FIELD[f] || f) : guzel(f))}</dt><dd>${esc(v(r, f))}</dd></div>` : "").join("");
       return `<li><details id="k${esc(v(r, "ID"))}"><summary><b>${esc(v(r, "AD SOYAD"))}</b><span class="kno">No. ${esc(v(r, "ID"))}</span><span class="yer">${esc(yer)}</span>` +
         `<span class="savas">${esc(v(r, "HARP"))}${v(r, "ŞEHADET TARİHİ") ? " · " + esc(v(r, "ŞEHADET TARİHİ")) : ""}</span></summary>` +
-        `<dl>${dl}<p class="paylas"><a href="?q=${encodeURIComponent(v(r, "ID"))}">Bu kaydın bağlantısı</a></p></dl></details></li>`;
+        `<dl>${dl}<p class="paylas"><a href="?q=${encodeURIComponent(v(r, "ID"))}">${siteLabel("Bu kaydın bağlantısı","Link to this record")}</a></p></dl></details></li>`;
     }).join("");
     if (bulunan.length === 1) { const d = $("details", liste); if (d) d.open = true; }
-    const n = bulunan.length.toLocaleString("tr-TR");
+    const n = bulunan.length.toLocaleString(siteLocale);
     if (!bulunan.length) {
-      sayac.innerHTML = `“${esc(q.value.trim())}” ile eşleşen kayıt bulunamadı. Arşivde köy adları dönemin yazımıyla geçer; kayıt olmadığı anlamına gelmeyebilir.<br>` +
-        (ilce.value || savas.value ? `<button type="button" class="dugme dugme-cizgi" data-temizle>Süzgeçleri kaldır</button>` : "") +
-        (q.value ? `<button type="button" class="dugme dugme-cizgi" data-sil>Aramayı temizle</button>` : "");
+      sayac.innerHTML = siteLabel(`“${esc(q.value.trim())}” ile eşleşen kayıt bulunamadı. Arşivde köy adları dönemin yazımıyla geçer; kayıt olmadığı anlamına gelmeyebilir.<br>`, "No matching records. Try the historical spelling of the village or remove a filter.<br>") +
+        (ilce.value || savas.value ? `<button type="button" class="dugme dugme-cizgi" data-temizle>${siteLabel("Süzgeçleri kaldır","Remove filters")}</button>` : "") +
+        (q.value ? `<button type="button" class="dugme dugme-cizgi" data-sil>${siteLabel("Aramayı temizle","Clear search")}</button>` : "");
     } else {
-      sayac.textContent = bulunan.length === R.length ? `${n} kaydın tamamı · bir kayda dokunun, ayrıntılar açılsın` : `${n} kayıt bulundu`;
+      sayac.textContent = bulunan.length === R.length ? siteLabel(`${n} kaydın tamamı · bir kayda dokunun, ayrıntılar açılsın`, `All ${n} records · select a record for details`) : siteLabel(`${n} kayıt bulundu`, `${n} matching records`);
     }
     daha.hidden = bulunan.length <= gosterilen;
     $$(".ilce-dugme button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ilce === ilce.value));
@@ -169,7 +170,7 @@ document.addEventListener("submit", async (e) => {
     if (u.get("ilce")) ilce.value = u.get("ilce");
     if (u.get("savas")) savas.value = u.get("savas");
     ciz();
-  }).catch(() => { sayac.textContent = "Kayıtlar yüklenemedi. Sayfayı yenileyin."; });
+  }).catch(() => { sayac.textContent = siteLabel("Kayıtlar yüklenemedi. Sayfayı yenileyin.","Records could not be loaded. Reload the page to try again."); });
   let zaman;
   q.addEventListener("input", () => { clearTimeout(zaman); zaman = setTimeout(bastan, 140); });
   savas.addEventListener("change", bastan); ilce.addEventListener("change", bastan);
@@ -267,10 +268,10 @@ window.addEventListener("load", () => {
   let L = [], bas = 0;
   const ciz = () => {
     const parca = [];
-    for (let i = 0; i < 12 && L.length; i++) parca.push(L[(bas + i) % L.length]);
-    yer.innerHTML = parca.map(([no, id, alb]) => `<figure class="kare"><a class="baski-ac" href="/foto/${no}/"><img src="${M}/k/${id}.webp" alt="Açıklaması olmayan fotoğraf, ${esc(alb)}" loading="lazy"></a><figcaption><span class="no">No. ${no}</span><em>Tanıyor musunuz?</em><br><small>${esc(alb)}</small></figcaption></figure>`).join("");
+    for (let i = 0; i < Math.min(12,L.length); i++) parca.push(L[(bas + i) % L.length]);
+    yer.innerHTML = parca.map(([no, id, alb]) => `<figure class="kare"><a class="baski-ac" href="${photoPath(no)}"><img src="${M}/k/${id}.webp" alt="${siteLabel("Açıklaması olmayan fotoğraf","Uncaptioned photograph")}, ${esc(alb)}" loading="lazy"></a><figcaption><span class="no">No. ${no}</span><em>${siteLabel("Tanıyor musunuz?","Do you recognise it?")}</em><br><small>${esc(alb)}</small></figcaption></figure>`).join("");
   };
-  fetch("/veri/taniyor.json").then((r) => r.json()).then((d) => {
+  fetch(siteLabel("/veri/taniyor.json","/veri/identify-en.json")).then((r) => r.json()).then((d) => {
     // her gün aynı karışık sıra, gün gün ilerler
     let t = 20261128;
     const rnd = () => ((t = (t * 1103515245 + 12345) % 2147483648) / 2147483648);
@@ -629,18 +630,18 @@ document.querySelectorAll(".bilgi-form").forEach((form) => form.addEventListener
   try { gorulen = JSON.parse(localStorage.getItem("tn-gorulen") || "[]"); } catch (e) { /* yok */ }
   const kaydet = (no) => { gorulen.push(no); gorulen = gorulen.slice(-3000); try { localStorage.setItem("tn-gorulen", JSON.stringify(gorulen)); } catch (e) { /* yok */ } };
   const goster = () => {
-    if (i >= L.length) { k.querySelector(".tn-foto").innerHTML = "<p class=\"bilgi-tamam\">Bütün fotoğraflara baktınız, çok teşekkürler! Aşağıdaki albümlerden de göz atabilirsiniz.</p>"; form.hidden = true; return; }
+    if (i >= L.length) { k.querySelector(".tn-foto").innerHTML = siteLabel("<p class=\"bilgi-tamam\">Bütün fotoğraflara baktınız, çok teşekkürler! Aşağıdaki albümlerden de göz atabilirsiniz.</p>","<p class=\"bilgi-tamam\">You have seen every photograph in this queue. Thank you!</p>"); form.hidden = true; return; }
     const [no, id, alb] = L[i];
-    resim.src = `${M}/b/${id}.jpg`; k.querySelector(".tn-link").href = `/foto/${no}/`;
-    document.getElementById("tn-no").textContent = `Fotoğraf No. ${no} · ${alb}`;
+    resim.src = `${M}/b/${id}.jpg`; k.querySelector(".tn-link").href = photoPath(no);
+    document.getElementById("tn-no").textContent = `${siteLabel("Fotoğraf No.","Photograph No.")} ${no} · ${alb}`;
     form.dataset.no = no; form.metin.value = "";
     const yk = document.getElementById("tn-yil");
     if (yk) { yk.dataset.no = no; yk.hidden = !!L[i][3]; yoHazirla(yk); }
-    document.getElementById("tn-sayac").textContent = `${(L.length - i).toLocaleString("tr-TR")} fotoğraf bekliyor`;
+    document.getElementById("tn-sayac").textContent = siteLabel(`${(L.length - i).toLocaleString("tr-TR")} fotoğraf bekliyor`, `${(L.length-i).toLocaleString(siteLocale)} photographs left`);
     if (L[i + 1]) new Image().src = `${M}/b/${L[i + 1][1]}.jpg`;
   };
-  const sonraki = () => { kaydet(L[i][0]); i++; goster(); };
-  fetch("/veri/taniyor.json").then((r) => r.json()).then((d) => {
+  const sonraki = () => { if (!L[i]) return; kaydet(L[i][0]); i++; goster(); };
+  fetch(siteLabel("/veri/taniyor.json","/veri/identify-en.json")).then((r) => r.json()).then((d) => {
     const g = new Set(gorulen);
     L = d.filter((x) => !g.has(x[0]));
     for (let j = L.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [L[j], L[r]] = [L[r], L[j]]; }
