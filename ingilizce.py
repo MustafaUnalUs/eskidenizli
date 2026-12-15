@@ -6,6 +6,7 @@ import en_films
 import en_library
 import en_timeline
 import en_citystories
+import en_front
 
 from functools import lru_cache
 from pathlib import Path
@@ -21,6 +22,8 @@ def english_counterpart(path):
     geo = en_city.extra_route(path)
     if geo:
         return geo
+    if path == "/gecmis-sayilar/":
+        return "/en/issues/"
     if path == "/fotograflar/":
         return "/en/albums/"
     if path == "/kunye/":
@@ -51,69 +54,8 @@ def english_counterpart(path):
 
 
 def build(H):
-    E, MEDYA, L, nokta = H["E"], H["MEDYA"], H["L"], H["nokta"]
-    ALB = {a["slug"]: a for a in H["ALB"]}
-    toplam = len(H["TEKIL"])
-
-    def kart(slug, baslik, alt):
-        a = ALB.get(slug)
-        if not a:
-            return ""
-        kapak = next((f for f in a["foto"] if f["w"] >= f["h"]), a["foto"][0])
-        lang = "en"
-        target = f"/en/albums/{slug}/"
-        return (f'<a class="alb-kart" href="{target}" hreflang="{lang}"><span class="alb-yigin"><img src="{MEDYA}/k/{kapak["id"]}.webp" alt="" loading="lazy"></span>'
-                f'<b>{E(baslik)}</b><small>{E(alt)} · {len(a["foto"])} photos</small></a>')
-
-    kartlar = "".join([
-        kart("pamukkale-ve-antik-kentler", "Pamukkale and the ancient cities", "Travertines, pools, Hierapolis and Laodikeia"),
-        kart("kartpostallar", "Old postcards", "Pamukkale and Denizli"),
-        kart("cengiz-bektas-pamukkale-1989", "Pamukkale in 1989", "Photographs by architect Cengiz Bektaş"),
-        kart("josephine-powell", "Josephine Powell in Denizli", "The American photographer’s Denizli archive"),
-        kart("abdulhamid-albumleri", "Sultan Abdülhamid II albums", "Late Ottoman Denizli"),
-        kart("gravurler", "Historic engravings of Denizli", "Travel illustrations and views of ancient cities"),
-        kart("cengiz-bektas-1976-deprem", "The 1976 Denizli earthquake", "Photographs by Cengiz Bektaş"),
-        kart("manzara-ve-mimari", "The old town", "Squares, streets and buildings"),
-    ])
-    body = f"""<header class="sayfa-bas">
-  <p class="dosya">English</p>
-  <h1>Old Denizli, <em>in photographs</em></h1>
-  <p class="giris">Eski Denizli (“Old Denizli”) is a community archive of {nokta(toplam).replace(".", ",")} historical photographs from Denizli in south-western Türkiye. It brings together family albums and collections including photographs by Josephine Powell and Albert Eckstein, as well as the Yıldız albums of Sultan Abdülhamid II.</p>
-  <p class="dugmeler"><a class="dugme" href="/en/research/">Read the research files</a> <a class="dugme dugme-cizgi" href="/en/albums/">Browse the photo albums</a></p>
-</header>
-<section id="explore-albums" class="bolum"><h2>Explore the photographs</h2><p>Browse collections or <a href="/en/search/">search for a photograph</a>. Turkish captions remain available alongside the English reading edition.</p><div class="alb-kartlar">{kartlar}</div></section>
-<section class="bolum">
-  <div class="kunye-izgara">
-    <div>
-      <h2>More of the Turkish archive</h2>
-      <ul class="en-liste">
-        <li><a href="/en/albums/">Photo albums</a>: browse all {len(H["ALB"])} albums by theme and place.</li>
-        <li><a href="/en/search/">Search photographs</a> in English or Turkish. The <a href="/ara/">full Turkish search</a> also includes books, deputies and the memorial.</li>
-        <li><a href="/en/places/">Places and map</a>: from Pamukkale and Hierapolis to the town squares.</li>
-        <li><a href="/en/years/">By decade</a>: explore photographs by archival date.</li>
-        <li><a href="/en/then-and-now/">Then and now</a>: interactive comparisons.</li>
-        <li><a href="/en/lost-denizli/">Lost Denizli</a>: photographs of buildings and streets that no longer survive.</li>
-        <li><a href="/en/markets-and-trades/">Markets and trades</a>: cinemas, coffeehouses, shops and factories.</li>
-        <li><a href="/en/timeline/">Timeline</a>: a photographic chronology of Denizli.</li>
-        <li><a href="/en/historic-names/">Historic place names</a>: the earlier names of streets, buildings and towns.</li>
-        <li><a href="/en/library/">Library</a>: historical books, the founder’s biography and his publications.</li>
-        <li><a href="/en/films/">Films</a>: footage of Denizli and Pamukkale from the 1950s onwards.</li>
-        <li><a href="/vekiller/">Vekiller</a>: every member of parliament for Denizli since 1920, with biographies.</li>
-        <li><a href="/en/contributors/">Contributors</a>: the people who built this archive together.</li>
-        <li><a href="/sehit-bilgi-kapisi/">Şehit Bilgi Kapısı</a>: a searchable memorial of 3,290 soldiers from Denizli who died between 1853 and 1928.</li>
-      </ul>
-    </div>
-    <div>
-      <h2>Do you recognise a photo?</h2>
-      <p>Tap any photograph to enlarge it: under it there is a small box where you can write what you know, in English or Turkish. On <a href="/taniyor-musunuz/">Tanıyor musunuz?</a> (“Do you recognise it?”) the unidentified photos come one by one. If you have old photographs of Denizli or Pamukkale yourself, send them on <a href="/en/contribute/">Share a photograph</a>.</p>
-      <p class="dugmeler"><a class="dugme" href="/taniyor-musunuz/">Identify photos</a><a class="dugme dugme-cizgi" href="/en/contribute/">Send a photo</a></p>
-      <p class="kucuk">Photographs belong to their owners and are shared here for non-commercial, educational use. To request removal or to reuse a photo, please contact us first. See <a href="/en/about/">Credits and photograph rights</a>.</p>
-    </div>
-  </div>
-</section>"""
-    H["write"]("/en/", H["layout"]("/en/", "Old Denizli in photographs", body, lang="en",
-                                    desc=f"A community archive of {nokta(toplam).replace('.', ',')} historical photographs of Denizli, Pamukkale, Hierapolis and Laodicea, Türkiye.",
-                                    cls="en-s"))
+    en_front.build(H, album_data(H))
+    en_front.past_issues(H)
     album_pages(H)
     about_page(H)
     en_archive.photos(H, album_data(H)["titles"])

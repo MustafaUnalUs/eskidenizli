@@ -1,5 +1,10 @@
 const siteEnglish = document.documentElement.lang === "en";
 const siteLabel = (tr, en) => siteEnglish ? en : tr;
+const siteLocale = siteLabel("tr-TR", "en-GB");
+const photoPath = (no) => siteLabel("/foto/", "/en/photo/") + no + "/";
+const siteMonths = siteEnglish
+  ? ["January","February","March","April","May","June","July","August","September","October","November","December"]
+  : ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 /* fotoğraf numarası: "1579", "No. 1579", "no 15", "#15" → "1579" / "0015"; numara değilse null */
 function fotoNo(s) {
   const m = String(s || "").trim().match(/^(?:(?:foto(?:ğraf)?\s*)?no\s*[.:]?|#)?\s*(\d{1,4})$/i);
@@ -647,16 +652,17 @@ document.querySelectorAll(".bilgi-form").forEach((form) => form.addEventListener
 
 /* Sizce hangi yıllar?: tek dokunuşla yıl tahmini. Verilen tahmin hatırlanır; okurların toplam tahmini gösterilir. */
 const YO_AD = { 1920: "1920’ler ve öncesi", 1930: "1930’lar", 1940: "1940’lar", 1950: "1950’ler", 1960: "1960’lar", 1970: "1970’ler", 1980: "1980’ler", 1990: "1990’lar ve sonrası" };
+function yoLabel(y) { return siteEnglish ? (Number(y) === 1920 ? "1920s and earlier" : Number(y) === 1990 ? "1990s and later" : y + "s") : (YO_AD[y] || y); }
 function yoOku() { try { return JSON.parse(localStorage.getItem("yil-oy") || "{}"); } catch (e) { return {}; } }
 function yoHazirla(k) {
   const no = k.dataset.no, v = yoOku()[no], d = k.querySelector(".yo-durum");
   k.querySelectorAll("button[data-y]").forEach((b) => { b.disabled = !!v; b.setAttribute("aria-pressed", String(String(v) === b.dataset.y)); });
-  d.innerHTML = v ? `Tahmininiz: ${YO_AD[v]}. Teşekkürler!` : "";
+  d.innerHTML = v ? (siteEnglish ? `Your estimate: ${yoLabel(v)}. Thank you!` : `Tahmininiz: ${YO_AD[v]}. Teşekkürler!`) : "";
 }
 function yoSonuc(k, s) {
   const top = Object.values(s).reduce((a, b) => a + b, 0) || 1, enc = Math.max(...Object.values(s), 1);
-  k.querySelector(".yo-durum").innerHTML = "Teşekkürler! Okurların tahmini:" + Object.entries(s).sort((a, b) => b[1] - a[1]).map(([y, n]) =>
-    `<span class="yo-cubuk"><span>${YO_AD[y] || y}</span><span class="c" style="width:${Math.round(100 * n / enc)}%"></span><span>${n}</span></span>`).join("");
+  k.querySelector(".yo-durum").innerHTML = siteLabel("Teşekkürler! Okurların tahmini:", "Thank you! Readers’ estimates:") + Object.entries(s).sort((a, b) => b[1] - a[1]).map(([y, n]) =>
+    `<span class="yo-cubuk"><span>${yoLabel(y)}</span><span class="c" style="width:${Math.round(100 * n / enc)}%"></span><span>${n}</span></span>`).join("");
 }
 document.addEventListener("click", async (e) => {
   const b = e.target.closest(".yil-oy button[data-y]"); if (!b) return;
@@ -710,7 +716,7 @@ document.querySelectorAll(".yil-oy:not(.tn-yil)").forEach(yoHazirla);
   try { onceki = sessionStorage.getItem(anahtar); } catch {}
   const adaylar = L.length > 1 ? L.filter((a) => a.s !== onceki) : L;
   const a = adaylar[Math.floor(Math.random() * adaylar.length)];
-  const u = "/fotograflar/" + a.s + "/";
+  const u = siteLabel("/fotograflar/", "/en/albums/") + a.s + "/";
   try { sessionStorage.setItem(anahtar, a.s); } catch {}
   if (k.querySelector("[data-va-ad]").getAttribute("href") === u) return;
   k.querySelectorAll("[data-va-link]").forEach((x) => { x.href = u; });
@@ -806,8 +812,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     if (zs && d.ziyaretci30 >= 100) { zs.querySelector("b").textContent = d.ziyaretci30.toLocaleString("tr-TR"); zs.hidden = false; }
     const L = (d.foto || []).slice(0, 4), M = yer && yer.dataset.medya;
     if (!yer || L.length < 4) return;  // az veriyle şerit gösterilmez
-    yer.querySelector(".pop-liste").innerHTML = L.map((f, i) => `<a class="pop-kart" href="/foto/${esc(f.no)}/"><span class="pop-sira">${i + 1}</span>`
-      + `<img src="${M}/k/${esc(f.id)}.webp" alt="" loading="lazy"><span class="pop-yazi"><small>No. ${esc(f.no)}</small><span>${esc(f.a || "Tanıyor musunuz?")}</span></span></a>`).join("");
+    yer.querySelector(".pop-liste").innerHTML = L.map((f, i) => `<a class="pop-kart" href="${photoPath(esc(f.no))}"><span class="pop-sira">${i + 1}</span>`
+      + `<img src="${M}/k/${esc(f.id)}.webp" alt="" loading="lazy"><span class="pop-yazi"><small>No. ${esc(f.no)}</small><span>${esc(siteEnglish ? "Photograph No. " + f.no : (f.a || "Tanıyor musunuz?"))}</span></span></a>`).join("");
     yer.hidden = false;
   }).catch(() => {});
 })();
@@ -819,20 +825,20 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   const durum = form.querySelector(".df-durum");
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ne = (t) => { const g = (Date.now() - new Date(t)) / 864e5;
-    if (g < 1) return new Date(t).toDateString() === new Date().toDateString() ? "bugün" : "dün";
-    if (g < 2) return "dün"; if (g < 30) return Math.floor(g) + " gün önce";
-    return new Date(t).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }); };
-  const li = (m, yeni) => `<li${yeni ? ' class="df-yeni"' : ""}>“${esc(m.metin)}”<span class="df-kim"><b>${esc(m.ad || "Bir ziyaretçi")}</b>${m.yer ? ", " + esc(m.yer) : ""} · ${ne(m.tarih)}</span></li>`;
+    if (g < 1) return new Date(t).toDateString() === new Date().toDateString() ? siteLabel("bugün", "today") : siteLabel("dün", "yesterday");
+    if (g < 2) return siteLabel("dün", "yesterday"); if (g < 30) return Math.floor(g) + siteLabel(" gün önce", " days ago");
+    return new Date(t).toLocaleDateString(siteLocale, { day: "numeric", month: "long", year: "numeric" }); };
+  const li = (m, yeni) => `<li${yeni ? ' class="df-yeni"' : ""}>“${esc(m.metin)}”<span class="df-kim"><b>${esc(m.ad || siteLabel("Bir ziyaretçi", "A visitor"))}</b>${m.yer ? ", " + esc(m.yer) : ""} · ${ne(m.tarih)}</span></li>`;
   let toplam = 0;
   const ciz = (L) => {
-    liste.innerHTML = L.length ? L.map((m) => li(m)).join("") : '<li class="df-bos">Defterin ilk sayfası boş. İlk satırı siz yazın.</li>';
+    liste.innerHTML = L.length ? L.map((m) => li(m)).join("") : siteLabel('<li class="df-bos">Defterin ilk sayfası boş. İlk satırı siz yazın.</li>', '<li class="df-bos">The guestbook is empty. Write the first message.</li>');
     liste.classList.add("kisa"); liste.classList.remove("acik");
     const gorunen = matchMedia("(max-width: 899px)").matches ? 2 : 4;
-    tumu.hidden = L.length <= gorunen; tumu.textContent = `Bütün mesajlar (${toplam || L.length})`;
+    tumu.hidden = L.length <= gorunen; tumu.textContent = `${siteLabel("Bütün mesajlar", "All messages")} (${toplam || L.length})`;
   };
-  fetch("/api/defter").then((r) => r.json()).then((j) => { toplam = j.toplam || 0; ciz(j.mesajlar || []); }).catch(() => { liste.innerHTML = '<li class="df-bos">Mesajlar şu an yüklenemedi.</li>'; });
+  fetch("/api/defter").then((r) => r.json()).then((j) => { toplam = j.toplam || 0; ciz(j.mesajlar || []); }).catch(() => { liste.innerHTML = siteLabel('<li class="df-bos">Mesajlar şu an yüklenemedi.</li>', '<li class="df-bos">Messages could not be loaded.</li>'); });
   tumu.addEventListener("click", () => { liste.classList.remove("kisa"); liste.classList.add("acik"); tumu.hidden = true; });
-  const NEDEN = { kisa: "Mesajınız çok kısa.", baglanti: "Mesajda bağlantı (internet adresi) olamaz.", kaba: "Mesajda uygun olmayan bir söz var.", sinir: "Bugün için mesaj sınırına ulaştınız; yarın yeniden yazabilirsiniz." };
+  const NEDEN = { kisa: siteLabel("Mesajınız çok kısa.", "Your message is too short."), baglanti: siteLabel("Mesajda bağlantı (internet adresi) olamaz.", "Please remove any links from your message."), kaba: siteLabel("Mesajda uygun olmayan bir söz var.", "Please remove offensive language."), sinir: siteLabel("Bugün için mesaj sınırına ulaştınız; yarın yeniden yazabilirsiniz.", "You have reached today’s message limit. Try again tomorrow.") };
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const v = Object.fromEntries(new FormData(form)), b = form.querySelector("button[type=submit]");
@@ -842,10 +848,10 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
         if (j.mesaj) { const bos = liste.querySelector(".df-bos"); if (bos) bos.remove(); liste.insertAdjacentHTML("afterbegin", li(j.mesaj, true)); }
-        form.reset(); durum.textContent = "Teşekkürler, mesajınız deftere yazıldı.";
+        form.reset(); durum.textContent = siteLabel("Teşekkürler, mesajınız deftere yazıldı.", "Thank you. Your message has been added to the guestbook.");
         setTimeout(() => { form.closest("details").open = false; durum.textContent = ""; }, 2500);
-      } else durum.textContent = NEDEN[j.neden] || "Gönderilemedi, biraz sonra yeniden deneyin.";
-    } catch { durum.textContent = "Bağlantı sorunu; biraz sonra yeniden deneyin."; }
+      } else durum.textContent = NEDEN[j.neden] || siteLabel("Gönderilemedi, biraz sonra yeniden deneyin.", "Your message could not be sent. Try again in a moment.");
+    } catch { durum.textContent = siteLabel("Bağlantı sorunu; biraz sonra yeniden deneyin.", "Connection problem. Try again in a moment."); }
     b.disabled = false;
   });
 })();
@@ -862,20 +868,20 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   m.querySelector("[data-gz-baslik]").textContent = f.b;
   m.querySelector("[data-gz-k]").textContent = f.k;
   m.querySelector("[data-gz-no]").textContent = "No. " + f.no;
-  m.querySelector("[data-gz-link]").href = "/foto/" + f.no + "/";
+  m.querySelector("[data-gz-link]").href = photoPath(f.no);
   const sy = document.querySelector("[data-gz-sayi]");
-  if (sy) sy.textContent = "Sayı " + (Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(2014, 10, 2)) / 864e5) + 1).toLocaleString("tr-TR");
+  if (sy) sy.textContent = siteLabel("Sayı ", "Issue ") + (Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(2014, 10, 2)) / 864e5) + 1).toLocaleString(siteLocale);
   const yl = document.querySelector("[data-gz-yil]");
-  if (yl) yl.textContent = "Yıl " + (b.getFullYear() - 2014 + ((b.getMonth() > 10 || (b.getMonth() === 10 && b.getDate() >= 2)) ? 1 : 0));
+  if (yl) yl.textContent = siteLabel("Yıl ", "Year ") + (b.getFullYear() - 2014 + ((b.getMonth() > 10 || (b.getMonth() === 10 && b.getDate() >= 2)) ? 1 : 0));
   const t = document.querySelector("[data-gz-tarih]");
-  if (t) t.textContent = b.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" }).replace(/,/g, "");
+  if (t) t.textContent = b.toLocaleDateString(siteLocale, { day: "numeric", month: "long", year: "numeric", weekday: "long" }).replace(siteEnglish ? /$^/ : /,/g, "");
 })();
 
 // Ana sayfa: takvimden bir yaprak, burası neresi, önceki sayıların manşetleri
 (function () {
   const v = document.getElementById("gz-ek"); if (!v) return;
   let D; try { D = JSON.parse(v.textContent); } catch (e) { return; }
-  const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const AY = siteMonths;
   const b = new Date(), bu = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()), gun = Math.round((bu - Date.UTC(2026, 0, 1)) / 864e5);
   const sec = (L, n) => L[((n % L.length) + L.length) % L.length];
   const k = (id) => D.medya + "/k/" + id + ".webp";
@@ -891,10 +897,12 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
       tk.hidden = false;
     };
     const yerel = (D.takvim || []).filter((x) => x[0] === ay && x[1] === gn);
-    const zamandan = () => { const z = sec(D.zaman || [], gun); if (z) goster("Şehrin zamanından", z[0] + ": " + z[1], z[2] || "", k(z[4]), "/zaman-cizelgesi/", false); };
+    const zamandan = () => { const z = sec(D.zaman || [], gun); if (z) goster(siteLabel("Şehrin zamanından", "From the city timeline"), z[0] + ": " + z[1], z[2] || "", k(z[4]), siteLabel("/zaman-cizelgesi/", "/en/timeline/"), false); };
     if (yerel.length) {
       const x = sec(yerel, b.getFullYear());
-      goster("Tarihte bugün · Denizli", x[1] + " " + AY[x[0] - 1] + " " + x[2], x[5] + ".", k(x[4]), "/foto/" + x[3] + "/", false);
+      goster(siteLabel("Tarihte bugün · Denizli", "On this day in Denizli"), x[1] + " " + AY[x[0] - 1] + " " + x[2], x[5] + ".", k(x[4]), photoPath(x[3]), false);
+    } else if (siteEnglish) {
+      zamandan();
     } else {
       const sayfa = gn + " " + AY[ay - 1], anahtar = "tb:" + sayfa;
       const temizle = (s) => s.replace(/<ref[^>]*\/>/g, "").replace(/<ref[\s\S]*?<\/ref>/g, "").replace(/\{\{[^}]*\}\}/g, "")
@@ -933,8 +941,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     const x = sec(D.bilmece, gun * 7);
     bl.querySelector("[data-bl-img]").src = D.medya + "/b/" + x[1] + ".jpg";
     bl.querySelector("[data-bl-not]").textContent = x[2] ? x[2].replace(/[.\s]+$/, "") + "." : "";
-    bl.querySelector("[data-bl-no]").textContent = "Fotoğraf No. " + x[0];
-    bl.querySelector("[data-bl-link]").href = bl.querySelector("[data-bl-yaz]").href = "/foto/" + x[0] + "/";
+    bl.querySelector("[data-bl-no]").textContent = siteLabel("Fotoğraf No. ", "Photograph No. ") + x[0];
+    bl.querySelector("[data-bl-link]").href = bl.querySelector("[data-bl-yaz]").href = photoPath(x[0]);
     const yk = bl.querySelector(".yil-oy"); if (yk) { yk.dataset.no = x[0]; if (typeof yoHazirla === "function") yoHazirla(yk); }
     bl.hidden = false;
   }
@@ -947,7 +955,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
       let h = "";
       for (let i = 1; i <= 6; i++) {
         const f = sec(M, gun - i), t = new Date(bu - i * 864e5);
-        h += `<li><a href="/foto/${esc(f.no)}/"><img src="${k(esc(f.id))}" alt="" loading="lazy"><small>${t.getUTCDate()} ${AY[t.getUTCMonth()]}</small><span>${esc(f.b)}</span></a></li>`;
+        h += `<li><a href="${photoPath(esc(f.no))}"><img src="${k(esc(f.id))}" alt="" loading="lazy"><small>${t.getUTCDate()} ${AY[t.getUTCMonth()]}</small><span>${esc(f.b)}</span></a></li>`;
       }
       on.querySelector("ol").innerHTML = h; on.hidden = false;
     }
@@ -1009,13 +1017,13 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     y += kh + 16;
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 50);
     c.fillStyle = "#fff"; c.font = "700 24px 'Old Standard'"; c.textAlign = "center"; c.letterSpacing = "6px";
-    c.fillText("DENİZLİ’NİN ORTAK HAFIZASI", W / 2, y + 34); c.letterSpacing = "0px"; y += 50 + 14;
+    c.fillText(siteLabel("DENİZLİ’NİN ORTAK HAFIZASI", "DENİZLİ’S SHARED MEMORY"), W / 2, y + 34); c.letterSpacing = "0px"; y += 50 + 14;
     c.fillStyle = LV; c.fillRect(P, y, W - 2 * P, 2); y += 40;
     c.font = "italic 400 26px 'Old Standard'"; c.textAlign = "left"; c.fillText(tarih, P, y);
     c.textAlign = "center"; c.fillText(sayi, W / 2 + 40, y);
     c.textAlign = "right"; c.font = "700 24px 'Old Standard'"; c.fillText("www.eskidenizli.com", W - P, y); y += 18;
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 2); c.fillRect(P, y + 6, W - 2 * P, 2); y += 52;
-    c.textAlign = "left"; c.fillStyle = KR; c.font = "700 24px Archivo"; c.letterSpacing = "5px"; c.fillText(("Günün fotoğrafı · " + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 22;
+    c.textAlign = "left"; c.fillStyle = KR; c.font = "700 24px Archivo"; c.letterSpacing = "5px"; c.fillText((siteLabel("Günün fotoğrafı · ", "Photograph of the day · ") + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 22;
     c.fillStyle = LV; c.font = "900 68px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 78, 2) + 12; c.textBaseline = "alphabetic";
     // iki sütun: solda fotoğraf, altı ve önceki manşetler; sağda tarihte bugün, hava, okura soru
     const GB = gundem && ((gundem.denizli || []).length || (gundem.turkiye || []).length) ? 226 : 0, yb = H - 124 - (GB ? GB + 24 : 0), LW = 600, AR = 44, RW = W - 2 * P - LW - AR, xR = P + LW + AR, y0 = y;
@@ -1037,7 +1045,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     if (mk && yb - yl > 150) {  // okuyucu mektubu (ziyaretçi defterindeki en son mesaj)
       const kb = mk.querySelector(".df-kim b"), kim = metin(kb ? kb.textContent : ""), ky = metin(((mk.querySelector(".df-kim") || {}).textContent || "").split("·")[0]).replace(kim, "").replace(/^,\s*/, "");
       const t = metin(mk.childNodes[0] ? mk.childNodes[0].textContent : "").replace(/^[“"]|[”"]$/g, "");
-      c.fillStyle = LV; c.fillRect(P, yl, LW, 2); yl += 34; etiket("Ziyaretçi defterinden", P, yl); yl += 36;
+      c.fillStyle = LV; c.fillRect(P, yl, LW, 2); yl += 34; etiket(siteLabel("Ziyaretçi defterinden", "From the guestbook"), P, yl); yl += 36;
       const sat = Math.max(1, Math.min(5, Math.floor((yb - yl - 26) / 29)));
       c.fillStyle = LV; c.font = "italic 400 23px 'Old Standard'"; yl = sar(c, "“" + t + "”", P, yl, LW, 29, sat);
       c.textAlign = "right"; c.font = "700 20px 'Old Standard'"; c.fillText("— " + kim + (ky ? ", " + ky : ""), P + LW, yl + 2); c.textAlign = "left";
@@ -1045,39 +1053,39 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     // sağ sütun
     let yr = y0 + 22;
     if (tb) {
-      etiket(tb.u || "Tarihte bugün", xR, yr); yr += 46;
+      etiket(tb.u || siteLabel("Tarihte bugün", "On this day"), xR, yr); yr += 46;
       c.fillStyle = LV; c.font = "900 30px Playfair"; yr = sar(c, tb.b, xR, yr, RW, 36, 3) + 4;
       c.font = "400 22px 'Old Standard'"; yr = sar(c, tb.n, xR, yr, RW, 27, 5) + 6;
       c.fillStyle = LV; c.fillRect(xR, yr, RW, 1); yr += 34;
     }
     if (hava) {
-      etiket("Bugün Denizli’de", xR, yr); yr += 60;
+      etiket(siteLabel("Bugün Denizli’de", "Today in Denizli"), xR, yr); yr += 60;
       const en = hava.dataset.en, ek = hava.dataset.ek, d = hava.dataset.d || (metin(hava.textContent).split(",")[1] || "").trim();
       c.fillStyle = LV; c.font = "900 54px Playfair";
-      if (en !== undefined) { c.fillText(en + "°", xR, yr); const g = c.measureText(en + "°").width + 14; c.fillStyle = "#4A5363"; c.font = "italic 400 22px 'Old Standard'"; c.fillText("en yüksek", xR + g, yr - 8); }
+      if (en !== undefined) { c.fillText(en + "°", xR, yr); const g = c.measureText(en + "°").width + 14; c.fillStyle = "#4A5363"; c.font = "italic 400 22px 'Old Standard'"; c.fillText(siteLabel("en yüksek", "high"), xR + g, yr - 8); }
       else c.fillText(metin(hava.textContent).replace(/^Denizli:\s*/, "").split(",")[0], xR, yr);
       yr += 38; c.fillStyle = "#4A5363"; c.font = "italic 400 23px 'Old Standard'";
-      yr = sar(c, en !== undefined ? "En düşük " + ek + "°" + (d ? ", " + d : "") : (d ? d.charAt(0).toLocaleUpperCase("tr") + d.slice(1) : ""), xR, yr, RW, 29, 2);
-      if (hava.dataset.dg) yr = sar(c, "Güneş " + hava.dataset.dg.replace(":", ".") + " – " + hava.dataset.bt.replace(":", "."), xR, yr, RW, 29, 1);
+      yr = sar(c, en !== undefined ? siteLabel("En düşük ", "Low ") + ek + "°" + (d ? ", " + d : "") : (d ? d.charAt(0).toLocaleUpperCase("tr") + d.slice(1) : ""), xR, yr, RW, 29, 2);
+      if (hava.dataset.dg) yr = sar(c, siteLabel("Güneş ", "Sun ") + hava.dataset.dg.replace(":", ".") + " – " + hava.dataset.bt.replace(":", "."), xR, yr, RW, 29, 1);
       yr += 8;
       c.fillStyle = LV; c.fillRect(xR, yr, RW, 1); yr += 34;
     }
     if (fiyat && (fiyat.dolar || fiyat.altin)) {
-      etiket("Günün fiyatları", xR, yr); yr += 40;
+      etiket(siteLabel("Günün fiyatları", "Today’s rates"), xR, yr); yr += 40;
       const tl = (n, k) => n ? n.toLocaleString("tr-TR", { minimumFractionDigits: k, maximumFractionDigits: k }) + " TL" : "";
-      [["Dolar", tl(fiyat.dolar, 2)], ["Euro", tl(fiyat.euro, 2)], ["Gram altın", tl(fiyat.altin, 0)]].filter((x) => x[1]).forEach(([a, v]) => {
+      [[siteLabel("Dolar", "US dollar"), tl(fiyat.dolar, 2)], ["Euro", tl(fiyat.euro, 2)], [siteLabel("Gram altın", "Gold per gram"), tl(fiyat.altin, 0)]].filter((x) => x[1]).forEach(([a, v]) => {
         c.fillStyle = LV; c.font = "400 23px 'Old Standard'"; c.textAlign = "left"; c.fillText(a, xR, yr);
         c.font = "700 23px 'Old Standard'"; c.textAlign = "right"; c.fillText(v, xR + RW, yr);
         const a1 = xR + c.measureText(a).width + 12; c.font = "400 23px 'Old Standard'"; const a2 = xR + RW - c.measureText(v).width - 18; c.textAlign = "left";
         c.fillStyle = "#4A5363"; for (let x = a1 + 8; x < a2; x += 9) c.fillRect(x, yr - 5, 2, 2);
         yr += 34;
       });
-      c.fillStyle = "#4A5363"; c.font = "italic 400 18px 'Old Standard'"; c.fillText("Döviz: TCMB satış kuru", xR, yr - 6); yr += 18;
+      c.fillStyle = "#4A5363"; c.font = "italic 400 18px 'Old Standard'"; c.fillText(siteLabel("Döviz: TCMB satış kuru", "FX rates: Central Bank selling rate"), xR, yr - 6); yr += 18;
       c.fillStyle = LV; c.fillRect(xR, yr, RW, 1); yr += 34;
     }
     const bl = document.querySelector("[data-gz-bilmece]:not([hidden])");
     if (bl && yb - yr > 108) {
-      etiket("Okura soru", xR, yr); yr += 22;
+      etiket(siteLabel("Okura soru", "Question for readers"), xR, yr); yr += 22;
       const bi = await resim(bl.querySelector("[data-bl-img]").src).catch(() => null), no = metin(bl.querySelector("[data-bl-no]").textContent);
       const genis = bi && yb - yr > 330;  // yer varsa büyük, yoksa küçük resim ve yanında soru
       const iw = genis ? RW : 128, ih = genis ? Math.min(RW / .75, yb - yr - 130) : Math.min(100, yb - yr - 22), tx = genis ? xR : xR + iw + 16, tw = genis ? RW : RW - iw - 16;
@@ -1086,10 +1094,10 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
         if (ir > r) { sw = bi.height * r; sx = (bi.width - sw) / 2; } else { sh = bi.width / r; sy = (bi.height - sh) / 2; }
         c.filter = "grayscale(1)"; c.drawImage(bi, sx, sy, sw, sh, xR, yr, iw, ih); c.filter = "none"; c.strokeStyle = LV; c.lineWidth = 1; c.strokeRect(xR, yr, iw, ih); }
       if (genis) {
-        c.fillStyle = LV; c.font = "900 28px Playfair"; ty = sar(c, "Bu fotoğraf hangi yıllardan?", tx, ty, tw, 34, 3) + 2;
-        c.fillStyle = "#4A5363"; c.font = "italic 400 21px 'Old Standard'"; sar(c, "Tahmininizi eskidenizli.com’da yazın · " + no, tx, ty, tw, 27, 3);
+        c.fillStyle = LV; c.font = "900 28px Playfair"; ty = sar(c, siteLabel("Bu fotoğraf hangi yıllardan?", "When was this photograph taken?"), tx, ty, tw, 34, 3) + 2;
+        c.fillStyle = "#4A5363"; c.font = "italic 400 21px 'Old Standard'"; sar(c, siteLabel("Tahmininizi eskidenizli.com’da yazın · ", "Leave your estimate at eskidenizli.com · ") + no, tx, ty, tw, 27, 3);
       } else {
-        c.fillStyle = LV; c.font = "900 21px Playfair"; ty = sar(c, "Bu fotoğraf hangi yıllardan?", tx, yr + 20, tw, 25, 3);
+        c.fillStyle = LV; c.font = "900 21px Playfair"; ty = sar(c, siteLabel("Bu fotoğraf hangi yıllardan?", "When was this photograph taken?"), tx, yr + 20, tw, 25, 3);
         c.fillStyle = "#4A5363"; c.font = "italic 400 17px 'Old Standard'"; c.fillText(no.replace(/^Fotoğraf\s*/i, ""), tx, Math.min(ty + 4, yr + ih));
       }
     }
@@ -1098,10 +1106,10 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
       c.fillStyle = KOYU; c.fillRect(P, by, bw, GB);
       c.fillStyle = KR; c.fillRect(P, by, 6, GB);
       const b0 = new Date(), ix = P + 26;
-      c.textAlign = "left"; c.fillStyle = "#F5C518"; c.font = "700 19px Archivo"; c.letterSpacing = "3px"; c.fillText("CANLI GÜNDEM", ix, by + 40);
-      const gw0 = c.measureText("CANLI GÜNDEM").width; c.letterSpacing = "0px";
+      c.textAlign = "left"; c.fillStyle = "#F5C518"; c.font = "700 19px Archivo"; c.letterSpacing = "3px"; c.fillText(siteLabel("CANLI GÜNDEM", "NEWS HEADLINES (TURKISH)"), ix, by + 40);
+      const gw0 = c.measureText(siteLabel("CANLI GÜNDEM", "NEWS HEADLINES (TURKISH)")).width; c.letterSpacing = "0px";
       c.fillStyle = ACIK; c.font = "400 16px Archivo"; c.fillText(b0.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric" }), ix + gw0 + 18, by + 40);
-      c.textAlign = "right"; c.fillText("Yeniyi eskitiyoruz.", P + bw - 24, by + 40); c.textAlign = "left";
+      c.textAlign = "right"; c.fillText(siteLabel("Yeniyi eskitiyoruz.", "From today’s press"), P + bw - 24, by + 40); c.textAlign = "left";
       c.fillStyle = "#3A4558"; c.fillRect(ix, by + 58, bw - 50, 1);
       const cw = (bw - 26 - 24) / hb.length;
       hb.forEach((h, i) => {
@@ -1115,10 +1123,10 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.fillStyle = LV; c.fillRect(P, H - 100, W - 2 * P, 2);
     const lg = await resim("/img/logo-objektif-256.webp").catch(() => null), lx = lg ? P + 66 : P;
     if (lg) c.drawImage(lg, P, H - 86, 52, 52);
-    c.textAlign = "left"; c.fillStyle = LV; c.font = "700 19px 'Old Standard'"; c.fillText("Eskiyi arşivliyoruz, yeniyi eskitiyoruz. · Eski Denizli · Kuruluşu 2 Kasım 2014 · www.eskidenizli.com", lx, H - 64);
+    c.textAlign = "left"; c.fillStyle = LV; c.font = "700 19px 'Old Standard'"; c.fillText(siteLabel("Eskiyi arşivliyoruz, yeniyi eskitiyoruz. · Eski Denizli · Kuruluşu 2 Kasım 2014 · www.eskidenizli.com", "Eski Denizli · Founded 2 November 2014 · www.eskidenizli.com"), lx, H - 64);
     c.fillStyle = "#4A5363"; c.font = "italic 400 16px 'Old Standard'";
-    c.fillText("Bu sayfa basılı bir gazete değildir. Eski Denizli fotoğraf arşivi her gün arşivden bir fotoğrafı", lx, H - 42);
-    c.fillText("bu eski gazete görünümüyle paylaşır. Fotoğraflar okurlarımızın katkılarıyla derlenmiştir.", lx, H - 22);
+    c.fillText(siteLabel("Bu sayfa basılı bir gazete değildir. Eski Denizli fotoğraf arşivi her gün arşivden bir fotoğrafı", "This is a digital front page from the Eski Denizli photo archive."), lx, H - 42);
+    c.fillText(siteLabel("bu eski gazete görünümüyle paylaşır. Fotoğraflar okurlarımızın katkılarıyla derlenmiştir.","Photographs were contributed by our readers."), lx, H - 22);
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", .9));
   }
 
@@ -1142,12 +1150,12 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
       if (K[0]) kulak(c, P, y, kw, kh, K[0], KR); if (K[1]) kulak(c, W - P - kw, y, kw, kh, K[1], KR); y += kh + 14; }
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 46);
     c.fillStyle = "#fff"; c.font = "700 22px 'Old Standard'"; c.textAlign = "center"; c.letterSpacing = "6px";
-    c.fillText("DENİZLİ’NİN ORTAK HAFIZASI · FOTOĞRAF, HATIRA VE HAVADİS", W / 2, y + 31); c.letterSpacing = "0px"; y += 46 + 12;
+    c.fillText(siteLabel("DENİZLİ’NİN ORTAK HAFIZASI · FOTOĞRAF, HATIRA VE HAVADİS", "DENİZLİ’S SHARED MEMORY · PHOTOGRAPHS AND MEMORIES"), W / 2, y + 31); c.letterSpacing = "0px"; y += 46 + 12;
     c.fillStyle = LV; c.fillRect(P, y, W - 2 * P, 2); y += 36;
     c.font = "italic 400 26px 'Old Standard'"; c.textAlign = "left"; c.fillText(tarih, P, y);
     c.textAlign = "center"; c.fillText(sayi, W / 2, y); c.textAlign = "right"; c.font = "700 24px 'Old Standard'"; c.fillText("www.eskidenizli.com", W - P, y); y += 16;
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 2); c.fillRect(P, y + 6, W - 2 * P, 2); y += 50;
-    c.textAlign = "left"; c.fillStyle = KR; c.font = "700 22px Archivo"; c.letterSpacing = "5px"; c.fillText(("Günün fotoğrafı · " + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 18;
+    c.textAlign = "left"; c.fillStyle = KR; c.font = "700 22px Archivo"; c.letterSpacing = "5px"; c.fillText((siteLabel("Günün fotoğrafı · ", "Photograph of the day · ") + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 18;
     c.fillStyle = LV; c.font = "900 64px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 74, 2) + 10; c.textBaseline = "alphabetic";
     const fh = 640;
     if (foto) {
@@ -1160,8 +1168,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.fillStyle = LV; c.fillRect(P, y, W - 2 * P, 3); c.fillRect(P, y + 7, W - 2 * P, 1); y += 50;
     // iki sütun: okuyucu mektupları ve tarihte bugün
     const sg = (W - 2 * P - 50) / 2, x2 = P + sg + 50, y0 = y;
-    c.fillStyle = KR; c.font = "700 20px Archivo"; c.letterSpacing = "4px"; c.fillText("ZİYARETÇİ DEFTERİ", P, y); c.fillText("TARİHTE BUGÜN", x2, y); c.letterSpacing = "0px";
-    c.fillStyle = LV; c.font = "900 40px Playfair"; c.fillText("Okuyucu Mektupları", P, y + 48);
+    c.fillStyle = KR; c.font = "700 20px Archivo"; c.letterSpacing = "4px"; c.fillText(siteLabel("ZİYARETÇİ DEFTERİ","GUESTBOOK"), P, y); c.fillText(siteLabel("TARİHTE BUGÜN","ON THIS DAY"), x2, y); c.letterSpacing = "0px";
+    c.fillStyle = LV; c.font = "900 40px Playfair"; c.fillText(siteLabel("Okuyucu Mektupları","Letters from readers"), P, y + 48);
     let y1 = y + 100;
     document.querySelectorAll(".df-liste li:not(.df-bos)").forEach((li, i) => {
       if (i > 1 || y1 > H - 200) return;
@@ -1222,7 +1230,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     }
   }
   const h = document.querySelector("[data-gz-hava]"); if (!h) return;
-  const DURUM = (k) => k === 0 ? "açık" : k <= 2 ? "az bulutlu" : k === 3 ? "kapalı" : k <= 48 ? "sisli" : k <= 57 ? "çiseliyor" : k <= 67 ? "yağmurlu" : k <= 77 ? "karlı" : k <= 82 ? "sağanak" : k <= 86 ? "kar sağanağı" : "gök gürültülü";
+  const durumEn = ["clear", "partly cloudy", "overcast", "fog", "drizzle", "rain", "snow", "rain showers", "snow showers", "thunderstorms"];
+  const DURUM = (k) => siteEnglish ? durumEn[k === 0 ? 0 : k <= 2 ? 1 : k === 3 ? 2 : k <= 48 ? 3 : k <= 57 ? 4 : k <= 67 ? 5 : k <= 77 ? 6 : k <= 82 ? 7 : k <= 86 ? 8 : 9] : k === 0 ? "açık" : k <= 2 ? "az bulutlu" : k === 3 ? "kapalı" : k <= 48 ? "sisli" : k <= 57 ? "çiseliyor" : k <= 67 ? "yağmurlu" : k <= 77 ? "karlı" : k <= 82 ? "sağanak" : k <= 86 ? "kar sağanağı" : "gök gürültülü";
   fetch("https://api.open-meteo.com/v1/forecast?latitude=37.776&longitude=29.086&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset&forecast_days=1&timezone=Europe%2FIstanbul")
     .then((r) => (r.ok ? r.json() : null)).then((d) => {
       const c = d && d.current; if (!c || typeof c.temperature_2m !== "number") return;
@@ -1238,11 +1247,11 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   let L; try { L = JSON.parse(v.textContent); } catch { return; }
   if (!L.length) return;
   const $ = (s) => k.querySelector(s), img = $("[data-gs-img]"), onc = $("[data-gs-onceki]"), son = $("[data-gs-sonraki]");
-  const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const AY = siteMonths;
   let i = 0;
   const goster = (n, gecmis) => {
     i = Math.max(0, Math.min(L.length - 1, n)); const x = L[i], [y, a, g] = x.g.split("-").map(Number);
-    img.src = "/manset-arsiv/" + x.g + ".jpg"; img.alt = g + " " + AY[a - 1] + " " + y + " tarihli Eski Denizli sayısı";
+    img.src = "/manset-arsiv/" + x.g + ".jpg"; img.alt = siteEnglish ? `Eski Denizli front page, ${g} ${AY[a - 1]} ${y}` : g + " " + AY[a - 1] + " " + y + " tarihli Eski Denizli sayısı";
     $("[data-gs-tarih]").textContent = x.t; $("[data-gs-sayi]").textContent = x.s; $("[data-gs-manset]").textContent = x.b;
     const f = $("[data-gs-foto]"); f.href = x.l || "#"; f.hidden = !x.l;
     $("[data-gs-indir]").href = "/manset-arsiv/" + x.g + ".jpg"; $("[data-gs-indir]").setAttribute("download", "eski-denizli-" + x.g + ".jpg");
