@@ -9,6 +9,9 @@ kisa: Denizli’nin Deprem Tarihi
 sira: 11
 ---
 
+Bu dosya, Denizli’nin deprem geçmişini kentlerin, mahallelerin ve köylerin tuttuğu kayıtlarla izliyor.
+
+## Sarayköy istasyonunda 1899’dan kalan bir kare
 
 [foto geniş 2801: Sarayköy tren istasyonu, 1899 depremi sonrası. Sultan II. Abdülhamid albümleri / Eski Denizli. Çekim günü ve fotoğrafçı bu kayıtta belirtilmiyor.]
 
