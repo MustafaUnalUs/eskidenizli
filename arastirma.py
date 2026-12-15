@@ -160,7 +160,8 @@ def _foto(H):
 def build_dosya(H, d):
     E, MEDYA = H["E"], H["MEDYA"]
     no_f, foto = _foto(H)
-    body = govde_html(d, foto, E) + __import__("sehir").dosya_seridi(E, d["yol"]) + "\n</article>"
+    body = (govde_html(d, foto, E)
+            + '<p class="ar-serit"><a href="/arastirma/">Tüm araştırma dosyaları →</a></p>\n</article>')
     og_no = d.get("paylasim") or d.get("kart")
     og = f"{H['ORIGIN']}{MEDYA}/b/{no_f[og_no]['id']}.jpg" if og_no in no_f else None
     H["write"](d["yol"], H["layout"](d["yol"], numarali_baslik(d), body, desc=d.get("aciklama", d.get("ozet", "")), og=og, cls="sehir-s"))
