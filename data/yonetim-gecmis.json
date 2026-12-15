@@ -1,5 +1,26 @@
 [
  {
+  "zaman": "2026-12-15T17:42:30.336Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0734 yılı: 1960 (okur tahmini); No. 2229 yılı: 1920 (okur tahmini)",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0734",
+    "alan": "yil",
+    "deger": "1960",
+    "once": ""
+   },
+   {
+    "tur": "foto",
+    "no": "2229",
+    "alan": "yil",
+    "deger": "1920",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-13T12:44:32.848Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 3692 açıklaması; No. 3692 → Eski Belge Arşivi",
