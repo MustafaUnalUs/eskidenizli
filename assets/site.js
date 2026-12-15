@@ -750,6 +750,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
 /* istatistik: Google Analytics yalnız ziyaretçi kabul ederse yüklenir (KVKK); tercih Künye sayfasından değiştirilebilir */
 (() => {
   const ID = "G-X6GFHX103K", K = "ed-istatistik";
+  const en = document.documentElement.lang === "en";
   const oku = () => { try { return localStorage.getItem(K); } catch { return null; } };
   const yaz = (v) => { try { if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch { /* yok */ } };
   function yukle() {
@@ -768,8 +769,11 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   }
   function sor() {
     if (document.querySelector(".cerez")) return;
-    const k = document.createElement("div"); k.className = "cerez"; k.setAttribute("role", "dialog"); k.setAttribute("aria-label", "İstatistik izni");
-    k.innerHTML = '<p>Siteyi kaç kişinin ziyaret ettiğini ve hangi fotoğraflara bakıldığını ölçmek için Google Analytics çerezi kullanmak istiyoruz. Reklam yok, kimliğiniz paylaşılmaz. <a href="/kunye/#istatistik">Ayrıntı</a></p>'
+    const k = document.createElement("div"); k.className = "cerez"; k.setAttribute("role", "dialog"); k.setAttribute("aria-label", en ? "Analytics consent" : "İstatistik izni");
+    k.innerHTML = en
+      ? '<p>May we use Google Analytics cookies to count visits and see which photographs are viewed? We do not use them for advertising. <a href="/en/about/#analytics">Details</a></p>'
+        + '<p class="cerez-dugme"><button type="button" class="dugme" data-cerez="evet">Allow analytics</button><button type="button" class="dugme dugme-cizgi" data-cerez="hayir">No thanks</button></p>'
+      : '<p>Siteyi kaç kişinin ziyaret ettiğini ve hangi fotoğraflara bakıldığını ölçmek için Google Analytics çerezi kullanmak istiyoruz. Reklam yok, kimliğiniz paylaşılmaz. <a href="/kunye/#istatistik">Ayrıntı</a></p>'
       + '<p class="cerez-dugme"><button type="button" class="dugme" data-cerez="evet">Kabul ediyorum</button><button type="button" class="dugme dugme-cizgi" data-cerez="hayir">Hayır</button></p>';
     k.addEventListener("click", (e) => {
       const b = e.target.closest("[data-cerez]"); if (!b) return;
@@ -778,7 +782,9 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     });
     document.body.append(k);
   }
-  const durumMetni = () => ({ evet: "Şu an: ölçüme izin verdiniz.", hayir: "Şu an: ölçüme izin vermediniz." }[oku()] || "Şu an: henüz bir tercih yapmadınız.");
+  const durumMetni = () => en
+    ? ({ evet: "Analytics is allowed.", hayir: "Analytics is off." }[oku()] || "You have not set an analytics preference.")
+    : ({ evet: "Şu an: ölçüme izin verdiniz.", hayir: "Şu an: ölçüme izin vermediniz." }[oku()] || "Şu an: henüz bir tercih yapmadınız.");
   if (location.pathname.startsWith("/yonetim") || location.pathname.startsWith("/gelen")) return;
   const t = oku();
   if (t === "evet") yukle(); else if (t !== "hayir") setTimeout(sor, 1200);
