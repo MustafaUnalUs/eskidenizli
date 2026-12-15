@@ -63,18 +63,20 @@ def foto_ad(f):
     return f["baslik"] or "Burası neresi?"
 
 
-def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_bas="", lang="tr"):
+def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_bas="", lang="tr", alternate_path=None):
     full = title if title == S["baslik"] else f"{title} · {S['baslik']}"
     paylas_etiketi = "ARAŞTIRMA DOSYASI" if path.startswith("/arastirma/") and path != "/arastirma/" else ""
     paylas_basligi = f"{paylas_etiketi} · {full}" if paylas_etiketi else full
     desc = desc or S["aciklama"]
-    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
+    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/en/" if path == "/en/research/" else "/en/research/" if lang == "en" else "/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Geri</span></a>')
+    tr_path = (alternate_path or ("/arastirma/" if path == "/en/research/" else "/")) if lang == "en" else (path if path == "/arastirma/" else "/")
+    en_path = path if lang == "en" else (alternate_path or ("/en/research/" if path == "/arastirma/" else "/en/"))
     nav = "".join(f'<a href="{h}"{" aria-current=page" if path == h else ""}>{t}</a>' for h, t in NAV)
     dil_secici = (
         '<span class="dil-secici" role="group" aria-label="Site dili / Site language">'
-        f'<a href="/" data-site-dil="tr" lang="tr" hreflang="tr" aria-label="Türkçe"{" aria-current=true" if lang == "tr" else ""}>TR</a>'
-        f'<a href="/en/" data-site-dil="en" lang="en" hreflang="en" aria-label="English"{" aria-current=true" if lang == "en" else ""}>EN</a></span>'
+        f'<a href="{E(tr_path)}" data-site-dil="tr" lang="tr" hreflang="tr" aria-label="Türkçe"{" aria-current=true" if lang == "tr" else ""}>TR</a>'
+        f'<a href="{E(en_path)}" data-site-dil="en" lang="en" hreflang="en" aria-label="English"{" aria-current=true" if lang == "en" else ""}>EN</a></span>'
     )
     PAGES.append(path)
     hreflang = (f'<link rel="alternate" hreflang="tr" href="{ORIGIN}/">\n<link rel="alternate" hreflang="en" href="{ORIGIN}/en/">'
@@ -84,7 +86,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     else:
         og_meta = (f'<meta property="og:image" content="{ORIGIN}/img/{og}?v={ASSET_V}">\n'
                    '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">')
-    return f"""<!doctype html>
+    dokuman = f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
@@ -180,6 +182,83 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 </body>
 </html>
 """
+
+    if lang != "en":
+        return dokuman
+    ust, sep1, rest = dokuman.partition('<main id="icerik">')
+    asil, sep2, alt = rest.partition("</main>")
+    return _english_chrome(ust) + sep1 + asil + sep2 + _english_chrome(alt)
+
+
+def _english_chrome(markup):
+    ceviri = {
+        "İçeriğe geç": "Skip to content",
+        "Bu sayfayı paylaş": "Share this page",
+        "Paylaş": "Share",
+        "Yazıları büyüt": "Increase text size",
+        "Arşivde ara": "Search the archive (TR)",
+        "Karanlık oda / gün ışığı görünümü": "Dark or light mode",
+        "Görünümü değiştir": "Change appearance",
+        "Menü": "Menu",
+        "Ana menü": "Main navigation",
+        "Bütün sayfalar": "All pages",
+        "Geri": "Back",
+        "Albüm": "Albums (TR)",
+        "Mekânlar": "Places (TR)",
+        "Yıllar": "Years (TR)",
+        "Eski ve yeni": "Then and now (TR)",
+        "Araştırma": "Research",
+        "Kitaplık": "Library (TR)",
+        "Videolar": "Films (TR)",
+        "Arşiv": "Archive",
+        "Fotoğraf albümü": "Photo albums (TR)",
+        "Mekânlar ve harita": "Places and map (TR)",
+        "Yıllara göre": "By decade (TR)",
+        "Yeni eklenenler": "Recent additions (TR)",
+        "Şehrin hafızası": "Memory of the city",
+        "Kaybolan Denizli": "Lost Denizli (TR)",
+        "Zaman çizelgesi": "Timeline (TR)",
+        "Eski adlar": "Historic names (TR)",
+        "Çarşı ve esnaf": "Markets and trades (TR)",
+        "Araştırma dosyaları": "Research files",
+        "Okuyun, izleyin": "Read and watch",
+        "Fotoğraf kitabımız (hazırlanıyor)": "Our photo book (in preparation, TR)",
+        "Mustafa Ünal’ın kitapları": "Mustafa Ünal’s books (TR)",
+        "Denizli’nin vekilleri": "Denizli’s members of parliament (TR)",
+        "Denizli Şehit Bilgi Kapısı": "Denizli memorial records (TR)",
+        "Katılın": "Take part",
+        "Fotoğraf gönderin": "Share a photograph (TR)",
+        "Tanıyor musunuz?": "Do you recognise it? (TR)",
+        "Katkıda bulunanlar": "Contributors (TR)",
+        "Facebook sayfası": "Facebook page",
+        "Facebook grubu": "Facebook group",
+        "Künye ve haklar": "Credits and rights (TR)",
+        "Ana sayfa": "Home",
+        "Sayfalar": "Pages",
+        "Kardeş siteler": "Sister sites",
+        "Denizli’nin eski fotoğraflarını, şehrin insanlarıyla birlikte topluyor, saklıyor ve paylaşıyoruz.": "We collect, preserve and share historical photographs of Denizli with the people of the city.",
+        "Fotoğrafların hakları sahiplerine aittir; kullanmak isterseniz bize yazın.": "Photographs belong to their rights holders. Please contact us before reusing an image.",
+        "Fotoğraf": "Photograph",
+        "Kapat": "Close",
+        "Önceki fotoğraf": "Previous photograph",
+        "Sonraki fotoğraf": "Next photograph",
+        "Bu fotoğraf hakkında ne biliyorsunuz?": "What do you know about this photograph?",
+        "Yer, yıl, içindekiler… Bir cümle yeter.": "Place, year, people… A sentence is enough.",
+        "Adınız (isteğe bağlı)": "Your name (optional)",
+        "Adınız": "Your name",
+        "Gönder": "Send",
+        "Fotoğrafın sayfası ve paylaşım →": "Photo page and sharing →",
+    }
+    for old, new in ceviri.items():
+        markup = (markup.replace(">" + old + "<", ">" + new + "<")
+                       .replace('="' + old + '"', '="' + new + '"'))
+    markup = markup.replace('href="/arastirma/">Research', 'href="/en/research/">Research')
+    markup = markup.replace('href="/arastirma/" aria-current=page>Research', 'href="/en/research/" aria-current=page>Research')
+    if 'href="/en/research/" data-site-dil="en"' in markup:
+        markup = markup.replace('href="/en/research/">Research<', 'href="/en/research/" aria-current="page">Research<')
+    markup = markup.replace('class="marka" href="/"', 'class="marka" href="/en/"')
+    markup = markup.replace('href="/">Home<', 'href="/en/">Home<')
+    return markup.replace(" · Fotoğrafların hakları sahiplerine aittir; kullanmak isterseniz bize yazın.", " · Photographs belong to their rights holders. Please contact us before reusing an image.")
 
 
 def baski(f, i, cls="", yukle="lazy"):
