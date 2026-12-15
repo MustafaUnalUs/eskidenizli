@@ -235,7 +235,7 @@ def build(H, editions):
     body=body.replace("> fotoğrafı görün</span>","> photographs to explore</span>")
     body=body.replace("Fotoğraflarda tanıdığınız biri ya da bir yer varsa <","If you recognise someone or somewhere, see <").replace("</a> sayfasına bakın.","</a>.")
     body=body.replace(" Bu fotoğrafın yılı bilinmiyor. Tahmininizi tek dokunuşla verin; okurların çoğunun dediği onaylanınca fotoğrafa yazılır."," The date is unknown. Vote for a decade; the most widely supported estimate can be added after review.")
-    H["write"]("/en/",H["layout"]("/en/","Eski Denizli",body,lang="en",alternate_path="/",
+    H["write"]("/en/",H["layout"]("/en/","Old Denizli",body,lang="en",alternate_path="/",
               desc="Read the English edition of Eski Denizli: the daily photograph, the latest research and the city’s community archive.",cls="ana en-s"))
 
 def past_issues(H):
