@@ -70,7 +70,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
     paylas_etiketi = "ARAŞTIRMA DOSYASI" if path.startswith("/arastirma/") and path != "/arastirma/" else ""
     paylas_basligi = f"{paylas_etiketi} · {full}" if paylas_etiketi else full
     desc = desc or S["aciklama"]
-    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/en/" if path in ("/en/research/", "/en/albums/", "/en/about/", "/en/search/", "/en/contribute/", "/en/then-and-now/", "/en/historic-names/", "/en/contributors/", "/en/places/", "/en/years/") else "/en/albums/" if path.startswith(("/en/albums/", "/en/photo/")) else "/en/research/" if lang == "en" else "/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
+    geri = "" if path in ("/", "/en/") else ('<a class="geri-dugme" href="' + ("/en/" if path in ("/en/research/", "/en/albums/", "/en/about/", "/en/search/", "/en/contribute/", "/en/then-and-now/", "/en/historic-names/", "/en/contributors/", "/en/places/", "/en/years/", "/en/films/") else "/en/albums/" if path.startswith(("/en/albums/", "/en/photo/")) else "/en/research/" if lang == "en" else "/fotograflar/" if path.startswith("/foto/") else "/") + '" id="geri-dugme" aria-label="Geri" title="Geri">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Geri</span></a>')
     tr_path = (alternate_path or ("/arastirma/" if path == "/en/research/" else "/")) if lang == "en" else (path if path == "/arastirma/" else "/")
     en_path = path if lang == "en" else (alternate_path or ("/en/research/" if path == "/arastirma/" else "/en/"))
@@ -216,7 +216,7 @@ def _english_chrome(markup):
         "Eski ve yeni": "Then and now",
         "Araştırma": "Research",
         "Kitaplık": "Library (TR)",
-        "Videolar": "Films (TR)",
+        "Videolar": "Films",
         "Arşiv": "Archive",
         "Fotoğraf albümü": "Photo albums",
         "Mekânlar ve harita": "Places and map",
@@ -272,7 +272,7 @@ def _english_chrome(markup):
     markup = markup.replace('class="marka" href="/"', 'class="marka" href="/en/"')
     markup = markup.replace('href="/">Home<', 'href="/en/">Home<')
     for tr, en in (("/ara/", "/en/search/"), ("/gonder/", "/en/contribute/"),
-                   ("/mekanlar/", "/en/places/"), ("/yillar/", "/en/years/"),
+                   ("/mekanlar/", "/en/places/"), ("/yillar/", "/en/years/"), ("/videolar/", "/en/films/"),
                    ("/eski-ve-yeni/", "/en/then-and-now/"),
                    ("/eski-adlar/", "/en/historic-names/"), ("/katkilar/", "/en/contributors/")):
         markup = re.sub(r'href="' + re.escape(tr) + r'"(?! data-site-dil="tr")', 'href="' + en + '"', markup)
