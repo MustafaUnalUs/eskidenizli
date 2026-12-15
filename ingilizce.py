@@ -3,6 +3,7 @@ import json
 import en_archive
 import en_city
 import en_films
+import en_library
 
 from functools import lru_cache
 from pathlib import Path
@@ -22,6 +23,8 @@ def english_counterpart(path):
         return "/en/albums/"
     if path == "/kunye/":
         return "/en/about/"
+    if path == "/kitaplik/":
+        return "/en/library/"
     if path == "/videolar/":
         return "/en/films/"
     if path == "/gonder/":
@@ -82,7 +85,7 @@ def build(H):
         <li><a href="/en/years/">By decade</a>: explore photographs by archival date.</li>
         <li><a href="/en/then-and-now/">Then and now</a>: interactive comparisons.</li>
         <li><a href="/en/historic-names/">Historic place names</a>: the earlier names of streets, buildings and towns.</li>
-        <li><a href="/kitaplik/">Kitaplık</a>: old books and newspapers, page by page; the Eski Denizli photo book.</li>
+        <li><a href="/en/library/">Library</a>: historical books, the founder’s biography and his publications.</li>
         <li><a href="/en/films/">Films</a>: footage of Denizli and Pamukkale from the 1950s onwards.</li>
         <li><a href="/vekiller/">Vekiller</a>: every member of parliament for Denizli since 1920, with biographies.</li>
         <li><a href="/en/contributors/">Contributors</a>: the people who built this archive together.</li>
@@ -108,6 +111,7 @@ def build(H):
     en_city.build(H)
     en_city.geo(H, album_data(H)["titles"])
     en_films.build(H)
+    en_library.build(H)
 
 
 
