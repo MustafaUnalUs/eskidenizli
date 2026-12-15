@@ -14,6 +14,9 @@ def translated_album_slugs():
 def english_counterpart(path):
     if path in en_city.ROUTES:
         return en_city.ROUTES[path]
+    geo = en_city.extra_route(path)
+    if geo:
+        return geo
     if path == "/fotograflar/":
         return "/en/albums/"
     if path == "/kunye/":
@@ -72,8 +75,8 @@ def build(H):
       <ul class="en-liste">
         <li><a href="/en/albums/">Photo albums</a>: browse all {len(H["ALB"])} albums by theme and place.</li>
         <li><a href="/en/search/">Search photographs</a> in English or Turkish. The <a href="/ara/">full Turkish search</a> also includes books, deputies and the memorial.</li>
-        <li><a href="/mekanlar/">Mekânlar</a>: places on a map, from Pamukkale and Hierapolis to the town squares.</li>
-        <li><a href="/yillar/">Yıllar</a>: a timeline of photographs by decade, from the 1890s to the 1990s.</li>
+        <li><a href="/en/places/">Places and map</a>: from Pamukkale and Hierapolis to the town squares.</li>
+        <li><a href="/en/years/">By decade</a>: explore photographs by archival date.</li>
         <li><a href="/en/then-and-now/">Then and now</a>: interactive comparisons.</li>
         <li><a href="/en/historic-names/">Historic place names</a>: the earlier names of streets, buildings and towns.</li>
         <li><a href="/kitaplik/">Kitaplık</a>: old books and newspapers, page by page; the Eski Denizli photo book.</li>
@@ -100,6 +103,7 @@ def build(H):
     en_archive.search(H)
     en_archive.contribute(H)
     en_city.build(H)
+    en_city.geo(H, album_data(H)["titles"])
 
 
 

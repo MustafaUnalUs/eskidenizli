@@ -535,7 +535,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   const d = document.getElementById("yazi-dugme");
   if (!d) return;
   const h = document.documentElement;
-  const yaz = () => { const b = h.dataset.yazi === "buyuk"; d.setAttribute("aria-pressed", String(b)); d.setAttribute("aria-label", b ? "Yazıları normale döndür" : "Yazıları büyüt"); d.title = d.getAttribute("aria-label"); };
+  const yaz = () => { const b = h.dataset.yazi === "buyuk"; d.setAttribute("aria-pressed", String(b)); d.setAttribute("aria-label", b ? siteLabel("Yazıları normale döndür", "Restore standard text size") : siteLabel("Yazıları büyüt", "Increase text size")); d.title = d.getAttribute("aria-label"); };
   yaz();
   d.addEventListener("click", () => {
     if (h.dataset.yazi === "buyuk") delete h.dataset.yazi; else h.dataset.yazi = "buyuk";

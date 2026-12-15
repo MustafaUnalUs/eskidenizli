@@ -26,11 +26,11 @@ def caption_mode(f):
     row = caption_entry(f)
     return row[2] if row and len(row) > 2 else "edited" if row else ""
 
-def render(H, path, original, title, body, desc, **kw):
+def render(H, path, original, title, body, desc, extra_head="", **kw):
     tags = "\n".join(f'<link rel="alternate" hreflang="{lang}" href="{H["ORIGIN"]}{p}">'
                      for lang, p in (("en", path), ("tr", original)))
     H["write"](path, H["layout"](path, title, body, lang="en", alternate_path=original,
-                                 ek_bas=tags, desc=desc, **kw))
+                                 ek_bas=tags + extra_head, desc=desc, **kw))
 
 def photos(H, titles):
     E, M = H["E"], H["MEDYA"]

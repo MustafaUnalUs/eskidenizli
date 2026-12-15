@@ -110,3 +110,102 @@ def build(H):
     comparison(H)
     names(H)
     contributors(H)
+
+GEO_NOTES = {
+    "deliklicinar": "The heart of the city: the square, Yeni Cami and the entrance to Lise Caddesi.",
+    "bayramyeri": "One of the busiest squares in old Denizli.",
+    "kaleici": "The old bazaar, Kadınlar Pazarı and remnants of the city walls.",
+    "istasyon-caddesi": "The road from the railway station to the city and memories of the railway.",
+    "camlik": "A gathering place for picnics and walks.",
+    "akhan": "A caravanserai from the Seljuk period.",
+    "pamukkale": "Travertines, pools, hotels and visitors’ photographs.",
+    "hierapolis": "The ancient city above Pamukkale.",
+    "laodikeia": "The ancient city north of Denizli.",
+    "denizli-lisesi": "Pupils, teachers and performances at Denizli High School.",
+}
+GEO_GROUPS = {"sehir": "City centre", "antik": "Pamukkale and ancient cities", "ilce": "Districts"}
+ERAS = {"1900-oncesi": "Before 1900", "1990-sonrasi": "1990 and later"}
+ROUTES.update({"/mekanlar/": "/en/places/", "/yillar/": "/en/years/"})
+
+def extra_route(old):
+    import re
+    m = re.fullmatch(r"/(mekan|yillar)/([a-z0-9-]+)/", old)
+    if m:
+        return f"/en/{'place' if m[1] == 'mekan' else 'years'}/{m[2]}/"
+    return None
+
+def photo_card(H,f):
+    E,M=H["E"],H["MEDYA"]
+    no=f["no"]
+    en=en_archive.translated(f).split("\n",1)[0]
+    if en:
+        mode=en_archive.caption_mode(f)
+        label=E(H["kisalt"](en,105))+(f' <small>(automatic translation)</small>' if mode in ("machine","partial") else "")
+    else:
+        label=f'<span lang="tr">{E(H["kisalt"](f["a"],105))}</span> <small>(in Turkish)</small>' if f["a"] else "No caption"
+    return (f'<figure class="kare"><a href="/en/photo/{no}/" aria-label="Open photograph No. {no}">'
+            f'<img src="{M}/k/{f["id"]}.webp" alt="{E(en[:140] or "Photograph No. "+no)}" loading="lazy" decoding="async"></a>'
+            f'<figcaption><span class="no">No. {no}</span>{label}</figcaption></figure>')
+
+def era(y):
+    import mekan
+    return mekan.onyil(y)[0] if y else "unknown"
+
+def era_label(k):
+    return ERAS.get(k, "Date unknown" if k=="unknown" else k.replace("ler","s"))
+
+def geo(H, titles):
+    import mekan
+    from itertools import groupby
+    E,M=H["E"],H["MEDYA"]
+    places, all_photos=mekan.topla(H["ALB"], json.loads((H["DATA"]/"mekanlar.json").read_text(encoding="utf-8")))
+    def grid(F):
+        return f'<div class="album-sayfa">{"".join(photo_card(H,f) for f,_,_ in F)}</div>'
+    def place_url(m):
+        return "/en/place/" + m["slug"] + "/"
+    def group_card(f, label, n, url):
+        return (f'<a class="alb-kart" href="{url}"><span class="alb-yigin"><img src="{M}/k/{f["id"]}.webp" '
+                f'alt="" loading="lazy"></span><b>{E(label)}</b><small>{n:,} photographs</small></a>')
+    grouped={key:[] for key in GEO_GROUPS}
+    pins=[]
+    for m,F in places:
+        name=m["ad"]
+        if m["slug"]=="denizli-lisesi": name="Denizli High School"
+        sections="".join(f'<h2 class="onyil-bas">{era_label(k)}</h2>{grid(list(xs))}'
+                         for k,xs in groupby(F, key=lambda row: era(row[-1])))
+        album=m.get("album")
+        related=(f'<p><a href="/en/albums/{album}/">{E(titles[album])} album →</a></p>' if album in titles else "")
+        desc=GEO_NOTES.get(m["slug"], "")
+        body=f"""<header class="sayfa-bas"><p class="dosya"><a href="/en/places/">Places</a> · {GEO_GROUPS[m['tur']]}</p>
+<h1>{E(name)}</h1><p class="giris">{E(desc)} {len(F):,} photographs in the archive. Dates usually come from captions.</p>{related}</header>
+<section class="bolum ust-yok mekan-fotolar">{sections}</section>"""
+        url=place_url(m)
+        en_archive.render(H,url,f'/mekan/{m["slug"]}/',name,body,f"Archival photographs of {name}, arranged by period.",cls="mekan-s")
+        cover=next((f for f,_,_ in F if f["w"]>=f["h"]),F[0][0])
+        grouped[m["tur"]].append(group_card(cover,name,len(F),url))
+        if m.get("konum"):
+            pins.append({"ad":name,"u":url,"n":len(F),"k":m["konum"],"t":m["tur"]})
+    pins.append({"ad":"Denizli city centre","u":"#sehir","n":sum(len(F) for m,F in places if m["tur"]=="sehir"),"k":mekan.MERKEZ,"t":"sehir"})
+    categories="".join(f'<section class="bolum" id="{key}"><div class="bolum-bas"><h2>{title}</h2></div><div class="alb-kartlar">{"".join(grouped[key])}</div></section>'
+                       for key,title in GEO_GROUPS.items())
+    body=f"""<header class="sayfa-bas"><p class="dosya">Places</p><h1>Explore Denizli <em>place by place</em></h1>
+<p class="giris">Find the squares, streets, parks, ancient cities and districts named in the photographs. Choose a marker or a gallery.</p></header>
+<section class="bolum ust-yok"><div id="harita" class="harita" data-pinler='{E(json.dumps(pins,ensure_ascii=False))}' role="region" aria-label="Map of archive locations"></div>
+<p class="kucuk">Map © OpenStreetMap contributors. Markers show district centres and ancient sites; city-centre galleries are listed below.</p></section>{categories}"""
+    en_archive.render(H,"/en/places/","/mekanlar/","Places and map",body,"Denizli’s archive photographs by street, park, district and ancient site.",cls="mekanlar-s",extra_head=mekan.LEAFLET)
+    by_era={}
+    for f,a,y in all_photos:
+        if y: by_era.setdefault(era(y),[]).append((f,a,y))
+    years=[]
+    for k,F in sorted(by_era.items(),key=lambda x:min(row[2] for row in x[1])):
+        name=era_label(k)
+        url=f"/en/years/{k}/"
+        F.sort(key=lambda row:(row[2],row[0]["no"]))
+        years.append(group_card(F[0][0],name,len(F),url))
+        body=f"""<header class="sayfa-bas"><p class="dosya"><a href="/en/years/">By decade</a></p><h1>{name}</h1>
+<p class="giris">{len(F):,} photographs associated with this period. A date in a caption may refer to the subject or to a publication rather than when a photograph was taken.</p></header><section class="bolum ust-yok">{grid(F)}</section>"""
+        en_archive.render(H,url,f"/yillar/{k}/",name,body,f"Eski Denizli photographs by decade: {name}.",cls="yillar-s")
+    body=f"""<header class="sayfa-bas"><p class="dosya">The photograph archive</p><h1>Denizli <em>by decade</em></h1>
+<p class="giris">Explore photographs grouped by dates in the archive. Where a date is uncertain, consult the original caption.</p></header>
+<section class="bolum ust-yok"><div class="alb-kartlar">{''.join(years)}</div></section>"""
+    en_archive.render(H,"/en/years/","/yillar/","Denizli by decade",body,"Historical photographs of Denizli grouped by period.",cls="yillar-s")
