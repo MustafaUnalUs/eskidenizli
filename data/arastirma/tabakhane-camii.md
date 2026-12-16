@@ -106,4 +106,4 @@ Hatırlayanlar, fotoğrafı olanlar [bize yazabilir](/gonder/); ekledikçe bu do
 - Denizli Haber, “Mimarlardan kalem işi cami gezisi” | https://www.denizlihaber.com/kent/mimarlardan-kalem-isi-cami-gezisi/
 - DRT TV, “Denizli’de tarihi camiler yıllara meydan okuyor” | https://www.drttv.com/denizlide-tarihi-camiler-yillara-meydan-okuyor
 - Devlet Arşivleri, “Denizli Talebe Yurdu binasına ait fotoğraf ve projeler” (sitede: C.H.P. Denizli Talebe Yurdu albümü) | /fotograflar/chp-denizli-talebe-yurdu/
-- Nevzad Ayas, *Türkiye Cumhuriyeti Millî Eğitimi: Kuruluşlar ve Tarihçeler*, Ankara: Millî Eğitim Basımevi, 1948, s. 543 | https://oygm.meb.gov.tr/kitap/kitap/3/files/basic-html/page575.html
+- Nevzad Ayas, Türkiye Cumhuriyeti Millî Eğitimi: Kuruluşlar ve Tarihçeler, Ankara: Millî Eğitim Basımevi, 1948, s. 543 | https://oygm.meb.gov.tr/kitap/kitap/3/files/basic-html/page575.html
