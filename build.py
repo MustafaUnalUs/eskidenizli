@@ -108,8 +108,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <meta property="og:url" content="{ORIGIN}{path}">
 {og_meta}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#24364B" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#DDE5EB">
+<meta name="theme-color" content="#24364B">
 <script>(function(){{try{{if(location.pathname==="/"&&!location.search&&!location.hash&&localStorage.getItem("ed-site-dil")==="en")location.replace("/en/");}}catch(e){{}}document.addEventListener("click",function(e){{var a=e.target.closest("a[data-site-dil]");if(a)try{{localStorage.setItem("ed-site-dil",a.dataset.siteDil)}}catch(e){{}}}});}})()</script>
 <script>(function(){{var t,y;try{{t=localStorage.getItem("tema");y=localStorage.getItem("yazi")}}catch(e){{}}if(t!=="koyu"&&t!=="acik")t=matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";document.documentElement.dataset.tema=t;if(y==="buyuk")document.documentElement.dataset.yazi="buyuk"}})()</script>
 <link rel="icon" href="/img/favicon.png?v={ASSET_V}" type="image/png">
@@ -122,7 +121,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/zaman.css?v={ASSET_V}">
-<link rel="stylesheet" href="/assets/palet.css">
+<link rel="stylesheet" href="/assets/palet.css?v=2">
 {ek_bas}
 </head>
 <body class="{cls}">
