@@ -70,6 +70,8 @@ Arkadaki yapı Tabakhane Camii’nin son cemaat yeriyle birebir örtüşüyor: t
 
 Fotoğrafın elimizdeki kopyası küçük (480 piksel). Daha büyük bir kopyası ya da aynı ziyaretin başka kareleri olan [bize göndersin](/gonder/).
 
+[Nevzad Ayas’ın 1948 tarihli kitabındaki tablo](https://oygm.meb.gov.tr/kitap/kitap/3/files/basic-html/page575.html), Denizli Müze Deposu’nun bulunduğu binayı Tabakhane Camii olarak gösterir. Tabloda deponun kuruluş yılı 1932, 1943–44’teki eser sayısı 439’dur. Bu kayıt caminin yapım tarihini ya da tam olarak ne zaman müze deposuna dönüştürüldüğünü göstermez.
+
 ## 4. Yeri: Vilayet binasının arkası
 
 Caminin adı mahallesinden geliyor. Hüsamettin Ataman’ın 1926 tarihli şehir planına dayanarak yazdığına göre, bugünkü eski Vilayet binasının yerinde o yıllarda **tabakhane** vardı; Başpınar’dan çıkıp şehri dolaşan ve 17 değirmeni çeviren su, tabakhanenin ortasından, yani bugünkü binanın altından geçiyordu. Tabakhane taşınınca boş kalan arsayı tabakhane esnafı bağışladı; mimar Sabri Oran’ın projesiyle C.H.P. Talebe Yurdu’nun temeli 24 Temmuz 1943’te bu arsada atıldı. Bina yıllarca yarım kaldı, 1952’de Vilayet Konağı yapılmasına karar verildi ve 1953’te tamamlandı.
@@ -91,7 +93,7 @@ Caminin adı mahallesinden geliyor. Hüsamettin Ataman’ın 1926 tarihli şehir
 - Tabakhane Camii ne zaman yapıldı, kim yaptırdı?
 - Ne zaman ve neden yıkıldı? Yerinde bugün ne var?
 - İçinde de kalem işi süsleme var mıydı? Mihrabı, minberi, kitabesi neredeydi?
-- Müze deposu ve “Kültür müzesi” olarak hangi yıllarda kullanıldı? 1938’de müzeydi; sonrası?
+- Cami tam olarak ne zaman müze deposu olarak kullanılmaya başlandı ve bu kullanım ne zaman sona erdi? 1938 fotoğrafındaki “Kültür müzesi” adı hangi yıllarda kullanıldı?
 - Duvar resimleri hangi renklerdeydi?
 
 Hatırlayanlar, fotoğrafı olanlar [bize yazabilir](/gonder/); ekledikçe bu dosyayı güncelleyeceğiz.
@@ -104,5 +106,4 @@ Hatırlayanlar, fotoğrafı olanlar [bize yazabilir](/gonder/); ekledikçe bu do
 - Denizli Haber, “Mimarlardan kalem işi cami gezisi” | https://www.denizlihaber.com/kent/mimarlardan-kalem-isi-cami-gezisi/
 - DRT TV, “Denizli’de tarihi camiler yıllara meydan okuyor” | https://www.drttv.com/denizlide-tarihi-camiler-yillara-meydan-okuyor
 - Devlet Arşivleri, “Denizli Talebe Yurdu binasına ait fotoğraf ve projeler” (sitede: C.H.P. Denizli Talebe Yurdu albümü) | /fotograflar/chp-denizli-talebe-yurdu/
-
-Tabakhane Camii’ne özel yazılı bir kaynak bulunamadı; dosya, arşivdeki fotoğrafların incelenmesine dayanır. Kalem işi camilerle ilgili genel bilgiler yukarıdaki kaynaklardandır.
+- Nevzad Ayas, *Türkiye Cumhuriyeti Millî Eğitimi: Kuruluşlar ve Tarihçeler*, Ankara: Millî Eğitim Basımevi, 1948, s. 543 | https://oygm.meb.gov.tr/kitap/kitap/3/files/basic-html/page575.html

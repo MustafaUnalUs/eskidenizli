@@ -56,6 +56,8 @@ An album photograph carries the inscription “Our marshal entering the cultural
 
 [foto geniş 0376: “Our marshal entering the cultural museum”, 1938, from the album caption.]
 
+[A table in Nevzad Ayas’s 1948 book](https://oygm.meb.gov.tr/kitap/kitap/3/files/basic-html/page575.html) identifies Tabakhane Mosque as the building that housed the Denizli Museum Depot. It lists 1932 as the year the depot was founded and records 439 objects in 1943–44. It does not establish when the mosque was built or exactly when it was converted into a depot.
+
 ## Behind the provincial building
 
 According to Hüsamettin Ataman’s reading of Denizli’s 1926 plan, an old tannery occupied the site later taken by the provincial building. Water from Başpınar supplied seventeen mills and ran through the tannery. After it moved, its tradespeople donated the vacant plot. The foundation of a student residence for the Republican People’s Party (CHP), designed by Sabri Oran, was laid there on 24 July 1943. The building remained unfinished for years. A decision in 1952 assigned it to the provincial administration; it was completed in 1953.
@@ -74,7 +76,7 @@ Photographs from the residence’s construction in 1944–45 show the mosque dir
 
 ## What the archive cannot yet tell us
 
-Who commissioned the mosque, and when? When was it demolished, why, and what is now on its exact footprint? We do not know whether the interior was also painted, what happened to the prayer niche, pulpit and inscription, or what colours the painters used. The dates of its service as a museum and as a museum store, beyond the evidence for 1938, are also unclear. Readers with memories, records or higher-resolution photographs can [contact the archive](/gonder/).
+Who commissioned the mosque, and when? When was it demolished, why, and what is now on its exact footprint? We do not know whether the interior was also painted, what happened to the prayer niche, pulpit and inscription, or what colours the painters used. The exact dates when the mosque began and ceased to house the depot remain unknown, as does the period in which the name ‘Cultural Museum’, used in the 1938 album caption, was in use. Readers with memories, records or higher-resolution photographs can [contact the archive](/gonder/).
 
 ## Sources
 
@@ -84,5 +86,4 @@ Who commissioned the mosque, and when? When was it demolished, why, and what is 
 - Denizli Haber, “Mimarlardan kalem işi cami gezisi” | https://www.denizlihaber.com/kent/mimarlardan-kalem-isi-cami-gezisi/
 - DRT TV, “Denizli’de tarihi camiler yıllara meydan okuyor” | https://www.drttv.com/denizlide-tarihi-camiler-yillara-meydan-okuyor
 - Devlet Arşivleri, “Denizli Talebe Yurdu binasına ait fotoğraf ve projeler” (sitede: C.H.P. Denizli Talebe Yurdu albümü) | /fotograflar/chp-denizli-talebe-yurdu/
-
-No written source specifically about Tabakhane Mosque has been located. The discussion of the building is based on the photographs; the sources above give the broader context for painted mosques.
+- Nevzad Ayas, *Türkiye Cumhuriyeti Millî Eğitimi: Kuruluşlar ve Tarihçeler*, Ankara: Millî Eğitim Basımevi, 1948, p. 543 | https://oygm.meb.gov.tr/kitap/kitap/3/files/basic-html/page575.html
