@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "150"
+ASSET_V = "152"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -122,6 +122,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/zaman.css?v={ASSET_V}">
+<link rel="stylesheet" href="/assets/palet.css">
 {ek_bas}
 </head>
 <body class="{cls}">
@@ -943,10 +944,19 @@ def yardim():
             "kare": kare, "PAGES": PAGES, "TEKIL": TEKIL, "TAM": J("tam-boy.json") if (DATA / "tam-boy.json").exists() else {}, "ACP_KOY": J("acipayam-koyler.json") if (DATA / "acipayam-koyler.json").exists() else {}, "GORSEL": GORSEL, "DATA": DATA, "OUT": OUT, "WA_IC": sayfalar.WA_IC}
 
 
+_TEMIZ_MEDYA = frozenset(J("filigransiz-medya.json"))
+_TEMIZ_MEDYA_RE = re.compile(r"/medya/(?:b/[-A-Za-z0-9_]+\.jpg|t/[-A-Za-z0-9_]+\.webp)(?![?A-Za-z0-9_])")
+
+
+def _temiz_medya_url(match):
+    path = match.group()
+    return path + "?temiz=1" if path in _TEMIZ_MEDYA else path
+
+
 def write(path, text):
     p = OUT / path.strip("/") / "index.html" if path != "/" else OUT / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8")
+    p.write_text(_TEMIZ_MEDYA_RE.sub(_temiz_medya_url, text), encoding="utf-8")
 
 
 def main():
@@ -959,6 +969,11 @@ def main():
     surum = f"ed-{ASSET_V}-{datetime.now().strftime('%Y%m%d%H%M')}"
     (OUT / "sw.js").write_text((STATIC / "sw.tmpl.js").read_text(encoding="utf-8").replace("__V__", surum).replace("__A__", ASSET_V), encoding="utf-8")
     shutil.copytree(ASSETS, OUT / "assets")
+    site_js = OUT / "assets" / "site.js"
+    site_js.write_text(
+        "const temizMedyaYollari = new Set(" + json.dumps(sorted(_TEMIZ_MEDYA), separators=(",", ":")) + ");\n"
+        + site_js.read_text(encoding="utf-8"), encoding="utf-8")
+
     if (ROOT / "medya").exists():
         shutil.copytree(ROOT / "medya", OUT / "medya")
         if DONDUR or KIRP:

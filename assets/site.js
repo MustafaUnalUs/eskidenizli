@@ -1,3 +1,8 @@
+/* Revalidate only derivatives whose own archive watermark was removed. */
+function temizMedyaUrl(url) {
+  const m = url.match(/\/medya\/(?:b\/[-A-Za-z0-9_]+\.jpg|t\/[-A-Za-z0-9_]+\.webp)$/);
+  return m && typeof temizMedyaYollari !== "undefined" && temizMedyaYollari.has(m[0]) ? url + "?temiz=1" : url;
+}
 const siteEnglish = document.documentElement.lang === "en";
 const siteLabel = (tr, en) => siteEnglish ? en : tr;
 const siteLocale = siteLabel("tr-TR", "en-GB");
@@ -500,7 +505,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   const goster = () => {
     const L = D[d]; if (!L || !L.length) return;
     const [no, id, a, y, alb] = L[i % L.length];
-    const src = `${medya}/b/${id}.jpg`;
+    const src = temizMedyaUrl(`${medya}/b/${id}.jpg`);
     const on = new Image();
     on.onload = () => {
       img.src = src; img.alt = a; yil.textContent = y; yil.style.setProperty("--foto", `url(${src})`);
@@ -632,13 +637,13 @@ document.querySelectorAll(".bilgi-form").forEach((form) => form.addEventListener
   const goster = () => {
     if (i >= L.length) { k.querySelector(".tn-foto").innerHTML = siteLabel("<p class=\"bilgi-tamam\">Bütün fotoğraflara baktınız, çok teşekkürler! Aşağıdaki albümlerden de göz atabilirsiniz.</p>","<p class=\"bilgi-tamam\">You have seen every photograph in this queue. Thank you!</p>"); form.hidden = true; return; }
     const [no, id, alb] = L[i];
-    resim.src = `${M}/b/${id}.jpg`; k.querySelector(".tn-link").href = photoPath(no);
+    resim.src = temizMedyaUrl(`${M}/b/${id}.jpg`); k.querySelector(".tn-link").href = photoPath(no);
     document.getElementById("tn-no").textContent = `${siteLabel("Fotoğraf No.","Photograph No.")} ${no} · ${alb}`;
     form.dataset.no = no; form.metin.value = "";
     const yk = document.getElementById("tn-yil");
     if (yk) { yk.dataset.no = no; yk.hidden = !!L[i][3]; yoHazirla(yk); }
     document.getElementById("tn-sayac").textContent = siteLabel(`${(L.length - i).toLocaleString("tr-TR")} fotoğraf bekliyor`, `${(L.length-i).toLocaleString(siteLocale)} photographs left`);
-    if (L[i + 1]) new Image().src = `${M}/b/${L[i + 1][1]}.jpg`;
+    if (L[i + 1]) new Image().src = temizMedyaUrl(`${M}/b/${L[i + 1][1]}.jpg`);
   };
   const sonraki = () => { if (!L[i]) return; kaydet(L[i][0]); i++; goster(); };
   fetch(siteLabel("/veri/taniyor.json","/veri/identify-en.json")).then((r) => r.json()).then((d) => {
@@ -864,7 +869,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   let L; try { L = JSON.parse(v.textContent); } catch (e) { return; }
   const b = new Date(), g = Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(2026, 0, 1)) / 864e5);
   const f = L[((g % L.length) + L.length) % L.length]; if (!f) return;
-  const img = m.querySelector("[data-gz-img]"), src = img.src.replace(/\/b\/[^/]+\.jpg.*$/, "/b/" + f.id + ".jpg");
+  const img = m.querySelector("[data-gz-img]"), src = temizMedyaUrl(img.src.replace(/\/b\/[^/]+\.jpg.*$/, "/b/" + f.id + ".jpg"));
   if (img.src !== src) { img.src = src; img.width = f.w; img.height = f.h; img.alt = f.a; }
   m.querySelector("[data-gz-baslik]").textContent = f.b;
   m.querySelector("[data-gz-k]").textContent = f.k;
@@ -940,7 +945,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   const bl = document.querySelector("[data-gz-bilmece]");
   if (bl && (D.bilmece || []).length) {
     const x = sec(D.bilmece, gun * 7);
-    bl.querySelector("[data-bl-img]").src = D.medya + "/b/" + x[1] + ".jpg";
+    bl.querySelector("[data-bl-img]").src = temizMedyaUrl(D.medya + "/b/" + x[1] + ".jpg");
     bl.querySelector("[data-bl-not]").textContent = x[2] ? x[2].replace(/[.\s]+$/, "") + "." : "";
     bl.querySelector("[data-bl-no]").textContent = siteLabel("Fotoğraf No. ", "Photograph No. ") + x[0];
     bl.querySelector("[data-bl-link]").href = bl.querySelector("[data-bl-yaz]").href = photoPath(x[0]);
@@ -1279,3 +1284,4 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   const h = location.hash.slice(1), n = L.findIndex((x) => x.g === h);
   goster(n >= 0 ? n : 0, n >= 0);
 })();
+
