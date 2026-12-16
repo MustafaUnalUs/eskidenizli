@@ -132,9 +132,9 @@ TEXT = {
     "Fotoğraflarda tanıdığınız biri ya da bir yer varsa ":"If you recognise someone or somewhere, see ",
     "Tanıyor musunuz?":"Do you recognise it?", " sayfasına bakın.":".",
     "Siteden gönderin":"Send online", "WhatsApp’tan gönderin":"Send on WhatsApp", "Facebook grubu":"Facebook group",
-    "Mustafa Ünal’ın kitapları":"Mustafa Ünal’s books", "Kitaplık":"Library",
-    "Altı kitaplık US’lu Anlatılar serisi ve yayına hazırladığı Acıpayam kitapları. Okumaya açık eserler ve hazırlanan kitapların tanıtımları bir arada.":"The six-book US’lu Anlatılar series and the Acıpayam books he edited. Browse published work and books in preparation.",
-    "Kitapları keşfet ":"Explore the books ",
+    "Mustafa Ünal’ın kitapları":"Mustafa Ünal’s books", "Kitaplık":"Library", "Yayınlar":"Publications",
+    "Mustafa Ünal’ın okumaya açık kitapları ve hazırlık aşamasındaki Acıpayam çalışmaları.":"Mustafa Ünal’s books available to read, and work on Acıpayam in preparation.",
+    "Kitap listesi ":"View the book list ",
 }
 MONTHS="January February March April May June July August September October November December".split()
 DAYS="Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()

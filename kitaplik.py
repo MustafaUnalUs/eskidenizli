@@ -74,10 +74,10 @@ def ana_yayinlar_html():
   <a class="ana-yayin-kart" href="/kitaplik/#yayinlarimiz">
     <div class="ana-yayin-portre"><img src="/img/yayin/mustafa-unal-portre.webp?v=1" alt="" width="520" height="520" loading="lazy"></div>
     <div class="ana-yayin-metin">
-      <p class="dosya">Kitaplık</p>
-      <h2 id="ana-yayinlar-baslik">Mustafa Ünal’ın kitapları</h2>
-      <p>Altı kitaplık US’lu Anlatılar serisi ve yayına hazırladığı Acıpayam kitapları. Okumaya açık eserler ve hazırlanan kitapların tanıtımları bir arada.</p>
-      <p class="ana-yayin-git">Kitapları keşfet <span aria-hidden="true">→</span></p>
+      <p class="dosya">Yayınlar</p>
+      <h2 id="ana-yayinlar-baslik">Kitaplık</h2>
+      <p>Mustafa Ünal’ın okumaya açık kitapları ve hazırlık aşamasındaki Acıpayam çalışmaları.</p>
+      <p class="ana-yayin-git">Kitap listesi <span aria-hidden="true">→</span></p>
     </div>
   </a>
 </section>"""
