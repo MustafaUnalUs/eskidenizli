@@ -72,6 +72,8 @@ Fotoğrafın elimizdeki kopyası küçük (480 piksel). Daha büyük bir kopyas�
 
 [Nevzad Ayas’ın 1948 tarihli kitabındaki tablo](https://oygm.meb.gov.tr/kitap/kitap/3/files/basic-html/page575.html), Denizli Müze Deposu’nun bulunduğu binayı Tabakhane Camii olarak gösterir. Tabloda deponun kuruluş yılı 1932, 1943–44’teki eser sayısı 439’dur. Bu kayıt caminin yapım tarihini ya da tam olarak ne zaman müze deposuna dönüştürüldüğünü göstermez.
 
+[3701 numaralı dış görünüş](/foto/3701/) caminin revakını ve boyalı yan duvarını birlikte gösterir. Salt Araştırma damgası taşıyan iki ayrı kart arkasında da “Denizli Müze Deposu” notu okunur: [3700](/foto/3700/) ve [3704](/foto/3704/). Bu notlar fotoğrafların çekim tarihini vermez.
+
 ## 4. Yeri: Vilayet binasının arkası
 
 Caminin adı mahallesinden geliyor. Hüsamettin Ataman’ın 1926 tarihli şehir planına dayanarak yazdığına göre, bugünkü eski Vilayet binasının yerinde o yıllarda **tabakhane** vardı; Başpınar’dan çıkıp şehri dolaşan ve 17 değirmeni çeviren su, tabakhanenin ortasından, yani bugünkü binanın altından geçiyordu. Tabakhane taşınınca boş kalan arsayı tabakhane esnafı bağışladı; mimar Sabri Oran’ın projesiyle C.H.P. Talebe Yurdu’nun temeli 24 Temmuz 1943’te bu arsada atıldı. Bina yıllarca yarım kaldı, 1952’de Vilayet Konağı yapılmasına karar verildi ve 1953’te tamamlandı.

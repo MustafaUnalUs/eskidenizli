@@ -58,6 +58,8 @@ An album photograph carries the inscription “Our marshal entering the cultural
 
 [A table in Nevzad Ayas’s 1948 book](https://oygm.meb.gov.tr/kitap/kitap/3/files/basic-html/page575.html) identifies Tabakhane Mosque as the building that housed the Denizli Museum Depot. It lists 1932 as the year the depot was founded and records 439 objects in 1943–44. It does not establish when the mosque was built or exactly when it was converted into a depot.
 
+[Exterior view no. 3701](/en/photo/3701/) shows the mosque’s porch and its painted side wall. Two separate card backs stamped by Salt Research also bear the handwritten note ‘Denizli Museum Depot’: [no. 3700](/en/photo/3700/) and [no. 3704](/en/photo/3704/). These notes do not date the photographs.
+
 ## Behind the provincial building
 
 According to Hüsamettin Ataman’s reading of Denizli’s 1926 plan, an old tannery occupied the site later taken by the provincial building. Water from Başpınar supplied seventeen mills and ran through the tannery. After it moved, its tradespeople donated the vacant plot. The foundation of a student residence for the Republican People’s Party (CHP), designed by Sabri Oran, was laid there on 24 July 1943. The building remained unfinished for years. A decision in 1952 assigned it to the provincial administration; it was completed in 1953.

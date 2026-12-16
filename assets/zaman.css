@@ -1119,36 +1119,3 @@ span.gs-pdf { color: var(--ikincil, #4A5363); font-weight: 400; font-style: ital
   .gz-bas > .gz-baslik { grid-area: 1 / 1 / 2 / -1; justify-self: center; width: min(100%, 13rem); }
   .gz-bas > .gz-kulak { width: min(100%, 6.5rem); }
 }
-
-/* Üst menü: gazete kâğıdından ayrı, sabit renkli bir şerit. */
-.ust {
-  --ust-zemin: #4b252c;
-  --ust-panel: #5b3038;
-  --ust-yazi: #fff4e5;
-  --ust-vurgu: #edbd83;
-  --ust-cizgi: #ae8079;
-  background: var(--ust-zemin);
-  color: var(--ust-yazi);
-  backdrop-filter: none;
-  border-bottom-color: var(--ust-vurgu);
-}
-.ust .marka, .ust .menu, .ust .tema, .ust .geri-dugme { color: var(--ust-yazi); }
-.ust .tema, .ust .geri-dugme, .ust .dil-secici { border-color: var(--ust-cizgi); }
-.ust .menu a:hover, .ust .menu a[aria-current="page"],
-.ust .marka:hover, .ust .tum-menu li a:hover { color: var(--ust-vurgu); }
-.ust .menu a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ust-vurgu); }
-.ust .menu .dil-secici a[aria-current="true"],
-.ust .menu-dugme { background: var(--ust-yazi); color: var(--ust-zemin); box-shadow: none; }
-.ust .menu .dil-secici a[aria-current="true"]:hover,
-.ust .menu-dugme:hover, .ust .menu-dugme[aria-expanded="true"] {
-  background: var(--ust-vurgu);
-  color: var(--ust-zemin);
-}
-.ust .tema:hover, .ust .geri-dugme:hover { background: var(--ust-panel); color: var(--ust-yazi); }
-.ust .tum-menu { background: var(--ust-panel); border-bottom-color: var(--ust-vurgu); }
-.ust .tum-menu .kucuk-baslik { color: var(--ust-vurgu); }
-.ust .tum-menu li a { color: var(--ust-yazi); border-bottom-color: var(--ust-cizgi); }
-.ust :focus-visible { outline-color: var(--ust-vurgu); outline-offset: 2px; }
-.ust .menu :focus-visible { outline-offset: -2px; }
-.ust .menu .dil-secici a[aria-current="true"]:focus-visible,
-.ust .menu-dugme:focus-visible { outline-color: var(--ust-yazi); }
