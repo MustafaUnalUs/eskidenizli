@@ -103,8 +103,8 @@ def hatirla_tanitim(english=False):
         cover, back, read, research = "Ön kapak", "Arka kapağı görün", "Araştırma dosyalarını inceleyin", "/arastirma/"
     return f"""<section class="bolum kitabimiz" id="hatirla-sevgili-denizli" aria-labelledby="hatirla-baslik">
 <div class="kapak-kutu">
-<a class="kitabimiz-kapak" href="/img/hatirla-sevgili-denizli-on-a.webp"><img src="/img/hatirla-sevgili-denizli-on-a.webp" alt="{title} · {cover}" width="851" height="1323" loading="lazy"></a>
-<a class="arka-kapak-ac" href="/img/hatirla-sevgili-denizli-arka-a.webp">{back}</a>
+<a class="kitabimiz-kapak" href="/img/hatirla-sevgili-denizli-on-b.webp"><img src="/img/hatirla-sevgili-denizli-on-b.webp" alt="{title} · {cover}" width="851" height="1323" loading="lazy"></a>
+<a class="arka-kapak-ac" href="/img/hatirla-sevgili-denizli-arka-b.webp">{back}</a>
 </div><div><p class="dosya">{label}</p><h2 id="hatirla-baslik" lang="tr">{title}</h2>
 <p><strong>{subtitle}</strong><br>{credit}</p>
 <p>{summary}</p><p class="hazirlaniyor">{state}</p>
