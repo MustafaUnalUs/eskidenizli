@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="192 192 584 416">
+  <mask id="hilal"><rect x="192" y="192" width="584" height="416" fill="white"/><circle cx="450" cy="400" r="160" fill="black"/></mask>
+  <circle cx="400" cy="400" r="200" fill="#fff" mask="url(#hilal)"/>
+  <path fill="#fff" d="m583.33 400 180.91-58.78-111.80 153.89V304.89l111.80 153.89z"/>
+</svg>
