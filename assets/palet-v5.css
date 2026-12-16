@@ -1,0 +1,106 @@
+/* Gazete paleti: ekran renkleri. Baskı ve arşiv görselleri değişmez. */
+@media screen {
+  :root, :root[data-tema="acik"] {
+    --kagit: #F2F5F6;
+    --kagit-2: #E6ECEF;
+    --vurgu-ac: #E3E9ED;
+    --pal-yazi: #24364B;
+    --pal-ikincil: #536174;
+    --pal-kart: #FAFBFC;
+    --pal-vurgu: #A22026;
+    --pal-kirmizi: #A22026;
+    --murekkep: var(--pal-yazi);
+    --lacivert: var(--pal-yazi);
+    --tk: var(--pal-yazi);
+    --tk-yazi: var(--kagit);
+    --cizgi: #C5D0D8;
+    --cizgi-ince: #D7E0E5;
+    --soluk: var(--pal-ikincil);
+    --baski: var(--pal-kart);
+    --vurgu: var(--pal-vurgu);
+    --bant-1: var(--pal-kart);
+    --bant-2: var(--kagit-2);
+    --bant-g: var(--kagit-2);
+  }
+  :root[data-tema="koyu"] {
+    --pal-yazi: #EEF1F2;
+    --pal-ikincil: #ABBAC6;
+    --pal-kart: #182536;
+    --pal-vurgu: #F0A0A4;
+    --kagit: #111C2A;
+    --kagit-2: var(--pal-kart);
+    --murekkep: var(--pal-yazi);
+    --soluk: var(--pal-ikincil);
+    --baski: var(--pal-kart);
+    --vurgu: var(--pal-vurgu);
+    --bant-1: var(--pal-kart);
+    --bant-2: var(--pal-kart);
+  }
+  .ust {
+    /* Üst menü açık ve koyu temada aynı lacivert paleti kullanır. */
+    --ust-zemin: #24364B;
+    --ust-cizgi: #8292A4;
+    --ust-yazi: #EEF1F2;
+    --ust-panel: #182536;
+    --ust-vurgu: #F0A0A4;
+    background: var(--ust-zemin);
+    color: var(--ust-yazi);
+    backdrop-filter: none;
+    border-bottom-color: var(--ust-cizgi);
+  }
+  .ust .marka, .ust .marka span, .ust .menu, .ust .tema,
+  .ust .yazi-dugme span, .ust .geri-dugme { color: var(--ust-yazi); }
+  .ust .geri-dugme, .ust .dil-secici { border-color: var(--ust-cizgi); }
+  .ust .tema:not([aria-pressed="true"]) { border-color: var(--ust-cizgi) !important; }
+  .ust .menu a:hover, .ust .menu a[aria-current="page"] {
+    color: var(--ust-vurgu);
+    box-shadow: inset 0 -2px 0 var(--ust-vurgu);
+  }
+  .ust .menu .dil-secici a[aria-current="true"],
+  .ust .yazi-dugme[aria-pressed="true"], .ust .menu-dugme {
+    background: var(--ust-yazi);
+    color: var(--ust-zemin);
+    border-color: var(--ust-yazi);
+    box-shadow: none;
+  }
+  .ust .yazi-dugme[aria-pressed="true"] span { color: var(--ust-zemin); }
+  .ust .menu .dil-secici a[aria-current="true"]:hover,
+  .ust .menu-dugme:hover, .ust .menu-dugme[aria-expanded="true"] {
+    background: var(--ust-panel);
+    color: var(--ust-yazi);
+    box-shadow: inset 0 0 0 1px var(--ust-cizgi);
+  }
+  .ust .tema:hover:not([aria-pressed="true"]), .ust .geri-dugme:hover {
+    background: var(--ust-panel);
+    color: var(--ust-yazi);
+  }
+  .ust .tum-menu { background: var(--ust-panel); border-bottom-color: var(--ust-cizgi); }
+  .ust .tum-menu .kucuk-baslik { color: var(--ust-vurgu); }
+  .ust .tum-menu li a, .ust .tum-menu li a:hover { color: var(--ust-yazi); }
+  .ust .tum-menu li a:hover { text-decoration: underline; }
+  .ust :focus-visible { outline-color: var(--ust-yazi); outline-offset: 2px; }
+  .ust .menu :focus-visible { outline-offset: -2px; }
+  .ust .menu .dil-secici a[aria-current="true"]:focus-visible { outline-color: var(--ust-zemin); }
+
+  /* Şehrin hafızası kartları eski sabit krem yerine ortak yüzey renklerini kullanır. */
+  :root[data-tema="acik"] .sh-etiketler {
+    --et: var(--kagit-2);
+    --et-yazi: var(--pal-yazi);
+    --et-alt: var(--pal-ikincil);
+    --zemin: var(--pal-kart);
+  }
+  :root[data-tema="acik"] :is(.gs-sayfa img, .kare img, .gunun-baski img) {
+    background-color: var(--kagit-2);
+  }
+
+  .ar-ana-kart, .ar-ana-ic, .ar-bolum .ar-kart, .ar-dizin .ar-kart, .kt-kart,
+  .pop-kart, .ana-yayin-kart { background: var(--pal-kart); color: var(--pal-yazi); }
+  .ar-ana-ic span, .kt-kart small { color: var(--pal-ikincil); }
+  .ar-ana-ic small { background: var(--pal-kirmizi); color: #fff; }
+  .dugme:not(.dugme-cizgi):not(.dugme-wa):hover { background: var(--pal-kirmizi); color: #fff; }
+  .gazete .gz-ust-baslik, .gz-kulak, .gz-onceki h2,
+  .gz-araclar button, .yn-liste small, .gs-alt a, .gs-pdf,
+  main a:not(.dugme):not([class]):hover { color: var(--pal-vurgu); }
+  .gz-araclar a, .gz-mansat .gz-araclar a { color: var(--pal-vurgu) !important; }
+  .arastirma .ar-bolum p a, .arastirma .ar-kaynak a { text-decoration: underline; }
+}
