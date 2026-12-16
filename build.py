@@ -121,7 +121,7 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/zaman.css?v={ASSET_V}">
-<link rel="stylesheet" href="/assets/palet-v3.css">
+<link rel="stylesheet" href="/assets/palet-v4.css">
 {ek_bas}
 </head>
 <body class="{cls}">
