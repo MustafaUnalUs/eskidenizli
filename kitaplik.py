@@ -71,6 +71,13 @@ def yayinlar_html(E):
 
 def ana_yayinlar_html():
     return """<section class="ana-blok ana-yayinlar" id="mustafa-unal-kitaplari" aria-labelledby="ana-yayinlar-baslik">
+  <a class="ana-yayin-kart" id="ana-hatirla-sevgili-denizli" href="/kitaplik/#hatirla-sevgili-denizli" style="grid-template-columns:3rem minmax(0,1fr);align-items:center;gap:.8rem;padding:.65rem .85rem;width:min(100%,28rem);box-sizing:border-box;margin:0 0 .85rem">
+    <span class="ana-yayin-portre"><img src="/img/hatirla-sevgili-denizli-on-b.webp" alt="" width="851" height="1323" loading="lazy"></span>
+    <span class="ana-yayin-metin"><small style="display:block;color:var(--soluk)">Araştırma kitabı · Hazırlanıyor</small>
+      <strong lang="tr" style="display:block;font-size:1.08rem;line-height:1.25;margin:.15rem 0">Hatırla, Sevgili Denizli</strong>
+      <span class="ana-yayin-git">Kitap tanıtımı</span> <span aria-hidden="true">→</span>
+    </span>
+  </a>
   <a class="ana-yayin-kart" href="/kitaplik/#yayinlarimiz">
     <div class="ana-yayin-portre"><img src="/img/yayin/mustafa-unal-portre.webp?v=1" alt="" width="520" height="520" loading="lazy"></div>
     <div class="ana-yayin-metin">
