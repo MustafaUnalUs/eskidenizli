@@ -39,6 +39,7 @@ def build(H):
     series="".join(pub(x) for x in kitaplik.YAYINLAR if not x[5])
     body=f"""<header class="sayfa-bas"><p class="dosya">Read the archive</p><h1>The Eski Denizli <em>library</em></h1>
 <p class="giris">Historic books and documents, and books written or prepared by the archive’s founder. This catalogue is in English; the books themselves remain in their original language.</p></header>
+{kitaplik.hatirla_tanitim(english=True)}
 <section class="bolum arastirma" aria-label="Historic books"><h2>Historic books and documents</h2>{''.join(sources)}
 <h2 id="kitabimiz">Eski Denizli: the city’s shared memory</h2>
 <p>The archive is preparing a photo book from its collections. For current details, see <a href="/kitaplik/#kitabimiz" hreflang="tr">the original Turkish notice</a>.</p></section>

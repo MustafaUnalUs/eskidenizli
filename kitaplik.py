@@ -84,6 +84,34 @@ def ana_yayinlar_html():
 </section>"""
 
 
+def hatirla_tanitim(english=False):
+    """Separate research-book preview; the archive photo album is unchanged."""
+    title = "Hatırla, Sevgili Denizli"
+    if english:
+        label = "Research book in preparation"
+        subtitle = "Research files on Denizli"
+        credit = "Prepared for publication by Mustafa Ünal"
+        summary = "From Kaleiçi and Goca Mektep to open-air cinemas and the ancient cities of the Çürüksu Valley, this book brings together 15 Eski Denizli research files. Photographs, press clippings and firsthand accounts are presented alongside other sources, with room for new evidence as it comes to light."
+        state = "The book is still in preparation. This is a preview of the covers and the project."
+        cover, back, read, research = "Front cover", "View the back cover", "Explore the research files", "/en/research/"
+    else:
+        label = "Araştırma kitabı · Hazırlanıyor"
+        subtitle = "Denizli üzerine araştırma dosyaları"
+        credit = "Yayına hazırlayan: Mustafa Ünal"
+        summary = "Kaleiçi’nden Goca Mektep’e, yazlık sinemalardan Çürüksu Vadisi’nin antik kentlerine uzanan 15 Eski Denizli araştırma dosyası bu kitapta bir araya geliyor. Fotoğraflar, gazete kupürleri ve tanıklıklar kaynaklarıyla yan yana duruyor. Yeni belgeler bulundukça kitap da büyüyecek."
+        state = "Kitap hazırlanıyor. Şimdilik tanıtımını ve kapaklarını paylaşıyoruz."
+        cover, back, read, research = "Ön kapak", "Arka kapağı görün", "Araştırma dosyalarını inceleyin", "/arastirma/"
+    return f"""<section class="bolum kitabimiz" id="hatirla-sevgili-denizli" aria-labelledby="hatirla-baslik">
+<div class="kapak-kutu">
+<a class="kitabimiz-kapak" href="/img/hatirla-sevgili-denizli-on-a.webp"><img src="/img/hatirla-sevgili-denizli-on-a.webp" alt="{title} · {cover}" width="851" height="1323" loading="lazy"></a>
+<a class="arka-kapak-ac" href="/img/hatirla-sevgili-denizli-arka-a.webp">{back}</a>
+</div><div><p class="dosya">{label}</p><h2 id="hatirla-baslik" lang="tr">{title}</h2>
+<p><strong>{subtitle}</strong><br>{credit}</p>
+<p>{summary}</p><p class="hazirlaniyor">{state}</p>
+<p class="dugmeler"><a class="dugme" href="{research}">{read}</a></p>
+</div></section>"""
+
+
 def build(H):
     E, write, layout, MEDYA, nokta = H["E"], H["write"], H["layout"], H["MEDYA"], H["nokta"]
     kartlar = []
@@ -128,6 +156,7 @@ def build(H):
   <h1>Eski Denizli <em>kitaplığı</em></h1>
   <p class="giris">Denizli üzerine eski kitaplar, gazeteler ve belgeler; sayfa sayfa, okunur ve aranabilir halde. Elinizde Denizli’yi anlatan eski bir kitap, dergi ya da gazete varsa taratıp ekleyelim.</p>
 </header>
+{hatirla_tanitim()}
 <section class="bolum ust-yok kitabimiz" id="kitabimiz"><div class="kapak-kutu"><button type="button" class="kitabimiz-kapak" data-buyut="/img/kitap-kapak-buyuk.jpg?v=1" data-no="Kitap kapağı" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası" data-bilgi="Derleyen: Mustafa Ünal · Hazırlanıyor" aria-label="Kitap kapağını büyütün"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></button><button type="button" class="arka-kapak-ac" data-buyut="/img/kitap-arka-kapak.jpg?v=1" data-no="Arka kapak" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak" data-bilgi="Derleyen: Mustafa Ünal · Ücretsizdir, satılamaz">Arka kapağı görün</button></div>
 <div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2>Eski Denizli: Denizli’nin Ortak Hafızası</h2><p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Ücretsiz dağıtılacak. Derleyen: Mustafa Ünal.</p>
 <p class="hazirlaniyor">Kitap üzerinde çalışma sürüyor; şimdilik yalnız tanıtımı yayımlanıyor. Çıktığında burada ve Eski Denizli sayfasında duyuracağız.</p>
