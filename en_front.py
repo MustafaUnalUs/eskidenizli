@@ -133,7 +133,8 @@ TEXT = {
     "Tanıyor musunuz?":"Do you recognise it?", " sayfasına bakın.":".",
     "Siteden gönderin":"Send online", "WhatsApp’tan gönderin":"Send on WhatsApp", "Facebook grubu":"Facebook group",
     "Mustafa Ünal’ın kitapları":"Mustafa Ünal’s books", "Kitaplık":"Library", "Yayınlar":"Publications",
-    "Mustafa Ünal’ın okumaya açık kitapları ve hazırlık aşamasındaki Acıpayam çalışmaları.":"Mustafa Ünal’s books available to read, and work on Acıpayam in preparation.",
+    "Mustafa Ünal’ın okumaya açık kitapları ve hazırlık aşamasındaki çalışmaları.":"Mustafa Ünal’s books available to read and works in progress.",
+    "Yayımlanan kitapların tamamı ücretsiz: PDF olarak indirin veya sesli kitap olarak dinleyin.":"All published books are free: download the PDFs or listen to the audiobooks.",
     "Kitap listesi ":"View the book list ",
 }
 MONTHS="January February March April May June July August September October November December".split()

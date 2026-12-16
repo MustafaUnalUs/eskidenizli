@@ -76,7 +76,8 @@ def ana_yayinlar_html():
     <div class="ana-yayin-metin">
       <p class="dosya">Yayınlar</p>
       <h2 id="ana-yayinlar-baslik">Kitaplık</h2>
-      <p>Mustafa Ünal’ın okumaya açık kitapları ve hazırlık aşamasındaki Acıpayam çalışmaları.</p>
+      <p>Mustafa Ünal’ın okumaya açık kitapları ve hazırlık aşamasındaki çalışmaları.</p>
+      <p><strong>Yayımlanan kitapların tamamı ücretsiz: PDF olarak indirin veya sesli kitap olarak dinleyin.</strong></p>
       <p class="ana-yayin-git">Kitap listesi <span aria-hidden="true">→</span></p>
     </div>
   </a>
