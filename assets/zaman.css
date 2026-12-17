@@ -1119,3 +1119,42 @@ span.gs-pdf { color: var(--ikincil, #4A5363); font-weight: 400; font-style: ital
   .gz-bas > .gz-baslik { grid-area: 1 / 1 / 2 / -1; justify-self: center; width: min(100%, 13rem); }
   .gz-bas > .gz-kulak { width: min(100%, 6.5rem); }
 }
+
+/* ---------- Ana sayfa düzeni (2026-12) ---------- */
+/* Bilgisayar: manşet ile sağ sütun yan yana; önceki sayılar ve araştırma dosyaları iki sütunun altında tam genişlik */
+@media (min-width: 900px) {
+  .gz-izgara > .gz-sag { grid-row: 1; }
+  .gz-izgara > .gz-onceki { grid-column: 1 / -1; grid-row: 2; }
+  .gz-onceki ol { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .gz-onceki li:nth-child(3n+1) { border-left: 1px solid var(--cizgi); padding-left: 1rem; }
+  .gz-onceki li:first-child { border-left: 0; padding-left: 0; }
+}
+/* Kitaplık: araştırma kitabı, fotoğraf albümü ve kitap listesi tek bölümde */
+.ana-kitaplik .ak-giris { max-width: 62ch; margin: 0 0 1.2rem; color: var(--soluk); }
+.ak-izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.ak-kart { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1rem; border: 1px solid var(--cizgi); border-left: 4px solid var(--vurgu);
+  background: var(--pal-kart, var(--kagit)); color: var(--pal-yazi, var(--murekkep)); }
+.ak-kapak { display: block; width: 100%; padding: 0; border: 0; background: none; }
+button.ak-kapak { cursor: zoom-in; }
+.ak-kapak img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .45); }
+.ak-yazi .dosya { margin: 0 0 .35rem; color: var(--tk); font: 700 .74rem/1.2 "Archivo", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.ak-yazi h3 { margin: 0 0 .4rem; font: 800 1.3rem/1.12 "Archivo", sans-serif; font-stretch: 75%; }
+.ak-yazi h3 a { color: inherit; text-decoration: none; }
+.ak-yazi h3 a:hover { text-decoration: underline; }
+.ak-yazi p { margin: 0 0 .55rem; font-size: .95rem; line-height: 1.45; color: var(--pal-ikincil, var(--soluk)); }
+.ak-yazi .ak-git { margin: 0; font-weight: 700; }
+.ak-git a { color: inherit; text-underline-offset: .2em; }
+@media (max-width: 999px) { .ak-izgara { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .ak-kart { grid-template-columns: 72px minmax(0, 1fr); gap: .8rem; padding: .85rem; } .ak-yazi h3 { font-size: 1.2rem; } }
+/* Ziyaretçi defteri: manşetin yanından sayfanın altına */
+.ana-defter .defter { max-width: 760px; border-top: 0; padding-top: 0; }
+/* Telefon: üst kısım daha az yer kaplar; aşağı kaydırınca gizlenir, yukarı kaydırınca geri gelir; menünün hepsi görünür */
+@media (max-width: 640px) {
+  .ust { transition: transform .25s ease; }
+  .ust.ust-gizli { transform: translateY(-100%); }
+  .ust-ic { padding-top: .45rem !important; padding-bottom: .35rem !important; }
+  .marka img { width: 40px !important; height: 40px !important; }
+  .menu { flex-wrap: wrap; overflow-x: visible; row-gap: .1rem; column-gap: .95rem; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) { .ust { transition: none; } }
+.va-t:empty { display: none; }

@@ -70,24 +70,33 @@ def yayinlar_html(E):
 
 
 def ana_yayinlar_html():
-    return """<section class="ana-blok ana-yayinlar" id="mustafa-unal-kitaplari" aria-labelledby="ana-yayinlar-baslik">
-  <a class="ana-yayin-kart" id="ana-hatirla-sevgili-denizli" href="/kitaplik/#hatirla-ey-denizli" style="grid-template-columns:clamp(4.25rem, 10vw, 5rem) minmax(0,1fr);align-items:center;gap:.8rem;padding:.65rem .85rem;width:min(100%,28rem);box-sizing:border-box;margin:0 0 .85rem">
-    <span class="ana-yayin-portre"><img src="/img/hatirla-ey-denizli-on.webp" alt="" width="1029" height="1600" loading="lazy"></span>
-    <span class="ana-yayin-metin"><small style="display:block;color:var(--soluk)">Araştırma kitabı · Hazırlanıyor</small>
-      <strong lang="tr" style="display:block;font-size:1.08rem;line-height:1.25;margin:.15rem 0">Hatırla Ey Denizli</strong>
-      <span class="ana-yayin-git">Kitap tanıtımı</span> <span aria-hidden="true">→</span>
-    </span>
-  </a>
-  <a class="ana-yayin-kart" href="/kitaplik/#yayinlarimiz">
-    <div class="ana-yayin-portre"><img src="/img/yayin/mustafa-unal-portre.webp?v=1" alt="" width="520" height="520" loading="lazy"></div>
-    <div class="ana-yayin-metin">
-      <p class="dosya">Yayınlar</p>
-      <h2 id="ana-yayinlar-baslik">Kitaplık</h2>
-      <p>Mustafa Ünal’ın okumaya açık kitapları ve hazırlık aşamasındaki çalışmaları.</p>
-      <p><strong>Yayımlanan kitapların tamamı ücretsiz: PDF olarak indirin veya sesli kitap olarak dinleyin.</strong></p>
-      <p class="ana-yayin-git">Kitap listesi <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
+    """Ana sayfadaki tek Kitaplık bölümü: araştırma kitabı, fotoğraf albümü ve kitap listesi yan yana."""
+    return """<section class="ana-blok ana-kitaplik" id="mustafa-unal-kitaplari" aria-labelledby="ana-yayinlar-baslik">
+  <div class="ar-ana-bas"><h2 id="ana-yayinlar-baslik">Kitaplık</h2><a href="/kitaplik/">Kitaplığın hepsi →</a></div>
+  <p class="ak-giris">Mustafa Ünal’ın kitapları ve hazırlanan çalışmalar. Yayımlanan kitapların tamamı ücretsiz: PDF olarak indirin veya sesli kitap olarak dinleyin.</p>
+  <div class="ak-izgara">
+    <article class="ak-kart" id="ana-hatirla-sevgili-denizli">
+      <a class="ak-kapak" href="/kitaplik/#hatirla-ey-denizli" tabindex="-1" aria-hidden="true"><img src="/img/hatirla-ey-denizli-on.webp" alt="" width="1029" height="1600" loading="lazy"></a>
+      <div class="ak-yazi"><p class="dosya">Araştırma kitabı · Hazırlanıyor</p>
+        <h3 lang="tr"><a href="/kitaplik/#hatirla-ey-denizli">Hatırla Ey Denizli</a></h3>
+        <p>Eski Denizli araştırma dosyaları, fotoğraf ve belgeleriyle bir kitapta toplanıyor.</p>
+        <p class="ak-git"><a href="/kitaplik/#hatirla-ey-denizli">Kitap tanıtımı</a></p></div>
+    </article>
+    <article class="ak-kart" id="ana-ortak-hafiza">
+      <button type="button" class="ak-kapak" data-buyut="/img/kitap-kapak-buyuk.jpg?v=1" data-no="Albüm kapağı" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası" data-bilgi="Derleyen: Mustafa Ünal · Hazırlanıyor" aria-label="Albüm kapağını büyütün"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası albümünün kapağı" width="579" height="819" loading="lazy"></button>
+      <div class="ak-yazi"><p class="dosya">Fotoğraf albümü · Hazırlanıyor</p>
+        <h3 lang="tr"><a href="/kitaplik/#kitabimiz">Eski Denizli: Denizli’nin Ortak Hafızası</a></h3>
+        <p>Arşivden seçilmiş fotoğraflarla Denizli’nin albümü. Derleyen: Mustafa Ünal.</p>
+        <p class="ak-git"><a href="/kitaplik/#kitabimiz">Albüm hakkında</a></p></div>
+    </article>
+    <article class="ak-kart">
+      <a class="ak-kapak ak-portre" href="/kitaplik/#yayinlarimiz" tabindex="-1" aria-hidden="true"><img src="/img/yayin/mustafa-unal-portre.webp?v=1" alt="" width="520" height="520" loading="lazy"></a>
+      <div class="ak-yazi"><p class="dosya">Yayınlar</p>
+        <h3><a href="/kitaplik/#yayinlarimiz">Mustafa Ünal’ın kitapları</a></h3>
+        <p>Okumaya açık kitaplar ve hazırlık aşamasındaki çalışmalar.</p>
+        <p class="ak-git"><a href="/kitaplik/#yayinlarimiz">Kitap listesi</a></p></div>
+    </article>
+  </div>
 </section>"""
 
 

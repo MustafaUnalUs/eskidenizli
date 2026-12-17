@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "152"
+ASSET_V = "153"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -190,6 +190,8 @@ def layout(path, title, body, desc="", og="paylas-eski-denizli.jpg", cls="", ek_
 
     if lang != "en":
         return dokuman
+    # İngilizce sayfalarda menü ve altbilgideki dil bağlantısı Türkçe sürüme gider
+    dokuman = dokuman.replace('<a href="/en/" lang="en" hreflang="en">English</a>', f'<a href="{E(tr_path)}" data-site-dil="tr" lang="tr" hreflang="tr">Türkçe</a>')
     ust, sep1, rest = dokuman.partition('<main id="icerik">')
     asil, sep2, alt = rest.partition("</main>")
     return _english_chrome(ust) + sep1 + asil + sep2 + _english_chrome(alt)
@@ -386,6 +388,38 @@ def build_gonder():
     write("/gonder/", layout("/gonder/", "Fotoğraf gönderin", body, desc="Eski Denizli arşivine fotoğraf gönderin: telefonla çekin, bildiklerinizi yazın, adınızla ekleyelim.", cls="gonder-s"))
 
 
+@__import__("functools").lru_cache(maxsize=None)
+def _bos_gorunum(fid):
+    """Fotoğrafın arka yüzü ya da boş kâğıt gibi neredeyse tek renk görüntüler (küçük görselin gri tonu çok az değişiyor)."""
+    q = OUT / "medya" / "k" / f"{fid}.webp"
+    if not q.exists():
+        return False
+    from PIL import Image, ImageStat
+    try:
+        with Image.open(q) as im:
+            return ImageStat.Stat(im.convert("L")).stddev[0] < 25
+    except Exception:
+        return False
+
+
+def yeni_girenler(n):
+    """Ana sayfadaki 'Arşive yeni girenler': en yeni fotoğraflar; arka yüzler, boş kâğıtlar ve aynı açıklamanın tekrarı gösterilmez.
+    Fotoğraflar arşivde kalır, yalnızca bu şeritte yer almaz."""
+    out, gorulen = [], set()
+    for f, a in sorted(TEKIL, key=lambda x: int(x[0]["no"]), reverse=True):
+        ilk = (f["a"] or "").split("\n")[0].strip()
+        anahtar = re.sub(r"\W+", " ", ilk.casefold()).strip()
+        if re.search(r"arka y[üu]z|reverse side", ilk, re.I) or _bos_gorunum(f["id"]):
+            continue
+        if anahtar in gorulen:
+            continue
+        gorulen.add(anahtar)
+        out.append((f, a))
+        if len(out) == n:
+            break
+    return out
+
+
 def build_home():
     """Ana sayfa: 'zaman cetveli'. Dev yıl rakamının içinde o yılın fotoğrafı; altında onyıllara göre fotoğraf sayısı."""
     import hashlib
@@ -424,7 +458,8 @@ def build_home():
                 continue
             if len(ac) > 260:
                 ac = ac[:260].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-            yatay = [f for f in a["foto"] if f["w"] >= f["h"]] or a["foto"]
+            dolu = [f for f in a["foto"] if not _bos_gorunum(f["id"])] or a["foto"]  # arka yüz ve boş kâğıtlar kolaja girmez
+            yatay = [f for f in dolu if f["w"] >= f["h"]] or dolu
             sec = [yatay[i * len(yatay) // 4]["id"] for i in range(4)] if len(yatay) >= 4 else [f["id"] for f in yatay[:4]]
             out.append({"s": a["slug"], "a": a["ad"], "t": ac, "n": len(a["foto"]), "f": sec})
         return out
@@ -477,7 +512,7 @@ def build_home():
   <script type="application/json" id="ey-veri">{json.dumps(EY_L, ensure_ascii=False, separators=(",", ":"))}</script>
 </section>"""
     _kisa = lambda t, n=70: t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:(") + "…"
-    _yeni = sorted(TEKIL, key=lambda x: int(x[0]["no"]), reverse=True)[:10]
+    _yeni = yeni_girenler(10)
     YENI_ANA = """<section class="ana-blok yeni-ana" aria-labelledby="yn-baslik">
   <div class="ar-ana-bas"><h2 id="yn-baslik">Arşive yeni girenler</h2><a href="/fotograflar/">Bütün albümler →</a></div>
   <ol class="yn-liste">""" + "".join(
@@ -504,26 +539,9 @@ def build_home():
       <p class="gz-araclar"><button type="button" data-gz-paylas>Manşeti paylaş</button><button type="button" data-gz-yazdir>Bu sayıyı yazdır</button><a href="/gecmis-sayilar/">Geçmiş sayılar</a><span class="gz-pdurum" role="status" aria-live="polite"></span></p>
       <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
     </figure>
-    {sehir.dosya_blok({f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
     </div>
     {ana_gecmis_gazeteler(_b)}
     <div class="gz-sag">
-    <aside class="defter" aria-labelledby="df-b" data-defter>
-      <p class="gz-ust-baslik">Ziyaretçi defteri</p>
-      <h2 id="df-b">Okuyucu Mektupları</h2>
-      <ol class="df-liste" aria-live="polite"><li class="df-bos">Mesajlar yükleniyor…</li></ol>
-      <button type="button" class="df-tumu" data-df-tumu hidden>Bütün mesajlar</button>
-      <details class="df-yaz"><summary class="dugme">Deftere yazın</summary>
-        <form class="df-form" data-df-form>
-          <label>Mesajınız<textarea name="metin" rows="3" maxlength="600" required placeholder="Hatıranız, selamınız, teşekkürünüz…"></textarea></label>
-          <div class="df-iki"><label>Adınız <small>(isteğe bağlı)</small><input name="ad" maxlength="40" autocomplete="name"></label>
-          <label>Nereden <small>(isteğe bağlı)</small><input name="yer" maxlength="40" placeholder="Denizli, İzmir…"></label></div>
-          <label class="tuzak" aria-hidden="true">Web sitesi<input name="web_sitesi" tabindex="-1" autocomplete="off"></label>
-          <p class="df-not">Mesajınız hemen yayımlanır. Bağlantı ve kaba söz içeren mesajlar kabul edilmez.</p>
-          <p><button type="submit" class="dugme">Gönder</button> <span class="df-durum" role="status"></span></p>
-        </form>
-      </details>
-    </aside>
     <section class="gz-kutu" data-gz-takvim aria-labelledby="tk-b" hidden>
       <p class="gz-ust-baslik" data-tk-ust>Takvimden bir yaprak</p>
       <h2 id="tk-b" data-tk-baslik></h2>
@@ -540,6 +558,7 @@ def build_home():
     </section>
     </div>
   </div>
+  {sehir.dosya_blok({f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
   <script type="application/json" id="gz-ek">{json.dumps(GZ_EK, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </section>
 {YENI_ANA}
@@ -564,12 +583,6 @@ def build_home():
   <ul class="yer-cip">{yerler}</ul>
   <p><a class="ok-link" href="/mekanlar/">Bütün mekânlar, ilçeler ve harita</a></p>
 </section>
-<section class="ana-blok kitap-blok" aria-labelledby="k-baslik">
-  <div class="kapak-kutu"><button type="button" class="kb-kapak" data-buyut="/img/kitap-kapak-buyuk.jpg?v=1" data-no="Kitap kapağı" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası" data-bilgi="Derleyen: Mustafa Ünal · Hazırlanıyor" aria-label="Kitap kapağını büyütün"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></button><button type="button" class="arka-kapak-ac" data-buyut="/img/kitap-arka-kapak.jpg?v=1" data-no="Arka kapak" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak" data-bilgi="Derleyen: Mustafa Ünal · Ücretsizdir, satılamaz">Arka kapağı görün</button></div>
-  <div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2 id="k-baslik">Eski Denizli: Denizli’nin Ortak Hafızası</h2>
-    <p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Derleyen: Mustafa Ünal.</p>
-    <p class="dugmeler"><a class="dugme" href="/kitaplik/#kitabimiz">Kitap hakkında</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğrafınızla katkıda bulunun</a></p></div>
-</section>
 <section class="ana-blok ana-iki" aria-labelledby="s-baslik">
   <div>
     <h2 id="s-baslik">{E(sh['baslik'])}</h2>
@@ -579,6 +592,24 @@ def build_home():
     <label for="ana-q">Ad, köy ya da ilçe</label>
     <div><input id="ana-q" name="q" type="search" placeholder="Örneğin Tavas ya da Kızılhisar" autocomplete="off"><button class="dugme" type="submit">Ara</button></div>
   </form>
+</section>
+<section class="ana-blok ana-defter" aria-labelledby="df-b">
+  <div class="defter" data-defter>
+      <p class="gz-ust-baslik">Ziyaretçi defteri</p>
+      <h2 id="df-b">Okuyucu Mektupları</h2>
+      <ol class="df-liste" aria-live="polite"><li class="df-bos">Mesajlar yükleniyor…</li></ol>
+      <button type="button" class="df-tumu" data-df-tumu hidden>Bütün mesajlar</button>
+      <details class="df-yaz"><summary class="dugme">Deftere yazın</summary>
+        <form class="df-form" data-df-form>
+          <label>Mesajınız<textarea name="metin" rows="3" maxlength="600" required placeholder="Hatıranız, selamınız, teşekkürünüz…"></textarea></label>
+          <div class="df-iki"><label>Adınız <small>(isteğe bağlı)</small><input name="ad" maxlength="40" autocomplete="name"></label>
+          <label>Nereden <small>(isteğe bağlı)</small><input name="yer" maxlength="40" placeholder="Denizli, İzmir…"></label></div>
+          <label class="tuzak" aria-hidden="true">Web sitesi<input name="web_sitesi" tabindex="-1" autocomplete="off"></label>
+          <p class="df-not">Mesajınız hemen yayımlanır. Bağlantı ve kaba söz içeren mesajlar kabul edilmez.</p>
+          <p><button type="submit" class="dugme">Gönder</button> <span class="df-durum" role="status"></span></p>
+        </form>
+      </details>
+  </div>
 </section>
 <section class="ana-blok ana-iki" id="gonder" aria-labelledby="g-baslik">
   <div>

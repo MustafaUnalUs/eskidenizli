@@ -813,18 +813,19 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   const yer = document.getElementById("populer"), zs = document.getElementById("ziyaretci-sayi");
   if (!yer && !zs) return;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  fetch("/api/populer").then((r) => (r.ok ? r.json() : null)).then((d) => {
+  const enAd = siteEnglish && yer ? fetch("/veri/en-basliklar.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})) : Promise.resolve({});
+  Promise.all([fetch("/api/populer").then((r) => (r.ok ? r.json() : null)), enAd]).then(([d, ad]) => {
     if (!d || !d.ok) return;
     if (zs && d.ziyaretci30 >= 100) { zs.querySelector("b").textContent = d.ziyaretci30.toLocaleString("tr-TR"); zs.hidden = false; }
     const L = (d.foto || []).slice(0, 4), M = yer && yer.dataset.medya;
     if (!yer || L.length < 4) return;  // az veriyle şerit gösterilmez
     yer.querySelector(".pop-liste").innerHTML = L.map((f, i) => `<a class="pop-kart" href="${photoPath(esc(f.no))}"><span class="pop-sira">${i + 1}</span>`
-      + `<img src="${M}/k/${esc(f.id)}.webp" alt="" loading="lazy"><span class="pop-yazi"><small>No. ${esc(f.no)}</small><span>${esc(siteEnglish ? "Photograph No. " + f.no : (f.a || "Tanıyor musunuz?"))}</span></span></a>`).join("");
+      + `<img src="${M}/k/${esc(f.id)}.webp" alt="" loading="lazy"><span class="pop-yazi"><small>No. ${esc(f.no)}</small><span>${esc(siteEnglish ? (ad[f.no] || "Description available in Turkish") : (f.a || "Tanıyor musunuz?"))}</span></span></a>`).join("");
     yer.hidden = false;
   }).catch(() => {});
 })();
 
-/* ziyaretçi defteri: ana sayfanın tepesinde; mesajlar hemen yayına girer (panelden silinebilir) */
+/* ziyaretçi defteri: ana sayfanın altında; mesajlar hemen yayına girer (panelden silinebilir) */
 (() => {
   const kutu = document.querySelector("[data-defter]"); if (!kutu) return;
   const liste = kutu.querySelector(".df-liste"), tumu = kutu.querySelector("[data-df-tumu]"), form = kutu.querySelector("[data-df-form]");
@@ -1285,3 +1286,21 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   goster(n >= 0 ? n : 0, n >= 0);
 })();
 
+
+
+/* telefon: üst kısım aşağı kaydırınca gizlenir, yukarı kaydırınca geri gelir (menü açıkken ya da içinde odak varken gizlenmez) */
+(() => {
+  const u = document.querySelector(".ust"), m = document.getElementById("tum-menu");
+  if (!u || !window.matchMedia) return;
+  const dar = matchMedia("(max-width: 640px)");
+  let y = window.scrollY, bekliyor = false;
+  const bak = () => {
+    bekliyor = false;
+    const n = window.scrollY, acik = m && !m.hidden, odak = u.contains(document.activeElement) && document.activeElement !== document.body;
+    if (!dar.matches || n < 120 || acik || odak) { u.classList.remove("ust-gizli"); y = n; }
+    else if (n > y + 10) { u.classList.add("ust-gizli"); y = n; }
+    else if (n < y - 10) { u.classList.remove("ust-gizli"); y = n; }
+  };
+  addEventListener("scroll", () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(bak); } }, { passive: true });
+  u.addEventListener("focusin", () => u.classList.remove("ust-gizli"));
+})();

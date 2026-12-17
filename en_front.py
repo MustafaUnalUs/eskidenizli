@@ -137,7 +137,17 @@ TEXT = {
     "Mustafa Ünal’ın okumaya açık kitapları ve hazırlık aşamasındaki çalışmaları.":"Mustafa Ünal’s books available to read and works in progress.",
     "Yayımlanan kitapların tamamı ücretsiz: PDF olarak indirin veya sesli kitap olarak dinleyin.":"All published books are free: download the PDFs or listen to the audiobooks.",
     "Kitap listesi ":"View the book list ",
+    "Kitaplığın hepsi →":"Full library →",
+    "Mustafa Ünal’ın kitapları ve hazırlanan çalışmalar. Yayımlanan kitapların tamamı ücretsiz: PDF olarak indirin veya sesli kitap olarak dinleyin.":"Books by Mustafa Ünal and works in preparation, in Turkish. All published books are free to download as PDFs or to listen to as audiobooks.",
+    "Eski Denizli araştırma dosyaları, fotoğraf ve belgeleriyle bir kitapta toplanıyor.":"A book in Turkish that brings together the Eski Denizli research files with their photographs and documents.",
+    "Fotoğraf albümü · Hazırlanıyor":"Photo album in preparation",
+    "Arşivden seçilmiş fotoğraflarla Denizli’nin albümü. Derleyen: Mustafa Ünal.":"A photo album of Denizli drawn from the archive, compiled by Mustafa Ünal.",
+    "Albüm hakkında":"About the album", "Albüm kapağı":"Album cover", "Albüm kapağını büyütün":"Enlarge the album cover",
+    "Eski Denizli: Denizli’nin Ortak Hafızası albümünün kapağı":"Cover of the photo album Eski Denizli: Denizli’nin Ortak Hafızası",
+    "Okumaya açık kitaplar ve hazırlık aşamasındaki çalışmalar.":"Books available to read, in Turkish, and works in progress.",
+    "Kitap listesi":"Book list",
 }
+ALBUM_NAMES={"okurlardan":"From our readers"}
 MONTHS="January February March April May June July August September October November December".split()
 DAYS="Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
 
@@ -186,14 +196,17 @@ def build(H, editions):
         body=re.sub(r'(data-gz-link><img[^>]+alt=")[^"]*',lambda m:m[1]+E(row["a"]),body,count=1)
         return L
     replace_json("gz-veri",front)
+    short={f["no"]:H["kisalt"](translation(f),80) for f,a in H["TEKIL"] if translation(f)}
+    (H["OUT"]/"veri"/"en-basliklar.json").write_text(json.dumps(short,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     def rotating(L):
         nonlocal body
         for v in L:
-            v["a"] = titlemap.get(v["s"],v["a"])
-            v["t"] = editions["albums"].get(v["s"],{}).get("intro","Browse historical photographs from this collection.")
+            v["a"] = titlemap.get(v["s"],ALBUM_NAMES.get(v["s"],v["a"]))
+            v["t"] = editions["albums"].get(v["s"],{}).get("intro","")
         v=L[0]
         body=re.sub(r'(data-va-ad>)[^<]*',lambda m:m[1]+E(v["a"]),body,count=1)
         body=re.sub(r'(data-va-t>)[^<]*',lambda m:m[1]+E(v["t"]),body,count=1)
+        body=body.replace('href="/fotograflar/'+v["s"]+'/" data-va-link','href="/en/albums/'+v["s"]+'/" data-va-link')
         return L
     replace_json("va-veri",rotating)
     timeline={tr["baslik"]:en for tr,en in zip(json.loads((H["DATA"]/"sehir.json").read_text(encoding="utf-8"))["zaman"],en_timeline.EVENTS)}
@@ -210,7 +223,7 @@ def build(H, editions):
     replace_json("gz-ek",extras)
     body=re.sub(r'<section class="ar-ana gz-arastirma".*?</section>',lambda m:research(H,photos),body,count=1,flags=re.S)
     body=re.sub(r'(data-gz-tarih>)[^<]*',lambda m:m[1]+english_date(today,True),body,count=1)
-    body=re.sub(r'(>In the archive</span><b>)([\d.]+)',lambda m:m[1]+m[2].replace(".",","),body)
+    body=re.sub(r'(>(?:Arşivde|In the archive)</span><b>)([\d.]+)',lambda m:m[1]+m[2].replace(".",","),body)
     body=re.sub(r'(data-gz-yil>)Yıl ',r'\g<1>Year ',body,count=1)
     body=re.sub(r'(data-gz-sayi>)Sayı ([\d.]+)',lambda m:m[1]+"Issue "+m[2].replace(".",","),body,count=1)
     body=re.sub(r'(aria-labelledby="s-baslik">\s*<div>\s*<h2 id="s-baslik">)[^<]+(</h2>\s*<p>)[^<]+',lambda m:m[1]+"Denizli memorial records"+m[2]+"Search the original historical records by name, district or village.",body,count=1)
@@ -221,8 +234,8 @@ def build(H, editions):
     def newest(m):
         no=m[2]; f=photos[no]
         a=next((a for q,a in H["TEKIL"] if q["no"]==no),None)
-        n=titlemap.get(a["slug"],a["ad"]) if a else ""
-        return m[1]+E(n)+m[4]+E(H["kisalt"](translation(f), 80) or "See the original record")+m[6]
+        n=titlemap.get(a["slug"],ALBUM_NAMES.get(a["slug"],a["ad"])) if a else ""
+        return m[1]+E(n)+m[4]+E(H["kisalt"](translation(f), 80) or "Description available in Turkish")+m[6]
     body=re.sub(r'(<small>No\. (\d+) · )([^<]*)(</small><span>)([^<]*)(</span></a></li>)',newest,body)
     body=re.sub(r'(href="/fotograflar/([a-z0-9-]+)/"><img[^>]*>\s*<span class="ad">)[^<]+',
                 lambda m:m[1]+E(titlemap.get(m[2],m[2])),body)
