@@ -13,14 +13,25 @@
 
 @media screen {
   .gz-onceki { min-width:0; }
-  .gz-onceki .yatay-kartlar { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; gap:14px; padding-bottom:4px; }
+  .gz-onceki .yatay-kartlar { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; gap:10px; padding-bottom:4px; }
   .gz-onceki .yatay-kartlar::-webkit-scrollbar { display:none; }
-  .gz-onceki .yatay-kartlar li { flex:0 0 31%; min-width:0; padding-left:0; border-left:0; scroll-snap-align:start; }
+  .gz-onceki .yatay-kartlar li { flex:0 0 12%; min-width:0; padding-left:0; border-left:0; scroll-snap-align:start; }
 }
-@media screen and (max-width:899px) { .gz-onceki .yatay-kartlar li { flex-basis:44%; } }
-@media screen and (max-width:560px) { .gz-onceki .yatay-kartlar li { flex-basis:62%; } }
+@media screen and (max-width:899px) { .gz-onceki .yatay-kartlar li { flex-basis:22%; } }
+@media screen and (max-width:560px) { .gz-onceki .yatay-kartlar li { flex-basis:34%; } }
 @media print { .ar-ana-gezinme { display:none !important; } }
 
 .gz-gazete-arsivi .yatay-kartlar img { display:block; width:100%; height:auto; aspect-ratio:1080 / 1680 !important; object-fit:contain; filter:none; background:var(--kagit); }
 .gz-gazete-arsivi .ar-ana-bas { margin-bottom:.45rem; }
-.gz-gazete-arsivi .ar-ana-bas a { font-size:.9rem; }
+.gz-gazete-arsivi .ar-ana-bas a { font-size:.82rem; }
+/* Önceki sayılar: küçük ve sade, dikkati araştırma dosyalarından çekmesin (2026-12-17) */
+@media screen {
+  .gz-gazete-arsivi { margin-top:1.4rem; border-top:1px solid var(--cizgi); padding-top:.6rem; }
+  .gz-gazete-arsivi h2 { margin:0; font-size:.72rem; color:var(--soluk); }
+  .gz-gazete-arsivi .yatay-kartlar a { gap:.15rem; }
+  .gz-gazete-arsivi .yatay-kartlar img { opacity:.85; border-color:var(--cizgi); }
+  .gz-gazete-arsivi .yatay-kartlar a:hover img { opacity:1; }
+  .gz-gazete-arsivi small { font-size:.7rem; }
+  .gz-gazete-arsivi .yatay-kartlar span { font:600 .74rem/1.25 "Archivo", sans-serif; color:var(--soluk); }
+  .gz-gazete-arsivi .ar-ana-gezinme { margin-bottom:.4rem; font-size:.8rem; }
+}
