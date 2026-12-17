@@ -32,7 +32,7 @@ Bu fotoğraflarda yamaçta bina görünmüyor. Bir fotoğraf, çekildiği açın
 
 Dönüm noktası 1960’ların başı. Eski Denizli arşivindeki 5 Mart 1962 tarihli kararname, Ecirli köyü sınırlarındaki bir Hazine arazisinin turistik tesis amacıyla satılabilmesiyle ilgili; ekindeki krokide travertenler ve Hierapolis surları aynı kâğıtta. Belgeyi Çürüksu Vadisi dosyasında ayrıca ele aldık. [Kaynak 3](https://eskidenizli.com/foto/3472/) · [Çürüksu Vadisi dosyası](/arastirma/curuksu-vadisi-antik-kentleri/)
 
-[foto 3369: 22 Nisan 1962, Pamukkale Özel İdare Havuzu. Atilla Sezener: “Nişanlımla beraber ilk çıkışımız.” Grup paylaşımlarından.]
+[foto küçük 3369: 22 Nisan 1962, Pamukkale Özel İdare Havuzu. Atilla Sezener: “Nişanlımla beraber ilk çıkışımız.” Grup paylaşımlarından.]
 
 Aynı yıl, Türkiye’nin ilk otel-motel zinciri olarak anılan TUSAN, Pamukkale’de bir motel açtı. Online Türkiye Turizm Ansiklopedisi’ne göre motel 1962’de dört blokta 48 odayla kuruldu, 1969’dan sonra eklemelerle 72 odaya çıktı ve Hierapolis’in hemen batısında, ansiklopedinin ifadesiyle “travertenlerin üstündeki” birinci derece sit alanındaydı. Zincir, yabancı turistlerin Anadolu’daki 10–15 günlük antik kent turlarına hizmet etmek için kurulmuştu. [Kaynak 4](https://turkiyeturizmansiklopedisi.com/pamukkale-tusan-motel)
 

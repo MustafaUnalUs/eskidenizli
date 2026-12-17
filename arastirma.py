@@ -17,7 +17,7 @@ Biçim (yonetim/panel.js içindeki önizleme aynı kuralları uygular; birini de
     İlk "##"dan önceki paragraflar giriştir; "!" ile başlayan paragraf not kutusudur.
     ## Bölüm başlığı          ### Ara başlık          ! Not
     - madde (alt alta)        > alıntı satırları; son satır "> — Kim" olursa kaynak olur
-    [foto 0023: Alt yazı]     tek fotoğraf;  [foto geniş 3376: …] tam genişlik;  alt alta iki [foto …] satırı yan yana durur
+    [foto 0023: Alt yazı]     tek fotoğraf;  [foto geniş 3376: …] tam genişlik;  [foto küçük 3369: …] küçük, damgasız arşiv kopyası (medya/k);  alt alta iki [foto …] satırı yan yana durur
     <…>                       "<" ile başlayan paragraf HTML olarak olduğu gibi konur
     ## Kaynaklar  →  altında "- Başlık | adres" satırları; ardından gelen paragraf küçük not olur
     Satır içinde: **kalın**, *eğik*, [bağlantı yazısı](/adres/)
@@ -29,7 +29,7 @@ from pathlib import Path
 KLASOR = Path(__file__).resolve().parent / "data" / "arastirma"
 UST = {"kaybolan": '<a href="/kaybolan-denizli/">Şehrin hafızası</a> · Araştırma dosyası',
        "dizin": '<a href="/arastirma/">Araştırma dosyaları</a> · Şehrin hafızası'}
-FOTO = re.compile(r"\[foto( geniş)? (\d{3,5}):\s*(.*)\]")
+FOTO = re.compile(r"\[foto( geniş| küçük)? (\d{3,5}):\s*(.*)\]")
 
 
 def oku_dosya(p):
@@ -132,7 +132,7 @@ def govde_html(d, foto, E, lang="tr"):
                 if len(cift) == 2:
                     acik.append('<div class="ar-ikili">' + "".join(foto(m.group(2), m.group(3), False) for m in cift) + "</div>")
                 else:
-                    acik.append(foto(cift[0].group(2), cift[0].group(3), bool(cift[0].group(1))))
+                    acik.append(foto(cift[0].group(2), cift[0].group(3), cift[0].group(1) == " geniş", cift[0].group(1) == " küçük"))
         else:
             acik.append(f'<p class="kucuk">{satir_ici(b)}</p>' if kaynak else f"<p>{satir_ici(b)}</p>")
     if acik is not None:
@@ -152,10 +152,17 @@ def _foto(H):
     E, MEDYA = H["E"], H["MEDYA"]
     no_f = {f["no"]: f for f, a in H["TEKIL"]}
 
-    def foto(no, alt, genis=False):
+    def foto(no, alt, genis=False, kucuk=False):
         f = no_f.get(no)
         if not f:
             return ""
+        k = H["ROOT"] / "medya" / "k" / f"{f['id']}.webp"
+        if kucuk and k.exists():
+            from PIL import Image
+            with Image.open(k) as im:
+                kw, kh = im.size
+            return (f'<figure class="ar-foto ar-kucuk" style="max-width:{kw}px"><a href="/foto/{no}/"><img src="{MEDYA}/k/{f["id"]}.webp" alt="{E(alt)}" '
+                    f'width="{kw}" height="{kh}" loading="lazy"></a><figcaption>{E(alt)} <a href="/foto/{no}/">No. {no}</a></figcaption></figure>')
         return (f'<figure class="ar-foto{" ar-genis" if genis else ""}"><a href="/foto/{no}/"><img src="{MEDYA}/b/{f["id"]}.jpg" alt="{E(alt)}" '
                 f'width="{f["w"]}" height="{f["h"]}" loading="lazy"></a><figcaption>{E(alt)} <a href="/foto/{no}/">No. {no}</a></figcaption></figure>')
     return no_f, foto

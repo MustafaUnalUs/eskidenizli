@@ -21,7 +21,7 @@ Until the mid-twentieth century visitors were mostly travellers and researchers.
 
 A decree of 5 March 1962 in the Eski Denizli archive concerns the possible sale of Treasury land in Ecirli village for a tourist facility; its sketch shows the travertines and the walls of Hierapolis on one sheet. [Source 3](https://eskidenizli.com/en/photo/3472/)
 
-[foto 3369: 22 April 1962, the Provincial Administration (Özel İdare) pool at Pamukkale. Atilla Sezener: “Our first outing with my fiancée.”]
+[foto küçük 3369: 22 April 1962, the Provincial Administration (Özel İdare) pool at Pamukkale. Atilla Sezener: “Our first outing with my fiancée.”]
 
 The same year TUSAN, remembered as Turkey’s first hotel-motel chain, opened a motel at Pamukkale: 48 rooms in four blocks, later 72, just west of Hierapolis on a first-degree protected site. According to a 1999 Hürriyet report, Nevzat Koru bought about 30 dönüm (3 ha) of Treasury land in 1963, and Koru Motel opened in 1965. [Source 4](https://turkiyeturizmansiklopedisi.com/pamukkale-tusan-motel) · [Source 5](https://www.hurriyet.com.tr/ege/cennete-ihanet-39121499)
 
