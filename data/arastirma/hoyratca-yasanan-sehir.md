@@ -34,9 +34,9 @@ Kaynaklarda dış surların zamanla tamamen yok olduğu, iç surların ise ancak
 
 Belediye İşhanı yapılmadan önce o alanda tarihi bir han olduğu biliniyor. Kaleiçi’nin son surlarının da orada olduğu anlatılır; ama bunu doğrulayan bir belge ya da fotoğraf bulamadık. Bilen yazsın.
 
-### Kaleden kalan tek duvar
+### Kaleden kalan bir duvar
 
-Bugün Kaleiçi’nin arka tarafında, Eskipazar yerinin alt kısmında taştan bir duvar duruyor. Kaleden geriye kalan tek yapı olarak bu duvar gösterilebilir. Duvar zamanında üstündeki yapılara istinat duvarı ve temel olarak kullanıldığı için yıkılmadan kalmış. Kaynaklarda da Dört Çeşme tarafında sur duvarlarının açığa çıkarıldığı ve yer yer 3–4 metre yüksekliğe ulaştığı, kuzeybatı cephesindeki sur izleri boyunca bir park düzenlendiği yazıyor.
+Bugün Kaleiçi’nin arka tarafında, Eskipazar yerinin alt kısmında taştan bir duvar duruyor. Kaleden ayakta kalan parçalardan biri bu duvardır. Duvar zamanında üstündeki yapılara istinat duvarı ve temel olarak kullanıldığı için yıkılmadan kalmış. Kaynaklarda da Dört Çeşme tarafında sur duvarlarının açığa çıkarıldığı ve yer yer 3–4 metre yüksekliğe ulaştığı, kuzeybatı cephesindeki sur izleri boyunca bir park düzenlendiği yazıyor.
 
 [foto geniş 1903: Kaleiçi’nden kalan sur duvarı; üstünde evler. Duvar uzun süre istinat duvarı olarak kullanıldığı için ayakta kalmış.]
 
@@ -67,7 +67,7 @@ Arşivimizden ve kaynaklardan derlediğimiz kayıplardan bazıları:
 - **1970’ler:** 1933’te Halkevi olarak yapılan, sonra belediye binası olan yapı yıkıldı; yerinde bugün Atatürk Parkı var. Bugünkü Cumhuriyet Parkı’nın yerindeki, 1884’te yapılan ilk Hükümet Konağı da 1970’lerde yıkıldı.
 - **1980’ler:** Delikliçınar’daki Meserret Kıraathanesi ve Oteli yıkıldı.
 - **1983 sonrası:** Bir uzman raporunda korunması önerilen [Çaybaşı evleri](/arastirma/caybasi/) yıkıldı.
-- **2002:** Yıkımı için belediye 1986’da karar almıştı; 750 yılı aşkın [Ulu Cami](/arastirma/ulu-cami/) Haziran 2002’de bir gece yıkıldı.
+- **2002:** Yıkımı için belediye 1986’da karar almıştı; yapımı 13. ya da 14. yüzyıla bağlanan [Ulu Cami](/arastirma/ulu-cami/) Haziran 2002’de bir gece yıkıldı.
 - **18 Haziran 2010:** Kız Meslek Lisesi gece başlayan bir yıkımla yok edildi; Elektrik Mühendisleri Odası Denizli Şubesi savcılığa suç duyurusunda bulundu.
 - **2011:** Vakıflar Öğrenci Yurdu yıkıldı.
 - **2019:** Özel İdare İşhanı yıkıldı; arkasından Germiyanoğulları Hamamı yeniden göründü.
@@ -112,7 +112,6 @@ Bu sitedeki fotoğraflar, artık var olmayan bir şehrin belgesidir. Kaybolanlar
 - “Tarihi Çevrede Morfolojik Analiz; Kaleiçi, Denizli Örneği” (makale) | https://gcris.pau.edu.tr/bitstream/11499/25994/2/Tarihi%20%c3%87evrede%20Morfolojik%20Analiz%3b%20Kalei%c3%a7i%2c%20Denizli%20%c3%96rne%c4%9fi.pdf
 - Haber Kaos, “Denizli’nin tarihi pazar yeri: Kaleiçi Çarşısı” | https://www.haberkaos.com/denizlinin-tarihi-pazar-yeri-kaleici-carsisi/
 - Denizli 24 Haber, “Kaleiçi Kapalı Pazar Yeri yıkılıyor” | https://www.denizli24haber.com/denizli/denizlide-kaleici-kapali-pazar-yeri-yikiliyor-izin-cikti/75894
-- Denizli 24 Haber, “Denizli’de yıllarca hizmet veren bina yıkılıyor” (Özel İdare İşhanı) | https://denizli24haber.com/denizli/denizlide-yillarca-hizmet-veren-bina-yikiliyor/78950
 - “Ekonomik Gelişmişliğin Göçler Üzerindeki Etkisi: Denizli Örneği” (makale) | https://www.researchgate.net/publication/338383198_Ekonomik_Gelismisligin_Gocler_Uzerindeki_Etkisi_Denizli_Ornegi
 - Ege Coğrafya Dergisi, cilt 27 (2), 2018 | https://dergipark.org.tr/en/download/article-file/600635
 - Arkitera, “Denizli kentsel mekânında değişim” | https://www.arkitera.com/gorus/denizli-kentsel-mekaninda-degisim/

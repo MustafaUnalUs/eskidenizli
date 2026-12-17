@@ -59,11 +59,11 @@ A newspaper clipping dated 10 March 1985 records a 0–0 draw against Fenerbahç
 
 ## Past Lyon and into the UEFA Cup last sixteen
 
-Fifth place in the 2001–02 Süper Lig took Denizlispor into the UEFA Cup the following season. Mustafa Özkan scored both goals in a 2–0 home win over Lorient. Denizlispor lost the return 3–1 but advanced on away goals, 3–3 on aggregate. Özkan also scored twice in the return against Sparta Prague. [Source 4](https://www.tff.org/Resources/Tamsaha/180/files/assets/common/downloads/publication.pdf#page=37) [Source 5](https://www.uefa.com/uefaeuropaleague/news/025a-0eaaf7e7ee5a-07cee6dd44e2-1000--lorient-win-in-vain/)
+Fifth place in the 2001–02 Süper Lig took Denizlispor into the UEFA Cup the following season. Mustafa Özkan scored both goals in a 2–0 home win over Lorient. Denizlispor lost the return 3–1 but advanced on away goals, 3–3 on aggregate. Özkan also scored twice in the return against Sparta Prague. [Source 4](https://www.tff.org/Resources/Tamsaha/180/files/assets/common/downloads/publication.pdf#page=37) [Source 5](https://www.uefa.com/uefaeuropaleague/news/025a-0eaaf7e7ee5a-07cee6dd44e2-1000--lorient-win-in-vain/) [Source 6](https://www.uefa.com/uefaeuropaleague/match/70345--denizlispor-vs-sparta-praha/)
 
 The next opponent was French champion Olympique Lyonnais. After a goalless first leg in Denizli, Özkan scored in Lyon on 12 December 2002. UEFA’s account also records goalkeeper Dirk Heinen’s saves as the hosts pressed for an equaliser. The 1–0 win took Denizlispor to the last sixteen. [Source 7](https://www.uefa.com/uefaeuropaleague/news/025a-0eaaed01cca1-def42e9f8a5c-1000--mustafa-winner-shocks-lyon/)
 
-José Mourinho’s Porto won the first leg in Portugal 6–1; the return in Denizli on 27 February 2003 ended 2–2. Porto went on to win the cup. The archival images below are from the same era, but are not confirmed as photographs of particular UEFA matches. [Source 1](/fotograflar/denizlispor-ve-spor/) [Source 8](https://www.uefa.com/uefaeuropaleague/news/018e-0e6a5b32647a-c35ee78cd6c5-1000--porto-goal-spree-sinks-visitors/)
+José Mourinho’s Porto won the first leg in Portugal 6–1; the return in Denizli on 27 February 2003 ended 2–2. Porto went on to win the cup. The archival images below are from the same era, but are not confirmed as photographs of particular UEFA matches. [Source 1](/fotograflar/denizlispor-ve-spor/) [Source 8](https://www.uefa.com/uefaeuropaleague/news/018e-0e6a5b32647a-c35ee78cd6c5-1000--porto-goal-spree-sinks-visitors/) [Source 9](https://www.uefa.com/uefaeuropaleague/match/70590--denizlispor-vs-porto/) [Source 10](https://www.uefa.com/uefaeuropaleague/history/clubs/73447/)
 
 [foto 1202: Denizlispor in Sümerbank shirts, 2000s.]
 [foto 1208: Denizlispor at a night match, 2000s.]
@@ -72,7 +72,7 @@ José Mourinho’s Porto won the first leg in Portugal 6–1; the return in Deni
 
 ## A final day, a relegation and a trophy
 
-Denizlispor again finished fifth in the Süper Lig in 2003–04. The TFF lists Turkish Cup semi-finals against Beşiktaş in 2001–02 and Fenerbahçe in 2004–05 and 2005–06. The club did not reach the final on any of those occasions, but the three semi-finals show how much there was to this period beyond the European run. [Source 11](https://www.tff.org/default.aspx?ftxtID=27608&pageID=201)
+Denizlispor again finished fifth in the Süper Lig in 2003–04. The TFF lists Turkish Cup semi-finals against Beşiktaş in 2001–02 and Fenerbahçe in 2004–05 and 2005–06. The club did not reach the final on any of those occasions, but the three semi-finals show how much there was to this period beyond the European run. [Source 11](https://www.tff.org/default.aspx?ftxtID=27608&pageID=201) [Source 12](https://www.tff.org/Resources/Tamsaha/222/30-31/)
 
 On 14 May 2006, Denizlispor drew 1–1 with Fenerbahçe at Atatürk Stadium. Fenerbahçe needed a win for the title; the draw sent the championship to Galatasaray. For Denizlispor and its supporters, the same evening was about staying in the league. [Source 13](https://www.tff.org/Default.aspx?macId=7946&pageID=29)
 
@@ -104,13 +104,13 @@ If you have a ticket, photograph or clipping, please include the date, place, na
 - [TFF, 2010–11 Turkish Cup book, Denizlispor history, p. 13](https://www.tff.org/Resources/TFF/Documents/002011/Mac-Kitaplari/2010-2011-Turkiye-Kupasi-Kitabi.pdf#page=13)
 - [Denizli Ekspres, formation and first league matches](https://www.denizliekspres.com.tr/dogum-gunun-kutlu-olsun-denizlispor-um/25287/)
 - [TFF TamSaha, issue 180: fifth place in 2001–02 and the UEFA Cup](https://www.tff.org/Resources/Tamsaha/180/files/assets/common/downloads/publication.pdf#page=37)
-- [UEFA, Lorient return leg and Sparta Prague record](https://www.uefa.com/uefaeuropaleague/news/025a-0eaaf7e7ee5a-07cee6dd44e2-1000--lorient-win-in-vain/)
+- [UEFA, Lorient return leg, 3 October 2002](https://www.uefa.com/uefaeuropaleague/news/025a-0eaaf7e7ee5a-07cee6dd44e2-1000--lorient-win-in-vain/)
 - [UEFA, official Sparta Prague return-leg record](https://www.uefa.com/uefaeuropaleague/match/70345--denizlispor-vs-sparta-praha/)
 - [UEFA, away match at Lyon, 12 December 2002](https://www.uefa.com/uefaeuropaleague/news/025a-0eaaed01cca1-def42e9f8a5c-1000--mustafa-winner-shocks-lyon/)
-- [UEFA, first Porto match, Denizli return and tournament file](https://www.uefa.com/uefaeuropaleague/news/018e-0e6a5b32647a-c35ee78cd6c5-1000--porto-goal-spree-sinks-visitors/)
+- [UEFA, first Porto match, 20 February 2003](https://www.uefa.com/uefaeuropaleague/news/018e-0e6a5b32647a-c35ee78cd6c5-1000--porto-goal-spree-sinks-visitors/)
 - [UEFA, official Porto return-leg record](https://www.uefa.com/uefaeuropaleague/match/70590--denizlispor-vs-porto/)
 - [UEFA, Denizlispor competition archive](https://www.uefa.com/uefaeuropaleague/history/clubs/73447/)
-- [TFF, Süper Lig history and TamSaha Turkish Cup records](https://www.tff.org/default.aspx?ftxtID=27608&pageID=201)
+- [TFF, the Süper Lig’s 60th season: league history](https://www.tff.org/default.aspx?ftxtID=27608&pageID=201)
 - [TFF TamSaha, Turkish Cup semi-finals](https://www.tff.org/Resources/Tamsaha/222/30-31/)
 - [TFF, Denizlispor–Fenerbahçe, 14 May 2006](https://www.tff.org/Default.aspx?macId=7946&pageID=29)
 - [TFF, 2009–10 professional league ratification](https://www.tff.org/default.aspx?ftxtID=10213&pageID=687)

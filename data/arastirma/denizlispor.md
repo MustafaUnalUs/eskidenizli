@@ -65,11 +65,11 @@ Arşivde 10 Mart 1985 tarihli bir gazete kupürü de var: rakip Fenerbahçe, son
 
 ## Lyon’u eleyen Denizlispor, UEFA Kupası’nda son 16’da
 
-2001–02’de Süper Lig’i beşinci bitiren Denizlispor, ertesi sezon UEFA Kupası’na katıldı. İlk rakip Fransız Lorient’di. Denizli’de Mustafa Özkan’ın iki golüyle 2–0 kazanılan maçın rövanşı 3–1 kaybedildi; toplam skor 3–3 olunca tur, dönemin deplasman golü kuralıyla Denizlispor’a gitti. Sparta Prag eşleşmesinde de rövanşta iki golü Mustafa Özkan attı. [Kaynak 4](https://www.tff.org/Resources/Tamsaha/180/files/assets/common/downloads/publication.pdf#page=37) · [Kaynak 5](https://www.uefa.com/uefaeuropaleague/news/025a-0eaaf7e7ee5a-07cee6dd44e2-1000--lorient-win-in-vain/)
+2001–02’de Süper Lig’i beşinci bitiren Denizlispor, ertesi sezon UEFA Kupası’na katıldı. İlk rakip Fransız Lorient’di. Denizli’de Mustafa Özkan’ın iki golüyle 2–0 kazanılan maçın rövanşı 3–1 kaybedildi; toplam skor 3–3 olunca tur, dönemin deplasman golü kuralıyla Denizlispor’a gitti. Sparta Prag eşleşmesinde de rövanşta iki golü Mustafa Özkan attı. [Kaynak 4](https://www.tff.org/Resources/Tamsaha/180/files/assets/common/downloads/publication.pdf#page=37) · [Kaynak 5](https://www.uefa.com/uefaeuropaleague/news/025a-0eaaf7e7ee5a-07cee6dd44e2-1000--lorient-win-in-vain/) · [Kaynak 6](https://www.uefa.com/uefaeuropaleague/match/70345--denizlispor-vs-sparta-praha/)
 
 Sonraki rakip, Fransa şampiyonu Olympique Lyonnais’ydi. Denizli’de golsüz biten ilk maçtan sonra 12 Aralık 2002’de Lyon’da Mustafa Özkan’ın golü geldi. UEFA’nın maç yazısı, Denizlispor kalecisi Dirk Heinen’ın ev sahibinin beraberlik baskısına karşı yaptığı kurtarışları da kayda geçiriyor. 1–0’lık galibiyet, Denizlispor’u son 16’ya taşıdı. [Kaynak 7](https://www.uefa.com/uefaeuropaleague/news/025a-0eaaed01cca1-def42e9f8a5c-1000--mustafa-winner-shocks-lyon/)
 
-O turda rakip José Mourinho’nun Porto’suydu. Portekiz’deki ilk maç 6–1 kaybedildi; 27 Şubat 2003’te Denizli’de oynanan rövanş 2–2 bitti. Porto kupayı kazanırken Denizlispor’un Avrupa serüveni dördüncü turda sona erdi. Bu sayfadaki arşiv kareleri aynı dönemin futbol hayatını gösteriyor; belirli bir UEFA maçına ait oldukları doğrulanmış değil. [Kaynak 1](/fotograflar/denizlispor-ve-spor/) · [Kaynak 8](https://www.uefa.com/uefaeuropaleague/news/018e-0e6a5b32647a-c35ee78cd6c5-1000--porto-goal-spree-sinks-visitors/)
+O turda rakip José Mourinho’nun Porto’suydu. Portekiz’deki ilk maç 6–1 kaybedildi; 27 Şubat 2003’te Denizli’de oynanan rövanş 2–2 bitti. Porto kupayı kazanırken Denizlispor’un Avrupa serüveni dördüncü turda sona erdi. Bu sayfadaki arşiv kareleri aynı dönemin futbol hayatını gösteriyor; belirli bir UEFA maçına ait oldukları doğrulanmış değil. [Kaynak 1](/fotograflar/denizlispor-ve-spor/) · [Kaynak 8](https://www.uefa.com/uefaeuropaleague/news/018e-0e6a5b32647a-c35ee78cd6c5-1000--porto-goal-spree-sinks-visitors/) · [Kaynak 9](https://www.uefa.com/uefaeuropaleague/match/70590--denizlispor-vs-porto/) · [Kaynak 10](https://www.uefa.com/uefaeuropaleague/history/clubs/73447/)
 
 [foto 1202: Sümerbank formalı Denizlispor, 2000’ler.]
 [foto 1208: Bir gece maçında Denizlispor takımı, 2000’ler.]
@@ -78,7 +78,7 @@ O turda rakip José Mourinho’nun Porto’suydu. Portekiz’deki ilk maç 6–1
 
 ## Bir son hafta, bir veda, bir kupa
 
-Denizlispor’un 2000’lerdeki izi Avrupa sezonundan ibaret değildi. Takım 2003–04’te Süper Lig’i yeniden beşinci bitirdi. TFF’nin Türkiye Kupası dökümünde Denizlispor’un 2001–02’de Beşiktaş’la, 2004–05 ve 2005–06’da Fenerbahçe’yle yarı final eşleşmeleri yer alıyor. Bu seferlerin hiçbirinde finale çıkmadı, ancak birkaç yıl içinde üç kez yarı final oynaması, dönemin tek bir iyi sezondan ibaret olmadığını gösteriyor. [Kaynak 11](https://www.tff.org/default.aspx?ftxtID=27608&pageID=201)
+Denizlispor’un 2000’lerdeki izi Avrupa sezonundan ibaret değildi. Takım 2003–04’te Süper Lig’i yeniden beşinci bitirdi. TFF’nin Türkiye Kupası dökümünde Denizlispor’un 2001–02’de Beşiktaş’la, 2004–05 ve 2005–06’da Fenerbahçe’yle yarı final eşleşmeleri yer alıyor. Bu seferlerin hiçbirinde finale çıkmadı, ancak birkaç yıl içinde üç kez yarı final oynaması, dönemin tek bir iyi sezondan ibaret olmadığını gösteriyor. [Kaynak 11](https://www.tff.org/default.aspx?ftxtID=27608&pageID=201) · [Kaynak 12](https://www.tff.org/Resources/Tamsaha/222/30-31/)
 
 14 Mayıs 2006’da Denizli Atatürk Stadı’ndaki Fenerbahçe maçı 1–1 bitti. Fenerbahçe şampiyonluk için kazanmak zorundaydı; beraberlikle şampiyonluk Galatasaray’a gitti. Denizlispor açısından aynı gecenin konusu kendi ligde kalma mücadelesiydi. Maçın Türkiye’de çoğu zaman şampiyonluk yarışıyla hatırlanması, Denizli tribünündeki insanların yaşadığı kaygıyı gölgede bırakabiliyor. [Kaynak 13](https://www.tff.org/Default.aspx?macId=7946&pageID=29)
 
@@ -110,13 +110,13 @@ Bilet, fotoğraf ve kupürlerde bildiğiniz tarih, yer, kişi adları ve fotoğr
 - TFF, 2010–11 Türkiye Kupası kitabı, Denizlispor tarihçesi, s. 13 | https://www.tff.org/Resources/TFF/Documents/002011/Mac-Kitaplari/2010-2011-Turkiye-Kupasi-Kitabi.pdf#page=13
 - Denizli Ekspres, kuruluş ve ilk lig maçları | https://www.denizliekspres.com.tr/dogum-gunun-kutlu-olsun-denizlispor-um/25287/
 - TFF TamSaha, sayı 180: 2001–02 beşinciliği ve UEFA Kupası | https://www.tff.org/Resources/Tamsaha/180/files/assets/common/downloads/publication.pdf#page=37
-- UEFA, Lorient rövanşı ve Sparta Prag maç kaydı | https://www.uefa.com/uefaeuropaleague/news/025a-0eaaf7e7ee5a-07cee6dd44e2-1000--lorient-win-in-vain/
+- UEFA, Lorient rövanşı, 3 Ekim 2002 | https://www.uefa.com/uefaeuropaleague/news/025a-0eaaf7e7ee5a-07cee6dd44e2-1000--lorient-win-in-vain/
 - UEFA, Sparta Prag rövanşı: resmî maç kaydı | https://www.uefa.com/uefaeuropaleague/match/70345--denizlispor-vs-sparta-praha/
 - UEFA, Lyon deplasmanı, 12 Aralık 2002 | https://www.uefa.com/uefaeuropaleague/news/025a-0eaaed01cca1-def42e9f8a5c-1000--mustafa-winner-shocks-lyon/
-- UEFA, Porto ilk maçı, Denizli rövanşı ve turnuva dosyası | https://www.uefa.com/uefaeuropaleague/news/018e-0e6a5b32647a-c35ee78cd6c5-1000--porto-goal-spree-sinks-visitors/
+- UEFA, Porto ilk maçı, 20 Şubat 2003 | https://www.uefa.com/uefaeuropaleague/news/018e-0e6a5b32647a-c35ee78cd6c5-1000--porto-goal-spree-sinks-visitors/
 - UEFA, Denizli’deki Porto rövanşı: resmî maç kaydı | https://www.uefa.com/uefaeuropaleague/match/70590--denizlispor-vs-porto/
 - UEFA, Denizlispor turnuva arşivi | https://www.uefa.com/uefaeuropaleague/history/clubs/73447/
-- TFF, Süper Lig tarihçesi ve TamSaha Türkiye Kupası dökümü | https://www.tff.org/default.aspx?ftxtID=27608&pageID=201
+- TFF, Süper Lig’in 60. sezonu: lig tarihçesi | https://www.tff.org/default.aspx?ftxtID=27608&pageID=201
 - TFF TamSaha, Türkiye Kupası yarı final dökümü | https://www.tff.org/Resources/Tamsaha/222/30-31/
 - TFF, Denizlispor–Fenerbahçe resmî maç kaydı, 14 Mayıs 2006 | https://www.tff.org/Default.aspx?macId=7946&pageID=29
 - TFF, 2009–10 profesyonel lig tescili | https://www.tff.org/default.aspx?ftxtID=10213&pageID=687

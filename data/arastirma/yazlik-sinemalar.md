@@ -24,7 +24,7 @@ Eski belediye çevresinde, Cillov bahçesinde Ali Kul’un işlettiği **Nur Sin
 
 ## Bir gazete sayısı, dört film
 
-4 Temmuz 1969 tarihli *Denizli* gazetesinden aktarılan programda Yeni Sinema’da *Asi Kılıbık*, Işık’ta *Garibin Mezarını Taştan Oyun*, Cem’de *Komandolar Geliyor*, Nur’da *Cango’nun İntikamı* yer alıyor. Bir gazete sayfası, aynı gün şehirde film seçmek isteyen birinin önündeki seçenekleri gösteriyor. 1973 Denizli İl Yıllığı’ndan aktarılan tabloya göreyse 1972’de **Denizli merkezde 8 yazlık, 16 kışlık sinema** vardı. [Haytoğlu ve Akoğlu, ss. 1103–1104](https://dergipark.org.tr/tr/download/article-file/1593867#page=18)
+4 Temmuz 1969 tarihli *Denizli* gazetesinden aktarılan programda Yeni Sinema’da *Asi Kılıbık*, Işık’ta *Garibin Mezarını Taştan Oyun*, Cem’de *Komandolar Geliyor*, Nur’da *Cango’nun İntikamı* yer alıyor. Bir gazete sayfası, aynı gün şehirde film seçmek isteyen birinin önündeki seçenekleri gösteriyor. 1973 Denizli İl Yıllığı’ndan aktarılan tabloya göreyse 1972’de **Denizli merkezde 8 yazlık, 16 kışlık sinema** vardı. [Haytoğlu ve Akoğlu, ss. 1104–1105](https://dergipark.org.tr/tr/download/article-file/1593867#page=18)
 
 ## Film arasında Zafer gazozu
 
@@ -42,7 +42,7 @@ Korkutalp’in hatırladığı sinema girişinde afişlerin önünde tahta bir b
 
 ## Kaynaklar
 
-- Ercan Haytoğlu ve Funda Akoğlu, Cumhuriyet Döneminde Denizli’de Eğlence Hayatına Bir Bakış, 2021, ss. 1103–1104 | https://dergipark.org.tr/tr/download/article-file/1593867#page=18
+- Ercan Haytoğlu ve Funda Akoğlu, Cumhuriyet Döneminde Denizli’de Eğlence Hayatına Bir Bakış, 2021, ss. 1104–1105 | https://dergipark.org.tr/tr/download/article-file/1593867#page=18
 - Gül Özsan, Denizli’nin yerel tarihinde bir fabrikanın öyküsü: Zafer ve Yeni Zafer Gazozları, sayı 25, özellikle s. 39 | https://dergi.csavakfi.org.tr/sayilar/sayi25/files/assets/common/downloads/publication.pdf#page=41
 - Mehmet Korkutalp, Denizli’de Yazlık Sinemalar, sayı 11, Temmuz–Eylül 2006, ss. 77–80 (dergi dizini) | https://dergi.csavakfi.org.tr/indeks/Konular.pdf#page=4
 - Eski Denizli fotoğraf arşivi, Sinemalar seçkisi | /carsi-ve-esnaf/

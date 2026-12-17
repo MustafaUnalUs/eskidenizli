@@ -101,7 +101,7 @@ Tacitus, *Annales* XIV.27’de Laodikeia’nın bir depremle yıkıldığını v
 - [Suriye Caddesi, Laodikeia, 2020. A. Savin / Wikimedia Commons, Free Art License](https://commons.wikimedia.org/wiki/File:TR_Pamukkale_Laodicea_asv2020-02_img11.jpg)
 - [Batı Tiyatrosu, 2021. Basak / Wikimedia Commons, CC0](https://commons.wikimedia.org/wiki/File:Laodicea,_Western_Theatre,_2021.jpg)
 
-! İki tiyatro, tek kent: Kuzey ve Batı tiyatrolarını aynı yapının iki adı sanmamak gerek. Stadyum, agoralar ve hamamlarla birlikte farklı kamusal kullanımların ölçeğini gösterirler. Onarılan Batı Tiyatrosu Mayıs 2022’de uluslararası kazı sempozyumunun açılışına ev sahipliği yaptı. [Kaynak 2](https://whc.unesco.org/en/tentativelists/5823/) · [Kaynak 9](https://dergipark.org.tr/tr/pub/collan/article/919804) · [Kaynak 38](https://haber.pau.edu.tr/haber/42nci-uluslararasi-kazi-arastirma-ve-arkeometri-sempozyumu-basladi)
+! İki tiyatro, tek kent: Kuzey ve Batı tiyatrolarını aynı yapının iki adı sanmamak gerek. Stadyum, agoralar ve hamamlarla birlikte farklı kamusal kullanımların ölçeğini gösterirler. Onarılan Batı Tiyatrosu, Mayıs 2022’de 42. Uluslararası Kazı, Araştırma ve Arkeometri Sempozyumu sırasında bir konserle yeniden ziyaretçiye açıldı. [Kaynak 2](https://whc.unesco.org/en/tentativelists/5823/) · [Kaynak 9](https://dergipark.org.tr/tr/pub/collan/article/919804) · [Kaynak 38](https://haber.pau.edu.tr/haber/42nci-uluslararasi-kazi-arastirma-ve-arkeometri-sempozyumu-basladi)
 
 ## Su kente geldiğinde iş bitmiyordu
 

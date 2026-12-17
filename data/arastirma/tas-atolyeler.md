@@ -21,7 +21,7 @@ Taş atölyeler, Erkek Sanat Okulu’nun uygulama binalarıydı. Okul, binası o
 
 Gazeteci Seval Uysal’ın 2015’te Denizli Haber’de yayımlanan araştırmasına göre taş atölyelerin mimarı **Selçuk Milar**’dır. 1917 İstanbul doğumlu Milar, Güzel Sanatlar Akademisi’nden sonra Ankara’da Erkek Teknik Öğretim Müşavirliği’nin mimari bürosunda Alman mimar Paul Bonatz’la birlikte çalıştı. Denizli Erkek Sanat Okulu’nun projesini 1943–45 arasında çizdi, inşaatın kontrolörlüğünü de yaptı; benzerini Malatya Erkek Sanat Okulu için de tasarladı. 1950 seçimlerindeki ünlü “Yeter! Söz milletindir” afişini hazırlayan da odur.
 
-Atölyeler 1945’te bitti. Aynı adadaki Vilayet binası 1953’te, Kız Meslek Lisesi 1957’de tamamlandı; üçü birlikte Birinci Cumhuriyet dönemi mimarisinin Denizli’deki örnekleriydi. Birbirine paralel, iç avlularla bağlanan üç taş binada torna, tesviye ve motor atölyeleri vardı. Mimar Cengiz Bektaş binaları “çağının en iyi örneklerinden biri” diye tanımlıyor.
+Atölyeler 1945’te bitti. Aynı adadaki Vilayet binası 1953’te, Kız Meslek Lisesi 1957’de tamamlandı; üçü birlikte Cumhuriyet’in ilk dönem mimarisinin Denizli’deki örnekleriydi. Birbirine paralel, iç avlularla bağlanan üç taş binada torna, tesviye ve motor atölyeleri vardı. Mimar Cengiz Bektaş binaları “çağının en iyi örneklerinden biri” diye tanımlıyor.
 
 İnşaatı çocukken izleyenler arasında sanayici Esat Sivri ve Cengiz Bektaş da vardı. Mimar Süleyman Boz, babasının Çamlık dağından eşeklerle taş taşıdığını anlatır. Yapımda Denizli’deki Ermeni ve Yahudi taş ustalarının, Hitler Almanyası’ndan kaçıp Türkiye’ye sığınan ustaların da çalıştığı söylenir; bunu doğrulayan bir belge bulamadık.
 
@@ -38,7 +38,7 @@ Atölyeler 1945’te bitti. Aynı adadaki Vilayet binası 1953’te, Kız Meslek
 
 ## 2. Yıkım kararı
 
-Vilayet binasının yanındaki bu alana bir arkeoloji müzesi yapılması planlandı. İş insanı Ahmet Nazif Zorlu ile Kültür ve Turizm Bakanlığı arasında 22 Eylül 2012’de Laodikeia’da bir protokol imzalandı; mimar Kayhan Çakanel’in projesiyle Valilik binasının arkasına 14 bin metrekarelik bir “Zorlu Denizli Arkeoloji Müzesi” yapılacaktı. Taş atölyelerin yıkılması bu müzeye yer açmak içindi; müze ise hiç yapılmadı. Aydın Kültür Varlıklarını Koruma Bölge Kurulu 2010’da binaların tescilini kaldırdı; “tarihî değeri yok” denilerek yıkılmalarının önü açıldı. Okulun öteki binaları zamanla yıkıldı.
+Vilayet binasının yanındaki bu alana bir arkeoloji müzesi yapılması planlandı. İş insanı Ahmet Nazif Zorlu ile Kültür ve Turizm Bakanlığı arasında 22 Eylül 2012’de Laodikeia’da bir protokol imzalandı; mimar Kayhan Çakanel’in projesiyle Valilik binasının arkasına 14 bin metrekarelik bir “Zorlu Denizli Arkeoloji Müzesi” yapılacaktı. Taş atölyelerin yıkılması bu müzeye yer açmak içindi; müze ise hiç yapılmadı. Aydın Kültür Varlıklarını Koruma Bölge Kurulu binaların korunmasına daha önce karar vermişti; Aralık 2013’te bu kararı “kültür varlığı özelliği göstermediği” gerekçesiyle iptal ederek yıkımın önünü açtı. Okulun öteki binaları zamanla yıkıldı.
 
 [foto geniş 0798: Yıkılan Endüstri Meslek Lisesi’nin giriş kapısı, 1986.]
 
@@ -48,7 +48,7 @@ Dava sürerken binalar kendi hâline bırakıldı; Seval Uysal’ın deyişiyle 
 
 - **31 Ocak 2014:** Mimarlar Odası, yıkımın durdurulması için Denizli İdare Mahkemesi’nde dava açtı.
 - **6 Şubat 2014:** Mahkeme yürütmeyi durdurma kararı verdi. Dava süresince iki kez bilirkişi keşfi yapıldı, farklı tarihlerde beş ayrı yürütmeyi durdurma kararı verildi.
-- **18 Eylül 2015:** Mahkeme binaların tescil edilip korunmasına karar verdi. Kararda binaların mimarisi ve depreme dayanıklılığı da gerekçe olarak anıldı. (Karar basına 2016 başında yansıdı.)
+- **18 Eylül 2015:** Mahkeme binaların tescil edilip korunmasına karar verdi. Kararda binaların mimarisi ve depreme dayanıklılığı da gerekçe olarak anıldı. (Karar basına Ekim 2015’te yansıdı.)
 - **2019:** Karar kesinleşti; taş atölyelerin olduğu gibi korunarak müze olarak kullanılmasının yolu açıldı.
 
 ## 4. Kent Müzesi

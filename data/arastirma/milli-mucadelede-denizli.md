@@ -142,7 +142,7 @@ Meclis’te ileri sürülen görüş, komisyon raporu, kurumlar arası yazı ve 
 
 ## Hatıralar aynı yerden bakmıyor
 
-Lütfü Müftüler’in 1947’de yayımladığı kitap, Denizli Heyet-i Milliyesi’ni merkeze alır. Belgeleri yeniden basması ve teşkilatın iç işlerini anlatması eseri değerli kılar; onu her sayfada olayla eşzamanlı bir kayıt yapmaz. Umut Karabulut’un kaynak incelemesi, Denizli Lisesi’nde öğretmenlik yapan Talip Tütenk’in 1949 tarihli çalışmasını da yerel tarih yazımının erken eserleri arasında değerlendirir. [Kaynak 2](https://eskidenizli.com/kitaplik/denizli-heyeti-milliyesi/) · [Kaynak 24](https://makale.isam.org.tr/server/api/core/bitstreams/4240c75f-b728-4b61-8477-4ebcfd124119/content)
+Lütfü Müftüler’in 1947’de yayımladığı kitap, Denizli Heyet-i Milliyesi’ni merkeze alır. Belgeleri yeniden basması ve teşkilatın iç işlerini anlatması eseri değerli kılar; onu her sayfada olayla eşzamanlı bir kayıt yapmaz. Umut Karabulut’un kaynak incelemesi, Denizli Lisesi’nde öğretmenlik yapan Ahmet Akif Tütenk’in 1949 tarihli çalışmasını da yerel tarih yazımının erken eserleri arasında değerlendirir. [Kaynak 2](https://eskidenizli.com/kitaplik/denizli-heyeti-milliyesi/) · [Kaynak 24](https://makale.isam.org.tr/server/api/core/bitstreams/4240c75f-b728-4b61-8477-4ebcfd124119/content)
 
 Miralay Şefik’in olay dönemindeki raporuyla daha sonra yayımladığı hatırası ayrı okunmalı. Ahmet Süreyya Örgeevren’in Sındırgılı Süreyya adıyla yayımladığı 1955 tarihli anlatı ise olayın yaşandığı sırada Denizli’de olmadığını bildiren başka bir kaynaktır: O bölümü doğrudan görgü tanıklığı saymadık. Bayraktar’ın Denizli’de yıllar sonra yaptığı görüşmeler de bir başka katmanı, şehirde hangi anlatının kimlerce hatırlandığını gösterir. [Kaynak 14](https://dergipark.org.tr/tr/pub/aamd/article/756944) · [Kaynak 16](https://dergipark.org.tr/tr/pub/sbe/article/247967) · [Kaynak 19](https://www.ataturkansiklopedisi.gov.tr/detay/1050/Albay-Mehmet-%C5%9Eefik-Aker-%281877/1888-1964%29-) · [Kaynak 20](https://kutuphane.ttk.gov.tr/details?id=424583&materialType=KT&query=Denizli+%28T%C3%BCrkiye%29__Tarih.)
 
@@ -200,7 +200,7 @@ Lozan’da 30 Ocak 1923’te imzalanan nüfus mübadelesi sözleşmesi, zorunlu 
 
 - [11. Atatürk Ansiklopedisi, “Yusuf (Başkaya) Bey (1879–1945)”.](https://ataturkansiklopedisi.gov.tr/detay/1903/Yusuf-%28Ba%C5%9Fkaya%29-Bey-%281879-1945%29)
 
-- [12. Veysi Akın, Sarayköy Heyet-i Milliyesi ve Millî Mücadele’de Sarayköy, ATAM, 2009. TTK katalog kaydı; yardım kayıtları için ayrıca [01].](https://kutuphane.ttk.gov.tr/details?id=849090&materialType=KT&query=Milli+M%C3%BCcadele.)
+- [12. Veysi Akın, Sarayköy Heyet-i Milliyesi ve Millî Mücadele’de Sarayköy, ATAM, 2009. TTK katalog kaydı; yardım kayıtları için ayrıca Kaynak 1, s. 20 (Akın, s. 110–123).](https://kutuphane.ttk.gov.tr/details?id=849090&materialType=KT&query=Milli+M%C3%BCcadele.)
 
 - [13. Denizli Devlet Hastanesi, “Tarihçemiz”; Menzil Hastanesi ve Memleket Hastanesi.](https://denizlidh.saglik.gov.tr/TR-637261/tarihcemiz.html)
 

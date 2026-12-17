@@ -52,7 +52,7 @@ Strabo describes the dark, soft wool of Laodicea’s sheep, income from dyed woo
 
 [foto 2456: F. Akçakoca Akça’s Laodikya, 1937. An example of local writing about the site rather than a contemporary excavation report.]
 
-Laodicea was added to UNESCO’s Tentative List in 2013. This is distinct from an inscription on the World Heritage List. Its northern and western theatres are separate buildings; the restored Western Theatre hosted the opening of an archaeological symposium in May 2022. [Source 1](https://whc.unesco.org/en/list/485/) · [Source 2](https://whc.unesco.org/en/tentativelists/5823/) · [Source 9](https://dergipark.org.tr/tr/pub/collan/article/919804) · [Source 38](https://haber.pau.edu.tr/haber/42nci-uluslararasi-kazi-arastirma-ve-arkeometri-sempozyumu-basladi)
+Laodicea was added to UNESCO’s Tentative List in 2013. This is distinct from an inscription on the World Heritage List. Its northern and western theatres are separate buildings; the restored Western Theatre reopened with a concert during the 42nd International Symposium of Excavations, Surveys and Archaeometry in May 2022. [Source 1](https://whc.unesco.org/en/list/485/) · [Source 2](https://whc.unesco.org/en/tentativelists/5823/) · [Source 9](https://dergipark.org.tr/tr/pub/collan/article/919804) · [Source 38](https://haber.pau.edu.tr/haber/42nci-uluslararasi-kazi-arastirma-ve-arkeometri-sempozyumu-basladi)
 
 - [Western Theatre, 2021 (Basak, Wikimedia Commons, CC0)](https://commons.wikimedia.org/wiki/File:Laodicea,_Western_Theatre,_2021.jpg)
 

@@ -32,7 +32,7 @@ Industrialist Esat Sivri and Cengiz Bektaş watched the work as children. Archit
 
 ## 2. The demolition proposal
 
-The land next to the provincial government building was earmarked for an archaeology museum. On 22 September 2012, businessman Ahmet Nazif Zorlu and the Ministry of Culture and Tourism signed a protocol at Laodicea. Architect Kayhan Çakanel’s plan was for a 14,000-square-metre Zorlu Denizli Archaeology Museum behind the government building. The workshops were to be demolished to make room, but the museum was never built. The Aydın Regional Board for the Conservation of Cultural Assets lifted the workshops’ listing in 2010, citing a lack of historical value and opening the way to demolition. Other school buildings were demolished over time.
+The land next to the provincial government building was earmarked for an archaeology museum. On 22 September 2012, businessman Ahmet Nazif Zorlu and the Ministry of Culture and Tourism signed a protocol at Laodicea. Architect Kayhan Çakanel’s plan was for a 14,000-square-metre Zorlu Denizli Archaeology Museum behind the government building. The workshops were to be demolished to make room, but the museum was never built. The Aydın Regional Board for the Conservation of Cultural Assets had earlier decided to protect the buildings; in December 2013 it cancelled that decision, finding they did not qualify as cultural property, and opened the way to demolition. Other school buildings were demolished over time.
 
 [foto geniş 0798: The entrance gate of the demolished Industrial Vocational High School, 1986.]
 
@@ -42,7 +42,7 @@ While the case was pending, the buildings were left unattended. Seval Uysal desc
 
 - **31 January 2014:** The Chamber of Architects filed a case with Denizli Administrative Court to stop the demolition.
 - **6 February 2014:** The court stayed execution of the demolition decision. There were two expert site inspections and five separate stays during the case.
-- **18 September 2015:** The court ruled that the buildings should be listed and protected. Their architecture and earthquake resistance were among the reasons cited. The ruling was reported in early 2016.
+- **18 September 2015:** The court ruled that the buildings should be listed and protected. Their architecture and earthquake resistance were among the reasons cited. The ruling was reported in October 2015.
 - **2019:** The ruling became final, allowing the workshops to be preserved and adapted as a museum.
 
 ## 4. The City Museum

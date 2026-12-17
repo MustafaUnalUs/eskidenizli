@@ -33,7 +33,7 @@ Baykara's account of Evliya Çelebi's visit around 1671 describes shops inside a
 
 ## Where did the gates lead?
 
-The 1926 survey reproduced by Hüsamettin Ataman records the city as it then stood. The Directorate's account dates its 1:200 drawing of Kaleiçi to between 1926 and the 1930s. The inner fortress measured about 280 by 160 metres; a single row of shops is described adjoining the wall on the outside of the southern edge. Buildings inside were not drawn, which does not mean the bazaar's interior was empty. [Source 2](https://denizli.ktb.gov.tr/TR-211826/tarihi-pazar-yerleri.html) [Source 6](https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizlinin-1926-tarihli-sehir-plani/)
+The 1926 survey reproduced by Hüsamettin Ataman records the city as it then stood. The Directorate's account dates its 1:200 drawing of Kaleiçi to between 1926 and the 1930s. The inner fortress measured about 280 by 160 metres; a single row of shops is described adjoining the wall on every side except the south. Buildings inside were not drawn, which does not mean the bazaar's interior was empty. [Source 2](https://denizli.ktb.gov.tr/TR-211826/tarihi-pazar-yerleri.html) [Source 6](https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizlinin-1926-tarihli-sehir-plani/)
 
 - **Bayramyeri Gate:** The southern entrance, near Tuhafiyeciler, Başbanbaşı, Hasırcılar and Yemişçiler. [Source 2](https://denizli.ktb.gov.tr/TR-211826/tarihi-pazar-yerleri.html)
 - **Dörtçeşme Gate:** Approached from Sarayköy Caddesi outside the walls. The Women's Market, Keten Pazarı and Bostanpazar Sokağı are described nearby. [Source 2](https://denizli.ktb.gov.tr/TR-211826/tarihi-pazar-yerleri.html)
@@ -90,7 +90,7 @@ On April 23 the same paper announced that the square would be paved. The report 
 
 ## Street names and working trades
 
-In their 2018 field study, Erdoğan and Çorbacıoğlu Akay recorded metalworking shops along Bakırcılar Caddesi and Çilingir Sokak, a shoemaking workshop on Sarduvan Sokak, and jewellers around the square and on 486 Sokak. Steps negotiated slopes in parts of the bazaar, and shopkeepers hung cloth canopies over narrow streets. These are observations from 2018, not a list of 1930s street uses or a 2026 business census. [Source 7](https://dergipark.org.tr/tr/pub/kent/article/440953)
+In their 2018 field study, Erdoğan and Çorbacıoğlu Akay recorded metalworking shops along Bakırcılar Caddesi and Çilingir Sokak, a shoemaking workshop on Şadırvan Sokak, and jewellers around the square and on 486 Sokak. Steps negotiated slopes in parts of the bazaar, and shopkeepers hung cloth canopies over narrow streets. These are observations from 2018, not a list of 1930s street uses or a 2026 business census. [Source 7](https://dergipark.org.tr/tr/pub/kent/article/440953)
 
 Gül Aktaş and Simge Hayal's 2025 study draws on in-depth interviews with 20 people in the Blacksmiths' Bazaar. Mass production put pressure on income from handwork, while training apprentices and journeymen became more difficult. Twenty interviews do not speak for all of Kaleiçi, but show that preserving a trade takes more than keeping a shop name: there must be a bench where the next person can learn the work. [Source 12](https://dergipark.org.tr/tr/pub/pausbed/article/1560871)
 
@@ -113,7 +113,7 @@ Page 5 of Lütfü Müftüler's 1947 *Millî Mücadelede Denizli Heyet-i Milliyes
 [foto 3322: Bayramyeri, catalogued as the foundations of Belediye İşhanı. Hasan Gönüllü Archive, 1974–1980.]
 [foto 0349: Construction of Babadağlılar İşhanı, dated 1973–1974 by Eski Denizli. This was not Belediye İşhanı.]
 
-The wide view no. 3322 and the tighter no. 0057 show the same foundation area, roofline and vehicles in the foreground. They are not independent evidence of two construction projects. No. 0057 mentions an earlier inn on the site, but the two views were taken after foundation work had started and prove neither the inn's name nor its demolition date. [Source 1](https://eskidenizli.com/mekan/bayramyeri/) [Source 8](https://eskidenizli.com/foto/3325/) [Source 18](https://eskidenizli.com/arastirma/hoyratca-yasanan-sehir/)
+The wide view no. 3322 and the tighter no. 0057 show the same foundation area, roofline and vehicles in the foreground. They are not independent evidence of two construction projects. No. 0057 mentions an earlier inn on the site, but the two views were taken after foundation work had started and prove neither the inn's name nor its demolition date. [Source 1](https://eskidenizli.com/mekan/bayramyeri/) [Source 8](https://eskidenizli.com/foto/3325/) [Source 18](/en/research/hoyratca-yasanan-sehir/)
 
 Necmi Özdemir describes several municipal premises around Bayramyeri, a later move into the former People's House next to Gazi Primary School and separately the rented premises used in Bayramyeri after 1976. Nida Alkın and Melih Birik report a move to Çınar Square in 1983 after the service building suffered earthquake damage. The building mentioned in 1919, the earthquake-damaged municipal building, the 1970s Belediye İşhanı and the present service building should not be conflated. [Source 17](https://dergi.csavakfi.org.tr/sayilar/sayi34/files/assets/common/downloads/publication.pdf#page=27) [Source 20](https://doi.org/10.59215/tasarimkuram.dtj432)
 
@@ -219,7 +219,7 @@ The 2021 annual report documents a separate street rehabilitation and canopy pro
 
 - [17. Necmi Özdemir, “Belediye Eski Çalışanının Anılarından: Denizli Belediye Hizmet Binaları”, Geçmişten Günümüze Denizli, sayı 34, s. 24 vd.](https://dergi.csavakfi.org.tr/sayilar/sayi34/files/assets/common/downloads/publication.pdf#page=27)
 
-- [18. Eski Denizli, “Hoyratça yaşanan bir şehir”. Kaleiçi yıkım fotoğrafları, 0057 ve arşivde açık kalan bina kimlikleri.](https://eskidenizli.com/arastirma/hoyratca-yasanan-sehir/)
+- [18. Eski Denizli, “A City Treated Carelessly”: Kaleiçi demolition photographs, no. 0057, and building identifications still open in the archive.](/en/research/hoyratca-yasanan-sehir/)
 
 - [19. Denizli Belediyesi, “Bayramyeri”, 13 Şubat 2007. Geçici traverten zemin ve iki halle beraber ele alınan proje.](https://www.denizli.bel.tr/Default.aspx?id=10836&k=haber-detay)
 

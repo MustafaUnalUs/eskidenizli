@@ -7,7 +7,7 @@ In old photographs, houses in Denizli appear white and mosques grey. Yet the cit
 
 ## 1. Why photographs can be misleading
 
-Black-and-white film translates colours into shades of grey. Blue may register almost white and pale yellow as light grey, so a house painted indigo or straw yellow can appear to have been whitewashed. The same problem occurs in our photographs of [Tabakhane Mosque](/arastirma/tabakhane-camii/): the decoration is visible, but its colours cannot be read from the images.
+Black-and-white film translates colours into shades of grey. Blue may register almost white and pale yellow as light grey, so a house painted indigo or straw yellow can appear to have been whitewashed. The same problem occurs in our photographs of [Tabakhane Mosque](/en/research/tabakhane-camii/): the decoration is visible, but its colours cannot be read from the images.
 
 ## 2. Straw-yellow and indigo houses
 

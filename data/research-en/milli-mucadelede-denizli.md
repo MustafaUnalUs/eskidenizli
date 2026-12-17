@@ -136,7 +136,7 @@ A parliamentary speech, a commission report, official correspondence, and a cour
 
 ## Memoirs do not share a single vantage point
 
-Müftüler’s 1947 book centers on Denizli’s National Committee. Its reproduced documents and account of the committee’s inner workings make it valuable, but not every page is a contemporary record. In his survey of written sources, Umut Karabulut also treats Denizli High School teacher Talip Tütenk’s 1949 work as an early local history. [Source 2](https://eskidenizli.com/kitaplik/denizli-heyeti-milliyesi/) · [Source 24](https://makale.isam.org.tr/server/api/core/bitstreams/4240c75f-b728-4b61-8477-4ebcfd124119/content)
+Müftüler’s 1947 book centers on Denizli’s National Committee. Its reproduced documents and account of the committee’s inner workings make it valuable, but not every page is a contemporary record. In his survey of written sources, Umut Karabulut also treats Denizli High School teacher Ahmet Akif Tütenk’s 1949 work as an early local history. [Source 2](https://eskidenizli.com/kitaplik/denizli-heyeti-milliyesi/) · [Source 24](https://makale.isam.org.tr/server/api/core/bitstreams/4240c75f-b728-4b61-8477-4ebcfd124119/content)
 
 Colonel Şefik’s contemporary report and later memoir should be read separately. The 1955 account by Ahmet Süreyya Örgeevren, writing under the name Sındırgılı Süreyya, says he was not in Denizli when the incident occurred. His description of it is not an eyewitness account. Bayraktar’s later local interviews add another layer: who in the city remembered which account. [Source 14](https://dergipark.org.tr/tr/pub/aamd/article/756944) · [Source 16](https://dergipark.org.tr/tr/pub/sbe/article/247967) · [Source 19](https://www.ataturkansiklopedisi.gov.tr/detay/1050/Albay-Mehmet-%C5%9Eefik-Aker-%281877/1888-1964%29-) · [Source 20](https://kutuphane.ttk.gov.tr/details?id=424583&materialType=KT&query=Denizli+%28T%C3%BCrkiye%29__Tarih.)
 
@@ -167,13 +167,13 @@ The convention signed at Lausanne on 30 January 1923 established a new interstat
 
 ## Sources
 
-- [1. Nuri Köstüklü, “Millî Mücadele Döneminde Denizli”, Millî Mücadelenin Yerel Tarihi 1918–1923, c. 2, TÜBA, 2023; özellikle pp. 7–13, 19–20, 35–36 ve 45–52.](https://tuba.gov.tr/files/yayinlar/tarih-serisi/TUBA-978-625-8352-64-1_ch01.pdf)
+- [1. Nuri Köstüklü, “Millî Mücadele Döneminde Denizli”, Millî Mücadelenin Yerel Tarihi 1918–1923, vol. 2, TÜBA, 2023; especially pp. 7–13, 19–20, 35–36 and 45–52.](https://tuba.gov.tr/files/yayinlar/tarih-serisi/TUBA-978-625-8352-64-1_ch01.pdf)
 
 - [2. Lütfü Müftüler, Millî Mücadelede (Aydın Cephesinin Kurucusu) Denizli Heyeti Milliyesi, Balıkesir: Türkdili Basımevi, 1947. Eski Denizli copy.](https://eskidenizli.com/kitaplik/denizli-heyeti-milliyesi/)
 
-- [3. Denizli İl Millî Eğitim Müdürlüğü, Okulum Denizli, lise materyali; Bayramyeri mitingi etkinliği, PDF pp. 145.](https://denizli.meb.gov.tr/meb_iys_dosyalar/2019_09/10091531_OKULUM_DENIZLI_LISE_KITAP_.pdf#page=145)
+- [3. Denizli İl Millî Eğitim Müdürlüğü, Okulum Denizli, high-school teaching material; Bayramyeri rally activity, PDF p. 145.](https://denizli.meb.gov.tr/meb_iys_dosyalar/2019_09/10091531_OKULUM_DENIZLI_LISE_KITAP_.pdf#page=145)
 
-- [4. İzmir Müdafaa-i Hukuk-ı Osmaniye Cemiyeti Kongresi adına 20 Mart 1919 telgrafı; TBMM Açık Erişim’de yayımlanan aktarım, PDF pp. 28.](https://acikerisim.tbmm.gov.tr/server/api/core/bitstreams/f9bdfca4-202d-4c8a-adc5-74144a496a6c/content#page=28)
+- [4. Telegram of 20 March 1919 sent on behalf of the İzmir Müdafaa-i Hukuk-ı Osmaniye Cemiyeti Congress; transcription published in the Grand National Assembly open-access repository, PDF p. 28.](https://acikerisim.tbmm.gov.tr/server/api/core/bitstreams/f9bdfca4-202d-4c8a-adc5-74144a496a6c/content#page=28)
 
 - [5. Veysi Akın, “Müftü Ahmet Şükrü (Yavuzyılmaz) (1865–1935)”, Atatürk Ansiklopedisi.](https://ataturkansiklopedisi.gov.tr/detay/1790/M%C3%BCft%C3%BC-Ahmet-%C5%9E%C3%BCkr%C3%BC-%28Yavuzy%C4%B1lmaz%29-%281865-1935%29)
 
@@ -181,38 +181,38 @@ The convention signed at Lausanne on 30 January 1923 established a new interstat
 
 - [7. Atatürk Ansiklopedisi, “Kuvâ-yı Millîye”.](https://ataturkansiklopedisi.gov.tr/detay/546/Kuv%C3%A2-y%C4%B1-Mill%C3%AEye)
 
-- [8. Denizli İl Kültür ve Turizm Müdürlüğü, “Tarihçe”; Denizli Heyet-i Milliyesi ve Millî Mücadele.](https://denizli.ktb.gov.tr/TR-211720/tarihce.html)
+- [8. Denizli İl Kültür ve Turizm Müdürlüğü, “Tarihçe”; the Denizli National Committee and the War of Independence.](https://denizli.ktb.gov.tr/TR-211720/tarihce.html)
 
-- [9. Günver Güneş ve Müslime Güneş, “Heyet-i Milliye’den Heyet-i Merkeziyeye Sivil Temelli Direniş; Nazilli Kongreleri”, Belgi 2/18 (2019), pp. 1255–1280.](https://dergipark.org.tr/tr/pub/belgi/article/559464)
+- [9. Günver Güneş and Müslime Güneş, “Heyet-i Milliye’den Heyet-i Merkeziyeye Sivil Temelli Direniş; Nazilli Kongreleri”, Belgi 2/18 (2019), pp. 1255–1280.](https://dergipark.org.tr/tr/pub/belgi/article/559464)
 
-- [10. Hilâl-i Ahmer, TBMM’nin Teşkilinden Sakarya Zaferi’ne Kadar İcraat Raporu, haz. İsmail Hacıfettahoğlu; Denizli dispanseri ve cetvelleri.](https://www.kizilay.org.tr/Upload/Dosya/1319010444_MM_hilali_ahmer.pdf)
+- [10. Hilâl-i Ahmer, TBMM’nin Teşkilinden Sakarya Zaferi’ne Kadar İcraat Raporu, ed. İsmail Hacıfettahoğlu; the Denizli dispensary and its tables.](https://www.kizilay.org.tr/Upload/Dosya/1319010444_MM_hilali_ahmer.pdf)
 
 - [11. Atatürk Ansiklopedisi, “Yusuf (Başkaya) Bey (1879–1945)”.](https://ataturkansiklopedisi.gov.tr/detay/1903/Yusuf-%28Ba%C5%9Fkaya%29-Bey-%281879-1945%29)
 
-- [12. Veysi Akın, Sarayköy Heyet-i Milliyesi ve Millî Mücadele’de Sarayköy, ATAM, 2009. Turkish Historical Society catalogue entry; yardım kayıtları için ayrıca [01].](https://kutuphane.ttk.gov.tr/details?id=849090&materialType=KT&query=Milli+M%C3%BCcadele.)
+- [12. Veysi Akın, Sarayköy Heyet-i Milliyesi ve Millî Mücadele’de Sarayköy, ATAM, 2009. Turkish Historical Society catalogue entry; for relief records see also Source 1, p. 20 (Akın, pp. 110–123).](https://kutuphane.ttk.gov.tr/details?id=849090&materialType=KT&query=Milli+M%C3%BCcadele.)
 
-- [13. Denizli Devlet Hastanesi, “Tarihçemiz”; Menzil Hastanesi ve Memleket Hastanesi.](https://denizlidh.saglik.gov.tr/TR-637261/tarihcemiz.html)
+- [13. Denizli Devlet Hastanesi, “Tarihçemiz”; the Menzil Hospital and the Memleket Hospital.](https://denizlidh.saglik.gov.tr/TR-637261/tarihcemiz.html)
 
 - [14. Bayram Bayraktar, “Milli Mücadele’de Denizli Olayı”, Atatürk Araştırma Merkezi Dergisi 8/22 (1991), pp. 141–154.](https://dergipark.org.tr/tr/pub/aamd/article/756944)
 
-- [15. TBMM Zabıt Ceridesi, Dönem I, c. 3, 48. birleşim, 14 Ağustos 1920, pp. 222–223 ve 227–228. Contemporary parliamentary record.](https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d01/c003/tbmm01003048.pdf#page=23)
+- [15. TBMM Zabıt Ceridesi, Term I, vol. 3, 48th sitting, 14 August 1920, pp. 222–223 and 227–228. Contemporary parliamentary record.](https://www5.tbmm.gov.tr/tutanaklar/TUTANAK/TBMM/d01/c003/tbmm01003048.pdf#page=23)
 
 - [16. Bilal Yıldız, “Yeni Belgeler ve Çalışmalar Işığında Denizli Vak’ası”, SDÜ Sosyal Bilimler Enstitüsü Dergisi 18 (2013), pp. 157–181.](https://dergipark.org.tr/tr/pub/sbe/article/247967)
 
-- [17. Bilal Yıldız, Denizli Sancağında Gayrimüslimler (1876–1923), Süleyman Demirel Üniversitesi, doktora tezi; açık erişim kaydı.](https://acikerisim.sdu.edu.tr/handle/123456789/32885)
+- [17. Bilal Yıldız, Denizli Sancağında Gayrimüslimler (1876–1923), Süleyman Demirel University, doctoral thesis; open-access record.](https://acikerisim.sdu.edu.tr/handle/123456789/32885)
 
-- [18. Türkiye–Yunanistan Nüfus Mübadelesi Sözleşmesi ve Protokolü, Lozan, 30 Ocak 1923. Milletler Cemiyeti Antlaşmalar Dizisi, c. 32, no. 807.](https://treaties.un.org/doc/Publication/UNTS/LON/Volume%2032/v32.pdf#page=77)
+- [18. Convention and Protocol concerning the Exchange of Greek and Turkish Populations, Lausanne, 30 January 1923. League of Nations Treaty Series, vol. 32, no. 807.](https://treaties.un.org/doc/Publication/UNTS/LON/Volume%2032/v32.pdf#page=77)
 
-- [19. Atatürk Ansiklopedisi, “Albay Mehmet Şefik Aker”; biyografi ve hatıra yayımı bilgileri.](https://www.ataturkansiklopedisi.gov.tr/detay/1050/Albay-Mehmet-%C5%9Eefik-Aker-%281877/1888-1964%29-)
+- [19. Atatürk Ansiklopedisi, “Albay Mehmet Şefik Aker”; biography and details of his published memoirs.](https://www.ataturkansiklopedisi.gov.tr/detay/1050/Albay-Mehmet-%C5%9Eefik-Aker-%281877/1888-1964%29-)
 
 - [20. Sındırgılı Süreyya (Ahmet Süreyya Örgeevren), Denizli Vak’ası ve Demirci Mehmet Efe, İstanbul: Sel, 1955. Turkish Historical Society catalogue entry.](https://kutuphane.ttk.gov.tr/details?id=424583&materialType=KT&query=Denizli+%28T%C3%BCrkiye%29__Tarih.)
 
-- [21. Eski Denizli Fotoğraf Arşivi, Bayramyeri, kayıt 0319. Diğer görseller kendi kayıtlarına bağlıdır.](https://eskidenizli.com/foto/0319/)
+- [21. Eski Denizli Photo Archive, Bayramyeri, record 0319. Other images link to their own records.](https://eskidenizli.com/foto/0319/)
 
-- [22. Türk Parlamento Tarihi, TBMM I. Dönem, “Mazhar Germen”, Aydın milletvekilleri, PDF pp. 98.](https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/Dosya/e0e0cc32-ce4b-47b5-b086-01866e9384f8.pdf#page=98)
+- [22. Türk Parlamento Tarihi, Grand National Assembly Term I, “Mazhar Germen”, Aydın deputies, PDF p. 98.](https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/Dosya/e0e0cc32-ce4b-47b5-b086-01866e9384f8.pdf#page=98)
 
 - [23. Atatürk Ansiklopedisi, “Mazhar Müfit Kansu (1873–1948)”.](https://ataturkansiklopedisi.gov.tr/detay/266/Mazhar-M%C3%BCfit-Kansu-%281873-1948%29)
 
 - [24. Umut Karabulut, “Millî Mücadele’de Denizli Şehri: Yazılı Kaynaklar Üzerine Bir Değerlendirme”.](https://makale.isam.org.tr/server/api/core/bitstreams/4240c75f-b728-4b61-8477-4ebcfd124119/content)
 
-- [25. Denizli İl Kültür ve Turizm Müdürlüğü, “Kronoloji”; Buldan kaydı.](https://denizli.ktb.gov.tr/TR-211721/kronoloji.html)
+- [25. Denizli İl Kültür ve Turizm Müdürlüğü, “Kronoloji”; Buldan entry.](https://denizli.ktb.gov.tr/TR-211721/kronoloji.html)

@@ -58,8 +58,8 @@ In Mustafa Ünal’s assessment, local authorities were not the only actors. Own
 - **1960s–1970s:** Much of old Kaleiçi disappeared, including its fountain and the historic inn beneath the site of the municipal commercial block.
 - **1970s:** The building constructed in 1933 as a Halkevi (People’s House), later used as the town hall, was demolished. Atatürk Park now occupies its site. The first government house, built in 1884 where Cumhuriyet Park now stands, was also demolished in this decade.
 - **1980s:** The Meserret coffeehouse and hotel in Delikliçınar were demolished.
-- **After 1983:** The [Çaybaşı houses](/arastirma/caybasi/) were demolished despite an expert report recommending preservation.
-- **2002:** The old [Ulu Cami](/arastirma/ulu-cami/) was demolished in June. A municipal decision to demolish it had been taken in 1986.
+- **After 1983:** The [Çaybaşı houses](/en/research/caybasi/) were demolished despite an expert report recommending preservation.
+- **2002:** The old [Ulu Cami](/en/research/ulu-cami/) was demolished in June. A municipal decision to demolish it had been taken in 1986.
 - **18 June 2010:** The Girls’ Vocational High School was demolished in work that began at night. The Denizli branch of the Chamber of Electrical Engineers filed a complaint with prosecutors.
 - **2011:** The Vakıflar student residence was demolished.
 - **2019:** The Special Provincial Administration commercial block was demolished, bringing the Germiyanoğulları Bathhouse back into view.
@@ -77,7 +77,7 @@ The streets around the provincial government building were once a school distric
 
 In 2015, the proposed transfer of the historic Denizli High School building, known as Koca Mektep, to the municipality drew protests from former pupils. The Industrial Vocational High School also lost its main buildings. The provincial government moved into its new premises on 7 May 2013.
 
-What stands on the school site now, in Mustafa Ünal’s view, has little to do with the city it replaced. The stone workshops survived after legal action by the Chamber of Architects. They now house the [Denizli City Museum (in Turkish)](/arastirma/tas-atolyeler/).
+What stands on the school site now, in Mustafa Ünal’s view, has little to do with the city it replaced. The stone workshops survived after legal action by the Chamber of Architects. They now house the [Denizli City Museum (in Turkish)](/en/research/tas-atolyeler/).
 
 [foto geniş 0529: The Arts School on the right; opposite is the now-demolished Special Provincial Administration commercial block.]
 
@@ -106,7 +106,6 @@ The photographs in this archive document a city that no longer exists in the sam
 - A morphological analysis of historic Kaleiçi, Denizli. Pamukkale University repository | https://gcris.pau.edu.tr/bitstream/11499/25994/2/Tarihi%20%c3%87evrede%20Morfolojik%20Analiz%3b%20Kalei%c3%a7i%2c%20Denizli%20%c3%96rne%c4%9fi.pdf
 - Denizli’s historic Kaleiçi Bazaar. Haber Kaos | https://www.haberkaos.com/denizlinin-tarihi-pazar-yeri-kaleici-carsisi/
 - Permission for demolition of the Kaleiçi covered market building. Denizli 24 Haber | https://www.denizli24haber.com/denizli/denizlide-kaleici-kapali-pazar-yeri-yikiliyor-izin-cikti/75894
-- Demolition of the Special Provincial Administration commercial block. Denizli 24 Haber | https://denizli24haber.com/denizli/denizlide-yillarca-hizmet-veren-bina-yikiliyor/78950
 - Economic development and migration: Denizli as a case study | https://www.researchgate.net/publication/338383198_Ekonomik_Gelismisligin_Gocler_Uzerindeki_Etkisi_Denizli_Ornegi
 - Ege Coğrafya Dergisi, volume 27, issue 2 (2018) | https://dergipark.org.tr/en/download/article-file/600635
 - Changes in Denizli’s urban space. Arkitera | https://www.arkitera.com/gorus/denizli-kentsel-mekaninda-degisim/

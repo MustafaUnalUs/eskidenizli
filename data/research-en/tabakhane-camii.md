@@ -48,7 +48,7 @@ Curved, eyebrow-like arches span the columns. Dotted strips frame the curves, wh
 
 <figure class="ar-foto ar-genis"><img src="/img/arastirma/tb-revak2.jpg" alt="Overall view of the entrance porch" width="1200" height="587" loading="lazy"><figcaption>The full porch, showing painted spandrels, the frieze of small boxes, cypresses on the lower panels and railings. (No. 0426)</figcaption></figure>
 
-Vases of flowers, cypresses and bands that create an illusion of depth are typical of eighteenth- and nineteenth-century Anatolian painted mosques. Sources cited below identify about fifteen listed mosques in Denizli with painted decoration. Tabakhane appears to have been an urban example of that tradition. The photographs are black and white, so the colours are unknown. Nor have we found an interior photograph. See also [The Colours Beneath the Black and White](/arastirma/denizlinin-renkleri/) (Turkish original).
+Vases of flowers, cypresses and bands that create an illusion of depth are typical of eighteenth- and nineteenth-century Anatolian painted mosques. Sources cited below identify about fifteen listed mosques in Denizli with painted decoration. Tabakhane appears to have been an urban example of that tradition. The photographs are black and white, so the colours are unknown. Nor have we found an interior photograph. See also [The Colours Beneath the Black and White](/en/research/denizlinin-renkleri/) (Turkish original).
 
 ## Fevzi Çakmak at the museum entrance, 1938
 

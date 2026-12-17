@@ -20,7 +20,7 @@ Near the old municipal building, Ali Kul ran **Nur Cinema** in the Cillov garden
 
 ## One newspaper, four films
 
-The listings reproduced from the 4 July 1969 issue of *Denizli* show *Asi Kılıbık* at Yeni Cinema, *Garibin Mezarını Taştan Oyun* at Işık, *Komandolar Geliyor* at Cem and *Cango’nun İntikamı* at Nur. That one page shows what someone choosing a film in the city had to pick from that day. A table reproduced from the 1973 Denizli provincial yearbook records **eight outdoor and sixteen indoor cinemas in central Denizli in 1972**. [Haytoğlu and Akoğlu, pp. 1103–1104](https://dergipark.org.tr/tr/download/article-file/1593867#page=18)
+The listings reproduced from the 4 July 1969 issue of *Denizli* show *Asi Kılıbık* at Yeni Cinema, *Garibin Mezarını Taştan Oyun* at Işık, *Komandolar Geliyor* at Cem and *Cango’nun İntikamı* at Nur. That one page shows what someone choosing a film in the city had to pick from that day. A table reproduced from the 1973 Denizli provincial yearbook records **eight outdoor and sixteen indoor cinemas in central Denizli in 1972**. [Haytoğlu and Akoğlu, pp. 1104–1105](https://dergipark.org.tr/tr/download/article-file/1593867#page=18)
 
 ## Zafer soda at intermission
 
@@ -38,7 +38,7 @@ If you have a ticket, a programme listing or a photograph outside a cinema, you 
 
 ## Sources
 
-- [Ercan Haytoğlu and Funda Akoğlu, “A Look at Entertainment in Denizli during the Republican Period,” 2021, pp. 1103–1104](https://dergipark.org.tr/tr/download/article-file/1593867#page=18)
+- [Ercan Haytoğlu and Funda Akoğlu, “A Look at Entertainment in Denizli during the Republican Period,” 2021, pp. 1104–1105](https://dergipark.org.tr/tr/download/article-file/1593867#page=18)
 - [Gül Özsan, “The story of a factory in Denizli’s local history: Zafer and Yeni Zafer sodas,” issue 25, especially p. 39](https://dergi.csavakfi.org.tr/sayilar/sayi25/files/assets/common/downloads/publication.pdf#page=41)
 - [Mehmet Korkutalp, “Open-Air Cinemas in Denizli,” issue 11, July–September 2006, pp. 77–80 (journal index)](https://dergi.csavakfi.org.tr/indeks/Konular.pdf#page=4)
 - [Eski Denizli photo archive, cinemas collection](/carsi-ve-esnaf/)
