@@ -42,7 +42,8 @@ def build(H):
 {kitaplik.hatirla_tanitim(english=True)}
 <section class="bolum arastirma" aria-label="Historic books"><h2>Historic books and documents</h2>{''.join(sources)}
 <h2 id="kitabimiz">Eski Denizli: the city’s shared memory</h2>
-<p>The archive is preparing a photo book from its collections. For current details, see <a href="/kitaplik/#kitabimiz" hreflang="tr">the original Turkish notice</a>.</p></section>
+<p>The archive is preparing a photo book from its collections. For current details, see <a href="/kitaplik/#kitabimiz" hreflang="tr">the original Turkish notice</a>.</p>
+{kitaplik.ortak_hafiza_kapaklari(english=True)}</section>
 <section class="bolum yayinlar" id="yayinlarimiz" aria-labelledby="yy-b"><div class="yy-bas"><p class="dosya">Our publications</p><h2 id="yy-b">Mustafa Ünal’s books</h2>
 <h3 class="yy-ara" id="kurucumuz">Who is Mustafa Ünal, the founder of Eski Denizli?</h3>
 <p class="yy-bio">Mustafa Ünal was born in 1969 in Balkıca, a village in Tavas. He grew up in Hisar, Alcı and Kelekçi, and lived at the Vakıflar Student Dormitory while attending school in Denizli. In the early 1990s he developed software for a hatchery in Akyurt, Ankara, then founded GAMEKS. He started Acıpayam.com in 2004 and Eski Denizli in 2014. Both projects collect photographs, records and memories from people who know the area firsthand.</p>

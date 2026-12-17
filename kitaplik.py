@@ -125,6 +125,25 @@ def hatirla_tanitim(english=False):
 </div></section>"""
 
 
+def ortak_hafiza_kapaklari(english=False):
+    title = "Eski Denizli: Denizli’nin Ortak Hafızası"
+    captions = ("Front cover", "Back cover") if english else ("Ön kapak", "Arka kapak")
+    covers = (
+        ("/img/kitap-kapak.jpg?v=6", "/img/kitap-kapak-buyuk.jpg?v=1", 579, 819),
+        ("/img/kitap-arka-kapak.jpg?v=1", "/img/kitap-arka-kapak.jpg?v=1", 1158, 1638),
+    )
+    figures = []
+    for (src, full, width, height), caption in zip(covers, captions):
+        alt = f"{title} · {caption}"
+        image = f'<img src="{src}" alt="{alt}" width="{width}" height="{height}" loading="lazy">'
+        if english:
+            control = f'<a class="kitabimiz-kapak" href="{full}">{image}</a>'
+        else:
+            control = f'<button type="button" class="kitabimiz-kapak" data-buyut="{full}" data-no="{caption}" data-ad="{alt}" data-bilgi="Derleyen: Mustafa Ünal · Hazırlanıyor" aria-label="{caption}: büyüt">{image}</button>'
+        figures.append(f'<figure style="margin:0">{control}<figcaption style="margin-top:.45rem;font-size:.85rem;color:var(--soluk)">{caption}</figcaption></figure>')
+    return '<div class="kapak-kutu" data-kapak-dizilimi="ortak-hafiza-alt-alta" style="display:grid;grid-template-columns:minmax(0,1fr);gap:1.15rem">' + "".join(figures) + '</div>'
+
+
 def build(H):
     E, write, layout, MEDYA, nokta = H["E"], H["write"], H["layout"], H["MEDYA"], H["nokta"]
     kartlar = []
@@ -170,7 +189,7 @@ def build(H):
   <p class="giris">Denizli üzerine eski kitaplar, gazeteler ve belgeler; sayfa sayfa, okunur ve aranabilir halde. Elinizde Denizli’yi anlatan eski bir kitap, dergi ya da gazete varsa taratıp ekleyelim.</p>
 </header>
 {hatirla_tanitim()}
-<section class="bolum ust-yok kitabimiz" id="kitabimiz"><div class="kapak-kutu"><button type="button" class="kitabimiz-kapak" data-buyut="/img/kitap-kapak-buyuk.jpg?v=1" data-no="Kitap kapağı" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası" data-bilgi="Derleyen: Mustafa Ünal · Hazırlanıyor" aria-label="Kitap kapağını büyütün"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></button><button type="button" class="arka-kapak-ac" data-buyut="/img/kitap-arka-kapak.jpg?v=1" data-no="Arka kapak" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak" data-bilgi="Derleyen: Mustafa Ünal · Ücretsizdir, satılamaz">Arka kapağı görün</button></div>
+<section class="bolum ust-yok kitabimiz" id="kitabimiz">{ortak_hafiza_kapaklari()}
 <div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2>Eski Denizli: Denizli’nin Ortak Hafızası</h2><p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Ücretsiz dağıtılacak. Derleyen: Mustafa Ünal.</p>
 <p class="hazirlaniyor">Kitap üzerinde çalışma sürüyor; şimdilik yalnız tanıtımı yayımlanıyor. Çıktığında burada ve Eski Denizli sayfasında duyuracağız.</p>
 <p class="dugmeler"><a class="dugme" href="/gonder/">Kitaba fotoğrafınızla katkıda bulunun</a></p></div></section>
