@@ -9,9 +9,9 @@ kisa: Pamukkale’nin Turizm Çağı
 sira: 15
 ---
 
-Pamukkale’nin beyaz yamacı otuz yılı aşkın bir süre hem kentin hafta sonu havuzu hem de turizm afişlerinin yüzü oldu. Bu dosya, beyaz yamacın tepesindeki düzlüğe kurulan motellerin, onları kaldıran kararların ve aradan geçen zamanın belgelerini bir araya getiriyor. Dosyadaki her bilgi bir kaynağa bağlanmıştır; kaynakların çeliştiği yerlerde iki tarih de verilmiş, doğrulanamayan bilgiler ayrıca işaretlenmiştir.
+Pamukkale’nin beyaz yamacı otuz yılı aşkın bir süre hem kentin hafta sonu havuzu hem de turizm afişlerinin yüzü oldu. Yamacın tepesindeki düzlükte moteller ve havuzlar vardı, köyden yukarıya travertenlerin arasından bir yol çıkıyordu. Bu dosyada o yılları; otellerin nasıl kurulduğunu, yamacın nasıl değiştiğini ve otellerin nasıl kaldırıldığını anlatıyoruz.
 
-! Oteller nerede duruyordu?: Kaynaklara göre oteller beyaz teras yamacının üzerinde değil, yamacın tepesindeki düzlükte, Hierapolis’in hemen batısındaydı. Bu düzlük de travertendir ve sit alanının içindedir; havuzlardan taşan su yamaca akıyordu. [Kaynak 4](https://turkiyeturizmansiklopedisi.com/pamukkale-tusan-motel) · [Kaynak 11](https://turkeytravelplanner.com/go/Aegean/Pamukkale/sights/travertines.html)
+! Otellerin yeri: Oteller beyaz teras yamacının üzerinde değil, yamacın tepesindeki düzlükte, Hierapolis’in hemen batısındaydı. Bu düzlük de travertendir ve sit alanının içindedir; havuzlardan taşan su yamaca akıyordu. [Kaynak 4](https://turkiyeturizmansiklopedisi.com/pamukkale-tusan-motel) · [Kaynak 11](https://turkeytravelplanner.com/go/Aegean/Pamukkale/sights/travertines.html)
 
 Hierapolis antik kentinin kendisi bu dosyanın konusu değil; onu [Çürüksu Vadisi’nin Antik Kentleri](/arastirma/curuksu-vadisi-antik-kentleri/) dosyasında anlattık. Burada antik kentin hemen yanında, 1960’lardan 2001’e uzanan modern bir dönemin izini sürüyoruz.
 
@@ -77,7 +77,7 @@ Yamacın kendisi de kullanılan bir alandı. 1980’lerin fotoğraflarında insa
 [foto 1740: 1980’ler. Ziyaretçiler havuz setlerinin içinde.]
 [foto 1789: “Her hafta sonu belediye otobüsüne binip Pamukkale’ye gelip akşama kadar travertenlerde ve belediye havuzlarında güzel vakit geçiren nesillerdik biz.” Arşiv notu.]
 
-! Bir yerel ses: Eski Denizli arşivindeki 1714 numaralı kayıt, sitenin kurucusunun “Anılarımdaki Beyazlık” başlıklı yazısı. 1980’lerin hafta sonlarını ve sonraki yıllarda giriş ücretleri üzerine yapılan tartışmayı anlatır. Bir tanıklık ve görüş metnidir; burada dönemin nasıl hatırlandığına örnek olarak anıyoruz. [Kaynak 12](https://eskidenizli.com/foto/1714/)
+! Bir yerel ses: Eski Denizli arşivindeki 1714 numaralı kayıt, Mustafa Ünal’ın “Anılarımdaki Beyazlık” başlıklı köşe yazısıdır. Yazı 23 Eylül 2014 tarihlidir; Temmuz 2017’de yazarın eklediği bir notla Eski Denizli sayfasında yeniden paylaşılmıştır. 1980’lerde Pamukkale’de geçen hafta sonlarını ve sonraki yıllarda giriş ücretleri üzerine yapılan tartışmayı anlatır. Bir tanıklık ve görüş metnidir; burada dönemin nasıl hatırlandığına örnek olarak anıyoruz. [Kaynak 12](https://eskidenizli.com/foto/1714/)
 
 ## Birinci yol: köyden travertenleri yararak platoya çıkan yol
 
@@ -242,7 +242,7 @@ Konaklama aşağıya, Pamukkale kasabasına ve Karahayıt’a indi. Yamacın üs
 
 - [11. Turkey Travel Planner, “Pamukkale Travertines”: 1970’lerdeki yol ve platodaki moteller.](https://turkeytravelplanner.com/go/Aegean/Pamukkale/sights/travertines.html)
 
-- [12. Eski Denizli arşivi, kayıt 1714: “Anılarımdaki Beyazlık”.](https://eskidenizli.com/foto/1714/)
+- [12. Mustafa Ünal, “Anılarımdaki Beyazlık”, köşe yazısı, 23 Eylül 2014. Eski Denizli arşivi, kayıt 1714.](https://eskidenizli.com/foto/1714/)
 
 - [13. Ş. Şimşek, G. Günay, H. Elhatip, M. Ekmekçi, “Environmental protection of geothermal waters and travertines at Pamukkale, Turkey”, Geothermics 29, 2000, s. 557–572.](https://doi.org/10.1016/s0375-6505%2800%2900022-5)
 

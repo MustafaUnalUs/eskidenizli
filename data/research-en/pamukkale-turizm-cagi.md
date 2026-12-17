@@ -2,11 +2,11 @@ baslik: Hotels on the Travertine Plateau: Pamukkale’s Tourism Era
 vurgu: Hotels on the Travertine Plateau
 aciklama: Motels and pools built on the Pamukkale travertine plateau from the 1960s, the 1988 UNESCO listing, the 1990 protection area, the demolitions of 1997–2001 and today’s visitor pressure.
 ---
-For more than three decades the white slope at Pamukkale was both Denizli’s weekend pool and the face of Turkey’s tourism posters. This file brings together the records of the motels built on the plateau above the white slope, the decisions that removed them, and what came after. This is an edited English edition of Research File No. 15; the fuller Turkish original is linked on this page.
+For more than three decades the white slope at Pamukkale was both Denizli’s weekend pool and the face of Turkey’s tourism posters. Motels and pools stood on the flat ground at the top of the slope, and a road climbed from the village through the travertines. This file tells the story of those years: how the hotels were built, how the slope changed and how the hotels were removed. This is an edited English edition of Research File No. 15; the fuller Turkish original is linked on this page.
 
 The ancient city of Hierapolis itself is covered in [Ancient Cities of the Çürüksu Valley](/en/research/curuksu-vadisi-antik-kentleri/). Here we follow a modern period beside it, from the 1960s to 2001.
 
-! Where the hotels stood: According to the sources, the hotels stood not on the white terraced slope itself but on the flat ground at its top, just west of Hierapolis. That plateau is travertine too and lies within the protected site; water from the pools ran down the slope. [Source 4](https://turkiyeturizmansiklopedisi.com/pamukkale-tusan-motel) · [Source 11](https://turkeytravelplanner.com/go/Aegean/Pamukkale/sights/travertines.html)
+! Where the hotels stood: The hotels stood not on the white terraced slope itself but on the flat ground at its top, just west of Hierapolis. That plateau is travertine too and lies within the protected site; water from the pools ran down the slope. [Source 4](https://turkiyeturizmansiklopedisi.com/pamukkale-tusan-motel) · [Source 11](https://turkeytravelplanner.com/go/Aegean/Pamukkale/sights/travertines.html)
 
 ## Before tourism
 
@@ -46,6 +46,8 @@ For people in Denizli, Pamukkale was a weekend place: a city bus up the hill, mu
 
 [foto 1623: Municipal pool, 1980s.]
 [foto 1774: Poster of the 18th Pamukkale Festival, 1974. Denizli Municipality.]
+
+! A local voice: record 1714 in the Eski Denizli archive is “Anılarımdaki Beyazlık” (The Whiteness in My Memories), a column by Mustafa Ünal dated 23 September 2014 and shared again on the Eski Denizli page in July 2017 with a note he added. It recalls weekends at Pamukkale in the 1980s and the later debate over entry fees. It is a personal account and an opinion piece; we cite it here as an example of how the period is remembered. [Source 26](https://eskidenizli.com/en/photo/1714/)
 
 [foto 1688: 1970s. Souvenirs left under the thermal water to be coated white.]
 
@@ -121,3 +123,5 @@ IUCN’s 2025 assessment rates the site “good with some concerns”. The trave
 - [24. Hürriyet / İHA, South Gate tourism road renewed after 28 years, 11 June 2020.](https://www.hurriyet.com.tr/gundem/dunyaca-unlu-pamukkalenin-turizm-yolu-28-yilin-ardindan-yenilendi-41539083)
 
 - [25. Sabri Polat, “Türkiye’de Traverten Oluşumu, Yayılış Alanı ve Korunması”, Marmara Coğrafya Dergisi 23, January 2011, pp. 389–428 (Pamukkale road on p. 416).](https://dergipark.org.tr/tr/download/article-file/3249)
+
+- [26. Mustafa Ünal, “Anılarımdaki Beyazlık”, column, 23 September 2014. Eski Denizli archive, record 1714.](https://eskidenizli.com/en/photo/1714/)
