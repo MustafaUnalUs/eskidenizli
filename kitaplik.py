@@ -71,7 +71,7 @@ def yayinlar_html(E):
 
 def ana_yayinlar_html():
     return """<section class="ana-blok ana-yayinlar" id="mustafa-unal-kitaplari" aria-labelledby="ana-yayinlar-baslik">
-  <a class="ana-yayin-kart" id="ana-hatirla-sevgili-denizli" href="/kitaplik/#hatirla-sevgili-denizli" style="grid-template-columns:clamp(4.25rem, 10vw, 5rem) minmax(0,1fr);align-items:center;gap:.8rem;padding:.65rem .85rem;width:min(100%,28rem);box-sizing:border-box;margin:0 0 .85rem">
+  <a class="ana-yayin-kart" id="ana-hatirla-sevgili-denizli" href="/kitaplik/#hatirla-ey-denizli" style="grid-template-columns:clamp(4.25rem, 10vw, 5rem) minmax(0,1fr);align-items:center;gap:.8rem;padding:.65rem .85rem;width:min(100%,28rem);box-sizing:border-box;margin:0 0 .85rem">
     <span class="ana-yayin-portre"><img src="/img/hatirla-ey-denizli-on.webp" alt="" width="1029" height="1600" loading="lazy"></span>
     <span class="ana-yayin-metin"><small style="display:block;color:var(--soluk)">Araştırma kitabı · Hazırlanıyor</small>
       <strong lang="tr" style="display:block;font-size:1.08rem;line-height:1.25;margin:.15rem 0">Hatırla Ey Denizli</strong>
@@ -108,7 +108,8 @@ def hatirla_tanitim(english=False):
         summary = "Kaleiçi’nden Goca Mektep’e, yazlık sinemalardan Çürüksu Vadisi’nin antik kentlerine uzanan 15 Eski Denizli araştırma dosyası bu kitapta bir araya geliyor. Fotoğraflar, gazete kupürleri ve tanıklıklar kaynaklarıyla yan yana duruyor. Yeni belgeler bulundukça kitap da büyüyecek."
         state = "Kitap hazırlanıyor. Şimdilik tanıtımını ve kapaklarını paylaşıyoruz."
         cover, back, read, research = "Ön kapak", "Arka kapak", "Araştırma dosyalarını inceleyin", "/arastirma/"
-    return f"""<section class="bolum kitabimiz" id="hatirla-sevgili-denizli" aria-labelledby="hatirla-baslik">
+    return f"""<div id="hatirla-sevgili-denizli" aria-hidden="true"></div>
+<section class="bolum kitabimiz" id="hatirla-ey-denizli" aria-labelledby="hatirla-baslik">
 <div class="kapak-kutu" data-kapak-dizilimi="alt-alta" style="display:grid;grid-template-columns:minmax(0,1fr);gap:1.15rem">
 <figure style="margin:0">
 <a class="kitabimiz-kapak" href="/img/hatirla-ey-denizli-on.webp"><img src="/img/hatirla-ey-denizli-on.webp" alt="{title} · {cover}" width="1029" height="1600" loading="lazy"></a>
