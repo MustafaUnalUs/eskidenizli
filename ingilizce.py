@@ -166,6 +166,7 @@ def about_page(H):
         ("hasan-gonullu-belediye", "Hasan Gönüllü’s municipal album", "Photographs from the mayor’s term, 1974–1980."),
         ("kasikci-ailesi", "The Kaşıkçı family album", "The Kaşıkçı family collection, submitted by Nilgün Kaşıkçı."),
         ("kasap-ismail-albas", "Bizim Kasap", "İsmail Albaş’s private album."),
+        ("gertrude-bell", "Gertrude Bell", "Photographs from the Gertrude Bell Archive, Newcastle University (CC BY-SA 4.0)."),
     )
     data = album_data(H)
     def collection_link(slug):
