@@ -7,7 +7,7 @@ Beside Kaleiçi stood the old Ulu Cami, long regarded as one of Denizli’s olde
 
 ## On the edge of Kaleiçi
 
-The local historian Hüsamettin Ataman dates the Turkish settlement of central Denizli to the early thirteenth century. In his account, the fortress known as Kaleiçi was built or substantially rebuilt between 1236 and 1246, and a market, bathhouse, fountain and mosque developed outside it. Ulu Cami stood in a large courtyard. The Ahi Toman (Duman) lodge and a fountain are said to have occupied the site of present-day Babadağlılar Çarşısı.
+The local historian Hüsamettin Ataman dates the Turkish settlement of central Denizli to the early thirteenth century. In his account, the fortress known as Kaleiçi was built or substantially rebuilt between 1236 and 1246 (institutional histories give 1243–1250; see [Kaleiçi and Bayramyeri](/en/research/kaleici-ve-bayramyeri/)), and a market, bathhouse, fountain and mosque developed outside it. Ulu Cami stood in a large courtyard. The Ahi Toman (Duman) lodge and a fountain are said to have occupied the site of present-day Babadağlılar Çarşısı.
 
 The accounts cited in the Turkish file differ on the date of the mosque. Some local reporting refers to assessments linking it to the Seljuk period; another account associates it with Süleyman Şah of the Germiyanoğulları in 1368. Photographs show an Ottoman Turkish inscription. The surviving records assembled here do not by themselves establish its full reading or show which phase was the first construction.
 
@@ -42,7 +42,7 @@ In its 1950 Denizli issue, the bilingual French–Turkish magazine L’Illustrat
 
 Published accounts describe a municipal decision in 1986 that considered the old mosque too small for Friday and festival prayers and favoured replacing it with a larger one. Ziya Tıkıroğlu was mayor and Necati Bilican was governor. The larger mosque built behind it also took the name Ulu Cami.
 
-One local account attributes a major repair to Topal Ömer’s son Hacı Salih bin Muhammed and places it 24 years after the earthquake it dates to 1896. This is that account’s reading and chronology, not a settled date or a verified full transcription of the inscription. Local reports also disputed whether effective legal protection was in place at demolition. The Turkish file cites published reporting and research; those accounts should not be read as an independently verified account of the mosque’s legal status.
+One local account attributes a major repair to Topal Ömer’s son Hacı Salih bin Muhammed and places it 24 years after the earthquake it dates to 1896. The major earthquake that destroyed Denizli, however, struck on 20 September 1899. This is that account’s reading and chronology, not a settled date or a verified full transcription of the inscription. Local reports also disputed whether effective legal protection was in place at demolition. The Turkish file cites published reporting and research; those accounts should not be read as an independently verified account of the mosque’s legal status.
 
 A source cites municipal correspondence dated March 2002 indicating that the building would be retained as a museum. The foundations authority reportedly wrote that it should not be touched without instructions and later said it had not known about the demolition. Reports say that Mayor Ali Aygören had delegated authority to Deputy Mayor Sait Portakal, who gave the demolition order. The old mosque was demolished on the night of 13–14 June 2002. The minaret was taken down two nights later, and the debris was removed within a week.
 
@@ -60,7 +60,6 @@ A green space now covers the site, with a public toilet below. Readers have call
 
 - Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Denizli Ulu Cami nasıl yıkıldı?” (1 Mayıs 2012) | https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/
 - Dilek Avsan Karaman, Gülçin Pulat Gökmen ve Işıl Uçman, “Denizli Ulu Cami’nin Yıkımını Hafıza ve Kimlik Bağlamında Değerlendirmek”, Ege Mimarlık 122 (2024/2), s. 54–63 | https://www.researchgate.net/publication/380485529_Denizli_Ulu_Cami-nin_Yikimini_Hafiza_ve_Kimlik_Baglaminda_Degerlendirmek
-- Denizli Haber (Kent Belleği), “Denizli Ulu Cami nasıl yıkıldı?” | https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/
 - Denizli24 Haber, “Ulu Cami nasıl yıkıldı?” | https://www.denizli24haber.com/amp/kultur-sanat/Ulu-Cami-Nasil-Yikildi/10185
 - Seval Uysal, “Ulu Camii neden yıkıldı?” (2022) | https://sevaluysal.com/2022/06/03/ulu-camii-neden-yikildi/
 - Denizli Haber, Ali Aygören röportajı: “Ulu Cami’yi yıkmakla hata yaptım” | https://arsiv.denizlihaber.com/ozgun/haftanin-roportaji/eski-denizli-belediye-baskani-ali-aygorenden-tas-binalarin-tartisildigi-bir-ortamda-gecmise-dair-bir-pismanlik-itirafi-geldi-ulu-camiyi-yikmakla-hata-yaptim/

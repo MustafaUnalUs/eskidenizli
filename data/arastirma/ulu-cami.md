@@ -15,7 +15,7 @@ Denizli’de Türklerin ilk yerleştiği Kaleiçi’nin yanı başında, yüzyı
 
 ## 1. Şehrin ilk mührü
 
-Araştırmacı yazar Hüsamettin Ataman’a göre Türklerin Denizli kent merkezine yerleşmesi 13. yüzyıl başlarındadır; Kaleiçi denilen kale 1236–1246 yılları arasında yapılmış ya da baştan esaslı bir onarım görmüştür. Kalenin hemen dışında pazar kurulur, pazarın yanında da bir hamam, bir çeşme ve bir cami yapılırdı: Ulu Cami ve Vakıf Hamamı böyle doğdu. Cami geniş bir avlunun içindeydi; bugünkü Babadağlılar Çarşısı’nın yerinde Ahi Toman (Duman) Tekkesi ve bir çeşme vardı. Eski Denizli okurlarının ve yerel yazarların ortak kanaati, Ulu Cami’nin Türklerin Denizli’deki ilk mührü olduğu yönünde.
+Araştırmacı yazar Hüsamettin Ataman’a göre Türklerin Denizli kent merkezine yerleşmesi 13. yüzyıl başlarındadır; Kaleiçi denilen kale 1236–1246 yılları arasında yapılmış ya da baştan esaslı bir onarım görmüştür; kurum anlatılarında 1243–1250 aralığı da geçer (ayrıntı: [Kaleiçi ve Bayramyeri](/arastirma/kaleici-ve-bayramyeri/)). Kalenin hemen dışında pazar kurulur, pazarın yanında da bir hamam, bir çeşme ve bir cami yapılırdı: Ulu Cami ve Vakıf Hamamı böyle doğdu. Cami geniş bir avlunun içindeydi; bugünkü Babadağlılar Çarşısı’nın yerinde Ahi Toman (Duman) Tekkesi ve bir çeşme vardı. Eski Denizli okurlarının ve yerel yazarların ortak kanaati, Ulu Cami’nin Türklerin Denizli’deki ilk mührü olduğu yönünde.
 
 Caminin yapım tarihi konusunda kaynaklar birbirini tutmuyor. Yerel basında Selçuklu yapısı olduğunu gösteren raporlardan söz ediliyor; bir başka kaynak ise yapıyı 1368’de Germiyanoğlu Süleyman Şah’a bağlıyor. Yıkıldığında camide okunması güç, satırlar halinde Osmanlıca bir kitabe vardı; bu kitabenin bir onarım kaydı olduğu düşünülüyor ama metni henüz okunamadı. Kitabeyi okuyabilen ya da elinde okunmuş metni olan bize yazsın.
 
@@ -53,7 +53,7 @@ Son yıllarına ait fotoğraflarda caminin çevresi tamamen değişmiş: arkası
 Yayımlanmış araştırma ve haberlerin anlattığı sıra şöyle:
 
 - **1986:** Denizli Belediyesi, “Ulu Cami Cuma ve bayram namazları için küçük kalıyor, yıkılıp yerine daha büyük bir cami yapılmalı” diyerek yıkımı uygun bulan bir karar aldı. Ardından eski caminin hemen arkasına büyük bir cami yapıldı ve ona da Ulu Cami adı verildi. (Belediye Başkanı Ziya Tıkıroğlu, Vali Necati Bilican.)
-- **Kitabe:** Caminin kitabesine göre son büyük onarımını, 1896 depreminden 24 yıl sonra, Topal Ömer oğlu Hacı Salih bin Muhammed yaptırmıştı.
+- **Kitabe:** Yerel bir anlatıya göre caminin son büyük onarımını Topal Ömer oğlu Hacı Salih bin Muhammed yaptırmıştı; anlatı bunu 1896’ya tarihlediği bir depremden 24 yıl sonraya koyar. Denizli’yi yıkan büyük deprem ise 20 Eylül 1899’dadır ve kitabenin metni henüz okunamadığı için onarım tarihi doğrulanmış değil.
 - **Koruma kararı yoktu:** Cami için alınmış bir tescil ya da koruma kararı bulunmadığı için Mimarlar Odası’nın ve yerel basının itirazlarının hukuki dayanağı olmadı.
 - **Çelişen yazışmalar:** Bir kaynağa göre belediyenin Mart 2002 tarihli bir yazısında yıkımdan vazgeçilip binanın müze olarak kullanılacağı belirtilmişti. Vakıflar’ın da talimat gelinceye kadar yapıya dokunulmaması yönünde bir yazısı olduğu, yıkımdan haberi olmadığını söylediği aktarılıyor.
 - **Yıkım emri:** Kaynaklara göre Belediye Başkanı Ali Aygören, yetkisini başkan vekili Sait Portakal’a bırakmıştı; yıkım emrini başkan vekili verdi ve işin aynı gece bitirilmesi istendi.
@@ -82,7 +82,6 @@ Elinde belge, fotoğraf ya da hatıra olanlar [bize gönderebilir](/gonder/); ek
 
 - Denizli Haber, Kent Belleği, Hüsamettin Ataman, “Denizli Ulu Cami nasıl yıkıldı?” (1 Mayıs 2012) | https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/
 - Dilek Avsan Karaman, Gülçin Pulat Gökmen ve Işıl Uçman, “Denizli Ulu Cami’nin Yıkımını Hafıza ve Kimlik Bağlamında Değerlendirmek”, Ege Mimarlık 122 (2024/2), s. 54–63 | https://www.researchgate.net/publication/380485529_Denizli_Ulu_Cami-nin_Yikimini_Hafiza_ve_Kimlik_Baglaminda_Degerlendirmek
-- Denizli Haber (Kent Belleği), “Denizli Ulu Cami nasıl yıkıldı?” | https://arsiv.denizlihaber.com/ozgun/kent-bellegi/denizli-ulu-cami-nasil-yikildi/
 - Denizli24 Haber, “Ulu Cami nasıl yıkıldı?” | https://www.denizli24haber.com/amp/kultur-sanat/Ulu-Cami-Nasil-Yikildi/10185
 - Seval Uysal, “Ulu Camii neden yıkıldı?” (2022) | https://sevaluysal.com/2022/06/03/ulu-camii-neden-yikildi/
 - Denizli Haber, Ali Aygören röportajı: “Ulu Cami’yi yıkmakla hata yaptım” | https://arsiv.denizlihaber.com/ozgun/haftanin-roportaji/eski-denizli-belediye-baskani-ali-aygorenden-tas-binalarin-tartisildigi-bir-ortamda-gecmise-dair-bir-pismanlik-itirafi-geldi-ulu-camiyi-yikmakla-hata-yaptim/
