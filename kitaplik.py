@@ -100,18 +100,24 @@ def hatirla_tanitim(english=False):
         credit = "Prepared for publication by Mustafa Ünal"
         summary = "From Kaleiçi and Goca Mektep to open-air cinemas and the ancient cities of the Çürüksu Valley, this book brings together 15 Eski Denizli research files. Photographs, press clippings and firsthand accounts are presented alongside other sources, with room for new evidence as it comes to light."
         state = "The book is still in preparation. This is a preview of the covers and the project."
-        cover, back, read, research = "Front cover", "View the back cover", "Explore the research files", "/en/research/"
+        cover, back, read, research = "Front cover", "Back cover", "Explore the research files", "/en/research/"
     else:
         label = "Araştırma kitabı · Hazırlanıyor"
         subtitle = "Denizli üzerine araştırma dosyaları"
         credit = "Yayına hazırlayan: Mustafa Ünal"
         summary = "Kaleiçi’nden Goca Mektep’e, yazlık sinemalardan Çürüksu Vadisi’nin antik kentlerine uzanan 15 Eski Denizli araştırma dosyası bu kitapta bir araya geliyor. Fotoğraflar, gazete kupürleri ve tanıklıklar kaynaklarıyla yan yana duruyor. Yeni belgeler bulundukça kitap da büyüyecek."
         state = "Kitap hazırlanıyor. Şimdilik tanıtımını ve kapaklarını paylaşıyoruz."
-        cover, back, read, research = "Ön kapak", "Arka kapağı görün", "Araştırma dosyalarını inceleyin", "/arastirma/"
+        cover, back, read, research = "Ön kapak", "Arka kapak", "Araştırma dosyalarını inceleyin", "/arastirma/"
     return f"""<section class="bolum kitabimiz" id="hatirla-sevgili-denizli" aria-labelledby="hatirla-baslik">
-<div class="kapak-kutu">
+<div class="kapak-kutu" data-kapak-dizilimi="alt-alta" style="display:grid;grid-template-columns:minmax(0,1fr);gap:1.15rem">
+<figure style="margin:0">
 <a class="kitabimiz-kapak" href="/img/hatirla-ey-denizli-on.webp"><img src="/img/hatirla-ey-denizli-on.webp" alt="{title} · {cover}" width="1029" height="1600" loading="lazy"></a>
-<a class="arka-kapak-ac" href="/img/hatirla-ey-denizli-arka.webp">{back}</a>
+<figcaption style="margin-top:.45rem;font-size:.85rem;color:var(--soluk)">{cover}</figcaption>
+</figure>
+<figure style="margin:0">
+<a class="kitabimiz-kapak" href="/img/hatirla-ey-denizli-arka.webp"><img src="/img/hatirla-ey-denizli-arka.webp" alt="{title} · {back}" width="1029" height="1600" loading="lazy"></a>
+<figcaption style="margin-top:.45rem;font-size:.85rem;color:var(--soluk)">{back}</figcaption>
+</figure>
 </div><div><p class="dosya">{label}</p><h2 id="hatirla-baslik" lang="tr">{title}</h2>
 <p><strong>{subtitle}</strong><br>{credit}</p>
 <p>{summary}</p><p class="hazirlaniyor">{state}</p>
