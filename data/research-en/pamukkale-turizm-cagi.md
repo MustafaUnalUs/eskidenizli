@@ -1,5 +1,5 @@
-baslik: Hotels on the Travertine Plateau: Pamukkale’s Tourism Era
-vurgu: Hotels on the Travertine Plateau
+baslik: Pamukkale’s Hotels: The Story of How They Were Built and Demolished.
+vurgu: Pamukkale’s Hotels
 aciklama: Motels and pools built on the Pamukkale travertine plateau from the 1960s, the 1988 UNESCO listing, the 1990 protection area, the demolitions of 1997–2001 and today’s visitor pressure.
 ---
 For more than three decades the white slope at Pamukkale was both Denizli’s weekend pool and the face of Turkey’s tourism posters. Motels and pools stood on the flat ground at the top of the slope, and a road climbed from the village through the travertines. This file tells the story of those years: how the hotels were built, how the slope changed and how the hotels were removed. This is an edited English edition of Research File No. 15; the fuller Turkish original is linked on this page.

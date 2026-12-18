@@ -1,11 +1,11 @@
-baslik: Traverten Platosundaki Oteller: Pamukkale’nin Turizm Çağı
-vurgu: Traverten Platosundaki Oteller
+baslik: Pamukkale Otelleri: Bir Kuruluşun ve Yıkılışın Hikâyesi.
+vurgu: Pamukkale Otelleri
 ust: dizin
 kart: 1684
 paylasim: 1684
 ozet: 1960’larda beyaz yamacın tepesindeki düzlüğe, Hierapolis’in yanına motel ve havuzlar yapıldı, travertenler griye döndü, 1988’de UNESCO listesi geldi ve oteller yıkıldı. Belgelerle Pamukkale’nin turizm çağı.
 aciklama: Pamukkale traverten platosundaki Tusan, Koru, Beltes, Mistur ve Pamukkale Motel; 1988 UNESCO kaydı, 1990 Özel Çevre Koruma Bölgesi, otellerin yıkılması ve bugünkü ziyaretçi baskısı.
-kisa: Pamukkale’nin Turizm Çağı
+kisa: Pamukkale Otelleri
 sira: 15
 ---
 
