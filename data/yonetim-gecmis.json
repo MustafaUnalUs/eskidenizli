@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-18T17:10:06.022Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 2742 → No. 2675 birleştirildi",
+  "islemler": [
+   {
+    "tur": "kopya",
+    "alan": "birlestir",
+    "no": "2742",
+    "deger": "2675",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-18T17:09:41.906Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 2601 → No. 2634 birleştirildi",
