@@ -539,6 +539,19 @@ def build_home():
       <p class="gz-araclar"><button type="button" data-gz-paylas>Manşeti paylaş</button><button type="button" data-gz-yazdir>Bu sayıyı yazdır</button><a href="/gecmis-sayilar/">Geçmiş sayılar</a><span class="gz-pdurum" role="status" aria-live="polite"></span></p>
       <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
     </figure>
+    <section id="tanitim-filmi" aria-labelledby="tanitim-baslik">
+      <a class="tanitim-kart" href="/filmler/eski-denizli-tanitim.mp4">
+        <span class="tanitim-kare" aria-hidden="true">
+          <img src="/filmler/eski-denizli-tanitim.jpg" alt="" width="800" height="450" loading="lazy">
+          <span class="tanitim-oynat">▶</span>
+        </span>
+        <span><strong class="tanitim-baslik" id="tanitim-baslik">Eski Denizli’yi 90 saniyede keşfet</strong><small class="tanitim-bilgi">Tanıtım filmini izle · Türkçe seslendirme</small></span>
+      </a>
+      <video class="tanitim-video" aria-labelledby="tanitim-baslik" lang="tr" controls playsinline preload="none" tabindex="0" hidden></video>
+      <p class="tanitim-kunye" hidden><span>Müzik:</span> <a href="https://www.scottbuckley.com.au/library/midsommar/">Midsommar</a> · Scott Buckley · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span>(kısaltıldı ve miksaj yapıldı)</span></p>
+    </section>
+    <style>{(ASSETS / "ana-tanitim.css").read_text(encoding="utf-8")}</style>
+    <script>{(ASSETS / "ana-tanitim.js").read_text(encoding="utf-8")}</script>
     {sehir.dosya_blok({f["no"]: f["id"] for f, a in TEKIL}, MEDYA, E)}
     </div>
     {ana_gecmis_gazeteler(_b)}

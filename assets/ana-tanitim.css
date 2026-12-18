@@ -1,0 +1,13 @@
+#tanitim-filmi { margin: 1.35rem 0; padding: .85rem; border: 1px solid var(--cizgi); background: var(--kagit); }
+#tanitim-filmi .tanitim-kart { display: flex; gap: .85rem; align-items: center; color: inherit; text-decoration: none; }
+#tanitim-filmi .tanitim-kart:hover .tanitim-baslik { text-decoration: underline; }
+#tanitim-filmi .tanitim-kart:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+#tanitim-filmi .tanitim-kare { position: relative; flex: 0 0 min(36%, 148px); aspect-ratio: 16 / 9; overflow: hidden; background: #111c2a; }
+#tanitim-filmi .tanitim-kare img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#tanitim-filmi .tanitim-oynat { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; width: 2.3rem; height: 2.3rem; color: #fff; background: #111c2a; border: 1px solid #fff; font-size: .88rem; }
+#tanitim-filmi .tanitim-baslik { display: block; font-weight: 700; line-height: 1.2; }
+#tanitim-filmi .tanitim-bilgi { display: block; margin-top: .24rem; font-size: .8rem; }
+#tanitim-filmi .tanitim-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111c2a; margin-top: .85rem; }
+#tanitim-filmi [hidden] { display: none; }
+#tanitim-filmi .tanitim-kunye { margin: .45rem 0 0; font-size: .78rem; }
+@media print { #tanitim-filmi { display: none !important; } }

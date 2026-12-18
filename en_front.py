@@ -93,6 +93,9 @@ HED = {key: (title, sub) for key,title,sub in (line.split("|", 2) for line in ""
 1960|Outside the Acıpayam People’s House|1930""".splitlines())}
 
 TEXT = {
+    "Eski Denizli’yi 90 saniyede keşfet": "Discover Eski Denizli in 90 seconds",
+    "Tanıtım filmini izle · Türkçe seslendirme": "Watch the film · Turkish narration",
+    "Müzik:": "Music:", "(kısaltıldı ve miksaj yapıldı)": "(shortened and mixed)",
     "Kuruluşu":"Founded", "2 Kasım":"2 November", "Arşivde":"In the archive", "fotoğraf":"photographs",
     "Denizli’nin ortak hafızası":"Denizli’s shared memory", " · Fotoğraf, hatıra ve havadis":" · Photographs, memories and news",
     "Günün fotoğrafı · ":"Photograph of the day · ", ". Her gün arşivden başka bir fotoğraf manşette.":". A different photograph from the archive makes the front page each day.",
