@@ -168,13 +168,21 @@ def _foto(H):
     return no_f, foto
 
 
+def kart_gorseli(kart, arsiv_yolu):
+    """Araştırma kartı için yerel arşiv varlığı veya fotoğraf numarası."""
+    if re.fullmatch(r"/assets/arastirma/[a-z0-9/_-]+\.(?:jpg|jpeg|webp|png)", kart or ""):
+        return kart
+    return arsiv_yolu(kart)
+
+
 def build_dosya(H, d):
     E, MEDYA = H["E"], H["MEDYA"]
     no_f, foto = _foto(H)
     body = (govde_html(d, foto, E)
             + '<p class="ar-serit"><a href="/arastirma/">Tüm araştırma dosyaları →</a></p>\n</article>')
     og_no = d.get("paylasim") or d.get("kart")
-    og = f"{H['ORIGIN']}{MEDYA}/b/{no_f[og_no]['id']}.jpg" if og_no in no_f else None
+    og_img = kart_gorseli(og_no, lambda n: f"{MEDYA}/b/{no_f[n]['id']}.jpg" if n in no_f else None)
+    og = H["ORIGIN"] + og_img if og_img else None
     alt, en = "", None
     if en_source(d):
         en = en_path(d)
@@ -203,8 +211,9 @@ def OKUMALAR():
 def build_dizin(H):
     E, MEDYA = H["E"], H["MEDYA"]
     no_f = {f["no"]: f for f, a in H["TEKIL"]}
-    kart = "".join(f'<a class="sh-kart ar-kart" href="{u}"><img src="{MEDYA}/k/{no_f[n]["id"]}.webp" alt="" loading="lazy"><b>{E(t)}</b><span>{E(a)}</span></a>'
-                   for u, t, n, a in reversed(DOSYALAR) if n in no_f)
+    kart = "".join(f'<a class="sh-kart ar-kart" href="{u}"><img src="{E(src)}" alt="" loading="lazy"><b>{E(t)}</b><span>{E(a)}</span></a>'
+                   for u, t, n, a in reversed(DOSYALAR)
+                   if (src := kart_gorseli(n, lambda k: f"{MEDYA}/k/{no_f[k]['id']}.webp" if k in no_f else None)))
     okuma = "".join(f'<h3>{E(b)}</h3><ul>' + "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(t)}</a></li>' for t, u in L) + "</ul>" for b, L in OKUMALAR() if L)
     body = f"""<header class="sayfa-bas"><p class="dosya">Şehrin hafızası</p><h1>Araştırma <em>dosyaları</em></h1>
 <p class="giris">Kaybolan yapıların ve değişen sokakların hikâyesi; arşivdeki fotoğraflar, devlet belgeleri ve yayımlanmış kaynaklarla.</p></header>
@@ -244,8 +253,8 @@ def build_en_dizin(H, docs, en_docs):
         ad = d["ad"]
         translated = en_docs.get(ad)
         title = EN_NAMES.get(ad, d["baslik"])
-        image = no_f.get(d.get("kart"))
-        thumb = f'<img src="{MEDYA}/k/{image["id"]}.webp" alt="" loading="lazy">' if image else ""
+        src = kart_gorseli(d.get("kart"), lambda n: f"{MEDYA}/k/{no_f[n]['id']}.webp" if n in no_f else None)
+        thumb = f'<img src="{E(src)}" alt="" loading="lazy">' if src else ""
         no = dosya_no(d)
         name_lang = "" if ad in EN_NAMES else ' lang="tr"'
         label = "Read in English" if translated else "Read the Turkish original"
@@ -268,8 +277,8 @@ def build_en_dosya(H, d, translation):
     item = {**translation, "sira": d["sira"], "yol": path}
     body = (govde_html(item, foto, E, lang="en")
             + f'<p class="ar-serit"><a href="/en/research/">All research files →</a> · <a href="{d["yol"]}" lang="tr" hreflang="tr">Türkçe aslı</a></p>\n</article>')
-    img = no_f.get(d.get("paylasim") or d.get("kart"))
-    og = f"{H['ORIGIN']}{MEDYA}/b/{img['id']}.jpg" if img else "paylas-eski-denizli.jpg"
+    img = kart_gorseli(d.get("paylasim") or d.get("kart"), lambda n: f"{MEDYA}/b/{no_f[n]['id']}.jpg" if n in no_f else None)
+    og = H["ORIGIN"] + img if img else "paylas-eski-denizli.jpg"
     H["write"](path, H["layout"](path, numarali_baslik(item), body, lang="en", cls="sehir-s",
                                     desc=item.get("aciklama", ""), og=og, ek_bas=en_meta(H, d["yol"], path), alternate_path=d["yol"]))
 

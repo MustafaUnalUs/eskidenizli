@@ -98,10 +98,11 @@ def kart_gezinme(kimlik, ad):
 
 
 def dosya_blok(no_id, MEDYA, E):
-    from arastirma import DOSYALAR
-    kart = "".join(f'<a class="ar-ana-kart" href="{u}"><img src="{MEDYA}/k/{no_id[n]}.webp" alt="" loading="lazy">'
+    from arastirma import DOSYALAR, kart_gorseli
+    kart = "".join(f'<a class="ar-ana-kart" href="{u}"><img src="{E(src)}" alt="" loading="lazy">'
                    f'<span class="ar-ana-ic"><small>Araştırma dosyası</small><b>{E(t)}</b><span>{E(a)}</span></span></a>'
-                   for u, t, n, a in reversed(DOSYALAR) if n in no_id)
+                   for u, t, n, a in reversed(DOSYALAR)
+                   if (src := kart_gorseli(n, lambda k: f"{MEDYA}/k/{no_id[k]}.webp" if k in no_id else None)))
     return f"""<section class="ar-ana gz-arastirma" aria-labelledby="ar-baslik">
   <div class="ar-ana-bas"><h2 id="ar-baslik">Araştırma dosyaları</h2><a href="/arastirma/">{len(DOSYALAR)} dosyanın hepsi →</a></div>
   <p class="ar-ana-giris">Kaybolan yapıların ve değişen sokakların hikâyesi; eski fotoğraflar, devlet belgeleri ve kaynaklarla.</p>

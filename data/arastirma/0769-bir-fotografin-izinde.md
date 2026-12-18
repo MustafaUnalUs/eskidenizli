@@ -1,8 +1,8 @@
 baslik: Denizli sandığımız Atatürk fotoğrafı aslında Balıkesir’de çekilmiş
 vurgu: Balıkesir’de çekilmiş
 ust: dizin
-kart: 0770
-paylasim: 0770
+kart: /assets/arastirma/0769/kart-balikesir-0769.jpg
+paylasim: /assets/arastirma/0769/kart-balikesir-0769.jpg
 ozet: Yıllarca 4 Şubat 1931 Denizli ziyareti diye dolaşan bir grup fotoğrafının iki baskısı, bina cephesi ve 1933 gazeteleri.
 aciklama: Atatürk’ün 0769 numaralı grup fotoğrafı neden Denizli’ye ait değil? Foto Yaşar künyesi, eski Balıkesir Lisesi’nin cephesi ve 21 Ocak 1933’ün belgeleri.
 kisa: 0769: Bir fotoğrafın izinde
