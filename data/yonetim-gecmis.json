@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-18T17:07:46.177Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0795 → No. 0868 birleştirildi",
+  "islemler": [
+   {
+    "tur": "kopya",
+    "alan": "birlestir",
+    "no": "0795",
+    "deger": "0868",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-18T16:31:38.829Z",
   "kim": "gameks@gmail.com",
   "aciklama": "Yeni albüm: Salt Araştırma arşivinde Denizli; No. 3693 → Salt Araştırma arşivinde Denizli; No. 3694 → Salt Araştırma arşivinde Denizli",
