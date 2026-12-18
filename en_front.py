@@ -165,11 +165,11 @@ def research(H, photos):
     cards=[]
     for d in reversed(arastirma.OKU()):
         en=arastirma.en_source(d)
-        f=photos.get(d.get("kart"))
-        if not (f and en): continue
+        src=arastirma.kart_gorseli(d.get("kart"), lambda n: f"{M}/k/{photos[n]['id']}.webp" if n in photos else None)
+        if not (src and en): continue
         desc=en.get("aciklama",en.get("vurgu",""))
         title=en.get("baslik") or arastirma.EN_NAMES.get(d["ad"],d["baslik"])
-        cards.append(f'<a class="ar-ana-kart" href="{arastirma.en_path(d)}"><img src="{M}/k/{f["id"]}.webp" alt="" loading="lazy"><span class="ar-ana-ic"><small>Research file</small><b>{E(arastirma.dosya_no(d))} · {E(title)}</b><span>{E(desc)}</span></span></a>')
+        cards.append(f'<a class="ar-ana-kart" href="{arastirma.en_path(d)}"><img src="{E(src)}" alt="" loading="lazy"><span class="ar-ana-ic"><small>Research file</small><b>{E(arastirma.dosya_no(d))} · {E(title)}</b><span>{E(desc)}</span></span></a>')
     return f'<section class="ar-ana gz-arastirma" aria-labelledby="ar-baslik"><div class="ar-ana-bas"><h2 id="ar-baslik">Research files</h2><a href="/en/research/">All {len(cards)} files →</a></div><p class="ar-ana-giris">Lost buildings and changing streets, told through photographs, documents and research.</p><div class="ar-ana-gezinme" data-yatay-kontrol hidden><button type="button" data-ar-adim="-1" aria-controls="ar-kartlar" aria-label="Previous research file">←</button><span>Swipe to browse</span><button type="button" data-ar-adim="1" aria-controls="ar-kartlar" aria-label="Next research file">→</button></div><div class="ar-ana-kartlar" id="ar-kartlar" tabindex="0" role="group" aria-label="Scrollable research files">{"".join(cards)}</div></section>'
 
 def build(H, editions):
