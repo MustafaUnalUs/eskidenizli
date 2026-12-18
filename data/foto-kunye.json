@@ -534,6 +534,66 @@
     "date": "1975",
     "place": "Kırandamı Köyü (Denizli, Turkey)"
   },
+  "3693": {
+    "image_id": "yukle-20261215222306-0",
+    "kind": "salt"
+  },
+  "3694": {
+    "image_id": "yukle-20261215222306-1",
+    "kind": "salt"
+  },
+  "3695": {
+    "image_id": "yukle-20261215222306-2",
+    "kind": "salt"
+  },
+  "3696": {
+    "image_id": "yukle-20261215222306-3",
+    "kind": "salt"
+  },
+  "3697": {
+    "image_id": "yukle-20261215222306-4",
+    "kind": "salt"
+  },
+  "3698": {
+    "image_id": "yukle-20261215222306-5",
+    "kind": "salt"
+  },
+  "3699": {
+    "image_id": "yukle-20261215222539-0",
+    "kind": "salt",
+    "code": "TASUH 0861 002 A001",
+    "back": false
+  },
+  "3700": {
+    "image_id": "yukle-20261215222539-1",
+    "kind": "salt",
+    "code": "TASUH 0861 002 A001",
+    "back": true
+  },
+  "3701": {
+    "image_id": "yukle-20261215222539-2",
+    "kind": "salt",
+    "code": "TASUH 0861 003 A001",
+    "back": false
+  },
+  "3702": {
+    "image_id": "yukle-20261215222539-3",
+    "kind": "salt",
+    "code": "TASUH 0861 003 A001",
+    "back": true
+  },
+  "3703": {
+    "image_id": "yukle-20261215222539-4",
+    "kind": "salt",
+    "code": "TASUH 0861 001 A001",
+    "back": false
+  },
+  "3704": {
+    "image_id": "yukle-20261215222539-5",
+    "kind": "salt",
+    "code": "TASUH 0861 001 A001",
+    "back": true
+  },
   "0415": {
     "image_id": "1508100609274541",
     "record": 2438,
