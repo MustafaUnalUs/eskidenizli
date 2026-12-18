@@ -101,8 +101,8 @@ def build_foto_sayfalari(H):
                   "acquireLicensePage": f"{ORIGIN}/kunye/", "isPartOf": {"@type": "Collection", "name": a["ad"], "url": f"{ORIGIN}/fotograflar/{a['slug']}/"},
                   "contentLocation": {"@type": "Place", "name": ", ".join([m["ad"] for m in ms] + ["Denizli"])}}
             if a["slug"] in LISANSLI:
-                kredi, lisans = LISANSLI[a["slug"]]
-                ld.update(creditText=kredi, copyrightNotice=f"{kredi}, CC BY-SA 4.0", license=lisans, acquireLicensePage=lisans)
+                kredi, lisans, lisans_adi = LISANSLI[a["slug"]]
+                ld.update(creditText=kredi, copyrightNotice=f"{kredi}, {lisans_adi}", license=lisans, acquireLicensePage=lisans)
             ek = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
             H["write"](yol, H["layout"](yol, f"{baslik} · No. {f['no']}", body, desc=desc,
                                         og=f"{ORIGIN}{MEDYA}/b/{f['id']}.jpg", cls="foto-s", ek_bas=ek))
@@ -334,9 +334,11 @@ KOLEKSIYON_NOT = {
     "kasikci-ailesi": "Kaşıkçı ailesi (gönderen: Nilgün Kaşıkçı)",
     "kasap-ismail-albas": "İsmail Albaş’ın özel albümü",
     "gertrude-bell": "Gertrude Bell Archive, Newcastle University (CC BY-SA 4.0)",
+    "marcel-jusserand": "Marcel Jusserand, “Souvenirs d’Orient”, 1900–1910; gallica.bnf.fr / Bibliothèque nationale de France",
 }
 # Açık lisanslı koleksiyonlar: fotoğraf sayfasının yapısal verisinde kaynak ve lisans
-LISANSLI = {"gertrude-bell": ("Gertrude Bell Archive, Newcastle University", "https://creativecommons.org/licenses/by-sa/4.0/")}
+LISANSLI = {"gertrude-bell": ("Gertrude Bell Archive, Newcastle University", "https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0"),
+            "marcel-jusserand": ("gallica.bnf.fr / Bibliothèque nationale de France", "http://rightsstatements.org/vocab/NoC-OKLR/1.0/", "No Copyright - Other Known Legal Restrictions")}
 
 
 def _anahtar(ad):

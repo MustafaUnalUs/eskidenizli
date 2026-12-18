@@ -5783,6 +5783,21 @@
   "3785": {
    "album": "gertrude-bell",
    "mekan": []
+  },
+  "3786": {
+   "album": "marcel-jusserand"
+  },
+  "3787": {
+   "album": "marcel-jusserand",
+   "mekan": [
+    "laodikeia"
+   ]
+  },
+  "3788": {
+   "album": "marcel-jusserand",
+   "mekan": [
+    "laodikeia"
+   ]
   }
  },
  "album": {
@@ -6026,6 +6041,11 @@
    "ad": "Gertrude Bell: Pamukkale ve Batı Anadolu albümü",
    "grup": "koleksiyon",
    "aciklama": "Gertrude Bell (1868–1926) İngiliz gezgin, arkeolog ve yazardı. 1900’lerin başında Anadolu’daki antik kentleri ve yapıları fotoğrafladı; Birinci Dünya Savaşı sırasında ve sonrasında İngiliz istihbaratında ve Irak’taki İngiliz yönetiminde görev aldı. Bu albümde Newcastle Üniversitesi’ndeki Gertrude Bell Arşivi’nden “Türkiye’de çekilmiş fotoğraflar” albümü (Albüm F, GB/3/1/6/1) var: İzmir’den Efes, Priene, Milet ve Afrodisias üzerinden Hierapolis’e (Pamukkale), oradan Dinar, Sagalassos ve Eğirdir’e uzanan bir yolculuk, 267 fotoğraf. Bell Denizli’ye bilinen tek gelişinde, 23–25 Nisan 1907’de Laodikeia’yı ve Hierapolis’i gezdi; Hierapolis fotoğrafları 24 Nisan 1907’de çekildi. Albüm açıklamasında 1910 yazıyor, ama fotoğraf kayıtları ve Bell’in günlüğü 1907’yi gösteriyor. Önce Pamukkale’nin (37–40. sayfalar) fotoğrafları tek tek, ardından Kocabaş, Kolossai’den bir mezar taşı ve katalogda yanlışlıkla Denizli Akhan’ıyla eşleştirilmiş Sultanhanı; en sonda albümün 54 sayfasının tamamı sırasıyla. Fotoğraflar: Gertrude Bell Archive, Newcastle University, CC BY-SA 4.0. Tek tek fotoğraflar albüm sayfalarının taramasından kesildi; filigran eklenmedi."
+  },
+  "marcel-jusserand": {
+   "ad": "Marcel Jusserand: Souvenirs d’Orient albümünden Denizli",
+   "grup": "koleksiyon",
+   "aciklama": "Marcel Jusserand’ın 1900–1910 yılları arasında çektiği fotoğraflardan oluşan “Souvenirs d’Orient” (Doğu Hatıraları) albümünden Denizli’de çekilmiş üç fotoğraf: Gonçalı tren istasyonu ve Laodikeia kalıntıları. Albümde 75 fotoğraf var; Fransa Milli Kütüphanesi’nde (Bibliothèque nationale de France, Estampes et photographie, yer numarası 4-VH-654) saklanıyor ve Gallica’da yayımlanıyor. Gonçalı istasyonu fotoğrafı yıllarca Gertrude Bell’e atfedildi; Bell ile ilgisi yok. Kaynak: gallica.bnf.fr / Bibliothèque nationale de France. Hak durumu: telif hakkı yok, başka yasal kısıtlamalar var (NoC-OKLR). Filigran eklenmedi."
   }
  },
  "album_sil": [

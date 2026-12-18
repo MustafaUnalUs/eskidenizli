@@ -51,7 +51,8 @@
     "chp-denizli-talebe-yurdu": "Republican People’s Party student residence in Denizli, 1944–1945",
     "denizli-halkevi-fotograflari": "Photographs of the Denizli People’s House",
     "ibb-ataturk-kitapligi": "Denizli in Istanbul Metropolitan Municipality’s Atatürk Library",
-    "gertrude-bell": "Gertrude Bell: Pamukkale and western Anatolia"
+    "gertrude-bell": "Gertrude Bell: Pamukkale and western Anatolia",
+    "marcel-jusserand": "Marcel Jusserand: Denizli in the Souvenirs d’Orient album"
   },
   "albums": {
     "gravurler": {
@@ -215,6 +216,14 @@
         "3783": "Album F, page 50: Pisidian Antioch (Yalvaç), the aqueduct.",
         "3784": "Album F, inside back cover (Gertrude Bell’s bookplate, 1926).",
         "3785": "Album F, back cover."
+      }
+    },
+    "marcel-jusserand": {
+      "intro": "Three photographs taken in Denizli from “Souvenirs d’Orient”, an album of photographs taken by Marcel Jusserand between 1900 and 1910: Gonçalı railway station and the ruins of Laodicea. The album holds 75 photographs and is kept at the Bibliothèque nationale de France (Estampes et photographie, shelfmark 4-VH-654); it is published on Gallica. The Gonçalı station photograph was attributed to Gertrude Bell for years; it has no connection with Bell. Source: gallica.bnf.fr / Bibliothèque nationale de France. Rights: No Copyright, Other Known Legal Restrictions (NoC-OKLR). No watermark added.",
+      "captions": {
+        "3786": "Gonçalı railway station. The sign on the building reads “Hierapolis Laodicea”, and the date 1892 is above the door. A woman, a man and two children are sitting in front of it.",
+        "3787": "The ruins of Laodicea: an arched structure of large cut stones. A man in a pith helmet and a girl with a parasol stand in front of the arches; they are the same group as in the Gonçalı station photograph.",
+        "3788": "The ruins of Laodicea: large stone blocks piled on one another. A man in a pith helmet sits on top of the blocks, with a child and a girl with a parasol in front; they are the same group as in the Gonçalı station photograph."
       }
     }
   }

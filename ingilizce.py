@@ -167,6 +167,7 @@ def about_page(H):
         ("kasikci-ailesi", "The Kaşıkçı family album", "The Kaşıkçı family collection, submitted by Nilgün Kaşıkçı."),
         ("kasap-ismail-albas", "Bizim Kasap", "İsmail Albaş’s private album."),
         ("gertrude-bell", "Gertrude Bell", "Photographs from the Gertrude Bell Archive, Newcastle University (CC BY-SA 4.0)."),
+        ("marcel-jusserand", "Marcel Jusserand", "Photographs from Jusserand’s “Souvenirs d’Orient” album, 1900–1910 (gallica.bnf.fr / Bibliothèque nationale de France)."),
     )
     data = album_data(H)
     def collection_link(slug):
