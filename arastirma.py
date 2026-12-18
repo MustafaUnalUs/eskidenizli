@@ -58,12 +58,12 @@ def OKU():
 
 def dosya_no(d):
     """Eksik/sayısal olmayan eski sıra alanını numara olarak gösterme."""
-    return f"No. {d['sira']:02d}" if isinstance(d["sira"], int) and d["sira"] > 0 else ""
+    return f"{d['sira']:02d}" if isinstance(d["sira"], int) and d["sira"] > 0 else ""
 
 
-def numarali_baslik(d):
-    no = dosya_no(d)
-    return f"{no} · {d['baslik']}" if no else d["baslik"]
+def dosya_etiketi(no, lang="tr"):
+    etiket = "Research file" if lang == "en" else "Araştırma dosyası"
+    return f"{etiket} · {no}" if no else etiket
 
 
 def satir_ici(t):
@@ -140,11 +140,10 @@ def govde_html(d, foto, E, lang="tr"):
     h1 = E(d["baslik"])
     if d.get("vurgu") and E(d["vurgu"]) in h1:
         h1 = h1.replace(E(d["vurgu"]), f"<em>{E(d['vurgu'])}</em>", 1)
-    ust = ('<a href="/en/research/">Research files</a> · The city’s memory'
-           if lang == "en" else UST.get(d.get("ust"), UST["dizin"]))
+    ust_url = "/en/research/" if lang == "en" else "/kaybolan-denizli/" if d.get("ust") == "kaybolan" else "/arastirma/"
     kunye = ("Research and compilation: Eski Denizli | Prepared for publication by Mustafa Ünal"
              if lang == "en" else "Araştırma ve derleme: Eski Denizli | Yayına hazırlayan: Mustafa Ünal")
-    return (f'<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya">{ust}{(" · " + dosya_no(d)) if dosya_no(d) else ""}</p>\n  <h1>{h1}</h1>\n  <p class="kucuk ar-kunye">{kunye}</p>\n'
+    return (f'<article class="arastirma">\n<header class="sayfa-bas">\n  <p class="dosya"><a href="{ust_url}">{E(dosya_etiketi(dosya_no(d), lang))}</a></p>\n  <h1>{h1}</h1>\n  <p class="kucuk ar-kunye">{kunye}</p>\n'
             + "".join(x + "\n" for x in bas) + "</header>\n\n" + "\n\n".join("\n".join(s) + "\n</section>" for s in bolumler) + "\n")
 
 
@@ -188,11 +187,13 @@ def build_dosya(H, d):
         en = en_path(d)
         alt = en_meta(H, d["yol"], en)
         body = body.replace("</article>", f'<p class="ar-serit"><a href="{en}" lang="en" hreflang="en">Read in English →</a></p></article>')
-    H["write"](d["yol"], H["layout"](d["yol"], numarali_baslik(d), body, desc=d.get("aciklama", d.get("ozet", "")), og=og, cls="sehir-s", ek_bas=alt, alternate_path=en))
+    H["write"](d["yol"], H["layout"](d["yol"], d["baslik"], body, desc=d.get("aciklama", d.get("ozet", "")), og=og, cls="sehir-s", ek_bas=alt, alternate_path=en))
 
 
 # sehir.py bunu okur: (yol, başlık, kart fotoğrafı, özet)
-DOSYALAR = [(d["yol"], numarali_baslik(d), d.get("kart", ""), d.get("ozet", "")) for d in OKU()]
+_DOSYA_KAYITLARI = OKU()
+DOSYALAR = [(d["yol"], d["baslik"], d.get("kart", ""), d.get("ozet", "")) for d in _DOSYA_KAYITLARI]
+DOSYA_NUMARALARI = {d["yol"]: dosya_no(d) for d in _DOSYA_KAYITLARI}
 
 
 def OKUMALAR():
@@ -211,7 +212,7 @@ def OKUMALAR():
 def build_dizin(H):
     E, MEDYA = H["E"], H["MEDYA"]
     no_f = {f["no"]: f for f, a in H["TEKIL"]}
-    kart = "".join(f'<a class="sh-kart ar-kart" href="{u}"><img src="{E(src)}" alt="" loading="lazy"><b>{E(t)}</b><span>{E(a)}</span></a>'
+    kart = "".join(f'<a class="sh-kart ar-kart" href="{u}"><img src="{E(src)}" alt="" loading="lazy"><small class="dosya" style="margin:0">{E(dosya_etiketi(DOSYA_NUMARALARI.get(u)))}</small><b>{E(t)}</b><span>{E(a)}</span></a>'
                    for u, t, n, a in reversed(DOSYALAR)
                    if (src := kart_gorseli(n, lambda k: f"{MEDYA}/k/{no_f[k]['id']}.webp" if k in no_f else None)))
     okuma = "".join(f'<h3>{E(b)}</h3><ul>' + "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(t)}</a></li>' for t, u in L) + "</ul>" for b, L in OKUMALAR() if L)
@@ -259,7 +260,7 @@ def build_en_dizin(H, docs, en_docs):
         name_lang = "" if ad in EN_NAMES else ' lang="tr"'
         label = "Read in English" if translated else "Read the Turkish original"
         url = en_path(d) if translated else d["yol"]
-        card = f'<a class="sh-kart ar-kart" href="{url}">{thumb}<b{name_lang}>{E(no + " · " if no else "")}{E(title)}</b><span>{label} →</span></a>'
+        card = f'<a class="sh-kart ar-kart" href="{url}">{thumb}<small class="dosya" style="margin:0">{E(dosya_etiketi(no, "en"))}</small><b{name_lang}>{E(title)}</b><span>{label} →</span></a>'
         (available if translated else turkish).append(card)
     intro = '<header class="sayfa-bas"><p class="dosya">The city’s memory</p><h1>Research <em>files</em></h1><p class="giris">Explore Denizli’s history through photographs, official records and published research. English editions will appear here as they are ready.</p></header>'
     files = ('<section class="bolum ust-yok"><h2>Available in English</h2><div class="ar-dizin">' + "".join(available) + "</div></section>") if available else ""
@@ -279,7 +280,7 @@ def build_en_dosya(H, d, translation):
             + f'<p class="ar-serit"><a href="/en/research/">All research files →</a> · <a href="{d["yol"]}" lang="tr" hreflang="tr">Türkçe aslı</a></p>\n</article>')
     img = kart_gorseli(d.get("paylasim") or d.get("kart"), lambda n: f"{MEDYA}/b/{no_f[n]['id']}.jpg" if n in no_f else None)
     og = H["ORIGIN"] + img if img else "paylas-eski-denizli.jpg"
-    H["write"](path, H["layout"](path, numarali_baslik(item), body, lang="en", cls="sehir-s",
+    H["write"](path, H["layout"](path, item["baslik"], body, lang="en", cls="sehir-s",
                                     desc=item.get("aciklama", ""), og=og, ek_bas=en_meta(H, d["yol"], path), alternate_path=d["yol"]))
 
 

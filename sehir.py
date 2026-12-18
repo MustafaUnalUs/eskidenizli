@@ -98,9 +98,9 @@ def kart_gezinme(kimlik, ad):
 
 
 def dosya_blok(no_id, MEDYA, E):
-    from arastirma import DOSYALAR, kart_gorseli
+    from arastirma import DOSYALAR, DOSYA_NUMARALARI, dosya_etiketi, kart_gorseli
     kart = "".join(f'<a class="ar-ana-kart" href="{u}"><img src="{E(src)}" alt="" loading="lazy">'
-                   f'<span class="ar-ana-ic"><small>Araştırma dosyası</small><b>{E(t)}</b><span>{E(a)}</span></span></a>'
+                   f'<span class="ar-ana-ic"><small>{E(dosya_etiketi(DOSYA_NUMARALARI.get(u)))}</small><b>{E(t)}</b><span>{E(a)}</span></span></a>'
                    for u, t, n, a in reversed(DOSYALAR)
                    if (src := kart_gorseli(n, lambda k: f"{MEDYA}/k/{no_id[k]}.webp" if k in no_id else None)))
     return f"""<section class="ar-ana gz-arastirma" aria-labelledby="ar-baslik">
