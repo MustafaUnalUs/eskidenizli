@@ -349,7 +349,6 @@ def manset_foto():
     return ""
 
 
-GIRIS = ["0310", "0157", "0325", "0537", "0439", "0266"]  # Meserret, Hükümet Konağı, Delikliçınar 1952, Candoğan, horoz, eski ev
 
 
 def onyil_yolu(d):
@@ -443,8 +442,6 @@ def build_home():
     sayfali, _ = mekan.topla(ALB, json.loads((DATA / "mekanlar.json").read_text(encoding="utf-8")))
     yerler = "".join(f'<li><a href="/mekan/{m["slug"]}/">{E(m["ad"])}<span>{len(F)}</span></a></li>' for m, F in sayfali if m["tur"] != "ilce")
     sh = S["sehit"]
-    kolaj = "".join(f'<a href="/foto/{f["no"]}/" tabindex="-1"><img src="{MEDYA}/b/{f["id"]}.jpg" alt="{E(kisalt(f["a"], 80))}" width="{f["w"]}" height="{f["h"]}"></a>'
-                    for f in [next(f for f, _ in TEKIL if f["no"] == n) for n in GIRIS])
     cetvel = "".join(
         f'<li><a href="/yillar/{onyil_yolu(d)}/" aria-label="{d}’ler: {say[d]} fotoğraf">'
         f'<span class="ty-yil">{d}</span><span class="ty-ek">’{"ler" if (d // 10) % 10 in (0, 2, 5, 7, 8) else "lar"}</span>'
