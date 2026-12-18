@@ -41,6 +41,8 @@ Denizli Belleği reproduces the Coşkun Önen collection’s copy under a captio
 - **Window:** The arch and the vertical divider on the right sit in the same position in both versions.
 - **Front and rear rows:** The placement of Atatürk, the uniformed man beside him, the people partly obscured behind them and the young person at lower right agrees. Tighter framing cuts off some people but does not change their positions.
 
+<figure class="ar-foto"><img src="/assets/arastirma/0769/isaretli-arsiv-baskisi.webp" alt="Four comparison points on the Eski Denizli copy of photograph 0769" width="960" height="677" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Eski Denizli copy: 1 doorway, 2 arched window, 3 front row, 4 back row. These marks show details, not people. <a href="https://www.susurlukticaretborsasi.com/images/dergi/dergi2020sayi11.pdf#page=54">Open the numbered Balıkesir print (PDF p. 54)</a>.</figcaption></figure>
+
 ### How the caption may have spread
 
 The archive print itself bears a Denizli place-and-date caption and the words “Coşkun Önen Arşivi.” A caption printed on a photograph can look like a verified original label and be carried over when the picture is shared. But a collection credit only identifies the collection holding that copy. It does not show who added the caption or where the mistake began [1, 8].
@@ -59,6 +61,8 @@ On 5 February 2020, D20Haber published architect Hüsamettin Ataman’s correcti
 
 Three separate illustrations from Nurgül Şentürk’s thesis show the old façade with its “LİSE” sign, a closer view of the entrance and the carved wooden door. The panel pattern and the arched window’s position relative to the door are visible separately from the group photograph. These images help identify the building, not the day of the visit [9, 19–20].
 
+<figure class="ar-foto"><img src="/assets/arastirma/0769/kapi-ve-pencere-ayrintisi.webp" alt="Door and arched window details from photograph 0769" width="840" height="300" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Left: geometric wood panels. Right: the arched window beside the door. Both are details of No. 0769, not separate photographs. Compare the school photographs in Nurgül Şentürk’s thesis: <a href="https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=177">historic façade (fig. 58)</a>, <a href="https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=180">entrance (fig. 64)</a> and <a href="https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=181">wooden door (fig. 65)</a>.</figcaption></figure>
+
 ### 3. Why 21 January 1933 is the strongest date
 
 Both captioned versions give 21 January. The next day’s issue of Vakit reports the visit to the high school and teacher-training school. Recep Arslan’s study distinguishes that visit from the visits to the girls’ and boys’ middle schools on 22 January. The newspaper supports the date of the school visit, but does not itself date this exposure. The original negative was not inspected for this investigation [2–4, 6–7].
@@ -68,6 +72,8 @@ Both captioned versions give 21 January. The next day’s issue of Vakit reports
 **No. 0769 was taken in Balıkesir; 21 January 1933 is the best supported date.** Who added the incorrect Denizli caption, and when, remains unknown. No. 0769 has been withdrawn from public display in the Eski Denizli photo archive; the archive copy and its old caption have been retained. The correction concerns this one image, not Atatürk’s documented visit to Denizli on 4–5 February 1931.
 
 ## Other photographs of the people
+
+**Original image records:** <a href="https://isteataturk.com/Kronolojik/Tarih/1933/1/25/Mustafa-Kemal-Ataturk-Adanada-TBMM-Baskani-Kazim-Ozalp-ve-Celal-Bayarla-birlikte-25011933/2">Atatürk and Celal Bayar in Adana (25 January 1933)</a> and <a href="https://www.star.com.tr/foto-galeri/milli-mucadelenin-kahraman-kaymakami-ibrahim-ethem-akinci-galeri-716163-sayfa-2">İbrahim Ethem Akıncı (Anadolu Agency, gallery image 59)</a>.
 
 <figure class="ar-foto"><img src="/assets/arastirma/0769/balikesir-1923-heyet.webp" alt="Atatürk, Ali Hikmet Ayerdem and Kâzım Karabekir in Balıkesir" width="772" height="500" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Atatürk and Ali Hikmet Ayerdem with Kâzım Karabekir. Balıkesir, 6 February 1923; <a href="https://commons.wikimedia.org/wiki/File:Karabekir,_Ali_Hikmet,_Mustafa_Kemal_in_Bal%C4%B1kesir_in_1923.jpg">Kâzım Karabekir Foundation / Wikimedia Commons</a>. A different visit from the one in 1933.</figcaption></figure>
 

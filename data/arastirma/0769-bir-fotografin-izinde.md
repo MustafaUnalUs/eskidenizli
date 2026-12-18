@@ -50,6 +50,8 @@ Denizli Belleği’nde yayımlanan Coşkun Önen arşivi baskısı [1], **4 Şub
 
 Foto Yaşar kaydı ile Susurluk Ticaret Borsası dergisindeki numaralı baskı [3], ön sıradaki kişileri aynı şekilde tanımlıyor: Atatürk’ün bir yanında Celal Bayar, öte yanında Balıkesir Kolordu Komutanı Ali Hikmet Paşa; devamında Belediye Başkanı İsmail Naci Kodanaz ve Vali İbrahim Ethem Akıncı. İsimler burada yüz benzerliğine dayanarak konmadı; karşılaştırılan baskıların künyelerinden alındı.
 
+<figure class="ar-foto"><img src="/assets/arastirma/0769/isaretli-arsiv-baskisi.webp" alt="0769’un Eski Denizli baskısında dört karşılaştırma noktası" width="960" height="677" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Eski Denizli baskısı: 1 kapı, 2 kemerli pencere, 3 ön sıra, 4 arka sıra. Bu işaretler kişileri değil, görsel ayrıntıları gösterir. <a href="https://www.susurlukticaretborsasi.com/images/dergi/dergi2020sayi11.pdf#page=54">Kişi numaralı Balıkesir baskısını aç (PDF s. 54)</a>.</figcaption></figure>
+
 ### Yanlış altyazı nasıl yerleşmiş olabilir?
 
 İncelediğimiz baskının altında “ATATÜRK DENİZLİ’DE (4 Şubat 1931)” ve “Coşkun Önen Arşivi” yazıyor. Yer ve tarihin fotoğrafın üzerine basılmış olması, sonraki paylaşımlarda bu bilginin doğrulanmış bir künye gibi kabul edilmesine yol açmış olabilir. Denizli Belleği’nde de aynı yer ve tarih kullanılıyor. Ancak bu iki örnek, yanlış bilginin nerede başladığını ya da ibarenin önce kimin elindeki baskıya eklendiğini göstermiyor. “Coşkun Önen Arşivi” nüshanın hangi koleksiyondan geldiğini belirtir; yazıyı Coşkun Önen’in eklediğini veya hatanın ondan kaynaklandığını göstermez.
@@ -90,6 +92,8 @@ Nurgül Şentürk’ün Marmara Üniversitesi’ndeki tezi [9] aynı yapıyı fa
 
 Bunlar 0769’un başka baskıları değil; aynı Balıkesir binasının ayrı fotoğrafları. Üçü de çekim yerini sınamak için kullanıldı. 21 Ocak 1933 ziyaretinde Atatürk’ü gösteren, 0769’dan farklı bir kareyi doğrulayamadık; bu görselleri o günün fotoğrafı diye sunmuyoruz.
 
+<figure class="ar-foto"><img src="/assets/arastirma/0769/kapi-ve-pencere-ayrintisi.webp" alt="0769’dan büyütülen ahşap kapı ve kemerli pencere ayrıntıları" width="840" height="300" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Solda geometrik panolu ahşap kapı, sağda yanındaki kemerli pencere. İkisi de 0769’un ayrıntısıdır, ayrı fotoğraf değildir. Nurgül Şentürk’ün tezindeki okul fotoğraflarını karşılaştırın: <a href="https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=177">tarihî cephe (görsel 58)</a>, <a href="https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=180">giriş (görsel 64)</a> ve <a href="https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=181">ahşap kapı (görsel 65)</a>.</figcaption></figure>
+
 ### 3. 21 Ocak tarihi nereden geliyor?
 
 Foto Yaşar künyesi ve numaralı Susurluk baskısı **21 Ocak** tarihini veriyor. 22 Ocak 1933 tarihli Vakit [6], bir önceki günün Balıkesir haberinde Atatürk’ün lise ve muallim mektebini ziyaret ettiğini anlatıyor. Gazete haberi tek başına 0769’un o anda çekildiğini göstermez; baskı künyesindeki tarihi, okul tarihçesindeki merdiven fotoğrafı kaydıyla birlikte destekler.
@@ -108,6 +112,8 @@ Balıkesir gezisinin iki güne yayılması, tarihlendirmede önemlidir. Recep Ar
 Tanıklık: Mustafa Ünal’ın Kenan Ekiz’in itirazına ilişkin aktarımı. Fotoğrafçı künyesi çevrimiçi Balıkesir baskısından alınmıştır; özgün negatif ve yanlış altyazının ilk kez ne zaman eklendiği bu çalışma kapsamında doğrulanmadı.
 
 ## Kişilerin başka fotoğrafları
+
+**Görselleri kaynağında açın:** <a href="https://isteataturk.com/Kronolojik/Tarih/1933/1/25/Mustafa-Kemal-Ataturk-Adanada-TBMM-Baskani-Kazim-Ozalp-ve-Celal-Bayarla-birlikte-25011933/2">Atatürk ve Celal Bayar, Adana (25 Ocak 1933)</a> · <a href="https://www.star.com.tr/foto-galeri/milli-mucadelenin-kahraman-kaymakami-ibrahim-ethem-akinci-galeri-716163-sayfa-2">İbrahim Ethem Akıncı (Anadolu Ajansı, galerideki 59. görsel)</a>.
 
 <figure class="ar-foto"><img src="/assets/arastirma/0769/balikesir-1923-heyet.webp" alt="Atatürk, Ali Hikmet Ayerdem ve Kâzım Karabekir Balıkesir’de" width="772" height="500" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Atatürk ve Ali Hikmet Ayerdem, Kâzım Karabekir’le birlikte. Balıkesir, 6 Şubat 1923; <a href="https://commons.wikimedia.org/wiki/File:Karabekir,_Ali_Hikmet,_Mustafa_Kemal_in_Bal%C4%B1kesir_in_1923.jpg">Kâzım Karabekir Vakfı / Wikimedia Commons</a>. 1933’teki kareyle karıştırılmamalı.</figcaption></figure>
 
