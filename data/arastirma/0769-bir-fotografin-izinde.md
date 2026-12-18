@@ -1,5 +1,5 @@
-baslik: Denizli sandığımız fotoğraf: 0769’un Balıkesir’e uzanan izi
-vurgu: 0769’un Balıkesir’e uzanan izi
+baslik: Denizli sandığımız Atatürk fotoğrafı aslında Balıkesir’de çekilmiş
+vurgu: Balıkesir’de çekilmiş
 ust: dizin
 kart: 0770
 paylasim: 0770
@@ -9,13 +9,33 @@ kisa: 0769: Bir fotoğrafın izinde
 sira: 16
 ---
 
-Yıllarca Denizli’de Atatürk’ün 4 Şubat 1931 ziyaretinden bir hatıra olarak paylaşılan bir fotoğraf var: Atatürk açık renk paltosuyla merdivenlerin önünde, şapkasını iki eliyle tutuyor. Arkasında askerler ve siviller, sağ altta açık renk giysili genç bir kız görülüyor. Eski Denizli’de bu kare 0769 numarasını taşıyordu. Aynı görüntüyü Balıkesir künyeli baskısıyla ve binanın cephesiyle karşılaştırınca, fotoğrafın Denizli’de değil **Balıkesir’de** çekildiği anlaşılıyor. Tarih için en güçlü kayıt **21 Ocak 1933**.
+Yıllarca Atatürk’ün 4 Şubat 1931’deki Denizli ziyaretine ait diye paylaşılan bir fotoğraf vardı. Eski Denizli arşivinde 0769 numarasıyla yer alıyordu. Ancak aynı kare, Balıkesir Lisesi’nin giriş merdivenlerinde çekilmiş. Eldeki kayıtların en güçlü biçimde desteklediği tarih **21 Ocak 1933**.
 
-## Araştırmayı başlatan soru
+## Nereden biliyoruz?
+
+Balıkesir adıyla yayımlanan baskı başka bir fotoğraf değil, aynı kare. Atatürk’ün elindeki şapkanın açısı ve merdivenlerde duran kişilerin dizilişi birebir aynı. Eski Balıkesir Lisesi’nin başka fotoğraflarında da o işlemeli ahşap kapı ve hemen sağındaki kemerli pencere görülüyor. Numaralı baskıda ön sırada dönemin Balıkesir valisi ve belediye başkanı da yer alıyor. Okulun tarihçesi, Atatürk’ün 21 Ocak’ta okulu ziyaret edip merdivenlerde fotoğraf çektirdiğini kaydediyor.
+
+## Yanlış nasıl yayıldı?
+
+Nüshanın üzerindeki “Atatürk Denizli’de” yazısı, fotoğraf paylaşılırken doğru kabul edilmiş olabilir. “Coşkun Önen Arşivi” ibaresi ise nüshanın hangi koleksiyondan geldiğini gösterir; yanlış altyazıyı kimin eklediğini bilmiyoruz.
+
+## İtirazı kim dile getirdi?
+
+Benim hatırladığım kadarıyla rahmetli Kenan Ekiz, bu fotoğrafın Denizli’de çekilmediğini söylemişti. Mimar Hüsamettin Ataman da Balıkesir’de binayı yerinde incelemiş ve tespitini 2020’de D20Haber’de kamuoyuyla paylaşmıştı.
+
+## Arşivde ne değişti?
+
+Bu düzeltme Atatürk’ün Denizli ziyaretini değil, yalnızca o ziyarete ait sandığımız bir fotoğrafı ilgilendiriyor. Bu yüzden 0769’u albümden kaldırdık.
+
+## Araştırmanın ayrıntıları
+
+<details><summary>Kanıtları ve kişi listesini aç</summary>
+
+### Araştırmayı başlatan soru
 
 Mustafa Ünal’ın hatırladığına göre, rahmetli Kenan Ekiz, o fotoğraf Denizli’de yaygın biçimde Denizli ziyaretiyle anılırken bunun doğru olmadığını söylemişti. Bu itirazın ilk nerede ve ne zaman dile getirildiğini gösteren tarihli bir kayıt şu an elimizde yok. Bu yüzden sözlerini tırnak içinde yeniden kurmuyor, Mustafa Ünal’ın tanıklığıyla aktarıyoruz. Ekiz’in Eski Denizli arşivine fotoğraf katkısı ise sitedeki katkı listesinde [10] ve 2101 numaralı Buldan kaydında [11] görülebiliyor. Onun itirazı araştırmanın çıkış noktası; fotoğrafın yerini ise aşağıdaki işaretler belirliyor.
 
-## 1. Benzer iki fotoğraf değil, aynı poz
+### 1. Benzer iki fotoğraf değil, aynı poz
 
 Denizli Belleği’nde yayımlanan Coşkun Önen arşivi baskısı [1], **4 Şubat 1931, Denizli CHP binası önü** açıklamasını taşıyor. Eski Denizli’deki baskının üzerine de Denizli adı ve aynı tarih yazılmış. D20Haber [8], 2020’de aynı karenin Denizli Hükümet Konağı önünde çekildiği şeklinde de dolaştığını kaydediyor. Eski anlatılarda bina adı aynı değil. Buna karşılık Foto Yaşar künyesiyle yayımlanan baskı [2] yeri **Balıkesir Orta Mektebi giriş merdivenleri**, günü **21 Ocak 1933** olarak veriyor. Görüntü farklı tarihlerde çekilmiş iki benzer grup pozu değil. Yüzlerin ve omuzların birbirini örtüşü, şapkanın açısı, kapının açıklığı ve kişilerin basamaklardaki konumu aynı.
 
@@ -30,7 +50,7 @@ Foto Yaşar kaydı ile Susurluk Ticaret Borsası dergisindeki numaralı baskı [
 
 İncelediğimiz baskının altında “ATATÜRK DENİZLİ’DE (4 Şubat 1931)” ve “Coşkun Önen Arşivi” yazıyor. Yer ve tarihin fotoğrafın üzerine basılmış olması, sonraki paylaşımlarda bu bilginin doğrulanmış bir künye gibi kabul edilmesine yol açmış olabilir. Denizli Belleği’nde de aynı yer ve tarih kullanılıyor. Ancak bu iki örnek, yanlış bilginin nerede başladığını ya da ibarenin önce kimin elindeki baskıya eklendiğini göstermiyor. “Coşkun Önen Arşivi” nüshanın hangi koleksiyondan geldiğini belirtir; yazıyı Coşkun Önen’in eklediğini veya hatanın ondan kaynaklandığını göstermez.
 
-## Fotoğraftaki kişiler kim?
+### Fotoğraftaki kişiler kim?
 
 **Ön sıra, soldan sağa (2–1–3–4–5):** Celal Bayar (İktisat Vekili), Mustafa Kemal Atatürk (Cumhurbaşkanı), Ali Hikmet Ayerdem (Balıkesir’deki kolordunun komutanı), İsmail Naci Kodanaz (Balıkesir Belediye Başkanı) ve İbrahim Ethem Akıncı (Balıkesir Valisi). Numaralar Susurluk’taki işaretli baskıdan [3]; görevler okul tarihçesi [4], belediyenin başkanlar listesi [12], valiliğin görev listesi [13] ve Ayerdem’in biyografisiyle [14] karşılaştırıldı.
 
@@ -54,7 +74,7 @@ Foto Yaşar kaydı ile Susurluk Ticaret Borsası dergisindeki numaralı baskı [
 
 **4 · İsmail Naci Kodanaz:** 1933’te belediye başkanı olduğunu resmî liste doğruluyor; fakat 0769’dan bağımsız, adı açıkça yazılmış bir portre bulamadık. Okul görevlileri ve sağ alttaki genç kişi için de doğrulanmamış bir portre kullanmadık. Ayrı fotoğraflar numaralı künyedeki adları karşılaştırmak içindir; 0769’un yer ve tarihini tek başlarına kanıtlamazlar.
 
-## 2. Kapı ve pencere hangi binaya ait?
+### 2. Kapı ve pencere hangi binaya ait?
 
 Mimar Hüsamettin Ataman’ın düzeltmesi, 5 Şubat 2020’de D20Haber’de yayımlandı [8]. Ataman, fotoğrafın aslını gördüğünü, Balıkesir’e gidip yapıyı incelediğini ve oradaki uzmanlarla konuştuğunu anlattı. Bu, yer tespitinin daha önce kamuya açık biçimde yayımlandığını gösterir. Kenan Ekiz’in itirazıysa Mustafa Ünal’ın tanıklığıyla kayda geçiyor; iki itirazdan hangisinin daha önce dile getirildiğini bilmiyoruz. Haberdeki cephe fotoğrafında aynı tip geometrik işli kapı kanadı, sağındaki yuvarlak kemerli pencere ve girişin taş düzeni seçiliyor. Bu ayrıntılar, Foto Yaşar baskısının gösterdiği mekânla birlikte okunduğunda, yalnızca altyazılara dayanmayan bir yer tespiti sağlıyor.
 
@@ -66,13 +86,13 @@ Nurgül Şentürk’ün Marmara Üniversitesi’ndeki tezi [9] aynı yapıyı fa
 
 Bunlar 0769’un başka baskıları değil; aynı Balıkesir binasının ayrı fotoğrafları. Üçü de çekim yerini sınamak için kullanıldı. 21 Ocak 1933 ziyaretinde Atatürk’ü gösteren, 0769’dan farklı bir kareyi doğrulayamadık; bu görselleri o günün fotoğrafı diye sunmuyoruz.
 
-## 3. 21 Ocak tarihi nereden geliyor?
+### 3. 21 Ocak tarihi nereden geliyor?
 
 Foto Yaşar künyesi ve numaralı Susurluk baskısı **21 Ocak** tarihini veriyor. 22 Ocak 1933 tarihli Vakit [6], bir önceki günün Balıkesir haberinde Atatürk’ün lise ve muallim mektebini ziyaret ettiğini anlatıyor. Gazete haberi tek başına 0769’un o anda çekildiğini göstermez; baskı künyesindeki tarihi, okul tarihçesindeki merdiven fotoğrafı kaydıyla birlikte destekler.
 
 Balıkesir gezisinin iki güne yayılması, tarihlendirmede önemlidir. Recep Arslan’ın dönem gazetelerine dayanan çalışması [7], 21 Ocak’taki lise ve muallim mektebi durağı ile 22 Ocak’taki kız ve erkek orta mektebi ziyaretlerini ayrı ele alır. Bu nedenle fotoğrafın mekânı ve aynı pozun eşleşmesi kuvvetle doğrulanırken, **21 Ocak 1933** tarihi özgün negatiften okunmuş bir bilgi olarak değil, aynı kareye bağlanan ve dönem haberleriyle desteklenen en güçlü tarih olarak veriliyor.
 
-## Sonuç: 0769 neyi gösteriyor?
+### Sonuç: 0769 neyi gösteriyor?
 
 **Çekim yeri Balıkesir.** Aynı pozun Balıkesir açıklamalı baskısı, eski okul binasının kapı ve kemerli penceresiyle uyuşuyor. Ön sıradaki Balıkesir yöneticilerinin görev kayıtları ve okulun ziyaret anlatısı da tespiti destekliyor. **21 Ocak 1933**, baskı künyelerinin ve dönem haberinin işaret ettiği en güçlü tarih; özgün negatif üzerinde bir tarih görülmüş değil.
 
@@ -82,6 +102,8 @@ Balıkesir gezisinin iki güne yayılması, tarihlendirmede önemlidir. Recep Ar
 
 
 Tanıklık: Mustafa Ünal’ın Kenan Ekiz’in itirazına ilişkin aktarımı. Fotoğrafçı künyesi çevrimiçi Balıkesir baskısından alınmıştır; özgün negatif ve yanlış altyazının ilk kez ne zaman eklendiği bu çalışma kapsamında doğrulanmadı.
+
+</details>
 
 ## Kaynaklar
 
