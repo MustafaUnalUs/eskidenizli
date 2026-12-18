@@ -15,6 +15,8 @@ Yıllarca Atatürk’ün 4 Şubat 1931’deki Denizli ziyaretine ait diye payla�
 
 Balıkesir adıyla yayımlanan baskı başka bir fotoğraf değil, aynı kare. Atatürk’ün elindeki şapkanın açısı ve merdivenlerde duran kişilerin dizilişi birebir aynı. Eski Balıkesir Lisesi’nin başka fotoğraflarında da o işlemeli ahşap kapı ve hemen sağındaki kemerli pencere görülüyor. Numaralı baskıda ön sırada dönemin Balıkesir valisi ve belediye başkanı da yer alıyor. Okulun tarihçesi, Atatürk’ün 21 Ocak’ta okulu ziyaret edip merdivenlerde fotoğraf çektirdiğini kaydediyor.
 
+<figure class="ar-foto"><img src="/assets/arastirma/0769/karesi-idadisi-arsiv.webp" alt="Balıkesir Karesi İdadisi’nin sütunlu tarihî cephesi" width="1080" height="762" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Eski Balıkesir Lisesi’nin tarihî binası. II. Abdülhamid Han Fotoğraf Albümleri; <a href="https://kulturenvanteri.com/yer/balikesir-idadi-mektebi/">Kültür Envanteri kaydı</a>. Bu fotoğraf 1933 ziyaretine ait değildir.</figcaption></figure>
+
 ## Yanlış nasıl yayıldı?
 
 Nüshanın üzerindeki “Atatürk Denizli’de” yazısı, fotoğraf paylaşılırken doğru kabul edilmiş olabilir. “Coşkun Önen Arşivi” ibaresi ise nüshanın hangi koleksiyondan geldiğini gösterir; yanlış altyazıyı kimin eklediğini bilmiyoruz.
@@ -28,8 +30,6 @@ Benim hatırladığım kadarıyla rahmetli Kenan Ekiz, bu fotoğrafın Denizli�
 Bu düzeltme Atatürk’ün Denizli ziyaretini değil, yalnızca o ziyarete ait sandığımız bir fotoğrafı ilgilendiriyor. Bu yüzden 0769’u albümden kaldırdık.
 
 ## Araştırmanın ayrıntıları
-
-<details><summary>Kanıtları ve kişi listesini aç</summary>
 
 ### Araştırmayı başlatan soru
 
@@ -103,7 +103,11 @@ Balıkesir gezisinin iki güne yayılması, tarihlendirmede önemlidir. Recep Ar
 
 Tanıklık: Mustafa Ünal’ın Kenan Ekiz’in itirazına ilişkin aktarımı. Fotoğrafçı künyesi çevrimiçi Balıkesir baskısından alınmıştır; özgün negatif ve yanlış altyazının ilk kez ne zaman eklendiği bu çalışma kapsamında doğrulanmadı.
 
-</details>
+## Kişilerin başka fotoğrafları
+
+<figure class="ar-foto"><img src="/assets/arastirma/0769/balikesir-1923-heyet.webp" alt="Atatürk, Ali Hikmet Ayerdem ve Kâzım Karabekir Balıkesir’de" width="772" height="500" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Atatürk ve Ali Hikmet Ayerdem, Kâzım Karabekir’le birlikte. Balıkesir, 6 Şubat 1923; <a href="https://commons.wikimedia.org/wiki/File:Karabekir,_Ali_Hikmet,_Mustafa_Kemal_in_Bal%C4%B1kesir_in_1923.jpg">Kâzım Karabekir Vakfı / Wikimedia Commons</a>. 1933’teki kareyle karıştırılmamalı.</figcaption></figure>
+
+<figure class="ar-foto"><img src="/assets/arastirma/0769/ankara-1925-mahkeme.webp" alt="Ali Çetinkaya ve Kılıç Ali’nin de yer aldığı İstiklâl Mahkemesi üyeleri" width="294" height="180" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Ali Çetinkaya ve Kılıç Ali’yi de gösteren kişi karşılaştırması. Ankara, 1925; <a href="https://commons.wikimedia.org/wiki/File:Ankara_Istiklal_Mahkemeleri_%C3%9Cyeleri.jpg">Ankara İstiklâl Mahkemesi Zabıtları / Wikimedia Commons</a>.</figcaption></figure>
 
 ## Kaynaklar
 
@@ -127,3 +131,4 @@ Tanıklık: Mustafa Ünal’ın Kenan Ekiz’in itirazına ilişkin aktarımı. 
 - Ankara İstiklâl Mahkemesi üye fotoğrafı | https://commons.wikimedia.org/wiki/File:Ankara_Istiklal_Mahkemeleri_%C3%9Cyeleri.jpg
 - Marmara Üniversitesi tezi: 64 numaralı giriş fotoğrafı | https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=180
 - Marmara Üniversitesi tezi: 65 numaralı kapı fotoğrafı | https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=181
+- Karesi İdadisi’nin tarihî fotoğrafı, Kültür Envanteri | https://kulturenvanteri.com/yer/balikesir-idadi-mektebi/

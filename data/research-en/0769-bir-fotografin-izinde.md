@@ -9,6 +9,8 @@ For years a photograph circulated as a picture of Atatürk’s visit to Denizli 
 
 The print labelled Balıkesir shows the same photograph, not just a similar scene. The angle of the hat in Atatürk’s hands and the positions of the people on the steps match. Other photographs of the old school show the same carved wooden door and the arched window immediately to its right. The numbered print identifies the Balıkesir governor and mayor in the front row. The school’s own history records that Atatürk visited on 21 January and posed for a photograph on the steps.
 
+<figure class="ar-foto"><img src="/assets/arastirma/0769/karesi-idadisi-arsiv.webp" alt="Historic façade and columned entrance of Karesi İdadisi in Balıkesir" width="1080" height="762" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>The historic building of Balıkesir High School. Abdülhamid II photograph albums; <a href="https://kulturenvanteri.com/yer/balikesir-idadi-mektebi/">Cultural Inventory record</a>. This photograph does not depict the 1933 visit.</figcaption></figure>
+
 ## How did the mistake spread?
 
 The words “Atatürk in Denizli” are printed on the copy. People who shared it may have taken that caption at face value. “Coşkun Önen Archive” tells us which collection the copy came from; we do not know who added the incorrect caption.
@@ -22,8 +24,6 @@ Mustafa Ünal recalls the late Kenan Ekiz saying the photo had not been taken in
 The correction is about a photograph we thought belonged to Atatürk’s Denizli visit, not about the visit itself. We removed No. 0769 from the album.
 
 ## The evidence in detail
-
-<details><summary>Show the evidence and list of people</summary>
 
 ### The question that started the investigation
 
@@ -63,7 +63,11 @@ Both captioned versions give 21 January. The next day’s issue of Vakit reports
 
 **No. 0769 was taken in Balıkesir; 21 January 1933 is the best supported date.** Who added the incorrect Denizli caption, and when, remains unknown. No. 0769 has been withdrawn from public display in the Eski Denizli photo archive; the archive copy and its old caption have been retained. The correction concerns this one image, not Atatürk’s documented visit to Denizli on 4–5 February 1931.
 
-</details>
+## Other photographs of the people
+
+<figure class="ar-foto"><img src="/assets/arastirma/0769/balikesir-1923-heyet.webp" alt="Atatürk, Ali Hikmet Ayerdem and Kâzım Karabekir in Balıkesir" width="772" height="500" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Atatürk and Ali Hikmet Ayerdem with Kâzım Karabekir. Balıkesir, 6 February 1923; <a href="https://commons.wikimedia.org/wiki/File:Karabekir,_Ali_Hikmet,_Mustafa_Kemal_in_Bal%C4%B1kesir_in_1923.jpg">Kâzım Karabekir Foundation / Wikimedia Commons</a>. A different visit from the one in 1933.</figcaption></figure>
+
+<figure class="ar-foto"><img src="/assets/arastirma/0769/ankara-1925-mahkeme.webp" alt="Members of the Independence Tribunal, including Ali Çetinkaya and Kılıç Ali" width="294" height="180" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>A separate reference photograph that includes Ali Çetinkaya and Kılıç Ali. Ankara, 1925; <a href="https://commons.wikimedia.org/wiki/File:Ankara_Istiklal_Mahkemeleri_%C3%9Cyeleri.jpg">Ankara Independence Tribunal transcripts / Wikimedia Commons</a>.</figcaption></figure>
 
 ## Sources
 
@@ -87,3 +91,4 @@ Both captioned versions give 21 January. The next day’s issue of Vakit reports
 - Ankara Independence Tribunal photograph, 1925 | https://commons.wikimedia.org/wiki/File:Ankara_Istiklal_Mahkemeleri_%C3%9Cyeleri.jpg
 - Nurgül Şentürk: entrance, figure 64 | https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=180
 - Nurgül Şentürk: wooden door, figure 65 | https://katalog.marmara.edu.tr/veriler/yordambt/cokluortam/2D/5d399be03da63.pdf#page=181
+- Historic Karesi İdadisi photograph, Cultural Inventory | https://kulturenvanteri.com/yer/balikesir-idadi-mektebi/
