@@ -11,6 +11,10 @@ sira: 16
 
 Yıllarca Atatürk’ün 4 Şubat 1931’deki Denizli ziyaretine ait diye paylaşılan bir fotoğraf vardı. Eski Denizli arşivinde 0769 numarasıyla yer alıyordu. Ancak aynı kare, Balıkesir Lisesi’nin giriş merdivenlerinde çekilmiş. Eldeki kayıtların en güçlü biçimde desteklediği tarih **21 Ocak 1933**.
 
+## İncelenen fotoğraf
+
+<figure class="ar-foto"><img src="/assets/arastirma/0769/incelenen-arsiv-baskisi.webp" alt="Atatürk ve beraberindekiler Balıkesir’de okulun giriş merdivenlerinde" width="900" height="635" decoding="async" style="max-width:100%;height:auto"><figcaption><strong>0769 · Balıkesir.</strong> En güçlü tarihleme: 21 Ocak 1933. Fotoğrafın altında görülen “Atatürk Denizli’de (4 Şubat 1931)” yazısı, incelenen Eski Denizli arşiv nüshasının yanlış altyazısıdır. Karşılaştırılan Balıkesir baskısının künyesi: Foto Yaşar (kaynak 2–3).</figcaption></figure>
+
 ## Nereden biliyoruz?
 
 Balıkesir adıyla yayımlanan baskı başka bir fotoğraf değil, aynı kare. Atatürk’ün elindeki şapkanın açısı ve merdivenlerde duran kişilerin dizilişi birebir aynı. Eski Balıkesir Lisesi’nin başka fotoğraflarında da o işlemeli ahşap kapı ve hemen sağındaki kemerli pencere görülüyor. Numaralı baskıda ön sırada dönemin Balıkesir valisi ve belediye başkanı da yer alıyor. Okulun tarihçesi, Atatürk’ün 21 Ocak’ta okulu ziyaret edip merdivenlerde fotoğraf çektirdiğini kaydediyor.

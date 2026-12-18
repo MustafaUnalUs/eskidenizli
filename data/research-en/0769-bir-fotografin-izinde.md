@@ -5,6 +5,10 @@ aciklama: Two prints, an old school entrance and contemporary newspapers trace a
 
 For years a photograph circulated as a picture of Atatürk’s visit to Denizli on 4 February 1931. It was No. 0769 in the Eski Denizli archive. In fact, it was taken on the steps of Balıkesir High School. The records most strongly support **21 January 1933**.
 
+## The photograph under review
+
+<figure class="ar-foto"><img src="/assets/arastirma/0769/incelenen-arsiv-baskisi.webp" alt="Atatürk and his party on the entrance steps of the school in Balıkesir" width="900" height="635" decoding="async" style="max-width:100%;height:auto"><figcaption><strong>No. 0769 · Balıkesir.</strong> Best-supported date: 21 January 1933. The words “Atatürk in Denizli (4 February 1931)” are the incorrect caption printed on this Eski Denizli archive copy. The Balıkesir print used for comparison is credited to Foto Yaşar (sources 2–3).</figcaption></figure>
+
 ## How do we know?
 
 The print labelled Balıkesir shows the same photograph, not just a similar scene. The angle of the hat in Atatürk’s hands and the positions of the people on the steps match. Other photographs of the old school show the same carved wooden door and the arched window immediately to its right. The numbered print identifies the Balıkesir governor and mayor in the front row. The school’s own history records that Atatürk visited on 21 January and posed for a photograph on the steps.
