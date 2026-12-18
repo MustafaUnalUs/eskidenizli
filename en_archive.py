@@ -1,4 +1,5 @@
 """English reading editions of the public photographic archive."""
+from foto_kunye import photo_credit
 import json
 from hashlib import sha256
 from functools import lru_cache
@@ -80,6 +81,7 @@ def photos(H, titles):
 <img src="{media}" alt="{E(heading[:160])}" width="{f['w']}" height="{f['h']}"><span class="zum-ipucu" aria-hidden="true">⤢ Zoom</span></button></figure>
 <div class="foto-bilgi"><p class="no">Photograph No. {no}</p><h1>{E(heading)}</h1>
 <div class="aciklama-devam">{continuation}</div><p class="kucuk">{lang_note}</p>
+{photo_credit(f, 'en')}
 {source}<p class="kucuk"><a href="{original}" lang="tr" hreflang="tr">Türkçe arşiv kaydı</a> · <a href="/en/about/">Credits and rights</a></p>
 {notes}
 <div class="katki"><p><b>What do you know about this photograph?</b> Tell us about the people, place or date.</p>

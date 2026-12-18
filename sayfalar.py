@@ -2,6 +2,7 @@
 
 build.py içinden çağrılır; build.py'deki yardımcıları (layout, write, E, kisalt…) parametre olarak alır.
 """
+from foto_kunye import photo_credit
 import hashlib
 import json
 import re
@@ -56,6 +57,7 @@ def build_foto_sayfalari(H):
     {('<div class="aciklama-devam">' + "".join(f"<p>{E(x)}</p>" for x in f['a'].split(chr(10))[1:] if x.strip()) + '</div>') if chr(10) in f['a'] else ''}
     {f'<p class="etiket">Görünenler: {E(", ".join(H["ETIKET"][f["id"]]))} <small>(otomatik etiket)</small></p>' if not f['a'] and f['id'] in H.get('ETIKET', {}) else ''}
     <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t']).replace('sayfasında', 'grubunda' if a['slug'] == 'grup-paylasimlarindan' else 'sayfasında')) if f['t'] else ''}</p>
+    {photo_credit(f)}
     {{mekan_html}}
     {{ek_html}}
     {{ses_html}}
