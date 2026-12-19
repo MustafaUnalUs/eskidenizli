@@ -1,5 +1,40 @@
 [
  {
+  "zaman": "2026-12-19T20:48:05.576Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3359 → Manzara ve mimari yapılar; No. 3370 silindi; No. 3368 → Acıpayam - Serinhisar - Çameli",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3359",
+    "alan": "album",
+    "deger": "manzara-ve-mimari",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3370",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "3368",
+    "alan": "album",
+    "deger": "acipayam-ve-cameli",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3366",
+    "alan": "album",
+    "deger": "eski-belge-arsivi",
+    "once": "grup-paylasimlarindan"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:40:31.749Z",
   "kim": "gameks@gmail.com",
   "aciklama": "Çal, Baklan, Bekilli: ad değişti; Çal, Baklan, Bekilli: açıklama değişti; Çal, Baklan, Bekilli: açıklama değişti",
