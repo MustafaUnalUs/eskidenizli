@@ -4356,6 +4356,9 @@
   "3576": {
    "yil": 1970
   },
+  "3603": {
+   "sil": true
+  },
   "3611": {
    "yil": 1980
   },
@@ -5981,7 +5984,8 @@
   },
   "denizlili-degerlerimiz": {
    "sira": 420,
-   "aciklama": "Denizli’de doğan ya da Denizli’ye emek vermiş sanatçılar, sporcular, yazarlar ve ustalar; kısa hayat hikâyeleriyle."
+   "aciklama": "Denizli’de doğan ya da Denizli’ye emek vermiş sanatçılar, sporcular, yazarlar ve ustalar; kısa hayat hikâyeleriyle.",
+   "kapak": "2766"
   },
   "abdulhamid-albumleri": {
    "sira": 430,

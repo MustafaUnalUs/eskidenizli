@@ -1,5 +1,26 @@
 [
  {
+  "zaman": "2026-12-19T20:34:52.928Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3603 silindi; Denizlili değerlerimiz: kapak No. 2766",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3603",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "album",
+    "slug": "denizlili-degerlerimiz",
+    "alan": "kapak",
+    "deger": "2766",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:30:00.184Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 1680 → No. 1762 birleştirildi",
