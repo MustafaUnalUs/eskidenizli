@@ -1,5 +1,40 @@
 [
  {
+  "zaman": "2026-12-19T20:53:30.937Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3374 → Yapay renklendirme ve oynama; No. 3375 → Yapay renklendirme ve oynama; No. 3376 → Yapay renklendirme ve oynama",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3374",
+    "alan": "album",
+    "deger": "yapay-renklendirme-ve-oynama",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3375",
+    "alan": "album",
+    "deger": "yapay-renklendirme-ve-oynama",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3376",
+    "alan": "album",
+    "deger": "yapay-renklendirme-ve-oynama",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3377",
+    "alan": "album",
+    "deger": "yapay-renklendirme-ve-oynama",
+    "once": "grup-paylasimlarindan"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:51:06.031Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 3374 → Yapay renklendirme ve oynama; No. 3375 → Yapay renklendirme ve oynama; No. 3376 → Yapay renklendirme ve oynama",
