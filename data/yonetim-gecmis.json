@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-19T20:30:00.184Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 1680 → No. 1762 birleştirildi",
+  "islemler": [
+   {
+    "tur": "kopya",
+    "alan": "birlestir",
+    "no": "1680",
+    "deger": "1762",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:28:40.459Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 2606 → Pamukkale ve antik kentler; No. 2607 → Pamukkale ve antik kentler; No. 2608 → Pamukkale ve antik kentler",
