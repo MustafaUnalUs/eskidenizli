@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-19T21:21:44.569Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0609 yılı: 1970 (okur tahmini)",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0609",
+    "alan": "yil",
+    "deger": "1970",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T21:19:00.573Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 2241 → Çardak ve Bozkurt; No. 2242 → Çardak ve Bozkurt; No. 2243 → Çardak ve Bozkurt",
