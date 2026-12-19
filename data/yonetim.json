@@ -1660,6 +1660,18 @@
   "2240": {
    "album": "cal-baklan-bekilli"
   },
+  "2241": {
+   "album": "cardak-ve-bozkurt"
+  },
+  "2242": {
+   "album": "cardak-ve-bozkurt"
+  },
+  "2243": {
+   "album": "cardak-ve-bozkurt"
+  },
+  "2244": {
+   "album": "cardak-ve-bozkurt"
+  },
   "2245": {
    "a": "“Sarayköy: şehrin girişindeki Efe heykeli.”",
    "album": "babadag"
@@ -4530,6 +4542,9 @@
   "3621": {
    "yil": 1970
   },
+  "3663": {
+   "album": "cardak-ve-bozkurt"
+  },
   "3677": {
    "yil": 1970
   },
@@ -6292,6 +6307,7 @@
   "serinhisar",
   "buldan-ve-guney",
   "civril",
-  "saraykoy"
+  "saraykoy",
+  "honaz"
  ]
 }

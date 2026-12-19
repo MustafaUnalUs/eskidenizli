@@ -1,5 +1,51 @@
 [
  {
+  "zaman": "2026-12-19T21:14:22.513Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 2241 → Honaz Çardak ve Bozkurt; No. 2242 → Honaz Çardak ve Bozkurt; No. 2243 → Honaz Çardak ve Bozkurt",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "2241",
+    "alan": "album",
+    "deger": "cardak-ve-bozkurt",
+    "once": "honaz"
+   },
+   {
+    "tur": "foto",
+    "no": "2242",
+    "alan": "album",
+    "deger": "cardak-ve-bozkurt",
+    "once": "honaz"
+   },
+   {
+    "tur": "foto",
+    "no": "2243",
+    "alan": "album",
+    "deger": "cardak-ve-bozkurt",
+    "once": "honaz"
+   },
+   {
+    "tur": "foto",
+    "no": "2244",
+    "alan": "album",
+    "deger": "cardak-ve-bozkurt",
+    "once": "honaz"
+   },
+   {
+    "tur": "foto",
+    "no": "3663",
+    "alan": "album",
+    "deger": "cardak-ve-bozkurt",
+    "once": "honaz"
+   },
+   {
+    "tur": "album_sil",
+    "slug": "honaz"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T21:13:49.848Z",
   "kim": "gameks@gmail.com",
   "aciklama": "Honaz Çardak ve Bozkurt: açıklama değişti",
