@@ -1,9 +1,9 @@
-baslik: Atatürk in Denizli: From Visit to Farewell
-vurgu: From Visit to Farewell
-aciklama: The 1930 and 1931 visits to Denizli and the local farewell ceremonies of 21 November 1938, through photographs, speeches and a governor’s letter.
+baslik: The Last Farewell to Atatürk: 21 November 1938
+vurgu: Last Farewell
+aciklama: The local farewell ceremonies for Atatürk in Denizli and its districts on 21 November 1938, through photographs, speeches and the governor’s letter of 4 January 1939.
 ---
 
-A brief stop at Denizli station in 1930, a visit to schools and a hospital in 1931, and a farewell in the city and its districts seven years later. This file begins with the visits and then follows the days after 10 November 1938 through photographs, speeches and the governor’s letter recording what remained of the ceremonies of 21 November.
+On 21 November 1938, Denizli and its districts held local farewell ceremonies for Atatürk on the same day as the state funeral in Ankara. Photographs, speeches and the governor’s letter sent to Ankara on 4 January 1939 show what remains of that day. A short opening section looks back at the visits of 1930 and 1931.
 
 ## Outside the Denizli People’s House, 21 November 1938
 

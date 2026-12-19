@@ -1,15 +1,15 @@
-baslik: Atatürk Denizli’de: Ziyaretten vedaya
-vurgu: Ziyaretten vedaya
+baslik: Atatürk’e Son Veda: 21 Kasım 1938
+vurgu: Son Veda
 ust: dizin
 kart: 2338
 paylasim: 2338
-ozet: Atatürk’ün Denizli ziyaretleri ve 21 Kasım 1938’de merkezle ilçelerde düzenlenen uğurlama törenleri. Fotoğraflar, söylevler ve 4 Ocak 1939 tarihli valilik yazısı.
-aciklama: 1930 ve 1931’deki Denizli ziyaretlerinden 10 Kasım 1938 sonrasına: 21 Kasım törenlerini, fotoğrafların arka yüzlerini ve valilik yazısını birlikte okuyoruz.
-kisa: Atatürk Denizli’de
+ozet: 21 Kasım 1938’de Denizli ve ilçelerinde Atatürk’e veda: fotoğraflar, söylevler ve Ankara’ya gönderilen valilik yazısı.
+aciklama: 21 Kasım 1938’de Denizli ve ilçelerindeki Atatürk’ü uğurlama törenleri; fotoğrafların ön ve arka yüzleri, söylevler ve 4 Ocak 1939 tarihli valilik yazısı.
+kisa: Atatürk’e Son Veda
 sira: 17
 ---
 
-1930’da Denizli İstasyonu’nda kısa bir duruş, 1931’de okullardan hastaneye uzanan bir ziyaret. Yedi yıl sonra bu kez Denizli ve ilçelerinin meydanlarında bir veda. Dosya ziyaretlerle açılıyor; ardından 10 Kasım 1938 sonrasını, 21 Kasım törenlerinden kalan fotoğraflar, söylevler ve valilik yazısıyla izliyor.
+21 Kasım 1938’de Denizli ve ilçelerinde, Ankara’daki devlet töreniyle aynı gün Atatürk için yerel uğurlamalar düzenlendi. Fotoğraflar, söylevler ve Ankara’ya gönderilen 4 Ocak 1939 tarihli valilik yazısı, o günden kalanları anlatıyor. 1930 ve 1931 ziyaretleri ise bu vedanın öncesine kısa bir pencere açıyor.
 
 ## Denizli Halkevi önünde, 21 Kasım 1938
 
