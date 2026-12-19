@@ -1606,25 +1606,59 @@
    "a": "Merdivenlerle evin damına çıkmış kadınlar ve çocuklar; Çardak ya da Bozkurt’tan."
   },
   "2225": {
-   "a": "Bir gazete sayfası (1968): “Almanyadaki işçilerimizin problemleri ele alınacak.”"
+   "a": "Bir gazete sayfası (1968): “Almanyadaki işçilerimizin problemleri ele alınacak.”",
+   "album": "cal-baklan-bekilli"
+  },
+  "2226": {
+   "album": "cal-baklan-bekilli"
   },
   "2227": {
-   "a": "Çivril pazarı: kamyonlardan indirilen elmalar, patatesler ve kalabalık."
+   "a": "Çivril pazarı: kamyonlardan indirilen elmalar, patatesler ve kalabalık.",
+   "album": "cal-baklan-bekilli"
+  },
+  "2228": {
+   "album": "cal-baklan-bekilli"
   },
   "2229": {
-   "yil": 1920
+   "yil": 1920,
+   "album": "cal-baklan-bekilli"
   },
   "2230": {
-   "a": "“Işıklı (Çivril), Menderes menbaı”: suyun içinden geçen at arabası. Foto Resne."
+   "a": "“Işıklı (Çivril), Menderes menbaı”: suyun içinden geçen at arabası. Foto Resne.",
+   "album": "cal-baklan-bekilli"
   },
   "2231": {
-   "a": "Çivril’de bir meydanda tezgâhlar ve toplanmış halk; bir şenlik ya da elma festivali olabilir."
+   "a": "Çivril’de bir meydanda tezgâhlar ve toplanmış halk; bir şenlik ya da elma festivali olabilir.",
+   "album": "cal-baklan-bekilli"
+  },
+  "2232": {
+   "album": "cal-baklan-bekilli"
   },
   "2233": {
-   "a": "“Çivril” kartpostalı: kasabanın ana caddesi ve yolun üstündeki kemer; kemerde “Gramoxone” ve “Vakıflar Bankası” pankartları. Önde bir Murat (Fiat) otomobil ve yürüyenler; 70’li yıllar."
+   "a": "“Çivril” kartpostalı: kasabanın ana caddesi ve yolun üstündeki kemer; kemerde “Gramoxone” ve “Vakıflar Bankası” pankartları. Önde bir Murat (Fiat) otomobil ve yürüyenler; 70’li yıllar.",
+   "album": "cal-baklan-bekilli"
   },
   "2234": {
-   "a": "Işıklı Gölü (Çivril): gölde adacık ve kayıklar; arkada karlı dağlar."
+   "a": "Işıklı Gölü (Çivril): gölde adacık ve kayıklar; arkada karlı dağlar.",
+   "album": "cal-baklan-bekilli"
+  },
+  "2235": {
+   "album": "cal-baklan-bekilli"
+  },
+  "2236": {
+   "album": "cal-baklan-bekilli"
+  },
+  "2237": {
+   "album": "cal-baklan-bekilli"
+  },
+  "2238": {
+   "album": "cal-baklan-bekilli"
+  },
+  "2239": {
+   "album": "cal-baklan-bekilli"
+  },
+  "2240": {
+   "album": "cal-baklan-bekilli"
   },
   "2245": {
    "a": "“Sarayköy: şehrin girişindeki Efe heykeli.”"
@@ -6188,6 +6222,7 @@
  "album_sil": [
   "okurlardan",
   "serinhisar",
-  "buldan-ve-guney"
+  "buldan-ve-guney",
+  "civril"
  ]
 }

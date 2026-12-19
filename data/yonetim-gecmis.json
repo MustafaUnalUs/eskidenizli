@@ -1,5 +1,128 @@
 [
  {
+  "zaman": "2026-12-19T20:39:50.032Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 2225 → Çal, Baklan, Bekilli; No. 2226 → Çal, Baklan, Bekilli; No. 2227 → Çal, Baklan, Bekilli",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "2225",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2226",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2227",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2228",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2229",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2230",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2231",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2232",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2233",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2234",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2235",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2236",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2237",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2238",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2239",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "foto",
+    "no": "2240",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "civril"
+   },
+   {
+    "tur": "album_sil",
+    "slug": "civril"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:39:08.065Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 2099 → Babadağ; No. 2100 → Babadağ; No. 2101 → Babadağ",
