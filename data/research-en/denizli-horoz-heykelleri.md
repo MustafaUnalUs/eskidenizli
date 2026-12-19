@@ -31,6 +31,8 @@ The provincial agriculture directorate credits local breeders with valuing long,
 
 ## The stone roosters of Laodikeia
 
+<figure id="laodikeia-kabartmasi" class="ar-foto ar-genis"><a href="/assets/arastirma/laodikeia-tapinak-a-horoz-kabartmasi.jpg"><img src="/assets/arastirma/laodikeia-tapinak-a-horoz-kabartmasi.jpg" width="1500" height="1084" loading="lazy" alt="Two roosters facing each other on the marble relief from Temple A, Laodikeia"></a><figcaption>Temple A, Laodikeia: two roosters face each other, their beaks touching. Photograph: Mustafa Ünal.</figcaption></figure>
+
 The [Pamukkale University Research Catalogue, p. 147](https://fna.pau.edu.tr/Katalog/Projedestekleri/pauprojeler%20katalogu.pdf#page=75), shows two roosters facing each other on a marble block from Temple A. The excavation team records that the block was raised at the southwest corner of the courtyard and a mirror placed below it to reveal the carving on the underside.
 
 That photograph does not show the fighting roosters found in 2013 at the western portico entrance of the North (Sacred) Agora. The excavation director distinguished the two finds. These reliefs document a motif used in antiquity; they do not establish the lineage or call of the modern Denizli breed.

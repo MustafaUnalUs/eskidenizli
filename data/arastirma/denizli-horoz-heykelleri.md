@@ -35,7 +35,9 @@ Hatem Atabey Kalem’in yüksek lisans çalışmasında 20 Denizli horozu altı 
 
 ## Laodikeia’nın taş horozları
 
-Laodikeia, Tapınak A: karşılıklı iki horozun işlendiği mermer kabartma. Kaynak: [Pamukkale Üniversitesi Araştırma Kataloğu, s. 147](https://fna.pau.edu.tr/Katalog/Projedestekleri/pauprojeler%20katalogu.pdf#page=75).
+<figure id="laodikeia-kabartmasi" class="ar-foto ar-genis"><a href="/assets/arastirma/laodikeia-tapinak-a-horoz-kabartmasi.jpg"><img src="/assets/arastirma/laodikeia-tapinak-a-horoz-kabartmasi.jpg" width="1500" height="1084" loading="lazy" alt="Laodikeia Tapınak A’daki mermer kabartmada karşılıklı iki horoz"></a><figcaption>Laodikeia, Tapınak A: gagaları birbirine değen iki horoz. Fotoğraf: Mustafa Ünal.</figcaption></figure>
+
+Kabartmanın bir başka çekimi [Pamukkale Üniversitesi Araştırma Kataloğu, s. 147](https://fna.pau.edu.tr/Katalog/Projedestekleri/pauprojeler%20katalogu.pdf#page=75) içinde yer alır.
 
 **Nerede?** Kazı ekibinin kaydına göre kabartmalı blok, Tapınak A avlusunun güneybatı köşesinde yükseltilerek sergileniyor. Alttaki kabartma görülebilsin diye altına ayna yerleştirilmiş.
 
