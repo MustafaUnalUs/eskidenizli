@@ -1,5 +1,58 @@
 [
  {
+  "zaman": "2026-12-19T21:11:45.866Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 2245 → Babadağ - Buldan - Güney; No. 2246 → Babadağ - Buldan - Güney; No. 2247 → Babadağ - Buldan - Güney",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "2245",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "saraykoy"
+   },
+   {
+    "tur": "foto",
+    "no": "2246",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "saraykoy"
+   },
+   {
+    "tur": "foto",
+    "no": "2247",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "saraykoy"
+   },
+   {
+    "tur": "foto",
+    "no": "2248",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "saraykoy"
+   },
+   {
+    "tur": "foto",
+    "no": "2249",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "saraykoy"
+   },
+   {
+    "tur": "foto",
+    "no": "2250",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "saraykoy"
+   },
+   {
+    "tur": "album_sil",
+    "slug": "saraykoy"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T21:09:24.892Z",
   "kim": "gameks@gmail.com",
   "aciklama": "",

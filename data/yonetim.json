@@ -1661,13 +1661,25 @@
    "album": "cal-baklan-bekilli"
   },
   "2245": {
-   "a": "“Sarayköy: şehrin girişindeki Efe heykeli.”"
+   "a": "“Sarayköy: şehrin girişindeki Efe heykeli.”",
+   "album": "babadag"
   },
   "2246": {
-   "a": "“Sarayköy Pamuklu Sanayii A.Ş.” fabrikasının girişi ve önündeki otobüs. EğiTek fotoğrafı."
+   "a": "“Sarayköy Pamuklu Sanayii A.Ş.” fabrikasının girişi ve önündeki otobüs. EğiTek fotoğrafı.",
+   "album": "babadag"
   },
   "2247": {
-   "a": "Sarayköy yakınında bacası tüten bir tesis (jeotermal kuyu olabilir) ve elektrik direkleri. EğiTek fotoğrafı."
+   "a": "Sarayköy yakınında bacası tüten bir tesis (jeotermal kuyu olabilir) ve elektrik direkleri. EğiTek fotoğrafı.",
+   "album": "babadag"
+  },
+  "2248": {
+   "album": "babadag"
+  },
+  "2249": {
+   "album": "babadag"
+  },
+  "2250": {
+   "album": "babadag"
   },
   "2251": {
    "album": "acipayam-ve-cameli"
@@ -6278,6 +6290,7 @@
   "okurlardan",
   "serinhisar",
   "buldan-ve-guney",
-  "civril"
+  "civril",
+  "saraykoy"
  ]
 }
