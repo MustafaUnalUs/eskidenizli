@@ -1,5 +1,205 @@
 [
  {
+  "zaman": "2026-12-19T20:39:08.065Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 2099 → Babadağ; No. 2100 → Babadağ; No. 2101 → Babadağ",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "2099",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2100",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2101",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2102",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2103",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2104",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2105",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2106",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2107",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2108",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2109",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2110",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2111",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2112",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2113",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2114",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2115",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2116",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2117",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2118",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2119",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2120",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2121",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2122",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "2123",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "foto",
+    "no": "3593",
+    "alan": "album",
+    "deger": "babadag",
+    "once": "buldan-ve-guney"
+   },
+   {
+    "tur": "album_sil",
+    "slug": "buldan-ve-guney"
+   },
+   {
+    "tur": "album",
+    "slug": "babadag",
+    "alan": "ad",
+    "deger": "Babadağ - Buldan - Güney",
+    "once": "Babadağ"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:38:00.126Z",
   "kim": "gameks@gmail.com",
   "aciklama": "Acıpayam ve Çameli: ad değişti",

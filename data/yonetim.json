@@ -1289,17 +1289,84 @@
   "2098": {
    "a": "Babadağ: eski bir taksi otomobili ve içinde şoförü; plakada “Babadağ” yazısı okunuyor."
   },
+  "2099": {
+   "album": "babadag"
+  },
+  "2100": {
+   "album": "babadag"
+  },
+  "2101": {
+   "album": "babadag"
+  },
+  "2102": {
+   "album": "babadag"
+  },
+  "2103": {
+   "album": "babadag"
+  },
+  "2104": {
+   "album": "babadag"
+  },
+  "2105": {
+   "album": "babadag"
+  },
+  "2106": {
+   "album": "babadag"
+  },
+  "2107": {
+   "album": "babadag"
+  },
+  "2108": {
+   "album": "babadag"
+  },
+  "2109": {
+   "album": "babadag"
+  },
   "2110": {
-   "a": "Josephine Powell, 1975: cumbalı eski evlerin arasında, dik ve dar bir sokak (Buldan olabilir)."
+   "a": "Josephine Powell, 1975: cumbalı eski evlerin arasında, dik ve dar bir sokak (Buldan olabilir).",
+   "album": "babadag"
+  },
+  "2111": {
+   "album": "babadag"
+  },
+  "2112": {
+   "album": "babadag"
+  },
+  "2113": {
+   "album": "babadag"
+  },
+  "2114": {
+   "album": "babadag"
+  },
+  "2115": {
+   "album": "babadag"
+  },
+  "2116": {
+   "album": "babadag"
+  },
+  "2117": {
+   "album": "babadag"
+  },
+  "2118": {
+   "album": "babadag"
   },
   "2119": {
-   "a": "Josephine Powell, 1975: elinde silindir biçimli bir kap tutan küçük bir kız."
+   "a": "Josephine Powell, 1975: elinde silindir biçimli bir kap tutan küçük bir kız.",
+   "album": "babadag"
   },
   "2120": {
-   "a": "Josephine Powell, 1975: taş duvarlı bir köy evinin önünde çocuklar ve bir oğlak."
+   "a": "Josephine Powell, 1975: taş duvarlı bir köy evinin önünde çocuklar ve bir oğlak.",
+   "album": "babadag"
   },
   "2121": {
-   "a": "Josephine Powell, 1975: başörtülü yaşlı bir kadının portresi."
+   "a": "Josephine Powell, 1975: başörtülü yaşlı bir kadının portresi.",
+   "album": "babadag"
+  },
+  "2122": {
+   "album": "babadag"
+  },
+  "2123": {
+   "album": "babadag"
   },
   "2124": {
    "a": "Çal: ağaçlı geniş cadde ve solda büyük okul ya da resmi bina. Fotoğraf: Bekir Savuran."
@@ -4359,6 +4426,9 @@
   "3576": {
    "yil": 1970
   },
+  "3593": {
+   "album": "babadag"
+  },
   "3603": {
    "sil": true
   },
@@ -5924,7 +5994,8 @@
   },
   "babadag": {
    "sira": 260,
-   "aciklama": "Dokumacılığıyla bilinen Babadağ’ın sokakları, esnafı ve insanları. Fotoğraflardaki kişileri ya da yerleri tanıyan varsa yazsın."
+   "aciklama": "Dokumacılığıyla bilinen Babadağ’ın sokakları, esnafı ve insanları. Fotoğraflardaki kişileri ya da yerleri tanıyan varsa yazsın.",
+   "ad": "Babadağ - Buldan - Güney"
   },
   "buldan-ve-guney": {
    "sira": 270,
@@ -6116,6 +6187,7 @@
  },
  "album_sil": [
   "okurlardan",
-  "serinhisar"
+  "serinhisar",
+  "buldan-ve-guney"
  ]
 }
