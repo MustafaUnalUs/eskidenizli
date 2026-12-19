@@ -1,5 +1,82 @@
 [
  {
+  "zaman": "2026-12-19T21:06:03.412Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3361 → Manzara ve mimari yapılar; No. 3362 silindi; No. 3365 → Gündelik hayat",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3361",
+    "alan": "album",
+    "deger": "manzara-ve-mimari",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3362",
+    "alan": "sil",
+    "deger": true,
+    "once": false
+   },
+   {
+    "tur": "foto",
+    "no": "3365",
+    "alan": "album",
+    "deger": "gundelik-hayat",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3373",
+    "alan": "album",
+    "deger": "kartpostallar",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3369",
+    "alan": "album",
+    "deger": "pamukkale-ve-antik-kentler",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3367",
+    "alan": "album",
+    "deger": "gundelik-hayat",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3364",
+    "alan": "album",
+    "deger": "cal-baklan-bekilli",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3363",
+    "alan": "album",
+    "deger": "manzara-ve-mimari",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3372",
+    "alan": "album",
+    "deger": "bayram-toren-secim",
+    "once": "grup-paylasimlarindan"
+   },
+   {
+    "tur": "foto",
+    "no": "3371",
+    "alan": "album",
+    "deger": "bayram-toren-secim",
+    "once": "grup-paylasimlarindan"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:53:30.937Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 3374 → Yapay renklendirme ve oynama; No. 3375 → Yapay renklendirme ve oynama; No. 3376 → Yapay renklendirme ve oynama",
