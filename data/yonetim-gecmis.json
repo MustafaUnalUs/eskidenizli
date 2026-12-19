@@ -1,5 +1,40 @@
 [
  {
+  "zaman": "2026-12-19T21:12:40.296Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "Babadağ - Buldan - Güney: ad değişti; SaraBabadağ - Buldan - Güney: ad değişti; Sarayköy - Babadağ - Buldan - Güney: açıklama değişti",
+  "islemler": [
+   {
+    "tur": "album",
+    "slug": "babadag",
+    "alan": "ad",
+    "deger": "SaraBabadağ - Buldan - Güney",
+    "once": "Babadağ - Buldan - Güney"
+   },
+   {
+    "tur": "album",
+    "slug": "babadag",
+    "alan": "ad",
+    "deger": "Sarayköy - Babadağ - Buldan - Güney",
+    "once": "SaraBabadağ - Buldan - Güney"
+   },
+   {
+    "tur": "album",
+    "slug": "babadag",
+    "alan": "aciklama",
+    "deger": "",
+    "once": "Dokumacılığıyla bilinen Babadağ’ın sokakları, esnafı ve insanları. Fotoğraflardaki kişileri ya da yerleri tanıyan varsa yazsın."
+   },
+   {
+    "tur": "album",
+    "slug": "babadag",
+    "alan": "aciklama",
+    "deger": "Sarayköy - Babadağ - Buldan - Güney",
+    "once": ""
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T21:11:45.866Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 2245 → Babadağ - Buldan - Güney; No. 2246 → Babadağ - Buldan - Güney; No. 2247 → Babadağ - Buldan - Güney",
