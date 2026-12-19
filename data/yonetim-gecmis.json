@@ -1,5 +1,26 @@
 [
  {
+  "zaman": "2026-12-19T21:13:29.401Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "Çardak ve Bozkurt: açıklama değişti; Çardak ve Bozkurt: ad değişti",
+  "islemler": [
+   {
+    "tur": "album",
+    "slug": "cardak-ve-bozkurt",
+    "alan": "aciklama",
+    "deger": "Honaz -Çardak ve Bozkurt’tan fotoğraflar. Bu albüm henüz çok boş; elinizde eski fotoğraf varsa gönderin.",
+    "once": "Çardak ve Bozkurt’tan fotoğraflar. Bu albüm henüz çok boş; elinizde eski fotoğraf varsa gönderin."
+   },
+   {
+    "tur": "album",
+    "slug": "cardak-ve-bozkurt",
+    "alan": "ad",
+    "deger": "Honaz Çardak ve Bozkurt",
+    "once": "Çardak ve Bozkurt"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T21:12:40.296Z",
   "kim": "gameks@gmail.com",
   "aciklama": "Babadağ - Buldan - Güney: ad değişti; SaraBabadağ - Buldan - Güney: ad değişti; Sarayköy - Babadağ - Buldan - Güney: açıklama değişti",
