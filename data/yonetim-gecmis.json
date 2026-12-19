@@ -1,5 +1,37 @@
 [
  {
+  "zaman": "2026-12-19T22:36:08.522Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 0776: ek albümler değişti; No. 0777 → Eski Belge Arşivi; No. 0780: ek albümler değişti",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "0776",
+    "alan": "ek_albumler",
+    "deger": [
+     "eski-belge-arsivi"
+    ],
+    "once": []
+   },
+   {
+    "tur": "foto",
+    "no": "0777",
+    "alan": "album",
+    "deger": "eski-belge-arsivi",
+    "once": "cemiyet-ve-ticaret"
+   },
+   {
+    "tur": "foto",
+    "no": "0780",
+    "alan": "ek_albumler",
+    "deger": [
+     "eski-belge-arsivi"
+    ],
+    "once": []
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T21:39:34.201Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 3694: ek albümler değişti",

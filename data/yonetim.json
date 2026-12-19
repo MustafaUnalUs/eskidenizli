@@ -5955,10 +5955,14 @@
    "a": "“Denizli İlk Halkevi binası önünde (1930).” Toplu hatıra fotoğrafı."
   },
   "0776": {
-   "a": "“Törene çağrı”: Kıbrıs Şehitleri Caddesi’nin tüm altyapısıyla hizmete açılışı için Denizli Belediye Başkanı Hasan Gönüllü’nün davetiyesi."
+   "a": "“Törene çağrı”: Kıbrıs Şehitleri Caddesi’nin tüm altyapısıyla hizmete açılışı için Denizli Belediye Başkanı Hasan Gönüllü’nün davetiyesi.",
+   "ek_albumler": [
+    "eski-belge-arsivi"
+   ]
   },
   "0777": {
-   "a": "Davetiyenin arka yüzü: Lise Caddesi’nin altından Emek ve İnönü caddelerine, Kıbrıs Şehitleri Caddesi, Denizli Lisesi bitişiği, 1977; el yazısı not “11. Temmuz, saat 19.00, gideceğim”."
+   "a": "Davetiyenin arka yüzü: Lise Caddesi’nin altından Emek ve İnönü caddelerine, Kıbrıs Şehitleri Caddesi, Denizli Lisesi bitişiği, 1977; el yazısı not “11. Temmuz, saat 19.00, gideceğim”.",
+   "album": "eski-belge-arsivi"
   },
   "0781": {
    "a": "Bir uçağın yanında toplu fotoğraf veren kadınlar ve erkekler; bir havacılık şenliği olabilir."
@@ -6032,6 +6036,11 @@
   },
   "0734": {
    "yil": 1960
+  },
+  "0780": {
+   "ek_albumler": [
+    "eski-belge-arsivi"
+   ]
   }
  },
  "album": {
