@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-19T21:13:49.848Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "Honaz Çardak ve Bozkurt: açıklama değişti",
+  "islemler": [
+   {
+    "tur": "album",
+    "slug": "cardak-ve-bozkurt",
+    "alan": "aciklama",
+    "deger": "Honaz Çardak ve Bozkurt’tan fotoğraflar. Bu albüm henüz çok boş; elinizde eski fotoğraf varsa gönderin.",
+    "once": "Honaz -Çardak ve Bozkurt’tan fotoğraflar. Bu albüm henüz çok boş; elinizde eski fotoğraf varsa gönderin."
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T21:13:29.401Z",
   "kim": "gameks@gmail.com",
   "aciklama": "Çardak ve Bozkurt: açıklama değişti; Çardak ve Bozkurt: ad değişti",
