@@ -229,6 +229,7 @@ def build_dizin(H):
 EN_NAMES = dict([["hoyratca-yasanan-sehir","A City Treated Carelessly"],["caybasi","Çaybaşı: A Street Longing for Sunlight"],["ulu-cami","Ulu Cami: Seven Centuries Erased Overnight"],["tabakhane-camii","Tabakhane Mosque: A Painted Interior"],["denizlinin-renkleri","The Colours Beneath the Black and White"],["tas-atolyeler","The Stone Workshops: From Demolition Threat to Museum"],["memleket-hastanesi","Denizli’s Memleket Hospital: At the End of Doktorlar Street"],["yazlik-sinemalar","Denizli’s Open-Air Cinemas: Before the Curtain Rose"],["denizlispor","Denizlispor: Sixty Years of Horozigo"],["denizli-lisesi","Goca Mektep: The Story of Denizli High School"],["denizlinin-deprem-tarihi","Denizli’s Earthquake History: From Sarayköy to Acıpayam"],["kaleici-ve-bayramyeri","Kaleiçi and Bayramyeri: The Market Gate and the City Square"],["milli-mucadelede-denizli","Denizli in the National Struggle and the Denizli Incident"],["curuksu-vadisi-antik-kentleri","Ancient Cities of the Çürüksu Valley: Hierapolis, Laodikeia and Colossae"],["pamukkale-turizm-cagi","Pamukkale’s Hotels: The Story of How They Were Built and Demolished."]])
 EN_NAMES["0769-bir-fotografin-izinde"] = "The Atatürk photograph we thought was Denizli was taken in Balıkesir"
 EN_NAMES["ataturk-denizlide"] = "The Last Farewell to Atatürk: 21 November 1938"
+EN_NAMES["denizli-horoz-heykelleri"] = "Denizli’s Rooster Statues: The History of a City Symbol"
 
 EN_DIR = KLASOR.parent / "research-en"
 
