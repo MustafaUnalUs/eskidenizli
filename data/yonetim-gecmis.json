@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-19T20:38:00.126Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "Acıpayam ve Çameli: ad değişti",
+  "islemler": [
+   {
+    "tur": "album",
+    "slug": "acipayam-ve-cameli",
+    "alan": "ad",
+    "deger": "Acıpayam - Serinhisar - Çameli",
+    "once": "Acıpayam ve Çameli"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:36:58.280Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 2251 → Acıpayam ve Çameli; Serinhisar (Kızılhisar) albümü silindi (birleştirildi)",
