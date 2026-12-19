@@ -1568,6 +1568,9 @@
   "2247": {
    "a": "Sarayköy yakınında bacası tüten bir tesis (jeotermal kuyu olabilir) ve elektrik direkleri. EğiTek fotoğrafı."
   },
+  "2251": {
+   "album": "acipayam-ve-cameli"
+  },
   "2252": {
    "a": "“Tavas 29/10/1940”: Cumhuriyet Bayramı töreni; “CHP Halk Kürsüsü” önünde konuşan biri ve bayraklar."
   },
@@ -6111,6 +6114,7 @@
   }
  },
  "album_sil": [
-  "okurlardan"
+  "okurlardan",
+  "serinhisar"
  ]
 }

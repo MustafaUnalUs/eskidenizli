@@ -1,5 +1,23 @@
 [
  {
+  "zaman": "2026-12-19T20:36:58.280Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 2251 → Acıpayam ve Çameli; Serinhisar (Kızılhisar) albümü silindi (birleştirildi)",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "2251",
+    "alan": "album",
+    "deger": "acipayam-ve-cameli",
+    "once": "serinhisar"
+   },
+   {
+    "tur": "album_sil",
+    "slug": "serinhisar"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:34:52.928Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 3603 silindi; Denizlili değerlerimiz: kapak No. 2766",
