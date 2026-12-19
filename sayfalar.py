@@ -18,6 +18,20 @@ def foto_baslik(f, a, kisalt):
     return kisalt(f["a"], 70) if f["a"] else f"Fotoğraf No. {f['no']}"
 
 
+def foto_album_uyeligi(H, f, a, lang="tr", titles=None):
+    no, E = f["no"], H["E"]
+    albums = H.get("ALBUM_UYELIK", {}).get(no, [(a["slug"], a["ad"])])
+    albums = sorted(albums, key=lambda x: x[0] != a["slug"])
+    if lang == "en":
+        title = f'Published in {len(albums)} {"album" if len(albums) == 1 else "albums"}'
+        prefix = "/en/albums"
+    else:
+        title = f"{len(albums)} albümde yayında"
+        prefix = "/fotograflar"
+    links = " · ".join(f'<a href="{prefix}/{E(slug)}/#f{E(no)}">{E((titles or {}).get(slug, ad))}</a>' for slug, ad in albums)
+    return f'<p class="kucuk foto-album-uyelik"><strong>{title}:</strong> {links}</p>'
+
+
 def build_foto_sayfalari(H):
     """Her fotoğrafa kalıcı bir sayfa: /foto/0169/"""
     E, kisalt, MEDYA, ORIGIN, L = H["E"], H["kisalt"], H["MEDYA"], H["ORIGIN"], H["L"]
@@ -25,7 +39,7 @@ def build_foto_sayfalari(H):
     for a in H["ALB"]:
         F = a["foto"]
         for i, f in enumerate(F):
-            if f["no"] in yazilan:
+            if f.get("_ana_album", a["slug"]) != a["slug"] or f["no"] in yazilan:
                 continue  # başka albümde de olan fotoğrafın sayfası ilk albümüyle yazılır
             yazilan.add(f["no"])
             onceki, sonraki = (F[i - 1] if i else None), (F[i + 1] if i + 1 < len(F) else None)
@@ -57,6 +71,7 @@ def build_foto_sayfalari(H):
     {('<div class="aciklama-devam">' + "".join(f"<p>{E(x)}</p>" for x in f['a'].split(chr(10))[1:] if x.strip()) + '</div>') if chr(10) in f['a'] else ''}
     {f'<p class="etiket">Görünenler: {E(", ".join(H["ETIKET"][f["id"]]))} <small>(otomatik etiket)</small></p>' if not f['a'] and f['id'] in H.get('ETIKET', {}) else ''}
     <p class="kucuk">{E(a['ad'])}{' · ' + E(H['paylasim'](f['t']).replace('sayfasında', 'grubunda' if a['slug'] == 'grup-paylasimlarindan' else 'sayfasında')) if f['t'] else ''}</p>
+    {foto_album_uyeligi(H, f, a)}
     {photo_credit(f)}
     {{mekan_html}}
     {{ek_html}}

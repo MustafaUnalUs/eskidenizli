@@ -692,7 +692,7 @@ def yonetim_uygula(A):
             SILINEN.add(f["id"])
             if d.get("sil") != "kalici":  # kalıcı silinen çöp kutusunda da görünmez
                 YONETIM_SILINEN.append((no, f["id"], f["a"], yer[0][0]["slug"]))
-        elif d.get("album") and bul(d["album"]) and bul(d["album"]) is not yer[0][0]:
+        elif d.get("album") and bul(d["album"]) and (len(yer) > 1 or bul(d["album"]) is not yer[0][0]):
             for x, g in yer: x["foto"].remove(g)
             bul(d["album"])["foto"].append(f)
     sira0 = {id(x): i for i, x in enumerate(A)}
@@ -706,6 +706,38 @@ def yonetim_uygula(A):
         x = bul(slug)
         if x and not x["foto"]: A.remove(x)
     A.sort(key=lambda x: x.get("sira", sira0[id(x)]))
+    ek_albumleri_uygula(A, Y.get("foto", {}))
+
+
+def ek_albumleri_uygula(albumler_, duzenlemeler):
+    """Ek albümler aynı fotoğraf nesnesini gösterir; sayfa ve numara ana albüme aittir."""
+    alb = {a["slug"]: a for a in albumler_}
+    yerler = {}
+    for a in albumler_:
+        for f in a["foto"]:
+            if f.get("no"):
+                yerler.setdefault(f["no"], []).append((a, f))
+    for no, d in duzenlemeler.items():
+        hedefler = d.get("ek_albumler")
+        yer = yerler.get(no)
+        if not isinstance(hedefler, list) or not yer:
+            continue
+        ana, f = yer[0]
+        f["_ana_album"] = ana["slug"]
+        for a, g in yer[1:]:
+            if a["slug"] != ana["slug"]:
+                a["foto"].remove(g)
+        for slug in dict.fromkeys(x for x in hedefler if isinstance(x, str)):
+            if slug != ana["slug"] and slug in alb:
+                alb[slug]["foto"].append(f)
+
+
+def album_uyelikleri(albumler_):
+    uyelikler = {}
+    for a in albumler_:
+        for f in a["foto"]:
+            uyelikler.setdefault(f["no"], []).append((a["slug"], a["ad"]))
+    return uyelikler
 
 
 def albumler():
@@ -769,12 +801,13 @@ def tekil(albumler_):
     gorulen, out = set(), []
     for a in albumler_:
         for f in a["foto"]:
-            if f["no"] not in gorulen:
+            if f.get("_ana_album", a["slug"]) == a["slug"] and f["no"] not in gorulen:
                 gorulen.add(f["no"]); out.append((f, a))
     return out
 
 
 TEKIL = tekil(ALB)
+ALBUM_UYELIK = album_uyelikleri(ALB)
 ETIKET = J("etiketler.json") if (DATA / "etiketler.json").exists() else {}
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
@@ -986,7 +1019,7 @@ GORSEL = []  # görsel site haritası: (sayfa, görsel adresi, başlık)
 
 
 def yardim():
-    return {"SES": J("sesler.json") if (DATA / "sesler.json").exists() else [], "ROOT": ROOT, "TEKIL": TEKIL, "ETIKET": ETIKET, "english_counterpart": ingilizce.english_counterpart, "E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
+    return {"ALBUM_UYELIK": ALBUM_UYELIK, "SES": J("sesler.json") if (DATA / "sesler.json").exists() else [], "ROOT": ROOT, "TEKIL": TEKIL, "ETIKET": ETIKET, "english_counterpart": ingilizce.english_counterpart, "E": E, "kisalt": kisalt, "MEDYA": MEDYA, "ORIGIN": ORIGIN, "L": L, "S": S, "IC": IC, "AY": AY, "ALB": ALB,
             "paylasim": paylasim, "nokta": nokta, "layout": layout, "write": write, "gonder_kutusu": gonder_kutusu,
             "kare": kare, "PAGES": PAGES, "TEKIL": TEKIL, "TAM": J("tam-boy.json") if (DATA / "tam-boy.json").exists() else {}, "ACP_KOY": J("acipayam-koyler.json") if (DATA / "acipayam-koyler.json").exists() else {}, "GORSEL": GORSEL, "DATA": DATA, "OUT": OUT, "WA_IC": sayfalar.WA_IC}
 

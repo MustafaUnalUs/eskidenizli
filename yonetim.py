@@ -15,11 +15,12 @@ def build(H, GRUPLAR, YONETIM_SILINEN, BOS_ALBUM=(), mekan=None):
         "m": H["MEDYA"],
         "gruplar": [[g, b] for g, b, _ in GRUPLAR],
         "albumler": [[a["slug"], a["ad"], a.get("grup", ""), a.get("aciklama", ""), len(a["foto"]), a.get("kapak", "")] for a in list(ALB) + list(BOS_ALBUM)],
-        # no, id, albüm, açıklama, en, boy, yıl (elle ya da açıklamadan), mekânlar, elle mi (yıl, mekân), döndürme
+        # no, id, albüm, açıklama, en, boy, yıl (elle ya da açıklamadan), mekânlar, elle mi (yıl, mekân), döndürme, kırpma, ek albümler
         "foto": [[f["no"], f["id"], a["slug"], f["a"], f["w"], f["h"],
                   (int(f["_yil"]) if str(f.get("_yil") or "").isdigit() else mekan.yil(f["a"])) or "",
                   [m["slug"] for m in H.get("foto_mekan", {}).get(f["id"], [])],
-                  [int("_yil" in f), int("_mekan" in f)], f.get("_dondur", 0), f.get("_kirp")] for f, a in TEKIL],
+                  [int("_yil" in f), int("_mekan" in f)], f.get("_dondur", 0), f.get("_kirp"),
+                  [slug for slug, _ in H["ALBUM_UYELIK"].get(f["no"], []) if slug != a["slug"]]] for f, a in TEKIL],
         "mekanlar": [[m["slug"], m["ad"]] for m in json.loads((DATA / "mekanlar.json").read_text(encoding="utf-8"))],
         "sesler": H.get("SES", []),
         "benzer": json.loads((DATA / "benzer.json").read_text(encoding="utf-8")) if (DATA / "benzer.json").exists() else [],

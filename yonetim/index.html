@@ -7,7 +7,7 @@
 <title>Yönetim · Eski Denizli</title>
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="panel.css?v=2">
+<link rel="stylesheet" href="panel.css?v=3">
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <meta name="theme-color" content="#16243A">
 <link rel="apple-touch-icon" href="/img/simge-180.png">
@@ -338,7 +338,13 @@
     <div>
       <p class="no" id="d-no"></p>
       <label>Açıklama<textarea id="d-aciklama" rows="6"></textarea></label>
-      <label>Albüm<select id="d-album"></select></label>
+      <label>Ana albüm<select id="d-album"></select></label>
+      <details id="d-ek-album-kutu">
+        <summary>Diğer albümlerde de göster <span id="d-ek-album-say"></span></summary>
+        <p class="not">Aynı fotoğraf, aynı numara. Ana albümde kalır.</p>
+        <label>Albüm ara<input type="search" id="d-ek-album-ara" placeholder="Albümün adını yaz" autocomplete="off"></label>
+        <div id="d-ek-albumlar" class="ek-album-sec"></div>
+      </details>
       <div class="ikili"><label>Yıl<input id="d-yil" inputmode="numeric" maxlength="4" placeholder="Örn. 1958"></label>
         <label>Döndür ve kırp<span class="dondur"><button type="button" class="ince" id="d-sol" aria-label="Sola çevir">↺</button><button type="button" class="ince" id="d-sag" aria-label="Sağa çevir">↻</button><button type="button" class="ince" id="d-kirp">Kırp</button></span></label></div>
       <details id="d-mekan-kutu"><summary>Mekânlar: <span id="d-mekan-ozet"></span></summary><div id="d-mekan" class="mekan-sec"></div>
@@ -405,6 +411,6 @@
 </form></dialog>
 <div class="bildiri" id="bildiri" role="status" aria-live="polite" hidden></div>
 <script src="arastirma-onizle.js"></script>
-<script src="panel.js?v=2"></script>
+<script src="panel.js?v=3"></script>
 </body>
 </html>

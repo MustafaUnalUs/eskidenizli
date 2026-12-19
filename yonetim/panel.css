@@ -261,3 +261,9 @@ a.pano-kart { text-decoration: none; }
 .df-kart .df-ust { margin: 0; grid-column: 1; } .df-kart .df-ust small { color: #777; margin-left: .4rem; }
 .df-kart .df-metin { margin: 0; grid-column: 1; white-space: pre-wrap; }
 .df-kart button { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+
+.ek-album-sec{display:grid;gap:.16rem;max-height:14rem;overflow:auto;margin:.4rem 0;border:1px solid #DCE7E4;border-radius:8px;padding:.3rem .6rem}
+.ek-album-sec label{display:flex;align-items:center;gap:.6rem;font-weight:500;min-height:38px}
+.ek-album-sec label[hidden]{display:none}
+.ek-album-sec input{width:19px;height:19px;flex:none;accent-color:var(--tk)}
+#d-ek-album-say{font-weight:400}

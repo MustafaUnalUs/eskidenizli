@@ -91,9 +91,17 @@
   }
 
   /* ---------- fotoğraflar ---------- */
+  const fotoAlbumleri = (f) => [...new Set([f.album, ...(f.ekAlbumler || [])])];
+  const ekAlbumleriYaz = (f, slugs, zorla = false) => {
+    const eski = f.ekAlbumler || [];
+    const yeni = [...new Set(slugs)].filter((slug) => slug !== f.album);
+    if (!zorla && yeni.length === eski.length && yeni.every((slug) => eski.includes(slug))) return;
+    ekle({ tur: "foto", no: f.no, alan: "ek_albumler", deger: yeni, once: eski }, `No. ${f.no}: ek albümler değişti`);
+    f.ekAlbumler = yeni; f.degisti = true;
+  };
   function gorunen() {
     const alb = $("#f-album").value, bos = $("#f-bos").checked, ts = kucuk($("#f-ara").value.trim()).split(/\s+/).filter(Boolean);
-    return [...FOTO.values()].filter((f) => !f.sil && (!alb || f.album === alb) && (!bos || !f.a.trim()) &&
+    return [...FOTO.values()].filter((f) => !f.sil && (!alb || fotoAlbumleri(f).includes(alb)) && (!bos || !f.a.trim()) &&
       ts.every((t) => kucuk(f.a).includes(t) || f.no.includes(t)));
   }
   function kart(f) {
@@ -102,7 +110,7 @@
       <span class="tik" aria-hidden="true">${SECILI.has(f.no) ? "✓" : ""}</span>
       <button class="kalem ince" data-duzenle="${f.no}" type="button">Düzenle</button>
       <img src="${src}" alt="" loading="lazy"${f.dondur ? ` style="transform:rotate(${f.dondur}deg)"` : ""}>
-      <div class="bilgi"><b>No. ${f.no}</b> <span>${esc(f.a) || "<i>Açıklama yok</i>"}</span><small>${esc(albumAd(f.album))}</small></div></div>`;
+      <div class="bilgi"><b>No. ${f.no}</b> <span>${esc(f.a) || "<i>Açıklama yok</i>"}</span><small>${esc(albumAd(f.album))} · ${f.yayindaAlbum || 0} albümde yayında${fotoAlbumleri(f).length !== (f.yayindaAlbum || 0) ? ` · Kaydedilince ${fotoAlbumleri(f).length}` : ""}</small></div></div>`;
   }
   function fotoCiz() {
     const L = gorunen();
@@ -121,6 +129,7 @@
       if (!f || f.album === slug) continue;
       ekle({ tur: "foto", no, alan: "album", deger: slug, once: f.album }, `No. ${no} → ${albumAd(slug)}`);
       f.album = slug; f.degisti = true;
+      ekAlbumleriYaz(f, f.ekAlbumler || [], !!f.ekAlbumler?.length);
     }
     sayilariGuncelle();
   }
@@ -135,7 +144,10 @@
   }
   function sayilariGuncelle() {
     for (const a of ALB) a.n = 0;
-    for (const f of FOTO.values()) if (!f.sil) { const a = ALB.find((x) => x.slug === f.album); if (a) a.n++; }
+    const alb = new Map(ALB.map((a) => [a.slug, a]));
+    for (const f of FOTO.values()) if (!f.sil) {
+      for (const slug of fotoAlbumleri(f)) { const a = alb.get(slug); if (a) a.n++; }
+    }
     fotoCiz(); albumCiz();
   }
 
@@ -148,12 +160,30 @@
   $("#d-sol").addEventListener("click", () => cevir(-90));
   $("#d-sag").addEventListener("click", () => cevir(90));
   $("#d-paylas").addEventListener("click", () => paylas(DZ));
+  const ekAlbumSecili = () => $$("#d-ek-albumlar input:checked:not(:disabled)").map((el) => el.value);
+  function ekAlbumOzet() {
+    const ana = $("#d-album").value, ara = kucuk($("#d-ek-album-ara").value.trim());
+    for (const el of $$("#d-ek-albumlar input")) {
+      el.disabled = el.value === ana;
+      el.parentNode.hidden = el.disabled || (!el.checked && !kucuk(albumAd(el.value)).includes(ara));
+    }
+    const n = ekAlbumSecili().length;
+    $("#d-ek-album-say").textContent = n ? `(${n} seçili)` : "";
+  }
+  $("#d-album").addEventListener("change", ekAlbumOzet);
+  $("#d-ek-album-ara").addEventListener("input", ekAlbumOzet);
+  $("#d-ek-albumlar").addEventListener("change", ekAlbumOzet);
   function duzenle(no) {
     const f = FOTO.get(no); DZ = f;
     $("#d-resim").src = `${M}/b/${f.id}.jpg`;
     $("#d-no").textContent = `Fotoğraf No. ${f.no}`;
     $("#d-aciklama").value = f.a;
     $("#d-album").innerHTML = albumSecenek(f.album);
+    $("#d-ek-album-ara").value = "";
+    $("#d-ek-albumlar").innerHTML = ALB.map((a) =>
+      `<label><input type="checkbox" value="${esc(a.slug)}"${(f.ekAlbumler || []).includes(a.slug) ? " checked" : ""}> ${esc(a.ad)}</label>`).join("");
+    $("#d-ek-album-kutu").open = !!(f.ekAlbumler || []).length;
+    ekAlbumOzet();
     $("#d-sayfa").href = `/foto/${f.no}/`;
     sesCiz(f);
     $("#d-yil").value = f.yil || "";
@@ -169,7 +199,9 @@
       const a = $("#d-aciklama").value.trim();
       if (a !== f.a) { ekle({ tur: "foto", no: f.no, alan: "a", deger: a, once: f.a }, `No. ${f.no} açıklaması`); f.a = a; f.degisti = true; }
       const yeni = $("#d-album").value;
+      const ekler = ekAlbumSecili();
       if (yeni !== f.album) tasi([f.no], yeni);
+      ekAlbumleriYaz(f, ekler);
       const yil = $("#d-yil").value.trim();
       if (yil !== String(f.yil || "")) { ekle({ tur: "foto", no: f.no, alan: "yil", deger: yil, once: f.yil || "" }, `No. ${f.no} yılı: ${yil || "silindi"}`); f.yil = yil; f.degisti = true; }
       const mk = DZ_MEKAN_OTO ? null : $$("#d-mekan input:checked").map((c) => c.value);
@@ -196,7 +228,7 @@
     $("#f-album").innerHTML = `<option value="">Bütün albümler</option>` + ALB.map((a) => `<option value="${a.slug}">${esc(a.ad)} (${a.n})</option>`).join("");
     $("#f-album").value = albumCiz.secili || "";
     $("#secim-album").innerHTML = albumSecenek("");
-    const kapak = (a) => { const f = (a.kapak && FOTO.get(a.kapak)) || [...FOTO.values()].find((x) => x.album === a.slug && !x.sil); return f ? `${M}/k/${f.id}.webp` : ""; };
+    const kapak = (a) => { const f = (a.kapak && FOTO.get(a.kapak)) || [...FOTO.values()].find((x) => fotoAlbumleri(x).includes(a.slug) && !x.sil); return f ? `${M}/k/${f.id}.webp` : ""; };
     $("#a-liste").innerHTML = ALB.map((a, i) => `<li data-slug="${a.slug}" class="${a.degisti ? "degisti" : ""}">
       <img src="${kapak(a)}" alt="">
       <div class="alanlar">
@@ -221,7 +253,11 @@
     if (e.target.dataset.birlestir !== undefined && e.target.value) {
       const hedef = e.target.value;
       if (!confirm(`“${a.ad}” albümündeki ${a.n} fotoğraf “${albumAd(hedef)}” albümüne taşınsın ve bu albüm silinsin mi?`)) { e.target.value = ""; return; }
-      tasi([...FOTO.values()].filter((f) => f.album === a.slug && !f.sil).map((f) => f.no), hedef);
+      const bagli = [...FOTO.values()].filter((f) => !f.sil && fotoAlbumleri(f).includes(a.slug));
+      tasi(bagli.filter((f) => f.album === a.slug).map((f) => f.no), hedef);
+      for (const f of bagli) if ((f.ekAlbumler || []).includes(a.slug)) {
+        ekAlbumleriYaz(f, f.ekAlbumler.map((slug) => slug === a.slug ? hedef : slug));
+      }
       ekle({ tur: "album_sil", slug: a.slug }, `${a.ad} albümü silindi (birleştirildi)`);
       ALB = ALB.filter((x) => x !== a); sayilariGuncelle();
     }
@@ -1189,7 +1225,7 @@
 
   function yukle(d) {
     V = d; M = d.m; FOTO = new Map(); SECILI.clear();
-    for (const [no, id, album, a, w, h, yil, mekan, elle, dondur, kirp] of d.foto) FOTO.set(no, { no, id, album, a: a || "", w, h, yil: yil || "", mekan: mekan || [], elleMekan: !!(elle && elle[1]), dondur: dondur || 0, kirp: kirp || null });
+    for (const [no, id, album, a, w, h, yil, mekan, elle, dondur, kirp, ekAlbumler = []] of d.foto) FOTO.set(no, { no, id, album, a: a || "", w, h, yil: yil || "", mekan: mekan || [], elleMekan: !!(elle && elle[1]), dondur: dondur || 0, kirp: kirp || null, ekAlbumler, yayindaAlbum: 1 + ekAlbumler.length });
     MEKAN = d.mekanlar || []; BENZER = (d.benzer || []).filter(([x, y]) => !farkli().includes(x + "-" + y));
     kopyaSay();
     ALB = d.albumler.map(([slug, ad, grup, aciklama, n, kapak]) => ({ slug, ad, grup, aciklama, n, kapak }));
