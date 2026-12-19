@@ -1,5 +1,40 @@
 [
  {
+  "zaman": "2026-12-19T20:26:58.450Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 2580 → Acıpayam ve Çameli; No. 2735 → Pamukkale ve antik kentler; No. 2734 → Pamukkale ve antik kentler",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "2580",
+    "alan": "album",
+    "deger": "acipayam-ve-cameli",
+    "once": "kartpostallar"
+   },
+   {
+    "tur": "foto",
+    "no": "2735",
+    "alan": "album",
+    "deger": "pamukkale-ve-antik-kentler",
+    "once": "kartpostallar"
+   },
+   {
+    "tur": "foto",
+    "no": "2734",
+    "alan": "album",
+    "deger": "pamukkale-ve-antik-kentler",
+    "once": "kartpostallar"
+   },
+   {
+    "tur": "foto",
+    "no": "2733",
+    "alan": "album",
+    "deger": "pamukkale-ve-antik-kentler",
+    "once": "kartpostallar"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-18T17:11:38.796Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 0471 → No. 0342 birleştirildi",

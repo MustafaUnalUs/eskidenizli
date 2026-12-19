@@ -1,8 +1,5 @@
 {
  "foto": {
-  "0769": {
-   "sil": true
-  },
   "1000": {
    "a": "Bir odada hatıra fotoğrafı: dört erkek ve iki kadın; duvarda takvim ve resim. Tanıdığınız varsa yazın."
   },
@@ -2274,7 +2271,8 @@
    "a": "Fransızca eski kartpostal: “Tombeau Grec à Hiérapolis” (Hierapolis’te Yunan mezarı), üstte “Salut de Smyrne” (İzmir’den selamlar). Hierapolis nekropolündeki anıt mezarlardan biri."
   },
   "2580": {
-   "a": "Asfalt yol kenarında yük taşıyan deve kervanı ve yanında duran bir minibüs. Renkli fotoğraf, büyük ihtimalle 60–70’ler. Nerede çekildiğini bilen yazsın."
+   "a": "Asfalt yol kenarında yük taşıyan deve kervanı ve yanında duran bir minibüs. Renkli fotoğraf, büyük ihtimalle 60–70’ler. Nerede çekildiğini bilen yazsın.",
+   "album": "acipayam-ve-cameli"
   },
   "2581": {
    "a": "Fransızca eski kartpostal: “Hiérapolis – Les Cascades”; pullu ve el yazılı. Pamukkale travertenleri, 1900’lerin başı."
@@ -2583,13 +2581,16 @@
    "a": "“Pamukkale” kartpostalı: kalabalık traverten havuzları ve önde oturan gençler; arkada oteller."
   },
   "2733": {
-   "a": "Pamukkale: yakından, sarımsı ışıkta traverten çanakları."
+   "a": "Pamukkale: yakından, sarımsı ışıkta traverten çanakları.",
+   "album": "pamukkale-ve-antik-kentler"
   },
   "2734": {
-   "a": "Pamukkale: yakından traverten çanakları ve basamakları."
+   "a": "Pamukkale: yakından traverten çanakları ve basamakları.",
+   "album": "pamukkale-ve-antik-kentler"
   },
   "2735": {
-   "a": "Pamukkale: yakından iri traverten çanakları ve sarkıtları."
+   "a": "Pamukkale: yakından iri traverten çanakları ve sarkıtları.",
+   "album": "pamukkale-ve-antik-kentler"
   },
   "2736": {
    "a": "“Denizli – Çamlık” yazılı eski siyah-beyaz kartpostal: Çamlık’taki çam ağaçları."
@@ -4840,6 +4841,9 @@
    "mekan": [
     "laodikeia"
    ]
+  },
+  "0769": {
+   "sil": true
   },
   "0195": {
    "a": "Denizli Atatürk stadı 1986\nMustafa Ünal bu fotoğrafı 1986’da, lise öğrencisiyken kaldığı Vakıflar Öğrenci Yurdu’nun penceresinden çekti.\nFotoğraf: Mustafa Ünal."
