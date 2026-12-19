@@ -1,5 +1,33 @@
 [
  {
+  "zaman": "2026-12-19T20:40:31.749Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "Çal, Baklan, Bekilli: ad değişti; Çal, Baklan, Bekilli: açıklama değişti; Çal, Baklan, Bekilli: açıklama değişti",
+  "islemler": [
+   {
+    "tur": "album",
+    "slug": "cal-baklan-bekilli",
+    "alan": "ad",
+    "deger": "Çal, Baklan, Bekilli, Çivril",
+    "once": "Çal, Baklan, Bekilli"
+   },
+   {
+    "tur": "album",
+    "slug": "cal-baklan-bekilli",
+    "alan": "aciklama",
+    "deger": "ÇivrilÇal, Baklan ve Bekilli’nin kasabaları ve köyleri. Yılı ya da yeri yazılmamış fotoğraflar için bilgilerinizi bekliyoruz.",
+    "once": "Çal, Baklan ve Bekilli’nin kasabaları ve köyleri. Yılı ya da yeri yazılmamış fotoğraflar için bilgilerinizi bekliyoruz."
+   },
+   {
+    "tur": "album",
+    "slug": "cal-baklan-bekilli",
+    "alan": "aciklama",
+    "deger": "Çivril Çal, Baklan ve Bekilli’nin kasabaları ve köyleri. Yılı ya da yeri yazılmamış fotoğraflar için bilgilerinizi bekliyoruz.",
+    "once": "ÇivrilÇal, Baklan ve Bekilli’nin kasabaları ve köyleri. Yılı ya da yeri yazılmamış fotoğraflar için bilgilerinizi bekliyoruz."
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T20:39:50.032Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 2225 → Çal, Baklan, Bekilli; No. 2226 → Çal, Baklan, Bekilli; No. 2227 → Çal, Baklan, Bekilli",
