@@ -78,7 +78,7 @@ On 23 July 2012, the municipality announced the result of a vote for a replaceme
 
 The Glass Rooster opened on 21 August 2013. Municipal accounts credit Ömür and Fatih Duruerk and describe about 7,000 handmade glass pieces. The white columns at the opening were said to evoke the travertines. A later announcement said the monument would play a recording of the breed's crow; it does not establish that this still happens.
 
-<figure class="ar-foto ar-genis"><a href="/assets/arastirma/cam-horoz.jpg"><img src="/assets/arastirma/cam-horoz.jpg" width="1200" height="960" alt="The Glass Rooster in Delikliçınar." loading="lazy"></a><figcaption>The Glass Rooster in Delikliçınar. <a href="https://commons.wikimedia.org/wiki/File:TR_Denizli_asv2020-02_img13_The_Rooster.jpg">A.Savin, 11 February 2020</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License 1.3</a>.</figcaption></figure>
+<figure class="ar-foto ar-genis"><a href="/assets/arastirma/cam-horoz.jpg"><img src="/assets/arastirma/cam-horoz.jpg" width="1200" height="960" alt="The Glass Rooster in Delikliçınar." loading="lazy"></a><figcaption>The Glass Rooster in Delikliçınar. <a href="https://commons.wikimedia.org/wiki/File:TR_Denizli_asv2020-02_img13_The_Rooster.jpg">A.Savin, Wikipedia, 11 February 2020</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License 1.3</a>.</figcaption></figure>
 
 ## The giant rooster above the city
 

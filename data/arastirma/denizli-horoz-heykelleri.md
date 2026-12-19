@@ -85,7 +85,7 @@ Bir fotoğrafta kaidenin kademeleri, diğerinde geride kalan cami ve bulvar gör
 
 **23 Temmuz 2012.** Belediye yeni heykel için yapılan oylamanın sonucunu açıkladı. İnternette 11.107, sandıkta 2.250 cam tercihi bildirildi: iki kanalda toplam 13.357. Belediyenin açıkladığı genel toplam ile verdiği kanal toplamları birbirini tam tutmadığından kesin katılım yüzdesi hesaplamadık. Cam, ayrı ayrı her iki kanalda da açık ara birinciydi.
 
-<figure class="ar-foto ar-genis"><a href="/assets/arastirma/cam-horoz.jpg"><img src="/assets/arastirma/cam-horoz.jpg" width="1200" height="960" alt="Delikliçınar’daki Cam Horoz." loading="lazy"></a><figcaption>Delikliçınar’daki Cam Horoz. <a href="https://commons.wikimedia.org/wiki/File:TR_Denizli_asv2020-02_img13_The_Rooster.jpg">A.Savin, 11 Şubat 2020</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License 1.3</a>.</figcaption></figure>
+<figure class="ar-foto ar-genis"><a href="/assets/arastirma/cam-horoz.jpg"><img src="/assets/arastirma/cam-horoz.jpg" width="1200" height="960" alt="Delikliçınar’daki Cam Horoz." loading="lazy"></a><figcaption>Delikliçınar’daki Cam Horoz. <a href="https://commons.wikimedia.org/wiki/File:TR_Denizli_asv2020-02_img13_The_Rooster.jpg">A.Savin, Wikipedia, 11 Şubat 2020</a> · <a href="https://artlibre.org/licence/lal/en/">Free Art License 1.3</a>.</figcaption></figure>
 
 ### 21 Ağustos 2013
 
