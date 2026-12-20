@@ -888,6 +888,15 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
       agiz.querySelector("[data-gz-kelime]").textContent = a.kelime;
       agiz.querySelector("[data-gz-anlam]").textContent = ": " + a.anlam + (a.yore ? " (" + a.yore + ")" : "");
       const link = agiz.querySelector("[data-gz-dil-kaynak]"); link.href = a.url; link.title = a.kaynak;
+      const ornek = agiz.querySelector("[data-gz-ornek-satir]");
+      if (ornek) {
+        ornek.hidden = !(a.ornek && typeof a.ornek_url === "string" && a.ornek_url.startsWith("https://"));
+        if (!ornek.hidden) {
+          ornek.querySelector("[data-gz-ornek]").textContent = a.ornek;
+          const kaynak = ornek.querySelector("[data-gz-ornek-kaynak]");
+          kaynak.href = a.ornek_url; kaynak.textContent = a.ornek_kaynak || "Örnek cümlenin kaynağı";
+        }
+      }
     }
   }
   m.querySelector("[data-gz-no]").textContent = "No. " + f.no;
@@ -1025,6 +1034,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     const no = metin(m.querySelector("[data-gz-no]").textContent), img = m.querySelector("[data-gz-img]");
     const ust = m.querySelector("[data-gz-surmanset]:not([hidden])");
     const dil = document.querySelector("[data-gz-agiz]:not([hidden])");
+    const ornek = dil?.querySelector("[data-gz-ornek-satir]:not([hidden]) [data-gz-ornek]");
+    const ornekYazi = ornek ? "Örnek: “" + metin(ornek.textContent) + "”" : "";
     const dilYazi = dil ? "Denizli Ağzından · " + metin(dil.querySelector("[data-gz-kelime]").textContent + dil.querySelector("[data-gz-anlam]").textContent) : "";
     const tarih = metin((document.querySelector("[data-gz-tarih]") || {}).textContent), sayi = metin((document.querySelector(".gz-sayi") || {}).textContent);
     await Promise.all(["900 60px Playfair", "400 30px 'Old Standard'", "italic 400 30px 'Old Standard'", "700 30px 'Old Standard'", "700 24px Archivo"].map((f) => document.fonts.load(f, "ÇŞİĞÜÖçşığüö").catch(() => null)));
@@ -1055,7 +1066,12 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 2); c.fillRect(P, y + 6, W - 2 * P, 2); y += 52;
     c.textAlign = "left"; c.fillStyle = KR; c.font = "700 24px Archivo"; c.letterSpacing = "5px"; c.fillText((siteLabel("Günün fotoğrafı · ", "Photograph of the day · ") + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 22;
     if (ust) { c.font = "700 20px Archivo"; c.fillText(metin(ust.textContent), P, y + 4, W - 2 * P); y += 30; }
-    if (dilYazi) { c.font = "700 20px Archivo"; c.fillText(dilYazi, P, y + 4, W - 2 * P); kutu("agiz", P-8, y-21, P+Math.min(W-2*P,c.measureText(dilYazi).width+25), y+15); y += 30; }
+    if (dilYazi) {
+      const y1=y-21;
+      c.font = "700 20px Archivo"; c.fillText(dilYazi, P, y + 4, W - 2 * P); y += 30;
+      if (ornekYazi) { c.font = "italic 400 20px 'Old Standard'"; c.fillText(ornekYazi,P,y+2,W-2*P); y+=27; }
+      kutu("agiz", P-8, y1, W-P+8, y-10);
+    }
     const mansetBasY = y - 10;
     c.fillStyle = LV; c.font = "900 68px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 78, 2) + 12; c.textBaseline = "alphabetic";
     // iki sütun: solda fotoğraf, altı ve önceki manşetler; sağda tarihte bugün, hava, okura soru
@@ -1203,6 +1219,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     const no = metin(m.querySelector("[data-gz-no]").textContent), img = m.querySelector("[data-gz-img]");
     const ust = m.querySelector("[data-gz-surmanset]:not([hidden])");
     const dil = document.querySelector("[data-gz-agiz]:not([hidden])");
+    const ornek = dil?.querySelector("[data-gz-ornek-satir]:not([hidden]) [data-gz-ornek]");
+    const ornekYazi = ornek ? "Örnek: “" + metin(ornek.textContent) + "”" : "";
     const dilYazi = dil ? "Denizli Ağzından · " + metin(dil.querySelector("[data-gz-kelime]").textContent + dil.querySelector("[data-gz-anlam]").textContent) : "";
     const tarih = metin((document.querySelector("[data-gz-tarih]") || {}).textContent), sayi = metin((document.querySelector(".gz-sayi") || {}).textContent);
     await Promise.all(["900 60px Playfair", "400 30px 'Old Standard'", "italic 400 30px 'Old Standard'", "700 30px 'Old Standard'", "700 24px Archivo"].map((f) => document.fonts.load(f, "ÇŞİĞÜÖçşığüö").catch(() => null)));
@@ -1226,6 +1244,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.textAlign = "left"; c.fillStyle = KR; c.font = "700 22px Archivo"; c.letterSpacing = "5px"; c.fillText((siteLabel("Günün fotoğrafı · ", "Photograph of the day · ") + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 18;
     if (ust) { c.font = "700 20px Archivo"; c.fillText(metin(ust.textContent), P, y + 4, W - 2 * P); y += 30; }
     if (dilYazi) { c.font = "700 20px Archivo"; c.fillText(dilYazi, P, y + 4, W - 2 * P); y += 30; }
+    if (ornekYazi) { c.font = "italic 400 20px 'Old Standard'"; c.fillText(ornekYazi,P,y+2,W-2*P); y+=27; }
     c.fillStyle = LV; c.font = "900 64px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 74, 2) + 10; c.textBaseline = "alphabetic";
     if (foto) {
       const r = Math.min((W - 2 * P) * .88 / foto.width, 515 / foto.height);

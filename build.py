@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "160"
+ASSET_V = "161"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -490,6 +490,10 @@ def build_home():
     gz_agiz_url = gz_agiz.get("url", "")
     gz_agiz_ok = all(gz_agiz.get(k) for k in ("kelime", "anlam", "kaynak")) and gz_agiz_url.startswith("https://")
     gz_agiz_yore = f' ({gz_agiz["yore"]})' if gz_agiz.get("yore") else ""
+    gz_agiz_ornek = gz_agiz.get("ornek", "")
+    gz_agiz_ornek_url = gz_agiz.get("ornek_url", "")
+    gz_ornek_ok = gz_agiz_ok and gz_agiz_ornek and gz_agiz_ornek_url.startswith("https://")
+
     gz_edit_json = json.dumps(gz_edit, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     _bilmece_alb = {"manzara-ve-mimari", "bayram-toren-secim", "otomobil-otobus-kamyon", "gundelik-hayat", "cemiyet-ve-ticaret", "yakin-zaman",
                     "acipayam-ve-cameli", "babadag", "cal-baklan-bekilli", "civril", "tavas-kale-beyagac", "buldan-ve-guney", "okul-hatiralari"}
@@ -559,6 +563,8 @@ def build_home():
     <strong>Denizli Ağzından</strong>
     <span><b data-gz-kelime>{E(gz_agiz.get("kelime", ""))}</b><span data-gz-anlam>{E(": " + gz_agiz.get("anlam", "") + gz_agiz_yore) if gz_agiz_ok else ""}</span></span>
     <a href="{E(gz_agiz_url if gz_agiz_ok else "#")}" data-gz-dil-kaynak title="{E(gz_agiz.get("kaynak", ""))}">Kaynak</a>
+    <span class="gz-agiz-ornek" data-gz-ornek-satir{"" if gz_ornek_ok else " hidden"}><span>Örnek:</span> <q data-gz-ornek>{E(gz_agiz_ornek)}</q> <a href="{E(gz_agiz_ornek_url if gz_ornek_ok else "#")}" data-gz-ornek-kaynak>{E(gz_agiz.get("ornek_kaynak", "Örnek cümlenin kaynağı"))}</a></span>
+
   </p>
   <script type="application/json" id="gz-edit">{gz_edit_json}</script>
   <div class="gz-izgara">

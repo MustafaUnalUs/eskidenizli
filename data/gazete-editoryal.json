@@ -8,7 +8,10 @@
       "anlam": "Çok uzak yer",
       "yore": "Acıpayam",
       "kaynak": "Derleme Sözlüğü, X, s. 3942 (Nail Tan, Türk Dili, Haziran 2019, s. 14)",
-      "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAA87.pdf#page=5"
+      "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAA87.pdf#page=5",
+      "ornek": "Arkadaşım tivrize gitse gene bulurum.",
+      "ornek_kaynak": "Derleme Sözlüğü tanığı · Alaaddin, Acıpayam",
+      "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAA83da7a42-bb53-4872-94fe-2f74ddb79e0f.pdf#page=6"
     },
     "alt_kose": {
       "no": "3190",
@@ -27,7 +30,10 @@
       "anlam": "Yol açan greyder",
       "yore": "Yumrutaş, Acıpayam",
       "kaynak": "Abdullah Aksoy, Bana Köyünü Anlat: 1960’larda Ulu Yol Projesi",
-      "url": "https://acipayam.com/sabit/yumrutas-abdullah-aksoy/"
+      "url": "https://acipayam.com/sabit/yumrutas-abdullah-aksoy/",
+      "ornek": "Hatta o yıllarda “Menderes’in devesi” dediğimiz greyderin önüne yatanların bile olduğunu hatırlıyorum.",
+      "ornek_kaynak": "Abdullah Aksoy · Yumrutaş, Acıpayam",
+      "ornek_url": "https://acipayam.com/sabit/yumrutas-abdullah-aksoy/"
     }
   }
 }
