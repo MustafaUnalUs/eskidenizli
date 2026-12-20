@@ -542,3 +542,12 @@ a.tema { text-decoration: none; color: inherit; }
 
 /* Manşetin ve oynatıcıların sol kenarı yazıyla hizalı. */
 .gazete #tanitim-filmi .ed-film-stage { margin-inline:0 auto; }
+.gazete .gz-alt-gundem { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem 1rem; padding: .55rem 0 0; }
+.gazete .gz-alt-gundem[hidden] { display:none; }
+.gazete .gz-alt-gundem h2 { font-size:clamp(1.05rem,1.8vw,1.45rem); margin:.5rem 0; }
+.gazete .gz-alt-gundem section p { margin:.45rem 0; }
+.gazete .gz-alt-gundem .gz-alt-etiket { margin:0; padding:.35rem .55rem; color:#fff; background:#212c3e; font:700 .76rem/1.4 Archivo,sans-serif; text-transform:uppercase; letter-spacing:.045em; }
+.gazete .gz-alt-haber .gz-alt-etiket { background:#a3292d; }
+.gazete .gz-alt-arsiv img { width:auto; max-width:100%; height:auto; max-height:8.2rem; object-fit:contain; display:block; }
+.gazete .gz-alt-gundem .gz-alt-bag { grid-column:1/-1; border-top:1px solid currentColor; margin:.25rem 0 .15rem; padding-top:.35rem; font-size:.83rem; }
+@media (max-width:480px) { .gazete .gz-alt-gundem { gap:.35rem .55rem; } .gazete .gz-alt-gundem section p { font-size:.84rem; } }

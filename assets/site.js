@@ -892,6 +892,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   }
   m.querySelector("[data-gz-no]").textContent = "No. " + f.no;
   m.querySelector("[data-gz-link]").href = photoPath(f.no);
+  const altKose = document.querySelector("[data-gz-alt-gundem]");
+  if (altKose && altKose.dataset.gzAltGun !== iso) altKose.hidden = true;
   const sy = document.querySelector("[data-gz-sayi]");
   if (sy) sy.textContent = siteLabel("Sayı ", "Issue ") + (Math.round((gunDegeri - Date.UTC(2014, 10, 2)) / 864e5) + 1).toLocaleString(siteLocale);
   const yl = document.querySelector("[data-gz-yil]");
@@ -1057,7 +1059,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     const mansetBasY = y - 10;
     c.fillStyle = LV; c.font = "900 68px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 78, 2) + 12; c.textBaseline = "alphabetic";
     // iki sütun: solda fotoğraf, altı ve önceki manşetler; sağda tarihte bugün, hava, okura soru
-    const GB = gundem && ((gundem.denizli || []).length || (gundem.turkiye || []).length) ? 226 : 0, yb = H - 124 - (GB ? GB + 24 : 0), LW = 600, AR = 44, RW = W - 2 * P - LW - AR, xR = P + LW + AR, y0 = y;
+    const altKose = document.querySelector("[data-gz-alt-gundem]:not([hidden])");
+    const GB = altKose ? 230 : gundem && ((gundem.denizli || []).length || (gundem.turkiye || []).length) ? 226 : 0, yb = H - 124 - (GB ? GB + 24 : 0), LW = 600, AR = 44, RW = W - 2 * P - LW - AR, xR = P + LW + AR, y0 = y;
     c.fillStyle = LV; c.fillRect(xR - AR / 2, y0, 1, yb - y0);
     let yl = y0;
     if (foto) {
@@ -1135,7 +1138,34 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
         c.fillStyle = "#4A5363"; c.font = "italic 400 17px 'Old Standard'"; c.fillText(no.replace(/^Fotoğraf\s*/i, ""), tx, Math.min(ty + 4, yr + ih));
       }
     }
-    if (GB && hb.length) {  // bugünün gündemi: bilerek bugünün görünümüyle, koyu bant
+    if (altKose) {
+      const text = (key) => metin(altKose.querySelector("[data-gz-alt-" + key + "]")?.textContent);
+      const ay = H - 124 - GB, w = (W - 2*P - 16)/2, xr = P + w + 16;
+      c.textAlign = "left"; c.textBaseline = "alphabetic";
+      c.fillStyle = LV; c.fillRect(P, ay, w, 28);
+      c.fillStyle = KR; c.fillRect(xr, ay, w, 28);
+      c.font = "700 17px Archivo"; c.fillStyle = "#fff";
+      c.fillText("ARŞİVDEN BUGÜNE", P+9, ay+20);
+      c.fillText("GÜNCEL HABERLER", xr+9, ay+20);
+      c.fillStyle = LV; c.font = "900 27px Playfair";
+      const ey=sar(c, text("eski"), P+8, ay+62, w-16, 27, 2);
+      const eskiY=Math.max(ay+77,ey);
+      const af = altKose.querySelector("[data-gz-alt-foto]");
+      const ar = af ? await resim(af.currentSrc || af.src).catch(() => null) : null;
+      let sx = P+8;
+      if (ar) {
+        const sc=Math.min(140/ar.width, Math.min(88,ay+178-eskiY)/ar.height), aw=ar.width*sc, ah=ar.height*sc;
+        c.drawImage(ar, P+8, eskiY, aw, ah); sx += aw+14;
+      }
+      c.fillStyle = LV; c.font="400 19px Archivo";
+      sar(c,text("kunye"),sx,eskiY+16,P+w-8-sx,23,3);
+      c.font = "900 27px Playfair"; const hy=sar(c,text("haber"),xr+8,ay+62,w-16,27,2);
+      c.font = "400 20px 'Old Standard'"; const my=sar(c,text("metin"),xr+8,hy+6,w-16,25,3);
+      c.font = "400 17px Archivo"; c.fillText("Kaynak: "+text("kaynak"),xr+8,Math.min(my+17,ay+176),w-16);
+      c.fillStyle=LV; c.fillRect(P,ay+186,W-2*P,1);
+      c.font = "400 18px 'Old Standard'"; c.fillText(text("bag"),P+5,ay+211,W-2*P-10);
+      kutu("guncel",xr-6,ay-7,W-P+5,ay+184);
+    } else if (GB && hb.length) {  // bugünün gündemi: bilerek bugünün görünümüyle, koyu bant
       const by = H - 124 - GB, bw = W - 2 * P, KOYU = "#1B2436", ACIK = "#AEB7C4";
       c.fillStyle = KOYU; c.fillRect(P, by, bw, GB);
       c.fillStyle = KR; c.fillRect(P, by, 6, GB);

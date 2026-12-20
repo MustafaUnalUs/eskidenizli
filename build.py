@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "159"
+ASSET_V = "160"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -528,6 +528,25 @@ def build_home():
         f'<small>No. {f["no"]} · {E(a["ad"].replace(" Eski Fotoğrafları", "").replace(" Eski Fotoğraflar", ""))}</small>'
         f'<span>{E(_kisa((f["a"] or "").split(chr(10))[0] or "Bilgisi bekleniyor"))}</span></a></li>' for f, a in _yeni) + "</ol>\n</section>"
     GZ_YAZI = (ROOT / "static/img/eski-denizli-yazi.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ', 1).replace(' role="img" aria-label="Eski Denizli"', "")
+    gz_alt = ""
+    gz_kose = gz_edit.get(_b.isoformat(), {}).get("alt_kose") or {}
+    gz_e = _f.get(gz_kose.get("no"))
+    if gz_e and all(gz_kose.get(k) for k in ("eski_baslik", "eski_kunye", "baslik", "metin", "kaynak", "bag")) and re.fullmatch(r"https://[^\s]+", gz_kose.get("url", "")):
+        gz_alt = f'''<div class="gz-alt-gundem" data-gz-alt-gundem data-gz-alt-gun="{_b.isoformat()}">
+    <section class="gz-alt-arsiv" aria-labelledby="gz-alt-arsiv-baslik">
+      <p class="gz-alt-etiket">Arşivden Bugüne</p>
+      <h2 id="gz-alt-arsiv-baslik"><a href="/foto/{gz_e["no"]}/" data-gz-alt-eski>{E(gz_kose["eski_baslik"])}</a></h2>
+      <a href="/foto/{gz_e["no"]}/"><img src="{MEDYA}/b/{gz_e["id"]}.jpg" width="{gz_e["w"]}" height="{gz_e["h"]}" loading="lazy" alt="{E(gz_kose["eski_baslik"])}" data-gz-alt-foto></a>
+      <p data-gz-alt-kunye>No. {gz_e["no"]} · {E(gz_kose["eski_kunye"])}</p>
+    </section>
+    <section class="gz-alt-haber" aria-labelledby="gz-alt-haber-baslik">
+      <p class="gz-alt-etiket">Güncel Haberler</p>
+      <h2 id="gz-alt-haber-baslik" data-gz-alt-haber>{E(gz_kose["baslik"])}</h2>
+      <p data-gz-alt-metin>{E(gz_kose["metin"])}</p>
+      <p><a href="{E(gz_kose["url"])}" data-gz-alt-kaynak>{E(gz_kose["kaynak"])}</a></p>
+    </section>
+    <p class="gz-alt-bag" data-gz-alt-bag>{E(gz_kose["bag"])}</p>
+  </div>'''
     body = f"""<section class="gazete" aria-labelledby="g-ad">
   <div class="gz-bas">
     <div class="gz-kulak"><span>Kuruluşu</span><b>2014</b><span>2 Kasım</span></div>
@@ -593,6 +612,7 @@ def build_home():
     </section>
     </div>
   </div>
+  {gz_alt}
   <script type="application/json" id="gz-ek">{json.dumps(GZ_EK, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </section>
 {YENI_ANA}
