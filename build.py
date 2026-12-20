@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "156"
+ASSET_V = "158"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -483,7 +483,7 @@ def build_home():
     gz_edit_path = DATA / "gazete-editoryal.json"
     gz_edit = J(gz_edit_path.name) if gz_edit_path.is_file() else {}
     gz_b = gz_edit.get(_b.isoformat(), {})
-    gz_b = gz_b if gz_b.get("no") == gm["no"] else {}
+    gz_b = gz_b if gz_b.get("no") == gm["no"] else {"agiz": gz_b.get("agiz")}
     gz_sur = gz_b.get("surmanset", "")
     gz_altyazi = gz_b.get("altyazi") or gm["k"]
     gz_agiz = gz_b.get("agiz") or {}

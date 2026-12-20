@@ -876,7 +876,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   if (img.src !== src) { img.src = src; img.width = f.w; img.height = f.h; img.alt = f.a; }
   m.querySelector("[data-gz-baslik]").textContent = f.b;
   let edit = {};
-  try { const a = JSON.parse(document.getElementById("gz-edit")?.textContent || "{}")[iso]; if (a?.no === f.no) edit = a; } catch {}
+  try { const a = JSON.parse(document.getElementById("gz-edit")?.textContent || "{}")[iso]; if (a?.no === f.no) edit = a; else if (a?.agiz) edit = { agiz: a.agiz }; } catch {}
   m.querySelector("[data-gz-k]").textContent = edit.altyazi || f.k;
   const sur = m.querySelector("[data-gz-surmanset]");
   if (sur) { sur.textContent = edit.surmanset || ""; sur.hidden = !edit.surmanset; }
@@ -1016,6 +1016,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   };
   async function yap() {
     const W = 1080, H = 1680, P = 64, KR = "#B51F25", LV = "#16243A", KG = "#F4F1EA";
+    const alanlar = {gun: new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()), kutular:{}};
+    const kutu = (ad, x1, y1, x2, y2) => { alanlar.kutular[ad] = [Math.max(0,x1), Math.max(0,y1), Math.min(W,x2), Math.min(H,y2)].map(Math.round); };
     const m = document.querySelector("[data-gz-manset]");
     const bas = metin(m.querySelector("[data-gz-baslik]").textContent), alt = metin(m.querySelector("[data-gz-k]").textContent);
     const no = metin(m.querySelector("[data-gz-no]").textContent), img = m.querySelector("[data-gz-img]");
@@ -1051,7 +1053,8 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.fillStyle = KR; c.fillRect(P, y, W - 2 * P, 2); c.fillRect(P, y + 6, W - 2 * P, 2); y += 52;
     c.textAlign = "left"; c.fillStyle = KR; c.font = "700 24px Archivo"; c.letterSpacing = "5px"; c.fillText((siteLabel("Günün fotoğrafı · ", "Photograph of the day · ") + no).toLocaleUpperCase("tr"), P, y); c.letterSpacing = "0px"; y += 22;
     if (ust) { c.font = "700 20px Archivo"; c.fillText(metin(ust.textContent), P, y + 4, W - 2 * P); y += 30; }
-    if (dilYazi) { c.font = "700 20px Archivo"; c.fillText(dilYazi, P, y + 4, W - 2 * P); y += 30; }
+    if (dilYazi) { c.font = "700 20px Archivo"; c.fillText(dilYazi, P, y + 4, W - 2 * P); kutu("agiz", P-8, y-21, P+Math.min(W-2*P,c.measureText(dilYazi).width+25), y+15); y += 30; }
+    const mansetBasY = y - 10;
     c.fillStyle = LV; c.font = "900 68px Playfair"; c.textBaseline = "top"; y = sar(c, bas, P, y, W - 2 * P, 78, 2) + 12; c.textBaseline = "alphabetic";
     // iki sütun: solda fotoğraf, altı ve önceki manşetler; sağda tarihte bugün, hava, okura soru
     const GB = gundem && ((gundem.denizli || []).length || (gundem.turkiye || []).length) ? 226 : 0, yb = H - 124 - (GB ? GB + 24 : 0), LW = 600, AR = 44, RW = W - 2 * P - LW - AR, xR = P + LW + AR, y0 = y;
@@ -1065,6 +1068,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
       c.strokeStyle = LV; c.lineWidth = 2; c.strokeRect(fx, yl, fw, fh); yl += fh + 22;
     }
     c.textAlign = "left"; c.fillStyle = "#4A5363"; c.font = "italic 400 27px 'Old Standard'"; yl = sar(c, alt.replace(/[.!?]$/, "") + ".", P, yl, LW, 33, 3) + 6;
+    kutu("manset", P-8, mansetBasY, W-P+8, yl+4);
     const etiket = (t, x, yy, en = x < xR ? LW : RW) => { t = t.toLocaleUpperCase("tr"); c.fillStyle = KR; c.font = "700 18px Archivo";
       for (const ls of [4, 3, 2, 1, 0]) { c.letterSpacing = ls + "px"; if (c.measureText(t).width <= en) break; }
       c.fillText(t, x, yy); c.letterSpacing = "0px"; };
@@ -1081,9 +1085,11 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     // sağ sütun
     let yr = y0 + 22;
     if (tb) {
+      const tarihY = yr - 22;
       etiket(tb.u || siteLabel("Tarihte bugün", "On this day"), xR, yr); yr += 46;
       c.fillStyle = LV; c.font = "900 30px Playfair"; yr = sar(c, tb.b, xR, yr, RW, 36, 3) + 4;
       c.font = "400 22px 'Old Standard'"; yr = sar(c, tb.n, xR, yr, RW, 27, 5) + 6;
+      kutu("tarih", xR-10, tarihY, xR+RW+10, yr+2);
       c.fillStyle = LV; c.fillRect(xR, yr, RW, 1); yr += 34;
     }
     if (hava) {
@@ -1155,6 +1161,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     c.fillStyle = "#4A5363"; c.font = "italic 400 16px 'Old Standard'";
     c.fillText(siteLabel("Bu sayfa basılı bir gazete değildir. Eski Denizli fotoğraf arşivi her gün arşivden bir fotoğrafı", "This is a digital front page from the Eski Denizli photo archive."), lx, H - 42);
     c.fillText(siteLabel("bu eski gazete görünümüyle paylaşır. Fotoğraflar okurlarımızın katkılarıyla derlenmiştir.","Photographs were contributed by our readers."), lx, H - 22);
+    window.edGazeteOdak = alanlar;
     return new Promise((ok) => cv.toBlob(ok, "image/jpeg", .9));
   }
 
