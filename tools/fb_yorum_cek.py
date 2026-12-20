@@ -49,12 +49,25 @@ def al(yol_ya_da_url, **q):
         try:
             return json.load(urllib.request.urlopen(u, timeout=90, context=CTX))
         except urllib.error.HTTPError as e:
+            govde = gizle(e.read()[:400].decode("utf-8", "replace"))
             if e.code in (400, 401, 403):
-                raise SystemExit(f"Facebook isteği reddedildi ({e.code}): {e.read()[:300]!r}")
+                raise SystemExit(f"Facebook isteği reddedildi ({e.code}): {govde}")
+            print(f"Facebook hatası ({e.code}), {k + 1}. deneme: {govde[:300]}", flush=True)
+            # Meta, ağır sorguda "Please reduce the amount of data you're asking for" (500) verir: sayfa boyutunu yarıya indir
+            if "reduce the amount of data" in govde:
+                u = re.sub(r"([?&]limit=)(\d+)", lambda m: m.group(1) + str(max(5, int(m.group(2)) // 2)), u)
             time.sleep(10 * (k + 1))
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            print(f"Bağlantı hatası, {k + 1}. deneme: {type(e).__name__}: {gizle(str(e))[:200]}", flush=True)
             time.sleep(10 * (k + 1))
     raise SystemExit("Facebook'a ulaşılamadı: " + u.split("access_token")[0][:120])
+
+
+def gizle(metin):
+    """Hata metinlerinde erişim anahtarı görünmesin."""
+    if ANAHTAR:
+        metin = metin.replace(ANAHTAR, "***").replace(urllib.parse.quote(ANAHTAR), "***")
+    return re.sub(r"access_token=[^&\s\"']+", "access_token=***", metin)
 
 
 def oku(p, varsayilan):
@@ -88,7 +101,7 @@ def main():
     # 1) gönderiler: yalnız "son"dan sonra yorumu olabilecekler için yorumlara bakılır (bütün gönderiler taranır; yeni yorum eski gönderiye de gelir)
     sayac = {"gonderi": 0, "eslesmeyen_yorumlu": 0, "yeni_yorum": 0, "eklenen": 0, "elenen": {}, "silinmis_foto": 0}
     yeni_kayit = []
-    u = GRAPH + "me/posts?" + urllib.parse.urlencode({"fields": "id,message,attachments{target{id},type},comments.limit(1).summary(true).order(reverse_chronological){created_time}", "limit": "50"})
+    u = GRAPH + "me/posts?" + urllib.parse.urlencode({"fields": "id,message,attachments{target{id},type},comments.limit(1).summary(true).order(reverse_chronological){created_time}", "limit": "25"})
     while u:
         d = al(u)
         for p in d.get("data", []):
