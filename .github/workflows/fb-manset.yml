@@ -10,7 +10,7 @@ on:
         type: boolean
         default: true
       yalniz_hikaye:
-        description: "Yalnız bugünün hikâyelerini (müzikli video) paylaş; gönderi ve arşiv yok"
+        description: "Yalnız bugünün sesli hikâyelerini paylaş; gönderi ve arşiv yok"
         type: boolean
         default: false
       hedef:
@@ -37,8 +37,7 @@ jobs:
         with:
           sparse-checkout: |
             tools/fb_manset_paylas.py
-            tools/hikaye_video.py
-            tools/muzik
+            tools/anlatimli_hikaye.py
             static/img/logo-objektif-512.webp
             static/manset-arsiv
             data/manset-arsiv
@@ -46,7 +45,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install playwright==1.49.1 pillow && python -m playwright install --with-deps chromium
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install playwright==1.49.1 pillow supertonic==1.3.1 scipy && python -m playwright install --with-deps chromium
       - name: Manşeti hazırla ve paylaş
         env:
           FB_SAYFA_ANAHTARI: ${{ secrets.FB_SAYFA_ANAHTARI }}

@@ -77,20 +77,23 @@ def yayinsiz_yukle(resim, anahtar):
     return fid, (max(resimler, key=lambda r: r.get("width", 0))["source"] if resimler else None)
 
 
-def hikaye_videosu(resim, gun_iso=None):
-    """45 saniyelik müzikli hikâye videosu (tools/hikaye_video.py). Olmazsa None döner."""
-    import datetime, tempfile
+def hikaye_videosu(resim, bilgi):
+    """45 saniyelik sesli hikâyeyi üretir; hata sessiz videoya dönüşmez."""
+    import tempfile
     try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import hikaye_video
-        d = tempfile.mkdtemp(); sayfa = os.path.join(d, "sayfa.jpg"); cikti = os.path.join(d, "hikaye.mp4")
-        open(sayfa, "wb").write(resim)
+        import anlatimli_hikaye
         kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        gun = datetime.date.fromisoformat(gun_iso) if gun_iso else None
-        hikaye_video.uret(sayfa, cikti, os.path.join(kok, "static", "img", "logo-objektif-512.webp"), gun)
-        return open(cikti, "rb").read()
+        with tempfile.TemporaryDirectory(prefix="ed-hikaye-") as d:
+            sayfa = os.path.join(d, "sayfa.jpg")
+            cikti = os.path.join(d, "hikaye.mp4")
+            with open(sayfa, "wb") as f:
+                f.write(resim)
+            anlatimli_hikaye.uret(sayfa, cikti, os.path.join(kok, "static", "img", "logo-objektif-512.webp"), bilgi,
+                                  model_dir=os.environ.get("ED_TTS_MODEL") or None)
+            with open(cikti, "rb") as f:
+                return f.read()
     except Exception as e:
-        print("Hikâye videosu üretilemedi, resimli hikâyeye dönülecek:", e)
+        print("Sesli hikâye üretilemedi; bu koşuda hikâye paylaşılmayacak:", e)
         return None
 
 
@@ -141,52 +144,29 @@ def ig_video_hikaye(video, anahtar):
     return _istek(f"/{IG}/media_publish", {"access_token": anahtar, "creation_id": kap["id"]})
 
 
-def ekler(resim, yazi, anahtar, gun_iso=None, sadece_hikaye=False):
-    """Ana paylaşımdan sonra: Facebook hikâyesi, Instagram gönderisi ve hikâyesi. Biri olmazsa diğerleri sürer.
-    Hikâyeler 45 saniyelik müzikli video olarak gider; video olmazsa eskisi gibi resim gider."""
-    hedef = os.environ.get("HIKAYE_HEDEF", "ikisi")  # ikisi | facebook | instagram (yalnız hikâye modunda)
-    video = hikaye_videosu(resim, gun_iso)
-    hikaye = cerceve(resim, 1080, 1920, "GÜNÜN SAYISI", "eskidenizli.com")
-    hikaye_url = None
-    if sadece_hikaye and hedef == "instagram":
-        print("Facebook hikâyesi atlandı (yalnız Instagram istendi).")
-    else:
-      try:
-        if not video:
-            raise RuntimeError("video yok")
-        print("Facebook video hikâyesi:", fb_video_hikaye(video, anahtar))
-      except Exception as e:
-        print("Facebook video hikâyesi olmadı, resim deneniyor:", e)
+def ekler(resim, yazi, anahtar, bilgi, sadece_hikaye=False):
+    """Mevcut Meta hedefleri. Ses üretilemezse ana gönderi korunur; hikâye atlanır."""
+    hedef = os.environ.get("HIKAYE_HEDEF", "ikisi")
+    video = hikaye_videosu(resim, bilgi)
+    if video and (not sadece_hikaye or hedef != "instagram"):
         try:
-            fid, hikaye_url = yayinsiz_yukle(hikaye, anahtar)
-            print("Facebook hikâyesi:", _istek(f"/{SAYFA}/photo_stories", {"access_token": anahtar, "photo_id": fid}))
-        except Exception as e2:
-            print("Facebook hikâyesi paylaşılamadı:", e2)
-    if sadece_hikaye and hedef == "facebook":
-        print("Instagram atlandı (yalnız Facebook istendi)."); return
-    if not IG:
-        print("IG_HESAP tanımlı değil; Instagram atlandı."); return
-    try:
-        if sadece_hikaye:
-            raise RuntimeError("yalnız hikâye istendi, gönderi atlandı")
-        _, ig_url = yayinsiz_yukle(cerceve(resim, 1080, 1350), anahtar)
-        kap = _istek(f"/{IG}/media", {"access_token": anahtar, "image_url": ig_url, "caption": yazi.replace("Fotoğrafın sayfası, bilgisi ve yorumları: ", "Fotoğrafın sayfası: ")})
-        print("Instagram gönderisi:", _istek(f"/{IG}/media_publish", {"access_token": anahtar, "creation_id": kap["id"]}))
-    except Exception as e:
-        print("Instagram gönderisi paylaşılamadı:", e)
-    try:
-        if not video:
-            raise RuntimeError("video yok")
-        print("Instagram video hikâyesi:", ig_video_hikaye(video, anahtar))
-    except Exception as e:
-        print("Instagram video hikâyesi olmadı, resim deneniyor:", e)
+            print("Facebook video hikâyesi:", fb_video_hikaye(video, anahtar))
+        except Exception as e:
+            print("Facebook sesli hikâyesi doğrulanamadı:", e)
+    if (sadece_hikaye and hedef == "facebook") or not IG:
+        return
+    if not sadece_hikaye:
         try:
-            if not hikaye_url:
-                _, hikaye_url = yayinsiz_yukle(hikaye, anahtar)
-            kap = _istek(f"/{IG}/media", {"access_token": anahtar, "image_url": hikaye_url, "media_type": "STORIES"})
-            print("Instagram hikâyesi:", _istek(f"/{IG}/media_publish", {"access_token": anahtar, "creation_id": kap["id"]}))
-        except Exception as e2:
-            print("Instagram hikâyesi paylaşılamadı:", e2)
+            _, ig_url = yayinsiz_yukle(cerceve(resim, 1080, 1350), anahtar)
+            kap = _istek(f"/{IG}/media", {"access_token": anahtar, "image_url": ig_url, "caption": yazi.replace("Fotoğrafın sayfası, bilgisi ve yorumları: ", "Fotoğrafın sayfası: ")})
+            print("Instagram gönderisi:", _istek(f"/{IG}/media_publish", {"access_token": anahtar, "creation_id": kap["id"]}))
+        except Exception as e:
+            print("Instagram gönderisi paylaşılamadı:", e)
+    if video:
+        try:
+            print("Instagram video hikâyesi:", ig_video_hikaye(video, anahtar))
+        except Exception as e:
+            print("Instagram sesli hikâyesi doğrulanamadı:", e)
 
 
 async def hazirla():
@@ -207,7 +187,11 @@ async def hazirla():
           const b = new Date(), iso = b.getFullYear() + "-" + String(b.getMonth() + 1).padStart(2, "0") + "-" + String(b.getDate()).padStart(2, "0");
           const tk = document.querySelector("[data-gz-takvim]"), hv = document.querySelector("[data-gz-hava]"), mk = document.querySelector(".df-liste li:not(.df-bos)");
           const bl = document.querySelector("[data-gz-bilmece]:not([hidden])");
-          return { iso,
+          const agiz = document.querySelector("[data-gz-agiz]:not([hidden])");
+          const kaynak = agiz?.querySelector("[data-gz-dil-kaynak]");
+          const surmanset = t("[data-gz-surmanset]:not([hidden])");
+          return { iso, surmanset,
+            denizli_agzi: kaynak ? {kelime:t("[data-gz-kelime]", agiz), anlam:t("[data-gz-anlam]", agiz).replace(/^:\s*/, ""), url:kaynak.href, kaynak:kaynak.title} : null,
             tarihte_bugun: tk && !tk.hidden ? { ust: t("[data-tk-ust]", tk), baslik: t("[data-tk-baslik]", tk), metin: t("[data-tk-not]", tk) } : null,
             hava: hv && !hv.hidden ? { ...hv.dataset, metin: t("[data-gz-hava]") } : null,
             gundem: await j("/api/gundem"), fiyat: await j("/api/fiyat"),
@@ -218,6 +202,9 @@ async def hazirla():
             await pg.click("[data-gz-paylas]")
         yol = await (await d.value).path()
         resim = open(yol, "rb").read()
+        odak = await pg.evaluate("window.edGazeteOdak || null")
+        if isinstance(odak, dict) and odak.get("gun") == bilgi["gun"]["iso"]:
+            bilgi["gun"]["odak"] = odak.get("kutular", {})
         await b.close()
     return bilgi, resim
 
@@ -229,7 +216,7 @@ def metin(b):
             f"Her gün arşivden yeni bir manşet: {ADRES}/")
 
 
-def gonder(resim, yazi, gun_iso=None):
+def gonder(resim, yazi, bilgi):
     anahtar = os.environ.get("FB_SAYFA_ANAHTARI", "").strip()
     if not anahtar:
         print("FB_SAYFA_ANAHTARI henüz tanımlı değil; bugün paylaşılmadı (GitHub deposunun gizli anahtarlarına eklenmeli).")
@@ -247,7 +234,7 @@ def gonder(resim, yazi, gun_iso=None):
     except urllib.error.HTTPError as e:
         raise SystemExit(f"Facebook paylaşımı reddetti ({e.code}): {e.read()[:400].decode('utf-8', 'replace')}")
     print("Paylaşıldı:", cevap)
-    ekler(resim, yazi, anahtar, gun_iso)
+    ekler(resim, yazi, anahtar, bilgi)
 
 
 def arsivle(bilgi, resim):
@@ -283,7 +270,11 @@ def yalniz_hikaye():
     if not os.path.exists(yol):
         raise SystemExit("Bugünün sayfası arşivde yok: " + yol)
     anahtar = os.environ.get("FB_SAYFA_ANAHTARI", "").strip()
-    ekler(open(yol, "rb").read(), "", anahtar, iso, sadece_hikaye=True)
+    kok = os.environ.get("DEPO", ".")
+    with open(os.path.join(kok, "data", "manset-arsiv", iso + ".json"), encoding="utf-8") as f:
+        bilgi = json.load(f)
+    with open(yol, "rb") as f:
+        ekler(f.read(), "", anahtar, bilgi, sadece_hikaye=True)
 
 
 def kontrol():
@@ -302,9 +293,9 @@ def kontrol():
 
 
 def main():
-    if os.environ.get("KONTROL") == "1":
+    if not DENE and os.environ.get("KONTROL") == "1":
         return kontrol()
-    if os.environ.get("YALNIZ_HIKAYE") == "1":
+    if not DENE and os.environ.get("YALNIZ_HIKAYE") == "1":
         return yalniz_hikaye()
     bilgi, resim = asyncio.run(hazirla())
     if not bilgi["baslik"] or len(resim) < 50000:
@@ -316,8 +307,11 @@ def main():
         open("manset.txt", "w", encoding="utf-8").write(yazi)
         open("hikaye.jpg", "wb").write(cerceve(resim, 1080, 1920, "GÜNÜN SAYISI", "eskidenizli.com"))
         open("instagram.jpg", "wb").write(cerceve(resim, 1080, 1350))
-        v = hikaye_videosu(resim, (bilgi.get("gun") or {}).get("iso"))
-        if v: open("hikaye.mp4", "wb").write(v)
+        v = hikaye_videosu(resim, bilgi)
+        if not v:
+            raise SystemExit("Deneme: sesli hikâye üretilemedi. Hiçbir paylaşım yapılmadı.")
+        with open("hikaye.mp4", "wb") as f:
+            f.write(v)
         json.dump(bilgi, open("manset.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("Deneme: Facebook'a gönderilmedi.")
         return
@@ -325,7 +319,7 @@ def main():
         arsivle(bilgi, resim)  # önce arşiv: paylaşım aksasa da günün sayfası kaybolmasın
     except Exception as e:
         print("Arşive kaydedilemedi:", e)
-    gonder(resim, yazi, (bilgi.get("gun") or {}).get("iso"))
+    gonder(resim, yazi, bilgi)
 
 
 if __name__ == "__main__":
