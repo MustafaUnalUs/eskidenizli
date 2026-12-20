@@ -1,5 +1,30 @@
 [
  {
+  "zaman": "2026-12-20T21:13:13.275Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3558: ek albümler değişti; No. 3559: ek albümler değişti",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3558",
+    "alan": "ek_albumler",
+    "deger": [
+     "eski-belge-arsivi"
+    ],
+    "once": []
+   },
+   {
+    "tur": "foto",
+    "no": "3559",
+    "alan": "ek_albumler",
+    "deger": [
+     "eski-belge-arsivi"
+    ],
+    "once": []
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-20T21:10:57.329Z",
   "kim": "gameks@gmail.com",
   "aciklama": "C.H.P. Denizli Talebe Yurdu, 1944–1945: ad değişti; Eski Vilayet C.H.P. Denizli Talebe Yurdu, 1944–1945: ad değişti",
