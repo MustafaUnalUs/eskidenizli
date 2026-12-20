@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "154"
+ASSET_V = "155"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -480,6 +480,17 @@ def build_home():
     GM = [{"no": no, "id": _f[no]["id"], "w": _f[no]["w"], "h": _f[no]["h"], "b": bas, "k": k, "a": (_f[no]["a"] or bas).split("\n")[0]}
           for no, bas, k in J("manset.json") if no in _f]
     gm = GM[(_b - date(2026, 1, 1)).days % len(GM)]
+    gz_edit_path = DATA / "gazete-editoryal.json"
+    gz_edit = J(gz_edit_path.name) if gz_edit_path.is_file() else {}
+    gz_b = gz_edit.get(_b.isoformat(), {})
+    gz_b = gz_b if gz_b.get("no") == gm["no"] else {}
+    gz_sur = gz_b.get("surmanset", "")
+    gz_altyazi = gz_b.get("altyazi") or gm["k"]
+    gz_agiz = gz_b.get("agiz") or {}
+    gz_agiz_url = gz_agiz.get("url", "")
+    gz_agiz_ok = all(gz_agiz.get(k) for k in ("kelime", "anlam", "kaynak")) and gz_agiz_url.startswith("https://")
+    gz_agiz_yore = f' ({gz_agiz["yore"]})' if gz_agiz.get("yore") else ""
+    gz_edit_json = json.dumps(gz_edit, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     _bilmece_alb = {"manzara-ve-mimari", "bayram-toren-secim", "otomobil-otobus-kamyon", "gundelik-hayat", "cemiyet-ve-ticaret", "yakin-zaman",
                     "acipayam-ve-cameli", "babadag", "cal-baklan-bekilli", "civril", "tavas-kale-beyagac", "buldan-ve-guney", "okul-hatiralari"}
     _zd = J("sehir.json")["zaman"]
@@ -525,13 +536,20 @@ def build_home():
   </div>
   <p class="gz-slogan">Denizli’nin ortak hafızası<span class="gz-s2"> · Fotoğraf, hatıra ve havadis</span></p>
   <div class="gz-serit"><span data-gz-tarih>{GZ_TARIH}</span><span class="gz-sayi"><span data-gz-yil>Yıl {GZ_YIL}</span> · <span data-gz-sayi>Sayı {nokta(GZ_SAYI)}</span></span><span class="gz-hava" data-gz-hava hidden></span><span class="gz-www">www.eskidenizli.com</span></div>
+  <p class="gz-agiz" data-gz-agiz{"" if gz_agiz_ok else " hidden"}>
+    <strong>Denizli Ağzından</strong>
+    <span><b data-gz-kelime>{E(gz_agiz.get("kelime", ""))}</b><span data-gz-anlam>{E(": " + gz_agiz.get("anlam", "") + gz_agiz_yore) if gz_agiz_ok else ""}</span></span>
+    <a href="{E(gz_agiz_url if gz_agiz_ok else "#")}" data-gz-dil-kaynak title="{E(gz_agiz.get("kaynak", ""))}">Kaynak</a>
+  </p>
+  <script type="application/json" id="gz-edit">{gz_edit_json}</script>
   <div class="gz-izgara">
     <div class="gz-sol">
     <figure class="gz-mansat" data-gz-manset>
       <p class="gz-ust-baslik">Günün fotoğrafı · <span data-gz-no>No. {gm["no"]}</span></p>
+      <p class="gz-surmanset" data-gz-surmanset{"" if gz_sur else " hidden"}>{E(gz_sur)}</p>
       <h2 class="gz-manset" data-gz-baslik>{E(gm["b"])}</h2>
       <a class="gz-foto" href="/foto/{gm["no"]}/" data-gz-link><img src="{MEDYA}/b/{gm["id"]}.jpg" alt="{E(gm["a"])}" width="{gm["w"]}" height="{gm["h"]}" data-gz-img></a>
-      <figcaption><span data-gz-k>{E(gm["k"])}</span>. Her gün arşivden başka bir fotoğraf manşette.</figcaption>
+      <figcaption class="gz-aciklama"><span data-gz-k>{E(gz_altyazi)}</span></figcaption>
       <p class="dugmeler"><a class="dugme" href="/fotograflar/">Fotoğraf Albümleri</a><a class="dugme dugme-cizgi" href="/gonder/">Fotoğraf Ekleyin</a></p>
       <p class="gz-araclar"><button type="button" data-gz-paylas>Manşeti paylaş</button><button type="button" data-gz-yazdir>Bu sayıyı yazdır</button><a href="/gecmis-sayilar/">Geçmiş sayılar</a><span class="gz-pdurum" role="status" aria-live="polite"></span></p>
       <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
