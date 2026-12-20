@@ -531,11 +531,20 @@ a.tema { text-decoration: none; color: inherit; }
 .menu .dil-secici a[aria-current="true"] { background: var(--murekkep); color: var(--baski); border: 0; }
 
 /* Günün manşeti: kırpmadan daha küçük fotoğraf ve kaynaklı gazete şeridi. */
-.gazete .gz-mansat .gz-foto { display:block; width:88%; margin-inline:auto; }
+.gazete .gz-mansat .gz-foto { display:block; width:88%; margin-inline:0 auto; }
 .gazete .gz-mansat .gz-foto img { display:block; width:100%; height:auto; max-height:none; aspect-ratio:auto; object-fit:contain; }
-.gazete .gz-mansat .gz-aciklama { width:88%; margin: .45rem auto .9rem; line-height:1.45; }
+.gazete .gz-mansat .gz-aciklama { width:88%; margin: .45rem auto .9rem 0; line-height:1.45; }
 .gazete .gz-surmanset { margin:.35rem 0 .2rem; font:700 .9rem/1.3 Archivo,sans-serif; }
 .gazete .gz-agiz { display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem .65rem; font-size:.86rem; line-height:1.35; margin:.4rem 0 .65rem; padding:.38rem .5rem; border-bottom:1px solid currentColor; }
 .gazete .gz-agiz strong,.gazete .gz-surmanset { color:var(--pal-vurgu,#9c2726); }
 .gazete .gz-agiz a { font-size:.8em; text-decoration:underline; }
 .gazete .gz-agiz[hidden],.gazete .gz-surmanset[hidden] { display:none; }
+.gazete .gz-hikaye { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.25rem; padding:.85rem 0; border-block:1px solid color-mix(in srgb,currentColor 30%,transparent); margin:.8rem 0 1.2rem; }
+.gazete .gz-hikaye-icerik { flex:1 1 12rem; }
+.gazete .gz-hikaye h3 { margin:.15rem 0 .4rem; font-family:Playfair,Georgia,serif; }
+.gazete .gz-hikaye p { margin:.1rem 0 .4rem; }
+.gazete .gz-hikaye video { width:min(100%,12rem); height:auto; aspect-ratio:9 / 16; object-fit:contain; background:#192334; }
+
+/* Manşetin ve oynatıcıların sol kenarı yazıyla hizalı. */
+.gazete .gz-hikaye video { order:-1; margin-inline:0 auto; }
+.gazete #tanitim-filmi .ed-film-stage { margin-inline:0 auto; }
