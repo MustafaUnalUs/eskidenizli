@@ -4476,7 +4476,10 @@
    ]
   },
   "3550": {
-   "album": "ibb-ataturk-kitapligi"
+   "album": "ibb-ataturk-kitapligi",
+   "ek_albumler": [
+    "eski-belge-arsivi"
+   ]
   },
   "3551": {
    "album": "ibb-ataturk-kitapligi"
