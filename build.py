@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "158"
+ASSET_V = "159"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -528,25 +528,6 @@ def build_home():
         f'<small>No. {f["no"]} · {E(a["ad"].replace(" Eski Fotoğrafları", "").replace(" Eski Fotoğraflar", ""))}</small>'
         f'<span>{E(_kisa((f["a"] or "").split(chr(10))[0] or "Bilgisi bekleniyor"))}</span></a></li>' for f, a in _yeni) + "</ol>\n</section>"
     GZ_YAZI = (ROOT / "static/img/eski-denizli-yazi.svg").read_text(encoding="utf-8").replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ', 1).replace(' role="img" aria-label="Eski Denizli"', "")
-    gz_hikayeler = sorted((f.stem for f in (STATIC / "hikayeler").glob("*.mp4")
-                           if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", f.stem) and f.stem <= _b.isoformat()
-                           and (STATIC / "manset-arsiv" / (f.stem + ".jpg")).is_file()), reverse=True)
-    gz_hikaye = ""
-    if gz_hikayeler:
-        hg = gz_hikayeler[0]
-        hy, ha, hd = map(int, hg.split("-"))
-        htar = f"{hd} {_ay[ha-1]} {hy}"
-        gz_hikaye = f'''<section class="gz-hikaye" id="sesli-gazete" aria-labelledby="sesli-gazete-baslik">
-      <div class="gz-hikaye-icerik"><p class="gz-ust-baslik">{htar} · 45 saniye</p>
-      <h3 id="sesli-gazete-baslik">Sesli gazete hikâyesi</h3>
-      <p>Manşet, Denizli Ağzından ve günün haberleri başlık başlık.</p>
-      <a href="/hikayeler/{hg}.mp4" download>Videoyu indir</a></div>
-      <video controls playsinline preload="none" width="720" height="1280"
-             poster="/manset-arsiv/{hg}.jpg" aria-labelledby="sesli-gazete-baslik">
-        <source src="/hikayeler/{hg}.mp4" type="video/mp4">
-        <a href="/hikayeler/{hg}.mp4">Sesli gazete hikâyesini aç</a>
-      </video>
-    </section>'''
     body = f"""<section class="gazete" aria-labelledby="g-ad">
   <div class="gz-bas">
     <div class="gz-kulak"><span>Kuruluşu</span><b>2014</b><span>2 Kasım</span></div>
@@ -573,7 +554,6 @@ def build_home():
       <p class="gz-araclar"><button type="button" data-gz-paylas>Manşeti paylaş</button><button type="button" data-gz-yazdir>Bu sayıyı yazdır</button><a href="/gecmis-sayilar/">Geçmiş sayılar</a><span class="gz-pdurum" role="status" aria-live="polite"></span></p>
       <script type="application/json" id="gz-veri">{json.dumps(GM, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
     </figure>
-    {gz_hikaye}
     <section id="tanitim-filmi" aria-labelledby="tanitim-baslik">
       <h2 id="tanitim-baslik">Eski Denizli’yi 90 saniyede keşfet</h2>
       <div class="ed-film-stage" data-film-player>

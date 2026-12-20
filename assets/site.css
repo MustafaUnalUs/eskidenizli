@@ -539,12 +539,6 @@ a.tema { text-decoration: none; color: inherit; }
 .gazete .gz-agiz strong,.gazete .gz-surmanset { color:var(--pal-vurgu,#9c2726); }
 .gazete .gz-agiz a { font-size:.8em; text-decoration:underline; }
 .gazete .gz-agiz[hidden],.gazete .gz-surmanset[hidden] { display:none; }
-.gazete .gz-hikaye { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.25rem; padding:.85rem 0; border-block:1px solid color-mix(in srgb,currentColor 30%,transparent); margin:.8rem 0 1.2rem; }
-.gazete .gz-hikaye-icerik { flex:1 1 12rem; }
-.gazete .gz-hikaye h3 { margin:.15rem 0 .4rem; font-family:Playfair,Georgia,serif; }
-.gazete .gz-hikaye p { margin:.1rem 0 .4rem; }
-.gazete .gz-hikaye video { width:min(100%,12rem); height:auto; aspect-ratio:9 / 16; object-fit:contain; background:#192334; }
 
 /* Manşetin ve oynatıcıların sol kenarı yazıyla hizalı. */
-.gazete .gz-hikaye video { order:-1; margin-inline:0 auto; }
 .gazete #tanitim-filmi .ed-film-stage { margin-inline:0 auto; }
