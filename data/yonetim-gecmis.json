@@ -1,5 +1,21 @@
 [
  {
+  "zaman": "2026-12-20T21:15:16.041Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3563: ek albümler değişti",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3563",
+    "alan": "ek_albumler",
+    "deger": [
+     "eski-belge-arsivi"
+    ],
+    "once": []
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-20T21:14:41.616Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 3562: ek albümler değişti",

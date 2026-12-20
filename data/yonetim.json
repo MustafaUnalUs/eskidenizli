@@ -4527,7 +4527,10 @@
    ]
   },
   "3563": {
-   "album": "ibb-ataturk-kitapligi"
+   "album": "ibb-ataturk-kitapligi",
+   "ek_albumler": [
+    "eski-belge-arsivi"
+   ]
   },
   "3564": {
    "album": "gazete-kupurleri"
