@@ -1,4 +1,4 @@
-#tanitim-filmi{margin:1rem auto 1.15rem;width:100%;max-width:40rem;scroll-margin-top:5rem}
+#tanitim-filmi{margin:1rem auto 1.15rem 0;width:100%;max-width:40rem;scroll-margin-top:5rem}
 #tanitim-filmi h2{font-size:clamp(1rem,2vw,1.3rem);line-height:1.25;margin:0 0 .5rem}
 #tanitim-filmi .ed-film-stage{position:relative;isolation:isolate;background:#111c2a;color:#fff;border-radius:.45rem}
 #tanitim-filmi video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:inherit}
