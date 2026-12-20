@@ -1339,13 +1339,13 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   let i = 0;
   const goster = (n, gecmis) => {
     i = Math.max(0, Math.min(L.length - 1, n)); const x = L[i], [y, a, g] = x.g.split("-").map(Number);
-    img.src = "/manset-arsiv/" + x.g + ".jpg"; img.alt = siteEnglish ? `Eski Denizli front page, ${g} ${AY[a - 1]} ${y}` : g + " " + AY[a - 1] + " " + y + " tarihli Eski Denizli sayısı";
+    img.src = "/manset-arsiv/" + x.g + ".jpg" + (x.r || ""); img.alt = siteEnglish ? `Eski Denizli front page, ${g} ${AY[a - 1]} ${y}` : g + " " + AY[a - 1] + " " + y + " tarihli Eski Denizli sayısı";
     $("[data-gs-tarih]").textContent = x.t; $("[data-gs-sayi]").textContent = x.s; $("[data-gs-manset]").textContent = x.b;
     const f = $("[data-gs-foto]"); f.href = x.l || "#"; f.hidden = !x.l;
-    $("[data-gs-indir]").href = "/manset-arsiv/" + x.g + ".jpg"; $("[data-gs-indir]").setAttribute("download", "eski-denizli-" + x.g + ".jpg");
+    $("[data-gs-indir]").href = "/manset-arsiv/" + x.g + ".jpg" + (x.r || ""); $("[data-gs-indir]").setAttribute("download", "eski-denizli-" + x.g + ".jpg");
     onc.disabled = i >= L.length - 1; son.disabled = i <= 0;  // liste yeniden eskiye sıralı
     document.querySelectorAll("[data-gs-git]").forEach((e) => e.toggleAttribute("aria-current", e.dataset.gsGit === x.g));
-    [L[i + 1], L[i - 1]].forEach((z) => { if (z) new Image().src = "/manset-arsiv/" + z.g + ".jpg"; });  // komşuları önceden yükle
+    [L[i + 1], L[i - 1]].forEach((z) => { if (z) new Image().src = "/manset-arsiv/" + z.g + ".jpg" + (z.r || ""); });  // komşuları önceden yükle
     if (gecmis !== false) history.replaceState(null, "", "#" + x.g);
   };
   onc.addEventListener("click", () => goster(i + 1));

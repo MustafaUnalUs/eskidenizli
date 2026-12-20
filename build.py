@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "161"
+ASSET_V = "162"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -991,6 +991,11 @@ def manset_arsiv_kayitlari():
     return [k for k in kayitlar if (STATIC / "manset-arsiv" / (k["gun"] + ".jpg")).exists()]
 
 
+def manset_medya_surum(k):
+    surum = str(k.get("surum", ""))
+    return "?v=" + surum if surum.isascii() and surum.isdecimal() else ""
+
+
 def ana_gecmis_gazeteler(bugun):
     kayitlar = [k for k in manset_arsiv_kayitlari() if k["gun"] <= bugun.isoformat()][:6]
     if not kayitlar:
@@ -1003,7 +1008,7 @@ def ana_gecmis_gazeteler(bugun):
         kapak = f"/manset-arsiv/k/{gun}.webp"
         if not (STATIC / kapak.lstrip("/")).exists():
             kapak = f"/manset-arsiv/{gun}.jpg"
-        kartlar.append(f'<li><a href="/gecmis-sayilar/#{gun}"><img src="{kapak}" alt="{tarih} tarihli Eski Denizli gazete sayfası" loading="lazy" width="150" height="233"><small>{tarih}</small><span>{E(k.get("baslik") or "Gazeteyi aç")}</span></a></li>')
+        kartlar.append(f'<li><a href="/gecmis-sayilar/#{gun}"><img src="{kapak}{manset_medya_surum(k)}" alt="{tarih} tarihli Eski Denizli gazete sayfası" loading="lazy" width="150" height="233"><small>{tarih}</small><span>{E(k.get("baslik") or "Gazeteyi aç")}</span></a></li>')
     return f"""<section class="gz-onceki gz-gazete-arsivi" aria-labelledby="on-b">
     <div class="ar-ana-bas"><h2 id="on-b">Önceki sayıların manşetleri</h2><a href="/gecmis-sayilar/">Bütün sayılar →</a></div>
     {sehir.kart_gezinme("onceki-manset-kartlar", "gazete sayfası")}
@@ -1018,7 +1023,7 @@ def build_gecmis():
         return
     def gun_adi(k):
         y, a, g = map(int, k["gun"].split("-")); return f"{g} {AY[a - 1]} {y}"
-    veri = [{"g": k["gun"], "t": k.get("tarih") or gun_adi(k), "s": k.get("sayi", ""), "b": k.get("baslik", ""), "l": k.get("link", "")} for k in kayitlar]
+    veri = [{"g": k["gun"], "t": k.get("tarih") or gun_adi(k), "s": k.get("sayi", ""), "b": k.get("baslik", ""), "l": k.get("link", ""), "r": manset_medya_surum(k)} for k in kayitlar]
     ilk = kayitlar[0]
     aylar = {}
     for k in kayitlar:
@@ -1028,7 +1033,7 @@ def build_gecmis():
         y, a = map(int, ay.split("-"))
         pdf = STATIC / "manset-arsiv" / "pdf" / f"{ay}.pdf"
         pdf_l = (f' <a class="gs-pdf" href="/manset-arsiv/pdf/{ay}.pdf" download>Ayın bütün sayıları (PDF)</a>' if pdf.exists() else ' <span class="gs-pdf">Ayın PDF’i ay bitince hazırlanır</span>')
-        ogeler = "".join(f'<li><a href="#{k["gun"]}" data-gs-git="{k["gun"]}"><img src="/manset-arsiv/k/{k["gun"]}.webp" alt="" loading="lazy" width="150" height="233"><span>{int(k["gun"][8:])} {AY[a - 1]}</span></a></li>' for k in L)
+        ogeler = "".join(f'<li><a href="#{k["gun"]}" data-gs-git="{k["gun"]}"><img src="/manset-arsiv/k/{k["gun"]}.webp{manset_medya_surum(k)}" alt="" loading="lazy" width="150" height="233"><span>{int(k["gun"][8:])} {AY[a - 1]}</span></a></li>' for k in L)
         ay_html += f'<section class="gs-ay"><h2>{AY[a - 1]} {y}{pdf_l}</h2><ol class="gs-liste">{ogeler}</ol></section>'
     body = f"""<header class="sayfa-bas">
   <p class="dosya">Gazete arşivi</p>
@@ -1041,10 +1046,10 @@ def build_gecmis():
     <p class="gs-bilgi"><b data-gs-tarih>{E(veri[0]["t"])}</b><span data-gs-sayi>{E(veri[0]["s"])}</span></p>
     <button type="button" class="dugme dugme-cizgi" data-gs-sonraki aria-label="Bir sonraki gün">Sonraki gün ›</button>
   </div>
-  <figure class="gs-sayfa"><img data-gs-img src="/manset-arsiv/{ilk["gun"]}.jpg" alt="{E(gun_adi(ilk))} tarihli Eski Denizli sayısı" width="1080" height="1680"></figure>
+  <figure class="gs-sayfa"><img data-gs-img src="/manset-arsiv/{ilk["gun"]}.jpg{manset_medya_surum(ilk)}" alt="{E(gun_adi(ilk))} tarihli Eski Denizli sayısı" width="1080" height="1680"></figure>
   <p class="gs-alt"><span>Manşet: <b data-gs-manset>{E(veri[0]["b"])}</b></span>
     <a data-gs-foto href="{E(veri[0]["l"])}">Fotoğrafın sayfası</a>
-    <a data-gs-indir href="/manset-arsiv/{ilk["gun"]}.jpg" download>Bu sayıyı indir</a></p>
+    <a data-gs-indir href="/manset-arsiv/{ilk["gun"]}.jpg{manset_medya_surum(ilk)}" download>Bu sayıyı indir</a></p>
   <script type="application/json" id="gs-veri">{json.dumps(veri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </section>
 <div class="bolum gs-aylar">{ay_html}</div>"""
