@@ -1,5 +1,19 @@
 [
  {
+  "zaman": "2026-12-20T08:34:19.777Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 3360 → Manzara ve mimari yapılar",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "3360",
+    "alan": "album",
+    "deger": "manzara-ve-mimari",
+    "once": "grup-paylasimlarindan"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-19T22:36:08.522Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 0776: ek albümler değişti; No. 0777 → Eski Belge Arşivi; No. 0780: ek albümler değişti",
