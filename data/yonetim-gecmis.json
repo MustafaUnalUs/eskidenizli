@@ -1,5 +1,44 @@
 [
  {
+  "zaman": "2026-12-20T21:08:35.160Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "No. 1905 → Yapay renklendirme ve oynama; No. 1906 → Yapay renklendirme ve oynama; No. 1907 → Yapay renklendirme ve oynama",
+  "islemler": [
+   {
+    "tur": "foto",
+    "no": "1905",
+    "alan": "album",
+    "deger": "yapay-renklendirme-ve-oynama",
+    "once": "dunya-hep-renkliydi"
+   },
+   {
+    "tur": "foto",
+    "no": "1906",
+    "alan": "album",
+    "deger": "yapay-renklendirme-ve-oynama",
+    "once": "dunya-hep-renkliydi"
+   },
+   {
+    "tur": "foto",
+    "no": "1907",
+    "alan": "album",
+    "deger": "yapay-renklendirme-ve-oynama",
+    "once": "dunya-hep-renkliydi"
+   },
+   {
+    "tur": "foto",
+    "no": "1908",
+    "alan": "album",
+    "deger": "yapay-renklendirme-ve-oynama",
+    "once": "dunya-hep-renkliydi"
+   },
+   {
+    "tur": "album_sil",
+    "slug": "dunya-hep-renkliydi"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-20T08:34:19.777Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 3360 → Manzara ve mimari yapılar",
