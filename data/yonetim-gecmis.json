@@ -1,5 +1,26 @@
 [
  {
+  "zaman": "2026-12-20T21:10:57.329Z",
+  "kim": "gameks@gmail.com",
+  "aciklama": "C.H.P. Denizli Talebe Yurdu, 1944–1945: ad değişti; Eski Vilayet C.H.P. Denizli Talebe Yurdu, 1944–1945: ad değişti",
+  "islemler": [
+   {
+    "tur": "album",
+    "slug": "chp-denizli-talebe-yurdu",
+    "alan": "ad",
+    "deger": "Eski Vilayet C.H.P. Denizli Talebe Yurdu, 1944–1945",
+    "once": "C.H.P. Denizli Talebe Yurdu, 1944–1945"
+   },
+   {
+    "tur": "album",
+    "slug": "chp-denizli-talebe-yurdu",
+    "alan": "ad",
+    "deger": "Eski Vilayet binası inşaası -C.H.P. Denizli Talebe Yurdu, 1944–1945",
+    "once": "Eski Vilayet C.H.P. Denizli Talebe Yurdu, 1944–1945"
+   }
+  ]
+ },
+ {
   "zaman": "2026-12-20T21:08:35.160Z",
   "kim": "gameks@gmail.com",
   "aciklama": "No. 1905 → Yapay renklendirme ve oynama; No. 1906 → Yapay renklendirme ve oynama; No. 1907 → Yapay renklendirme ve oynama",
