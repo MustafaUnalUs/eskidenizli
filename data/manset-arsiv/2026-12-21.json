@@ -13,9 +13,10 @@
   "kaynak": "Abdullah Aksoy, Bana Köyünü Anlat: 1960’larda Ulu Yol Projesi"
  },
  "tarihte_bugun": {
-  "ust": "Tarihte bugün · Türkiye",
+  "ust": "Tarihte bugün · Dünya",
   "baslik": "21 Aralık 1958",
-  "metin": "De Gaulle, Fransa'da 5. Cumhuriyetin Başkanı seçildi."
+  "metin": "Charles de Gaulle, Fransa’nın Beşinci Cumhuriyeti’nin ilk cumhurbaşkanı seçildi.",
+  "url": "https://www.elysee.fr/charles-de-gaulle"
  },
  "hava": {
   "gzHava": "",
@@ -30,23 +31,13 @@
   "gun": "2026-12-21",
   "denizli": [
    {
-    "baslik": "Denizli Çameli 15 Günlük Hava Durumu",
-    "kaynak": "Mynet",
-    "zaman": "2026-12-20T16:00:00.000Z"
-   },
-   {
-    "baslik": "Denizli'de 'Cumhurbaşkanı Ali Babacan' sesleri",
-    "kaynak": "ODATV",
-    "zaman": "2026-12-20T09:10:00.000Z"
+    "baslik": "Babadağ’da dört okul kütüphanesi açıldı",
+    "metin": "19 Aralık’ta Bırakın Kızlar Okusun projesi kapsamında ikisi Kelleci’de, ikisi ilçe merkezinde dört okul kütüphanesi açıldı.",
+    "kaynak": "Denizli24Haber",
+    "url": "https://www.denizli24haber.com/babadag/babadagda-egitime-yatirim-4-yeni-kutuphane-hizmete-acildi/79338"
    }
   ],
-  "turkiye": [
-   {
-    "baslik": "Yeni bildiriminiz yokAnasayfa",
-    "kaynak": "Yeni Şafak",
-    "zaman": "2026-12-20T00:43:00.000Z"
-   }
-  ]
+  "turkiye": []
  },
  "fiyat": {
   "gun": "2026-12-21",
@@ -80,8 +71,24 @@
    698,
    571,
    1026,
-   741
+   768
+  ],
+  "guncel": [
+   542,
+   1319,
+   1021,
+   1510
   ]
  },
- "gun": "2026-12-21"
+ "gun": "2026-12-21",
+ "alt_kose": {
+  "no": "0671",
+  "eski_baslik": "Babadağ’da bir bakkal",
+  "eski_kunye": "Kaynak: Menderes Mutçalı · Çekim tarihi bilinmiyor.",
+  "baslik": "Babadağ’da dört okul kütüphanesi açıldı",
+  "metin": "19 Aralık’ta iki kütüphane Kelleci’de, ikisi ilçe merkezinde açıldı.",
+  "kaynak": "Denizli24Haber",
+  "url": "https://www.denizli24haber.com/babadag/babadagda-egitime-yatirim-4-yeni-kutuphane-hizmete-acildi/79338",
+  "bag": "Aynı ilçe, iki ayrı zaman; aynı yer değil."
+ }
 }
