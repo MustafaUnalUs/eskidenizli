@@ -80,8 +80,9 @@ def basliklar(b):
     seq=[("GİRİŞ","","",f"Eski Denizli. {tarih}"),
          ("MANŞET",baslik,"",f"Manşet. {baslik.rstrip('.')}." )]
     dil=g.get("denizli_agzi") or {}
-    if dil.get("kelime") and dil.get("anlam") and dil.get("kaynak") and _kaynak(dil.get("url")):
-        seq.append(("DENİZLİ AĞZINDAN",dil["kelime"],"",f"Denizli ağzından. {temiz(dil['kelime'],45)}. {temiz(dil['anlam'].split(' (')[0],70)}."))
+    if not (dil.get("kelime") and dil.get("anlam") and dil.get("kaynak") and _kaynak(dil.get("url"))):
+        raise ValueError("Denizli ağzı: kaynaklı kelime ve anlam eksik")
+    seq.append(("DENİZLİ AĞZINDAN",dil["kelime"],"",f"Denizli ağzından. {temiz(dil['kelime'],45)}. {temiz(dil['anlam'].split(' (')[0],70)}."))
     for label,v in (("ARŞİVDEN BUGÜNE",sol),("GÜNCEL HABERLER",sag)):
         seq.append((label,v["baslik"],"",f"{('Arşivden bugüne' if label == 'ARŞİVDEN BUGÜNE' else 'Güncel haberler')}. {temiz(v.get('ses_metni') or v['baslik'],110).rstrip('.')}."))
     seq.append(("KAPANIŞ","","","Bugünün dijital manşeti ve geçmiş sayılar, Eski Denizli’nin internet sitesinde."))
