@@ -17,7 +17,16 @@ const al = (x, t) => coz((x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) 
 // RSS bazen haber yerine menü veya bildirim alanının başlığını döndürür.
 const CERVEVE = /yeni bildiriminiz yok|anasayfa|ana sayfa|bildirimlerim|çerez tercihleri|giriş yap|üye ol|abonelik işlemleri|tüm haberler/i;
 function haberAdresi(s) {
-  try { const u = new URL(s); return u.protocol === "https:" && (u.pathname.length > 1 && (u.pathname.split("/").filter(Boolean).length >= 2 || /[0-9]{3,}|\.html?$/.test(u.pathname)) || u.hostname === "www.bing.com" && u.pathname === "/news/apiclick.aspx" && u.searchParams.has("url")); } catch { return false; }
+  try {
+    let u = new URL(s);
+    // Bing RSS bağlantısı çoğunlukla HTTP aracı sayfadır; gerçek yayıncı adresini kullan.
+    if (u.hostname === "www.bing.com" && u.pathname === "/news/apiclick.aspx") u = new URL(u.searchParams.get("url") || "");
+    if (u.protocol !== "https:" || u.username || u.password || !u.hostname.includes(".")) return "";
+    const p = u.pathname.replace(/\/$/, "");
+    if (!p || /^(\/anasayfa|\/haberler|\/haber|\/gundem|\/news)$/i.test(p)) return "";
+    if (p.split("/").filter(Boolean).length < 2 && !/[0-9]{3,}|\.html?$|[a-z0-9]+-[a-z0-9]+-[a-z0-9]+/i.test(p)) return "";
+    return u.href;
+  } catch { return ""; }
 }
 const ILCE = /denizli|pamukkale|merkezefendi|acıpayam|çivril|tavas|buldan|sarayköy|honaz|çal\b|bozkurt|çameli|serinhisar|babadağ|baklan|beyağaç|bekilli|çardak/i;
 const OZEL = ["Denizli", "Pamukkale", "Merkezefendi", "Acıpayam", "Çivril", "Tavas", "Buldan", "Sarayköy", "Honaz", "Laodikya", "Hierapolis", "Tripolis", "Lykos", "Türkiye", "Avrupa", "Büyükşehir", "Belediyesi", "Ankara", "İzmir", "İstanbul", "Merkez Bankası", "Meteoroloji", "Basket", "Şeb-i Arus"];
@@ -36,7 +45,7 @@ async function sec(urller, { yerel, kotu, iyi, adet }) {
   const xml = await getir(urller); if (!xml) return [];
   const simdi = Date.now(), gorulen = new Set(), L = [];
   for (const x of xml.split("<item>").slice(1)) {
-    let baslik = al(x, "title"), kaynak = (al(x, "source") || al(x, "News:Source")).replace(/\s+on MSN$/i, ""); const zaman = Date.parse(al(x, "pubDate")) || 0; const url = al(x, "link");
+    let baslik = al(x, "title"), kaynak = (al(x, "source") || al(x, "News:Source")).replace(/\s+on MSN$/i, ""); const zaman = Date.parse(al(x, "pubDate")) || 0; const url = haberAdresi(al(x, "link"));
     if (kaynak && baslik.endsWith(" - " + kaynak)) baslik = baslik.slice(0, -(kaynak.length + 3));
     baslik = baslik.replace(/\s+-\s+[A-ZÇĞİÖŞÜ ]{3,}$/, "").replace(/\s+/g, " ").trim();
     if (!baslik || !kaynak || CERVEVE.test(baslik) || !haberAdresi(url) || (yerel && !ILCE.test(baslik)) || kotu.test(baslik) || simdi - zaman > 40 * 3600e3 || baslik.includes("?")) continue;
@@ -52,7 +61,7 @@ async function sec(urller, { yerel, kotu, iyi, adet }) {
 }
 
 export async function onRequestGet({ env }) {
-  const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), ak = "gundem4:" + gun;
+  const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), ak = "gundem5:" + gun;
   if (env.GELEN) { const v = await env.GELEN.get(ak); if (v) { const p = JSON.parse(v); for (const k of ["denizli","turkiye"]) p[k] = (p[k] || []).filter(h => h.kaynak && !CERVEVE.test(h.baslik) && haberAdresi(h.url)); return yanit(p); } }
   const [denizli, turkiye] = await Promise.all([
     sec(["https://news.google.com/rss/search?q=Denizli+when:2d&hl=tr&gl=TR&ceid=TR:tr", "https://www.bing.com/news/search?q=Denizli&format=rss&setlang=tr&cc=TR"], { yerel: true, kotu: KOTU_DNZ, iyi: IYI_DNZ, adet: 2 }),
