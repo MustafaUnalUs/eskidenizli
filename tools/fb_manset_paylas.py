@@ -8,7 +8,7 @@
 - Instagram: IG_HESAP (Instagram işletme hesabının kimliği) tanımlıysa 4:5 gönderi ve 9:16 hikâye olarak paylaşılır.
 - Deneme: DENE=1 ise hiçbir yere gönderilmez; resimler ve metin manset.jpg, hikaye.jpg, instagram.jpg, manset.txt olarak kaydedilir.
 """
-import asyncio, io, json, os, sys, urllib.error, urllib.parse, urllib.request, uuid
+import asyncio, io, json, os, re, sys, urllib.error, urllib.parse, urllib.request, uuid
 from PIL import Image, ImageDraw, ImageFont
 from playwright.async_api import async_playwright
 
@@ -237,12 +237,34 @@ def gonder(resim, yazi, bilgi):
     ekler(resim, yazi, anahtar, bilgi)
 
 
+def gundem_suz(gundem):
+    """Eski/bozuk RSS önbelleğinden menü başlıklarının arşive girmesini engeller."""
+    if not isinstance(gundem, dict):
+        return None
+    sonuc = dict(gundem)
+    for bolge in ("denizli", "turkiye"):
+        temiz = []
+        for h in gundem.get(bolge, []):
+            if not isinstance(h, dict) or not h.get("kaynak"):
+                continue
+            baslik = h.get("baslik", "")
+            if not baslik or re.search(r"yeni bildiriminiz yok|anasayfa|ana sayfa|bildirimlerim|çerez tercihleri|giriş yap|üye ol|abonelik işlemleri|tüm haberler", baslik, re.I):
+                continue
+            url = urllib.parse.urlsplit(h.get("url", ""))
+            if url.scheme != "https" or not url.netloc or url.path in ("", "/"):
+                continue
+            temiz.append(h)
+        sonuc[bolge] = temiz
+    return sonuc
+
+
 def arsivle(bilgi, resim):
     """Günün sayfasını kitap ve "Geçmiş sayılar" için saklar: static/manset-arsiv/<gün>.jpg (+ küçük resim) ve data/manset-arsiv/<gün>.json.
     Ayın ilk günü, önceki ayın sayfalarından 13,5 x 21 cm oranında bir PDF üretir."""
     import datetime, glob
     kok = os.environ.get("DEPO", ".")
-    g = bilgi["gun"]; iso = g["iso"]
+    g = dict(bilgi["gun"]); iso = g["iso"]
+    g["gundem"] = gundem_suz(g.get("gundem"))
     rd, dd = os.path.join(kok, "static", "manset-arsiv"), os.path.join(kok, "data", "manset-arsiv")
     os.makedirs(os.path.join(rd, "k"), exist_ok=True); os.makedirs(dd, exist_ok=True)
     im = Image.open(io.BytesIO(resim)).convert("RGB")

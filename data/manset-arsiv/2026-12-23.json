@@ -2,11 +2,20 @@
  "tarih": "23 Aralık 2026 Çarşamba",
  "sayi": "Yıl 13 · Sayı 4.435",
  "baslik": "Esot su işleri",
- "alt": "1968",
+ "alt": "1968 · Denizli belediye su işleri ekibi. Fotoğrafı gönderen: Tolga Bıçakçı.",
  "no": "No. 0766",
  "link": "https://eskidenizli.com/foto/0766/",
- "surmanset": "",
- "denizli_agzi": null,
+ "surmanset": "Denizli’nin su hafızası",
+ "denizli_agzi": {
+  "kelime": "lüle",
+  "anlam": "su akan ince boru, çeşme",
+  "yore": "Başkarcı",
+  "kaynak": "Ayşe Başgül · Nergis Biray, 2009, s. 760",
+  "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=14",
+  "ornek": "Çeşmeniñ lülesi bozulmuş.",
+  "ornek_kaynak": "Ayşe Başgül · Başkarcı",
+  "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=14"
+ },
  "tarihte_bugun": {
   "ust": "Tarihte bugün · Denizli",
   "baslik": "23 Aralık 1959",
@@ -25,18 +34,13 @@
   "gun": "2026-12-23",
   "denizli": [
    {
-    "baslik": "Denizli’de ilk kez kalp tümörü endoskopik yöntemle çıkarıldı",
-    "kaynak": "İhlas Haber Ajansı",
-    "zaman": "2026-12-22T01:18:47.000Z"
+    "baslik": "Başkarcı’da yeni depo",
+    "kaynak": "DESKİ · 22 Aralık 2026",
+    "url": "https://deski.gov.tr/haber/denizli-nin-oz-kaynaklariyla-yapilan-en-buyuk-icme-suyu-deposu-tamamlandi",
+    "zaman": "2026-12-22T07:05:00Z"
    }
   ],
-  "turkiye": [
-   {
-    "baslik": "Yeni bildiriminiz yokAnasayfa",
-    "kaynak": "Yeni Şafak",
-    "zaman": "2026-12-22T09:56:00.000Z"
-   }
-  ]
+  "turkiye": []
  },
  "fiyat": {
   "gun": "2026-12-23",
@@ -55,17 +59,46 @@
  "okura_soru": "Fotoğraf No. 1059",
  "odak": {
   "manset": [
-   56,
-   414,
-   1024,
-   895
+   60,
+   375,
+   1020,
+   893
   ],
-  "tarih": [
-   698,
-   514,
-   1026,
-   684
+  "agiz": [
+   59,
+   1084,
+   666,
+   1204
+  ],
+  "arsiv": [
+   60,
+   1207,
+   535,
+   1530
+  ],
+  "guncel": [
+   550,
+   1207,
+   1020,
+   1530
   ]
  },
- "gun": "2026-12-23"
+ "gun": "2026-12-23",
+ "sol_haber": {
+  "baslik": "Pınarbaşı’nın su arıkları",
+  "kaynak": "Eski Denizli · İsmail Aktaç arşivi",
+  "url": "https://eskidenizli.com/foto/0628/",
+  "ses_metni": "İstiklal Mahallesi, Pınarbaşı. Eski su arıkları, İsmail Aktaç arşivinden",
+  "gorsel_turu": "haklari_dogrulandi",
+  "yayina_esas_gun": "2026-12-23"
+ },
+ "sag_haber": {
+  "baslik": "Başkarcı’da yeni depo",
+  "kaynak": "DESKİ · 22 Aralık 2026",
+  "url": "https://deski.gov.tr/haber/denizli-nin-oz-kaynaklariyla-yapilan-en-buyuk-icme-suyu-deposu-tamamlandi",
+  "ses_metni": "Başkarcı’da yedi bin iki yüz metreküplük içme suyu deposu tamamlandı. Yüz bin kişiye hizmet verecek",
+  "gorsel_turu": "ozgun_bilgi_karti",
+  "yayina_esas_gun": "2026-12-23"
+ },
+ "hikaye_sayfa_haklari": "dogrulandi"
 }

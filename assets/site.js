@@ -1041,6 +1041,7 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
     await Promise.all(["900 60px Playfair", "400 30px 'Old Standard'", "italic 400 30px 'Old Standard'", "700 30px 'Old Standard'", "700 24px Archivo"].map((f) => document.fonts.load(f, "ÇŞİĞÜÖçşığüö").catch(() => null)));
     const jal = (u) => Promise.race([fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null), new Promise((r) => setTimeout(() => r(null), 5000))]);
     const [gundem, fiyat] = await Promise.all([jal("/api/gundem"), jal("/api/fiyat"), bekle()]);
+    if (gundem) for (const bolge of ["denizli","turkiye"]) gundem[bolge] = (gundem[bolge] || []).filter(h => h.kaynak && h.baslik && /^https:\/\//.test(h.url || "") && !/yeni bildiriminiz yok|anasayfa|ana sayfa|bildirimlerim|çerez tercihleri|giriş yap|üye ol|abonelik işlemleri|tüm haberler/i.test(h.baslik));
     await Promise.all(["400 20px Archivo", "700 20px Archivo"].map((f) => document.fonts.load(f, "ÇŞİĞÜÖçşığüö").catch(() => null)));
     const hv = document.querySelector("[data-gz-hava]"), tk = document.querySelector("[data-gz-takvim]");
     const hava = hv && !hv.hidden ? hv : null, tb = tk && !tk.hidden ? { u: metin(tk.querySelector("[data-tk-ust]").textContent), b: metin(tk.querySelector("[data-tk-baslik]").textContent), n: metin(tk.querySelector("[data-tk-not]").textContent) } : null;
