@@ -1,0 +1,84 @@
+name: Günün manşeti — bağımsız arşiv
+on:
+  schedule:
+    - cron: "14 4 * * *" # 07.14 Türkiye saati
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gazete-arsiv
+  cancel-in-progress: false
+jobs:
+  arsiv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/fb_manset_paylas.py
+            static/manset-arsiv
+            data/manset-arsiv
+            data/gazete-editoryal.json
+          sparse-checkout-cone-mode: false
+      - id: eksik
+        name: Bugünün arşivini denetle
+        run: |
+          GUN=$(TZ=Europe/Istanbul date +%F)
+          echo "gun=$GUN" >> "$GITHUB_OUTPUT"
+          if test -s "static/manset-arsiv/$GUN.jpg" && test -s "static/manset-arsiv/k/$GUN.webp" && test -s "data/manset-arsiv/$GUN.json"; then
+            echo "eksik=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "eksik=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.eksik.outputs.eksik == '1'
+        with:
+          python-version: "3.12"
+      - name: Yalnız gazete için gerekli araçları kur
+        if: steps.eksik.outputs.eksik == '1'
+        run: |
+          pip install playwright==1.49.1 pillow
+          python -m playwright install --with-deps chromium
+      - name: Bugünün gazetesi (ses ve sosyal paylaşım olmadan)
+        if: steps.eksik.outputs.eksik == '1'
+        env:
+          GUN: ${{ steps.eksik.outputs.gun }}
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          import asyncio, json, os
+          from fb_manset_paylas import hazirla, arsivle
+          gun = os.environ["GUN"]
+          editoryal = json.load(open("data/gazete-editoryal.json", encoding="utf-8")).get(gun, {})
+          if not editoryal.get("agiz") or not editoryal.get("alt_kose"):
+              raise SystemExit("Bugünün kaynaklı editoryal verileri eksik; boş sayfa arşivlenmedi.")
+          bilgi, resim = asyncio.run(hazirla())
+          if bilgi["gun"]["iso"] != gun or not bilgi["baslik"] or len(resim) < 50000:
+              raise SystemExit("Tarih, manşet veya resim eksik; arşivlenmedi.")
+          if not bilgi["gun"].get("denizli_agzi"):
+              raise SystemExit("Güncel editoryal sayfa henüz canlı değil; arşivlenmedi.")
+          bilgi["gun"]["denizli_agzi"] = editoryal["agiz"]
+          bilgi["gun"]["sol_haber"] = {"baslik": editoryal["alt_kose"]["eski_baslik"], "kaynak": editoryal["alt_kose"]["eski_kunye"], "url": "https://eskidenizli.com/foto/" + editoryal["alt_kose"]["no"] + "/"}
+          bilgi["gun"]["sag_haber"] = {"baslik": editoryal["alt_kose"]["baslik"], "kaynak": editoryal["alt_kose"]["kaynak"], "url": editoryal["alt_kose"]["url"], "ses_metni": editoryal["alt_kose"]["metin"]}
+          arsivle(bilgi, resim)
+          PY
+      - name: Arşivi kaydet
+        if: steps.eksik.outputs.eksik == '1'
+        env:
+          GUN: ${{ steps.eksik.outputs.gun }}
+        run: |
+          git config user.name "Mustafa Ünal"
+          git config user.email "MustafaUnalUs@users.noreply.github.com"
+          git add --sparse static/manset-arsiv data/manset-arsiv
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Geçmiş sayılar (bağımsız): $GUN"
+          for i in 1 2 3; do
+            if git pull --rebase -q && git push -q; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then
+              git rebase --abort
+              echo "Aynı gün paralel arşiv kaydı değişti; üzerine yazılmadı."
+              exit 1
+            fi
+            sleep 5
+          done
+          exit 1
