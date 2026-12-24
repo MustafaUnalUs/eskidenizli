@@ -1,0 +1,91 @@
+{
+  "tarih": "24 Aralık 2026 Perşembe",
+  "sayi": "Yıl 13 · Sayı 4.436",
+  "baslik": "Denizli musiki grubu",
+  "alt": "1940 · Denizli musiki grubu. Eski Denizli fotoğraf arşivi, No. 0782.",
+  "no": "No. 0782",
+  "link": "https://eskidenizli.com/foto/0782/",
+  "surmanset": "Denizli’nin musiki hafızası",
+  "denizli_agzi": {
+    "kelime": "Keleb ucunu şaşırmak",
+    "anlam": "Ne yapacağını bilememek",
+    "yore": "Denizli",
+    "kaynak": "Tülay Ayaz · Nergis Biray, 2009, s. 752",
+    "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=6",
+    "ornek": "Bu iş ġarşık ġurşuk, keleb ucuna şaşīdım.",
+    "ornek_kaynak": "Tülay Ayaz · Denizli",
+    "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=6"
+  },
+  "tarihte_bugun": {
+    "ust": "Tarihte bugün · Türkiye",
+    "baslik": "24 Aralık 1931",
+    "metin": "İstanbul’da Aero Kulüp kuruldu.",
+    "kaynak": "Vikipedi",
+    "url": "https://tr.wikipedia.org/wiki/24_Aralık"
+  },
+  "hava": {
+    "d": "kapalı",
+    "metin": "Denizli: 15°, kapalı (öğleden sonra)"
+  },
+  "fiyat": {
+    "gun": "2026-12-24",
+    "dolar": 51.4918,
+    "euro": 55.0096,
+    "altin": 6039.37,
+    "kaynak": [
+      "TCMB",
+      "Kapalıçarşı"
+    ]
+  },
+  "gundem": {
+    "gun": "2026-12-24",
+    "denizli": [
+      {
+        "baslik": "Çamlık’ta müzik",
+        "kaynak": "Denizli Aktüel · 23 Aralık 2026",
+        "url": "https://www.denizliaktuel.com/yeniden-fest-coskusu-suruyor"
+      }
+    ],
+    "turkiye": []
+  },
+  "gun": "2026-12-24",
+  "sol_haber": {
+    "baslik": "Denizli Lisesi trampetçileri",
+    "kaynak": "29 Ekim 1936 · Eski Denizli arşivi",
+    "url": "https://eskidenizli.com/foto/3371/",
+    "ses_metni": "29 Ekim 1936. Denizli Lisesi trampetçileri."
+  },
+  "sag_haber": {
+    "baslik": "Çamlık’ta müzik",
+    "kaynak": "Denizli Aktüel · 23 Aralık 2026",
+    "url": "https://www.denizliaktuel.com/yeniden-fest-coskusu-suruyor",
+    "ses_metni": "Yeniden Fest programında 24 Aralık’ta Tekil-A sahne alacak. Festivalin konser programı 31 Aralık’a kadar sürüyor.",
+    "gorsel_turu": "ozgun_bilgi_karti"
+  },
+  "odak": {
+    "manset": [
+      60,
+      371,
+      1020,
+      980
+    ],
+    "agiz": [
+      60,
+      1090,
+      1020,
+      1240
+    ],
+    "arsiv": [
+      60,
+      1240,
+      540,
+      1550
+    ],
+    "guncel": [
+      546,
+      1240,
+      1020,
+      1550
+    ]
+  }
+}
