@@ -62,8 +62,8 @@ def yayinlar_html(E):
   <p class="yy-bio"><a href="{YAYIN}/#hakkimda" rel="noopener">Mustafa Ünal hakkında daha fazla →</a></p>
   <p>Eski Denizli’yi hazırlayan Mustafa Ünal’ın yazdığı ve yayına hazırladığı kitaplar. Yayımlanmış kitaplar ücretsiz okunabilir ve PDF olarak indirilebilir; sesli sürümü bulunan kitaplar ayrıca dinlenebilir. Hazırlanan kitapların tanıtımlarını da burada bulabilirsiniz.</p></div>
   <h3 class="yy-ara">Denizli’nin hafızası</h3>
-  <div class="yy-liste yy-iki"><article class="yy-kart yy-buyuk" id="yayin-hatirla-ey-denizli"><a class="yy-kapak" href="#hatirla-ey-denizli" tabindex="-1" aria-hidden="true"><img src="/img/hatirla-ey-denizli-on.webp?v=20261224" alt="Hatırla Ey Denizli kitabının yeni kapağı" loading="lazy" width="1029" height="1600"></a>
-  <div class="yy-yazi"><p class="yy-tur" style="color:#27834e;font-weight:700">Araştırma kitabı · YAYINDA</p><h3><a href="#hatirla-ey-denizli">Hatırla Ey Denizli</a></h3><p class="yy-kim">Yayına hazırlayan: Mustafa Ünal</p><p>Denizli’nin ortak hafızası; 25 bölüm, 721 sayfa. Fotoğraflar, belgeler ve araştırmalarla hazırlanan ilk dijital sürüm.</p><p class="yy-git"><a href="#hatirla-ey-denizli">Kitabı oku ve indir →</a></p></div></article></div>
+  <div class="yy-liste yy-iki"><article class="yy-kart yy-buyuk" id="yayin-hatirla-ey-denizli"><a class="yy-kapak" href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/" tabindex="-1" aria-hidden="true"><img src="/img/hatirla-ey-denizli-on.webp?v=20261224" alt="Hatırla Ey Denizli kitabının yeni kapağı" loading="lazy" width="1029" height="1600"></a>
+  <div class="yy-yazi"><p class="yy-tur" style="color:#27834e;font-weight:700">Araştırma kitabı · YAYINDA</p><h3><a href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/">Hatırla Ey Denizli</a></h3><p class="yy-kim">Yayına hazırlayan: Mustafa Ünal</p><p>Denizli’nin ortak hafızası; 25 bölüm, 721 sayfa. Fotoğraflar, belgeler ve araştırmalarla hazırlanan ilk dijital sürüm.</p><p class="yy-git"><a href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/">Kitabı oku ve indir →</a></p></div></article></div>
   <h3 class="yy-ara">Acıpayam’ın hafızası</h3>
   <div class="yy-liste yy-iki">{yerel}</div>
   <h3 class="yy-ara">US’lu Anlatılar · Altı kitaplık seri</h3>
@@ -79,11 +79,11 @@ def ana_yayinlar_html():
   <p class="ak-giris">Mustafa Ünal’ın kitapları ve hazırlanan çalışmalar. Yayımlanan kitapların tamamı ücretsiz: PDF olarak indirin veya sesli kitap olarak dinleyin.</p>
   <div class="ak-izgara">
     <article class="ak-kart" id="ana-hatirla-sevgili-denizli">
-      <a class="ak-kapak" href="/kitaplik/#hatirla-ey-denizli" tabindex="-1" aria-hidden="true"><img src="/img/hatirla-ey-denizli-on.webp?v=20261224" alt="" width="1029" height="1600" loading="lazy"></a>
+      <a class="ak-kapak" href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/" tabindex="-1" aria-hidden="true"><img src="/img/hatirla-ey-denizli-on.webp?v=20261224" alt="" width="1029" height="1600" loading="lazy"></a>
       <div class="ak-yazi"><p class="dosya" style="color:#27834e;font-weight:700">Araştırma kitabı · YAYINDA</p>
-        <h3 lang="tr"><a href="/kitaplik/#hatirla-ey-denizli">Hatırla Ey Denizli</a></h3>
+        <h3 lang="tr"><a href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/">Hatırla Ey Denizli</a></h3>
         <p>25 bölüm, 721 sayfa. Denizli’nin ortak hafızası ilk dijital sürümüyle ücretsiz okunabilir.</p>
-        <p class="ak-git"><a href="/kitaplik/#hatirla-ey-denizli">Kitabı okuyun →</a></p></div>
+        <p class="ak-git"><a href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/">Kitabı okuyun →</a></p></div>
     </article>
     <article class="ak-kart" id="ana-ortak-hafiza">
       <button type="button" class="ak-kapak" data-buyut="/img/kitap-kapak-buyuk.jpg?v=1" data-no="Albüm kapağı" data-ad="Eski Denizli: Denizli’nin Ortak Hafızası" data-bilgi="Derleyen: Mustafa Ünal · Hazırlanıyor" aria-label="Albüm kapağını büyütün"><img src="/img/kitap-kapak.jpg?v=6" alt="Eski Denizli: Denizli’nin Ortak Hafızası albümünün kapağı" width="579" height="819" loading="lazy"></button>
