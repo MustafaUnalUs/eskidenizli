@@ -60,5 +60,30 @@
       "url": "https://deski.gov.tr/haber/denizli-nin-oz-kaynaklariyla-yapilan-en-buyuk-icme-suyu-deposu-tamamlandi",
       "bag": "Denizli’nin su hafızası: farklı yerler, aynı şehirde değişen su altyapısı."
     }
+  },
+  "2026-12-24": {
+    "no": "0782",
+    "surmanset": "Denizli’nin musiki hafızası",
+    "altyazi": "1940 · Denizli musiki grubu. Eski Denizli fotoğraf arşivi, No. 0782.",
+    "agiz": {
+      "kelime": "Keleb ucunu şaşırmak",
+      "anlam": "Ne yapacağını bilememek",
+      "yore": "Denizli",
+      "kaynak": "Tülay Ayaz · Nergis Biray, 2009, s. 752",
+      "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=6",
+      "ornek": "Bu iş ġarşık ġurşuk, keleb ucuna şaşīdım.",
+      "ornek_kaynak": "Tülay Ayaz · Denizli",
+      "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=6"
+    },
+    "alt_kose": {
+      "no": "3371",
+      "eski_baslik": "Denizli Lisesi trampetçileri",
+      "eski_kunye": "29 Ekim 1936 · Eski Denizli arşivi",
+      "baslik": "Çamlık’ta müzik",
+      "metin": "Yeniden Fest programında 24 Aralık’ta Tekil-A sahne alacak. Festivalin konser programı 31 Aralık’a kadar sürüyor.",
+      "kaynak": "Denizli Aktüel · 23 Aralık 2026",
+      "url": "https://www.denizliaktuel.com/yeniden-fest-coskusu-suruyor",
+      "bag": "Müzik, farklı zamanlar, aynı şehir."
+    }
   }
 }
