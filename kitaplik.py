@@ -76,7 +76,7 @@ def ana_yayinlar_html():
   <p class="ak-giris">Mustafa Ünal’ın kitapları ve hazırlanan çalışmalar. Yayımlanan kitapların tamamı ücretsiz: PDF olarak indirin veya sesli kitap olarak dinleyin.</p>
   <div class="ak-izgara">
     <article class="ak-kart" id="ana-hatirla-sevgili-denizli">
-      <a class="ak-kapak" href="/kitaplik/#hatirla-ey-denizli" tabindex="-1" aria-hidden="true"><img src="/img/hatirla-ey-denizli-on.webp" alt="" width="1029" height="1600" loading="lazy"></a>
+      <a class="ak-kapak" href="/kitaplik/#hatirla-ey-denizli" tabindex="-1" aria-hidden="true"><img src="/img/hatirla-ey-denizli-on.webp?v=20261224" alt="" width="1029" height="1600" loading="lazy"></a>
       <div class="ak-yazi"><p class="dosya" style="color:#27834e;font-weight:700">Araştırma kitabı · YAYINDA</p>
         <h3 lang="tr"><a href="/kitaplik/#hatirla-ey-denizli">Hatırla Ey Denizli</a></h3>
         <p>25 bölüm, 721 sayfa. Denizli’nin ortak hafızası ilk dijital sürümüyle ücretsiz okunabilir.</p>
@@ -126,18 +126,18 @@ def hatirla_tanitim(english=False):
 <section class="bolum kitabimiz" id="hatirla-ey-denizli" aria-labelledby="hatirla-baslik">
 <div class="kapak-kutu" style="display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-content:start">
 <figure style="margin:0">
-<a class="kitabimiz-kapak" href="/img/hatirla-ey-denizli-3b.webp" aria-label="{title} · {cover}"><img src="/img/hatirla-ey-denizli-3b.webp" alt="{title} · {cover}" width="1440" height="1440" loading="lazy" style="width:100%;height:auto;border-radius:.4rem"></a>
+<a class="kitabimiz-kapak" href="/img/hatirla-ey-denizli-3b.webp?v=20261224" aria-label="{title} · {cover}"><img src="/img/hatirla-ey-denizli-3b.webp?v=20261224" alt="{title} · {cover}" width="1440" height="1440" loading="lazy" style="width:100%;height:auto;border-radius:.4rem"></a>
 </figure>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem">
-<figure style="margin:0"><a href="/img/hatirla-ey-denizli-on.webp"><img src="/img/hatirla-ey-denizli-on.webp" alt="{title} · {cover}" width="1029" height="1600" loading="lazy" style="width:100%;height:auto"></a><figcaption style="font-size:.8rem;color:var(--soluk)">{cover}</figcaption></figure>
-<figure style="margin:0"><a href="/img/hatirla-ey-denizli-3b-arka.webp"><img src="/img/hatirla-ey-denizli-3b-arka.webp" alt="{title} · {back}" width="1280" height="1280" loading="lazy" style="width:100%;height:auto"></a><figcaption style="font-size:.8rem;color:var(--soluk)"><a href="/img/hatirla-ey-denizli-arka.webp">{back}</a></figcaption></figure>
+<figure style="margin:0"><a href="/img/hatirla-ey-denizli-on.webp?v=20261224"><img src="/img/hatirla-ey-denizli-on.webp?v=20261224" alt="{title} · {cover}" width="1029" height="1600" loading="lazy" style="width:100%;height:auto"></a><figcaption style="font-size:.8rem;color:var(--soluk)">{cover}</figcaption></figure>
+<figure style="margin:0"><a href="/img/hatirla-ey-denizli-3b-arka.webp?v=20261224"><img src="/img/hatirla-ey-denizli-3b-arka.webp?v=20261224" alt="{title} · {back}" width="1280" height="1280" loading="lazy" style="width:100%;height:auto"></a><figcaption style="font-size:.8rem;color:var(--soluk)"><a href="/img/hatirla-ey-denizli-arka.webp?v=20261224">{back}</a></figcaption></figure>
 </div>
 <p style="font-size:.82rem;line-height:1.45;color:var(--soluk);margin:0">{caption}</p>
 </div><div><p class="dosya" style="color:#27834e;font-weight:700">{label}</p><h2 id="hatirla-baslik" lang="tr">{title}</h2>
 <p><strong>{subtitle}</strong><br>{credit}</p>
 <p>{summary}</p><p style="font-weight:700;color:#27834e">{state}</p>
 <p class="dugmeler" style="display:flex;flex-wrap:wrap;gap:.65rem"><a class="dugme" href="/api/kitap-hatirla" target="_blank" rel="noopener">{read}</a><a class="dugme dugme-cizgi" href="{asset}hatirla-ey-denizli-web.pdf">{download}</a><a class="dugme dugme-cizgi" href="{asset}hatirla-ey-denizli-tam-kalite.pdf">{full}</a></p>
-<div style="margin:1rem 0;max-width:48rem"><h3 lang="tr" style="font-size:1.1rem;margin-bottom:.45rem">{film}</h3><video controls playsinline preload="metadata" poster="/img/hatirla-ey-denizli-3b.webp" width="1280" height="720" style="width:100%;height:auto;background:#171b1c;border-radius:.4rem" aria-label="{film}"><source src="/filmler/hatirla-ey-denizli-tanitim.mp4" type="video/mp4"></video></div>
+<div style="margin:1rem 0;max-width:48rem"><h3 lang="tr" style="font-size:1.1rem;margin-bottom:.45rem">{film}</h3><video controls playsinline preload="metadata" poster="/img/hatirla-ey-denizli-3b.webp?v=20261224" width="1280" height="720" style="width:100%;height:auto;background:#171b1c;border-radius:.4rem" aria-label="{film}"><source src="/filmler/hatirla-ey-denizli-tanitim.mp4" type="video/mp4"></video></div>
 <p><a href="{research_url}">{research} →</a></p>
 </div></section>"""
 
