@@ -621,6 +621,12 @@ def build_home():
   {gz_alt}
   <script type="application/json" id="gz-ek">{json.dumps(GZ_EK, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </section>
+  <section class="ana-blok" id="hatirla-ey-denizli-tanitim" aria-labelledby="hatirla-film-baslik" style="max-width:740px;margin:1.2rem 0 1.8rem;padding:1rem 0">
+    <p style="color:#27834e;font-weight:700;margin:0 0 .4rem">YAYINDA · 25 bölüm · 721 sayfa</p>
+    <h2 id="hatirla-film-baslik" style="margin:0 0 .65rem">Hatırla Ey Denizli · Kitap tanıtımı</h2>
+    <video controls playsinline preload="none" width="1280" height="720" style="display:block;width:100%;height:auto;background:#171b1c;border-radius:.4rem" poster="/img/hatirla-ey-denizli-3b.webp?v=20261224" aria-label="Hatırla Ey Denizli sesli tanıtım videosu"><source src="/filmler/hatirla-ey-denizli-tanitim.mp4" type="video/mp4"></video>
+    <p style="margin:.65rem 0"><a href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/">Kitabı oku ve indir →</a></p>
+  </section>
 {YENI_ANA}
 {vitrin_alb}
 <section class="ana-blok populer" id="populer" data-medya="{MEDYA}" aria-labelledby="pop-baslik" hidden>
