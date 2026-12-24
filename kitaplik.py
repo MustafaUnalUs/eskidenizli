@@ -106,7 +106,6 @@ def ana_yayinlar_html():
 def hatirla_tanitim(english=False):
     """Digital release: full downloadable PDF and same-site inline reading."""
     title = "Hatırla Ey Denizli"
-    asset = "https://github.com/MustafaUnalUs/eskidenizli/releases/download/hatirla-ey-denizli-2026-12-24/"
     if english:
         label = "RESEARCH BOOK · AVAILABLE NOW"
         subtitle = "Research files on Denizli"
