@@ -1,0 +1,91 @@
+{
+  "tarih": "25 Aralık 2026 Cuma",
+  "sayi": "Yıl 13 · Sayı 4.437",
+  "baslik": "Denizli Hastanesi",
+  "alt": "1927 · Denizli Hastanesi. Eski Denizli fotoğraf arşivi, No. 0786.",
+  "no": "No. 0786",
+  "link": "https://eskidenizli.com/foto/0786/",
+  "surmanset": "Denizli’nin sağlık hafızası",
+  "denizli_agzi": {
+    "kelime": "Iğıl ığıl sağılmak",
+    "anlam": "Ağrının yayılması",
+    "yore": "Denizli",
+    "kaynak": "Tülay Ayaz · Nergis Biray, 2009, s. 752",
+    "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=6",
+    "ornek": "İşdĩ hu yanım ığıl ığıl sağılĭyō.",
+    "ornek_kaynak": "Tülay Ayaz · Denizli",
+    "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=6"
+  },
+  "tarihte_bugun": {
+    "ust": "Tarihte bugün · Türkiye",
+    "baslik": "25 Aralık 1973",
+    "metin": "İsmet İnönü Ankara’da hayatını kaybetti.",
+    "kaynak": "İnönü Vakfı",
+    "url": "https://www.ismetinonu.org.tr/tarihte-bugun-25-aralik/"
+  },
+  "hava": {
+    "d": "çoğunlukla açık",
+    "metin": "Denizli: 11° sabah gözlemi; tahmin 7–16°, kısa sağanaklar."
+  },
+  "fiyat": {
+    "gun": "2026-12-25",
+    "dolar": 51.5072,
+    "euro": 55.0325,
+    "altin": 6035.94,
+    "kaynak": [
+      "TCMB 24 Aralık satış",
+      "Midas 25 Aralık 04.30"
+    ]
+  },
+  "gundem": {
+    "gun": "2026-12-25",
+    "denizli": [
+      {
+        "baslik": "Otizm taramasında erken tanı iş birliği",
+        "kaynak": "Denizli İl Sağlık Müdürlüğü · 24 Aralık 2026",
+        "url": "https://denizliism.saglik.gov.tr/TR-401151/otizmde-erken-tani-fark-yaratir-projesi-hayata-gecirildi.html"
+      }
+    ],
+    "turkiye": []
+  },
+  "gun": "2026-12-25",
+  "sol_haber": {
+    "baslik": "Eski Hastane",
+    "kaynak": "1950 · Tolga Bıçakçı",
+    "url": "https://eskidenizli.com/foto/0258/",
+    "ses_metni": "1950 yılına ait eski hastane fotoğrafı. Gönderen Tolga Bıçakçı."
+  },
+  "sag_haber": {
+    "baslik": "Otizm taramasında erken tanı iş birliği",
+    "kaynak": "Denizli İl Sağlık Müdürlüğü · 24 Aralık 2026",
+    "url": "https://denizliism.saglik.gov.tr/TR-401151/otizmde-erken-tani-fark-yaratir-projesi-hayata-gecirildi.html",
+    "ses_metni": "İl Sağlık Müdürlüğü ile DODER, 18–48 aylık çocukların otizm taramasını ve ailelere yönelik farkındalık çalışmalarını güçlendirmek için iş birliği başlattı.",
+    "gorsel_turu": "ozgun_bilgi_karti"
+  },
+  "odak": {
+    "manset": [
+      60,
+      371,
+      1020,
+      980
+    ],
+    "agiz": [
+      60,
+      1090,
+      1020,
+      1240
+    ],
+    "arsiv": [
+      60,
+      1240,
+      540,
+      1550
+    ],
+    "guncel": [
+      546,
+      1240,
+      1020,
+      1550
+    ]
+  }
+}

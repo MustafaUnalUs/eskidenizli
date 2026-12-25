@@ -85,5 +85,30 @@
       "url": "https://www.denizliaktuel.com/yeniden-fest-coskusu-suruyor",
       "bag": "Müzik, farklı zamanlar, aynı şehir."
     }
+  },
+  "2026-12-25": {
+    "no": "0786",
+    "surmanset": "Denizli’nin sağlık hafızası",
+    "altyazi": "1927 · Denizli Hastanesi. Eski Denizli fotoğraf arşivi, No. 0786.",
+    "agiz": {
+      "kelime": "Iğıl ığıl sağılmak",
+      "anlam": "Ağrının yayılması",
+      "yore": "Denizli",
+      "kaynak": "Tülay Ayaz · Nergis Biray, 2009, s. 752",
+      "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=6",
+      "ornek": "İşdĩ hu yanım ığıl ığıl sağılĭyō.",
+      "ornek_kaynak": "Tülay Ayaz · Denizli",
+      "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=6"
+    },
+    "alt_kose": {
+      "no": "0258",
+      "eski_baslik": "Eski Hastane",
+      "eski_kunye": "1950 · Tolga Bıçakçı",
+      "baslik": "Otizm taramasında erken tanı iş birliği",
+      "metin": "İl Sağlık Müdürlüğü ile DODER, 18–48 aylık çocukların otizm taramasını ve ailelere yönelik farkındalık çalışmalarını güçlendirmek için iş birliği başlattı.",
+      "kaynak": "Denizli İl Sağlık Müdürlüğü · 24 Aralık 2026",
+      "url": "https://denizliism.saglik.gov.tr/TR-401151/otizmde-erken-tani-fark-yaratir-projesi-hayata-gecirildi.html",
+      "bag": "Sağlık hafızası, farklı kurumlar ve yıllar, aynı şehir."
+    }
   }
 }
