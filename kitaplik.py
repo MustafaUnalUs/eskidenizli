@@ -63,7 +63,7 @@ def yayinlar_html(E):
   <p>Eski Denizli’yi hazırlayan Mustafa Ünal’ın yazdığı ve yayına hazırladığı kitaplar. Yayımlanmış kitaplar ücretsiz okunabilir ve PDF olarak indirilebilir; sesli sürümü bulunan kitaplar ayrıca dinlenebilir. Hazırlanan kitapların tanıtımlarını da burada bulabilirsiniz.</p></div>
   <h3 class="yy-ara">Denizli’nin hafızası</h3>
   <div class="yy-liste yy-iki"><article class="yy-kart yy-buyuk" id="yayin-hatirla-ey-denizli"><a class="yy-kapak" href="/kitaplik/#hatirla-ey-denizli" tabindex="-1" aria-hidden="true"><img src="/img/hatirla-ey-denizli-on.webp?v=20261224" alt="Hatırla Ey Denizli kitabının yeni kapağı" loading="lazy" width="1029" height="1600"></a>
-  <div class="yy-yazi"><p class="yy-tur" style="color:#27834e;font-weight:700">Araştırma kitabı · YAYINDA</p><h3><a href="/kitaplik/#hatirla-ey-denizli">Hatırla Ey Denizli</a></h3><p class="yy-kim">Yayına hazırlayan: Mustafa Ünal</p><p>Denizli’nin ortak hafızası; 25 bölüm, 721 sayfa. Fotoğraflar, belgeler ve araştırmalarla hazırlanan ilk dijital sürüm.</p><p class="yy-git"><a href="/kitaplik/#hatirla-ey-denizli">Kitabı oku ve indir →</a></p></div></article></div>
+  <div class="yy-yazi"><p class="yy-tur" style="color:#27834e;font-weight:700">Araştırma kitabı · YAYINDA</p><h3><a href="/kitaplik/#hatirla-ey-denizli">Hatırla Ey Denizli</a></h3><p class="yy-kim">Yayına hazırlayan: Mustafa Ünal</p><p>Denizli’nin ortak hafızası; 25 bölüm, 722 sayfa. Fotoğraflar, belgeler ve araştırmalarla hazırlanan canlı kitap. Son güncelleme: 25 Aralık 2026.</p><p class="yy-git"><a href="/kitaplik/#hatirla-ey-denizli">Kitabı oku ve indir →</a></p></div></article></div>
   <h3 class="yy-ara">Acıpayam’ın hafızası</h3>
   <div class="yy-liste yy-iki">{yerel}</div>
   <h3 class="yy-ara">US’lu Anlatılar · Altı kitaplık seri</h3>
@@ -82,7 +82,7 @@ def ana_yayinlar_html():
       <a class="ak-kapak" href="/kitaplik/#hatirla-ey-denizli" tabindex="-1" aria-hidden="true"><img src="/img/hatirla-ey-denizli-on.webp?v=20261224" alt="" width="1029" height="1600" loading="lazy"></a>
       <div class="ak-yazi"><p class="dosya" style="color:#27834e;font-weight:700">Araştırma kitabı · YAYINDA</p>
         <h3 lang="tr"><a href="/kitaplik/#hatirla-ey-denizli">Hatırla Ey Denizli</a></h3>
-        <p>25 bölüm, 721 sayfa. Denizli’nin ortak hafızası ilk dijital sürümüyle ücretsiz okunabilir.</p>
+        <p>25 bölüm, 722 sayfa. Denizli’nin ortak hafızası güncellenen dijital sürümüyle ücretsiz okunabilir.</p>
         <p class="ak-git"><a href="/kitaplik/#hatirla-ey-denizli">Kitabı okuyun →</a></p></div>
     </article>
     <article class="ak-kart" id="ana-ortak-hafiza">
@@ -110,19 +110,19 @@ def hatirla_tanitim(english=False):
         label = "RESEARCH BOOK · AVAILABLE NOW"
         subtitle = "Research files on Denizli"
         credit = "Prepared for publication by Mustafa Ünal"
-        summary = "Twenty-five research chapters bring together the photographs, documents and testimonies of Eski Denizli. From old neighbourhoods and schools to factories, transport and vanished buildings, the 721-page Turkish digital edition includes chapter sources, a chronology and indexes of people, places and images."
-        state = "First digital edition · 24 December 2026 · 25 chapters · 721 pages · Free of charge (Turkish)."
+        summary = "Twenty-five research chapters bring together the photographs, documents and testimonies of Eski Denizli. From old neighbourhoods and schools to factories, transport and vanished buildings, the 722-page Turkish digital edition includes chapter sources, a chronology and indexes of people, places and images."
+        state = "First published 24 December 2026 · Updated 25 December 2026 · 25 chapters · 722 pages · Free of charge (Turkish)."
         caption = "Cover: Lise Caddesi, Çatalçeşme, 1965–1966. Türkay Arkadaş archive; the boy at right is Türkay Arkadaş, an Eski Denizli editor."
-        cover, back, read, download, full, research, film = "Front cover", "Back cover", "Read online", "Download web PDF (88 MB)", "Download full-quality PDF (120 MB)", "Explore research files", "Watch the 30-second introduction"
+        cover, back, read, download, full, research, film = "Front cover", "Back cover", "Read online", "Download web PDF (90 MB)", "Download full-quality PDF (120 MB)", "Explore research files", "Watch the 30-second introduction"
         research_url = "/en/research/"
     else:
         label = "ARAŞTIRMA KİTABI · YAYINDA"
         subtitle = "Denizli üzerine araştırma dosyaları"
         credit = "Yayına hazırlayan: Mustafa Ünal"
-        summary = "Eski Denizli’de yayımlanan araştırmalar, fotoğraflar, belgeler ve tanıklıklar 25 bölüm, 721 sayfalık bir kitapta toplandı. Kaleiçi’nden eski mahallelere, okullardan fabrikalara, ulaşım tarihinden kaybolan yapılara kadar şehrimizin hafızası; kaynakçalar, kronoloji ve kişi, yer, görsel dizinleriyle birlikte."
-        state = "İlk dijital sürüm · 24 Aralık 2026 · 25 bölüm · 721 sayfa · Ücretsiz."
+        summary = "Eski Denizli’de yayımlanan araştırmalar, fotoğraflar, belgeler ve tanıklıklar 25 bölüm, 722 sayfalık bir kitapta toplandı. Kaleiçi’nden eski mahallelere, okullardan fabrikalara, ulaşım tarihinden kaybolan yapılara kadar şehrimizin hafızası; kaynakçalar, kronoloji ve kişi, yer, görsel dizinleriyle birlikte."
+        state = "İlk yayın 24 Aralık 2026 · Güncelleme 25 Aralık 2026 · 25 bölüm · 722 sayfa · Ücretsiz."
         caption = "Kapak fotoğrafı: Lise Caddesi, Çatalçeşme, 1965–1966. Türkay Arkadaş arşivi (No. 0635); sağdaki çocuk Eski Denizli editörü Türkay Arkadaş’ın kendisi."
-        cover, back, read, download, full, research, film = "Ön kapak", "Arka kapak", "Çevrimiçi oku", "Web PDF indir (88 MB)", "Tam kalite PDF indir (120 MB)", "Araştırma dosyaları", "30 saniyelik sesli tanıtım"
+        cover, back, read, download, full, research, film = "Ön kapak", "Arka kapak", "Çevrimiçi oku", "Web PDF indir (90 MB)", "Tam kalite PDF indir (120 MB)", "Araştırma dosyaları", "30 saniyelik sesli tanıtım"
         research_url = "/arastirma/"
     return f"""<div id="hatirla-sevgili-denizli" aria-hidden="true"></div>
 <section class="bolum kitabimiz" id="hatirla-ey-denizli" aria-labelledby="hatirla-baslik">
@@ -138,7 +138,7 @@ def hatirla_tanitim(english=False):
 </div><div><p class="dosya" style="color:#27834e;font-weight:700">{label}</p><h2 id="hatirla-baslik" lang="tr">{title}</h2>
 <p><strong>{subtitle}</strong><br>{credit}</p>
 <p>{summary}</p><p style="font-weight:700;color:#27834e">{state}</p>
-<p class="dugmeler" style="display:flex;flex-wrap:wrap;gap:.65rem"><a class="dugme" href="/api/kitap-hatirla" target="_blank" rel="noopener">{read}</a><a class="dugme dugme-cizgi" href="/api/kitap-hatirla?download=web">{download}</a><a class="dugme dugme-cizgi" href="/api/kitap-hatirla?download=full">{full}</a></p>
+<p class="dugmeler" style="display:flex;flex-wrap:wrap;gap:.65rem"><a class="dugme" href="/api/kitap-hatirla?v=20261225" target="_blank" rel="noopener">{read}</a><a class="dugme dugme-cizgi" href="/api/kitap-hatirla?download=web&amp;v=20261225">{download}</a><a class="dugme dugme-cizgi" href="/api/kitap-hatirla?download=full&amp;v=20261225">{full}</a></p>
 <div style="margin:1rem 0;max-width:48rem"><h3 lang="tr" style="font-size:1.1rem;margin-bottom:.45rem">{film}</h3><video controls playsinline preload="metadata" poster="/img/hatirla-ey-denizli-3b.webp?v=20261224" width="1280" height="720" style="width:100%;height:auto;background:#171b1c;border-radius:.4rem" aria-label="{film}"><source src="/filmler/hatirla-ey-denizli-tanitim.mp4" type="video/mp4"></video></div>
 <p><a href="{research_url}">{research} →</a></p>
 </div></section>"""
