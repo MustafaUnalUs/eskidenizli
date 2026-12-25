@@ -267,12 +267,36 @@ def arsivle(bilgi, resim):
     g["gundem"] = gundem_suz(g.get("gundem"))
     rd, dd = os.path.join(kok, "static", "manset-arsiv"), os.path.join(kok, "data", "manset-arsiv")
     os.makedirs(os.path.join(rd, "k"), exist_ok=True); os.makedirs(dd, exist_ok=True)
-    im = Image.open(io.BytesIO(resim)).convert("RGB")
-    im.save(os.path.join(rd, iso + ".jpg"), "JPEG", quality=84, optimize=True)
-    k = im.copy(); k.thumbnail((300, 470)); k.save(os.path.join(rd, "k", iso + ".webp"), "WEBP", quality=72)
-    kayit = {k2: bilgi[k2] for k2 in ("tarih", "sayi", "baslik", "alt", "no", "link")} | {k2: v for k2, v in g.items() if k2 != "iso"}
-    kayit["gun"] = iso
-    json.dump(kayit, open(os.path.join(dd, iso + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # A complete curator-approved daily issue can be published before this scheduled job.
+    # Never replace its source-checked two columns, caption and 1080x1680 page.
+    mevcut_jpg = os.path.join(rd, iso + ".jpg")
+    mevcut_k = os.path.join(rd, "k", iso + ".webp")
+    mevcut_json = os.path.join(dd, iso + ".json")
+    onayli_koru = False
+    if all(os.path.isfile(x) for x in (mevcut_jpg, mevcut_k, mevcut_json)):
+        try:
+            with open(mevcut_json, encoding="utf-8") as f:
+                onayli = json.load(f)
+            with Image.open(mevcut_jpg) as im0:
+                boyut_ok = im0.size == (1080, 1680)
+            tam = (onayli.get("gun") == iso and boyut_ok
+                   and onayli.get("no") and onayli.get("tarih") and onayli.get("sayi")
+                   and all(onayli.get("denizli_agzi", {}).get(x) for x in ("kelime", "anlam", "kaynak", "url", "ornek"))
+                   and all(onayli.get("sol_haber", {}).get(x) for x in ("baslik", "kaynak", "url", "ses_metni"))
+                   and all(onayli.get("sag_haber", {}).get(x) for x in ("baslik", "kaynak", "url", "ses_metni"))
+                   and onayli.get("odak"))
+            if tam:
+                print("Önceden hazırlanmış kaynaklı manşet korunuyor:", iso)
+                onayli_koru = True
+        except (OSError, ValueError, TypeError, KeyError):
+            pass
+    if not onayli_koru:
+        im = Image.open(io.BytesIO(resim)).convert("RGB")
+        im.save(os.path.join(rd, iso + ".jpg"), "JPEG", quality=84, optimize=True)
+        k = im.copy(); k.thumbnail((300, 470)); k.save(os.path.join(rd, "k", iso + ".webp"), "WEBP", quality=72)
+        kayit = {k2: bilgi[k2] for k2 in ("tarih", "sayi", "baslik", "alt", "no", "link")} | {k2: v for k2, v in g.items() if k2 != "iso"}
+        kayit["gun"] = iso
+        json.dump(kayit, open(os.path.join(dd, iso + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     gun = datetime.date.fromisoformat(iso)
     if gun.day == 1:  # geçen ayın PDF'i
         once = gun - datetime.timedelta(days=1); ay = f"{once.year}-{once.month:02d}"
