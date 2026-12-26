@@ -110,5 +110,30 @@
       "url": "https://denizliism.saglik.gov.tr/TR-401151/otizmde-erken-tani-fark-yaratir-projesi-hayata-gecirildi.html",
       "bag": "Sağlık hafızası, farklı kurumlar ve yıllar, aynı şehir."
     }
+  },
+  "2026-12-26": {
+    "no": "0821",
+    "surmanset": "Denizli’nin eğitim hafızası",
+    "altyazi": "1935 · Denizli Lisesi öğretmeni Burhan Saraçoğlu ve öğrencileri. Eski Denizli arşivi, No. 0821.",
+    "agiz": {
+      "kelime": "Lam lum etmek",
+      "anlam": "Açık konuşmamak, ağzında gevelemek",
+      "yore": "Denizli",
+      "kaynak": "Tülay Ayaz · Nergis Biray, 2009, s. 752",
+      "url": "https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/8/arastirmax-denizli-agzindan-derleme-sozlugune-katkilar.pdf#page=6",
+      "ornek": "Ne dēcen ādam gibi de. Lam lum edip de insanıñ canını sıkma.",
+      "ornek_kaynak": "Tülay Ayaz · Denizli",
+      "ornek_url": "https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/8/arastirmax-denizli-agzindan-derleme-sozlugune-katkilar.pdf#page=6"
+    },
+    "alt_kose": {
+      "no": "0257",
+      "eski_baslik": "Denizli Lisesi",
+      "eski_kunye": "1950 · Tolga Bıçakçı",
+      "baslik": "Sabah çorbası ikramı",
+      "metin": "Büyükşehir Belediyesinin kasımda başlattığı sıcak çorba uygulaması 50’den fazla liseye ulaştı.",
+      "kaynak": "Denizli Haber · 24 Aralık 2026",
+      "url": "https://www.denizlihaber.com/kent/denizlide-50den-fazla-lisede-sicak-corba-ikrami/",
+      "bag": "Okul günleri, farklı yıllar, aynı şehir."
+    }
   }
 }

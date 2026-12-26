@@ -1,0 +1,96 @@
+{
+  "tarih": "26 Aralık 2026 Cumartesi",
+  "sayi": "Yıl 13 · Sayı 4.438",
+  "baslik": "Denizli Lisesi",
+  "alt": "1935 · Denizli Lisesi öğretmeni Burhan Saraçoğlu ve öğrencileri. Eski Denizli arşivi, No. 0821.",
+  "no": "No. 0821",
+  "link": "https://eskidenizli.com/foto/0821/",
+  "surmanset": "Denizli’nin eğitim hafızası",
+  "denizli_agzi": {
+    "kelime": "Lam lum etmek",
+    "anlam": "Açık konuşmamak, ağzında gevelemek",
+    "yore": "Denizli",
+    "kaynak": "Tülay Ayaz · Nergis Biray, 2009, s. 752",
+    "url": "https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/8/arastirmax-denizli-agzindan-derleme-sozlugune-katkilar.pdf#page=6",
+    "ornek": "Ne dēcen ādam gibi de. Lam lum edip de insanıñ canını sıkma.",
+    "ornek_kaynak": "Tülay Ayaz · Denizli",
+    "ornek_url": "https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/8/arastirmax-denizli-agzindan-derleme-sozlugune-katkilar.pdf#page=6"
+  },
+  "tarihte_bugun": {
+    "ust": "Tarihte bugün · Türkiye",
+    "baslik": "26 Aralık 1925",
+    "metin": "Miladi takvimin esas alınmasına ilişkin kanun kabul edildi.",
+    "kaynak": "698 sayılı Kanun",
+    "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.698.pdf"
+  },
+  "hava": {
+    "d": "sağanak",
+    "metin": "Denizli: 8–14°C, sağanak yağış bekleniyor.",
+    "kaynak": "MGM tahmini · 25 Aralık"
+  },
+  "fiyat": {
+    "gun": "2026-12-26",
+    "dolar": 51.5492,
+    "euro": 55.1722,
+    "altin": 6035.87,
+    "kaynak": [
+      "TCMB",
+      "Kapalıçarşı"
+    ]
+  },
+  "gundem": {
+    "gun": "2026-12-26",
+    "denizli": [
+      {
+        "baslik": "Sabah çorbası ikramı",
+        "kaynak": "Denizli Haber · 24 Aralık 2026",
+        "url": "https://www.denizlihaber.com/kent/denizlide-50den-fazla-lisede-sicak-corba-ikrami/"
+      }
+    ],
+    "turkiye": []
+  },
+  "gun": "2026-12-26",
+  "hikaye_sayfa_haklari": "dogrulandi",
+  "sol_haber": {
+    "baslik": "Denizli Lisesi",
+    "kaynak": "1950 · Tolga Bıçakçı",
+    "url": "https://eskidenizli.com/foto/0257/",
+    "ses_metni": "1950 yılında Denizli Lisesi. Fotoğrafı gönderen Tolga Bıçakçı.",
+    "gorsel_turu": "haklari_dogrulandi",
+    "yayina_esas_gun": "2026-12-26"
+  },
+  "sag_haber": {
+    "baslik": "Sabah çorbası ikramı",
+    "kaynak": "Denizli Haber · 24 Aralık 2026",
+    "url": "https://www.denizlihaber.com/kent/denizlide-50den-fazla-lisede-sicak-corba-ikrami/",
+    "ses_metni": "Denizli Büyükşehir Belediyesinin sıcak çorba ikramı, elliden fazla liseye ulaştı.",
+    "gorsel_turu": "ozgun_bilgi_karti",
+    "yayina_esas_gun": "2026-12-26"
+  },
+  "odak": {
+    "manset": [
+      60,
+      369,
+      670,
+      1060
+    ],
+    "agiz": [
+      60,
+      1090,
+      1020,
+      1240
+    ],
+    "arsiv": [
+      60,
+      1240,
+      540,
+      1550
+    ],
+    "guncel": [
+      546,
+      1240,
+      1020,
+      1550
+    ]
+  }
+}
