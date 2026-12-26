@@ -134,7 +134,7 @@ def hatirla_tanitim(english=False):
 </figure>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem">
 <figure style="margin:0"><a href="/img/hatirla-ey-denizli-on.webp?v=20261224"><img src="/img/hatirla-ey-denizli-on.webp?v=20261224" alt="{title} · {cover}" width="1029" height="1600" loading="lazy" style="width:100%;height:auto"></a><figcaption style="font-size:.8rem;color:var(--soluk)">{cover}</figcaption></figure>
-<figure style="margin:0"><a href="/img/hatirla-ey-denizli-arka.webp?v=20261226"><img src="/img/hatirla-ey-denizli-arka.webp?v=20261226" alt="{title} · {back}" width="1253" height="1769" loading="lazy" style="width:100%;height:auto"></a><figcaption style="font-size:.8rem;color:var(--soluk)"><a href="/img/hatirla-ey-denizli-arka.webp?v=20261226">{back}</a></figcaption></figure>
+<figure style="margin:0"><a href="/img/hatirla-ey-denizli-arka-20261226.webp"><img src="/img/hatirla-ey-denizli-arka-20261226.webp" alt="{title} · {back}" width="1253" height="1769" loading="lazy" style="width:100%;height:auto"></a><figcaption style="font-size:.8rem;color:var(--soluk)"><a href="/img/hatirla-ey-denizli-arka-20261226.webp">{back}</a></figcaption></figure>
 </div>
 <p style="font-size:.82rem;line-height:1.45;color:var(--soluk);margin:0">{caption}</p>
 </div><div><p class="dosya" style="color:#27834e;font-weight:700">{label}</p><h2 id="hatirla-baslik" lang="tr">{title}</h2>
