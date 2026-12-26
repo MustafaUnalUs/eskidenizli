@@ -31,7 +31,7 @@ import arastirma
 ROOT = Path(__file__).resolve().parent
 DATA, STATIC, ASSETS, OUT = ROOT / "data", ROOT / "static", ROOT / "assets", ROOT / "docs"
 ORIGIN = "https://eskidenizli.com"
-ASSET_V = "162"
+ASSET_V = "163"
 
 E = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 J = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))  # noqa: E731
@@ -473,7 +473,9 @@ def build_home():
                   f'<script type="application/json" id="va-veri">{json.dumps(VA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script></section>')
     _ay = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
     _gun = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
-    _b = date.today()
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    _b = datetime.now(ZoneInfo("Europe/Istanbul")).date()
     GZ_TARIH, GZ_YIL = f"{_b.day} {_ay[_b.month-1]} {_b.year} {_gun[_b.weekday()]}", _b.year - 2014 + (1 if (_b.month, _b.day) >= (11, 2) else 0)
     GZ_SAYI = (_b - date(2014, 11, 2)).days + 1
     _f = {f["no"]: f for f, _ in TEKIL}
@@ -482,7 +484,36 @@ def build_home():
     gm = GM[(_b - date(2026, 1, 1)).days % len(GM)]
     gz_edit_path = DATA / "gazete-editoryal.json"
     gz_edit = J(gz_edit_path.name) if gz_edit_path.is_file() else {}
+    # Published daily newspaper is authoritative; use editorial selection before export,
+    # and keep the historic rotation only as fallback for days without a selected issue.
+    gm_by_no = {f["no"]: f for f in GM}
+    def gz_foto_sec(no, baslik=None, altyazi=None):
+        n = re.search(r"\d+", str(no or ""))
+        no = n.group().zfill(4) if n else ""
+        f = _f.get(no)
+        if not f:
+            return None
+        aday = gm_by_no.get(no, {})
+        aciklama = (f["a"] or "").split("\n")[0].strip()
+        baslik = baslik or aday.get("b") or aciklama or "Günün fotoğrafı"
+        return {"no": no, "id": f["id"], "w": f["w"], "h": f["h"],
+                "b": baslik, "k": altyazi or aday.get("k") or aciklama, "a": aciklama or baslik}
+
+    for gun, edit in gz_edit.items():
+        secim = gz_foto_sec(edit.get("no"), edit.get("baslik"), edit.get("altyazi"))
+        if secim:
+            edit["foto"] = secim
+    for kayit in manset_arsiv_kayitlari():
+        secim = gz_foto_sec(kayit.get("no"), kayit.get("baslik"), kayit.get("alt"))
+        if not secim:
+            continue
+        edit = gz_edit.setdefault(kayit["gun"], {})
+        edit.update({"no": secim["no"], "foto": secim})
+        for kaynak, hedef in (("alt", "altyazi"), ("surmanset", "surmanset"), ("denizli_agzi", "agiz")):
+            if kayit.get(kaynak):
+                edit[hedef] = kayit[kaynak]
     gz_b = gz_edit.get(_b.isoformat(), {})
+    gm = gz_b.get("foto") or gm
     gz_b = gz_b if gz_b.get("no") == gm["no"] else {"agiz": gz_b.get("agiz")}
     gz_sur = gz_b.get("surmanset", "")
     gz_altyazi = gz_b.get("altyazi") or gm["k"]

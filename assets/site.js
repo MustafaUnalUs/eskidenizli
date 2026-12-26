@@ -871,12 +871,14 @@ try{if(r&&new URL(r).origin===location.origin&&history.length>1){e.preventDefaul
   const zaman = new Date(), iso = new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).format(zaman);
   const b = new Date(iso + "T12:00:00Z"), gunDegeri = b.getTime() - 12 * 3600000;
   const g = Math.round((gunDegeri - Date.UTC(2026, 0, 1)) / 864e5);
-  const f = L[((g % L.length) + L.length) % L.length]; if (!f) return;
+  let secim = {};
+  try { secim = JSON.parse(document.getElementById("gz-edit")?.textContent || "{}")[iso] || {}; } catch {}
+  const f = secim.foto || L[((g % L.length) + L.length) % L.length]; if (!f) return;
   const img = m.querySelector("[data-gz-img]"), src = temizMedyaUrl(img.src.replace(/\/b\/[^/]+\.jpg.*$/, "/b/" + f.id + ".jpg"));
-  if (img.src !== src) { img.src = src; img.width = f.w; img.height = f.h; img.alt = f.a; }
+  if (img.src !== src) { img.src = src; }
+  img.width = f.w; img.height = f.h; img.alt = f.a;
   m.querySelector("[data-gz-baslik]").textContent = f.b;
-  let edit = {};
-  try { const a = JSON.parse(document.getElementById("gz-edit")?.textContent || "{}")[iso]; if (a?.no === f.no) edit = a; else if (a?.agiz) edit = { agiz: a.agiz }; } catch {}
+  const edit = secim.no === f.no ? secim : { agiz: secim.agiz };
   m.querySelector("[data-gz-k]").textContent = edit.altyazi || f.k;
   const sur = m.querySelector("[data-gz-surmanset]");
   if (sur) { sur.textContent = edit.surmanset || ""; sur.hidden = !edit.surmanset; }
