@@ -1,5 +1,5 @@
 // Public, immutable digital book asset. Stream it inline without putting 88 MB in Pages' static bundle.
-const BOOK = 'https://github.com/MustafaUnalUs/eskidenizli/releases/download/hatirla-ey-denizli-2026-12-25-r2/hatirla-ey-denizli-web.pdf';
+const BOOK = 'https://github.com/MustafaUnalUs/eskidenizli/releases/download/hatirla-ey-denizli-2026-12-26/hatirla-ey-denizli-web.pdf';
 export async function onRequest(context) {
   const req = context.request;
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', {status:405, headers:{Allow:'GET, HEAD'}});
