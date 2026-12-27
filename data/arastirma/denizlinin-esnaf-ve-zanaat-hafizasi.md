@@ -356,7 +356,7 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <p>Cumhuriyet bayramlarında esnafın süslediği arabalar da sıkça arşivimize gelmiş. Yıldız Kırtasiye aracı ve esnaf odası geçidi bu geleneğe ait. Kırtasiye, fotoğrafhane, terzihane ve berber dükkânının günlük hayattaki yerini eksiksiz çıkarmak için eski ruhsat ve telefon rehberleri de bulunmalı.</p>
 
-[foto geniş 0637: İstiklal Mahallesi; Ahmet Türkmen (Berber Ahmet) arşiv notunda anılıyor. Özkay Türkmen.]
+[foto geniş 0735: İstiklal Mahallesi; Ahmet Türkmen (Berber Ahmet). Özkay Türkmen’in 0637 numaralı arşiv kaydında anılıyor.]
 
 [foto geniş 1319: Yıldız Kırtasiye’nin bayram geçidine katılan aracı. Tarih belirtilmemiş.]
 
