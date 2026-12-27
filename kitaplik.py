@@ -141,7 +141,7 @@ def hatirla_tanitim(english=False):
 <p><strong>{subtitle}</strong><br>{credit}</p>
 <p>{summary}</p><p style="font-weight:700;color:#27834e">{state}</p>
 <p style="font-size:.88rem">{history}</p>
-<p class="dugmeler" style="display:flex;flex-wrap:wrap;gap:.65rem"><a class="dugme" href="/api/kitap-hatirla?v=20261227-688" target="_blank" rel="noopener">{read}</a><a class="dugme dugme-cizgi" href="/api/kitap-hatirla?download=web&amp;v=20261227-688">{download}</a><a class="dugme dugme-cizgi" href="/api/kitap-hatirla?download=full&amp;v=20261227-688">{full}</a></p>
+<p class="dugmeler" style="display:flex;flex-wrap:wrap;gap:.65rem"><a class="dugme" href="/api/kitap-hatirla?v=20261227-688" target="_blank" rel="noopener">{read}</a><a class="dugme dugme-cizgi" href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/ara/">{("Search the book (Turkish)" if english else "Kitabın tamamında ara")}</a><a class="dugme dugme-cizgi" href="/api/kitap-hatirla?download=web&amp;v=20261227-688">{download}</a><a class="dugme dugme-cizgi" href="/api/kitap-hatirla?download=full&amp;v=20261227-688">{full}</a></p>
 <div style="margin:1rem 0;max-width:48rem"><h3 lang="tr" style="font-size:1.1rem;margin-bottom:.45rem">{film}</h3><video controls playsinline preload="metadata" poster="/img/hatirla-ey-denizli-3b.webp?v=20261224" width="1280" height="720" style="width:100%;height:auto;background:#171b1c;border-radius:.4rem" aria-label="{film}"><source src="/filmler/hatirla-ey-denizli-tanitim.mp4" type="video/mp4"></video></div>
 <p><a href="{research_url}">{research} →</a></p>
 </div></section>"""
