@@ -10,7 +10,7 @@ sira: 23
 ---
 Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu dosyada eski çarşıyı, dükkânları, pazar yerlerini ve ustaların hafızasını arşiv fotoğrafları ve kaynaklarıyla derledim.
 
-29 bölüm, 47 bölüm içi arşiv görseli, 23 kronoloji kaydı, 38 kaynak. PDF kapak fotoğrafıyla birlikte 48 arşiv görseli.
+29 bölüm, 46 bölüm içi arşiv görseli, 23 kronoloji kaydı, 38 kaynak. PDF kapak fotoğrafıyla birlikte 47 arşiv görseli.
 
 ## İçindekiler
 
@@ -139,9 +139,7 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <p>2022’deki Çınar söyleşisinde Abdurrahman Karadağ, 1955’te işe başladığını anlatır ve ustası Durmuş Özyurt’u anar. Arif Alagöz de daha sonra üretimin farklı pazarlara ulaştığını aktarır. Kadınların evlerde saya dikerek üretime katılması ayrıca kayıtlıdır. [<a href="#source-15">15</a>]</p>
 
-<p>Karahöyük pazarı burada üretilenlerin alıcılarıyla buluştuğu eski merkezlerden biriydi. Çarşının arşiv karesi ayakkabıcı atölyesinin fotoğrafı değil; o atölyelerin ticaret yaptığı bölgenin görünümüdür.</p>
-
-[foto geniş 1988: Acıpayam, eski Karahöyük Pazarı. Tarih bilinmiyor.]
+<p>Karahöyük pazarı da Acıpayam yöresinin eski alışveriş merkezlerinden biriydi. [<a href="#source-4">4</a>]</p>
 
 <div class="ar-not"><b>Kaynak görselleri</b><ul><li><a href="https://geka.gov.tr/uploads/pages_v/denizli-kultur-envanteri-2014.pdf#page=146" rel="noopener">Yeşilyuva atölyesinde ayakkabı üretimi. GEKA, Denizli Kültür Envanteri (2014), s. 146.</a></li></ul></div>
 
@@ -283,6 +281,8 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <p>Eski pazar fotoğraflarında kimi zaman satıcıyı, kimi zaman yalnız yerin kendisini tanıyoruz. Bir kapalı pazarla açık pazarın birbirinden ayrı kayıtlar olduğu gibi, pazarın kuruluş tarihiyle fotoğrafın çekildiği tarih de aynı şey değildir.</p>
 
+[foto geniş 1988: Acıpayam, eski Karahöyük Pazarı. Tarih bilinmiyor.]
+
 [foto geniş 1974: Karahöyük Pazarı’na ait iki tarihî görünüm, çekim yılı kaydedilmemiş.]
 
 [foto geniş 0447: Çatalçeşme Pazarı. Eski Denizli arşivi, çekim tarihi bilinmiyor.]
@@ -329,7 +329,6 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 <p>Cumhuriyet bayramlarında esnafın süslediği arabalar da sıkça arşivimize gelmiş. Yıldız Kırtasiye aracı ve esnaf odası geçidi bu geleneğe ait. Kırtasiye, fotoğrafhane, terzihane ve berber dükkânının günlük hayattaki yerini eksiksiz çıkarmak için eski ruhsat ve telefon rehberleri de bulunmalı.</p>
 
 [foto 0735: İstiklal Mahallesi; Ahmet Türkmen (Berber Ahmet). Özkay Türkmen’in 0637 numaralı arşiv kaydında anılıyor.]
-[foto 0490: Foto Dündar, Denizli Hükümet Konağı / Çatalçeşme, 1928 arşiv kaydı.]
 
 [foto geniş 1319: Yıldız Kırtasiye’nin bayram geçidine katılan aracı. Tarih belirtilmemiş.]
 
