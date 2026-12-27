@@ -135,5 +135,30 @@
       "url": "https://www.denizlihaber.com/kent/denizlide-50den-fazla-lisede-sicak-corba-ikrami/",
       "bag": "Okul günleri, farklı yıllar, aynı şehir."
     }
+  },
+  "2026-12-27": {
+    "no": "1073",
+    "surmanset": "Bir şehrin yolcu uğurlama geleneği",
+    "altyazi": "1963 · Delikliçınar’da hacı adaylarını uğurlama merasimi. Eski Denizli arşivi, No. 1073.",
+    "agiz": {
+      "kelime": "Çontul",
+      "anlam": "Kısa boylu, bodur",
+      "yore": "Çağırgan, Tavas",
+      "kaynak": "Himmet Büke, 2020, s. 134",
+      "url": "https://dergipark.org.tr/tr/download/article-file/1195868#page=4",
+      "ornek": "Amat çontul çontul geziyor.",
+      "ornek_kaynak": "Himmet Büke · Çağırgan, Tavas",
+      "ornek_url": "https://dergipark.org.tr/tr/download/article-file/1195868#page=4"
+    },
+    "alt_kose": {
+      "no": "0589",
+      "eski_baslik": "Delikliçınar meydanı",
+      "eski_kunye": "1965 · Cengiz Akhisar",
+      "baslik": "Denizli umre kafileleri",
+      "metin": "Denizli’den giden iki umre kafilesinin yöneticileri Mekke’de bir araya geldi.",
+      "kaynak": "Denizli Yeni Olay · 22 Aralık 2026",
+      "url": "https://denizliyeniolay.com/guncel/134629-umre-kafileleri-mekkede-bulustu",
+      "bag": "Uğurlamalardan kutsal yolculuklara: aynı şehrin hafızası."
+    }
   }
 }

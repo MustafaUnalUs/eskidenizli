@@ -1,0 +1,97 @@
+{
+  "tarih": "27 Aralık 2026 Pazar",
+  "sayi": "Yıl 13 · Sayı 4.439",
+  "baslik": "Delikliçınar’da hacı uğurlama",
+  "alt": "1963 · Delikliçınar’da hacı adaylarını uğurlama merasimi. Eski Denizli arşivi, No. 1073.",
+  "no": "No. 1073",
+  "link": "https://eskidenizli.com/foto/1073/",
+  "surmanset": "Bir şehrin yolcu uğurlama geleneği",
+  "denizli_agzi": {
+    "kelime": "Çontul",
+    "anlam": "Kısa boylu, bodur",
+    "yore": "Çağırgan, Tavas",
+    "kaynak": "Himmet Büke, 2020, s. 134",
+    "url": "https://dergipark.org.tr/tr/download/article-file/1195868#page=4",
+    "ornek": "Amat çontul çontul geziyor.",
+    "ornek_kaynak": "Himmet Büke · Çağırgan, Tavas",
+    "ornek_url": "https://dergipark.org.tr/tr/download/article-file/1195868#page=4"
+  },
+  "tarihte_bugun": {
+    "ust": "Tarihte bugün · Türkiye",
+    "baslik": "27 Aralık 1919",
+    "metin": "Mustafa Kemal ve Temsil Heyeti Ankara’ya geldi.",
+    "kaynak": "Ankara Valiliği",
+    "url": "https://ankara.gov.tr/ataturkun-ankaraya-gelisinin-105-yildonumu"
+  },
+  "hava": {
+    "d": "sağanak",
+    "metin": "Denizli: 7–14°C, sağanak yağış bekleniyor.",
+    "kaynak": "Denizli Haber · 25 Aralık 2026",
+    "url": "https://www.denizlihaber.com/kent/denizlide-hafta-sonu-saganak-yagis-bekleniyor/"
+  },
+  "fiyat": {
+    "gun": "2026-12-27",
+    "dolar": 51.5492,
+    "euro": 55.1722,
+    "altin": 6035.87,
+    "kaynak": [
+      "TCMB",
+      "Kapalıçarşı"
+    ]
+  },
+  "gundem": {
+    "gun": "2026-12-27",
+    "denizli": [
+      {
+        "baslik": "Denizli umre kafileleri",
+        "kaynak": "Denizli Yeni Olay · 22 Aralık 2026",
+        "url": "https://denizliyeniolay.com/guncel/134629-umre-kafileleri-mekkede-bulustu"
+      }
+    ],
+    "turkiye": []
+  },
+  "gun": "2026-12-27",
+  "hikaye_sayfa_haklari": "dogrulandi",
+  "sol_haber": {
+    "baslik": "Delikliçınar meydanı",
+    "kaynak": "1965 · Cengiz Akhisar",
+    "url": "https://eskidenizli.com/foto/0589/",
+    "ses_metni": "Bin dokuz yüz altmış beşte Delikliçınar meydanı ve lise caddesi.",
+    "gorsel_turu": "haklari_dogrulandi",
+    "yayina_esas_gun": "2026-12-27"
+  },
+  "sag_haber": {
+    "baslik": "Denizli umre kafileleri",
+    "kaynak": "Denizli Yeni Olay · 22 Aralık 2026",
+    "url": "https://denizliyeniolay.com/guncel/134629-umre-kafileleri-mekkede-bulustu",
+    "ses_metni": "Denizli’den giden iki umre kafilesinin yöneticileri Mekke’de bir araya geldi.",
+    "gorsel_turu": "ozgun_bilgi_karti",
+    "yayina_esas_gun": "2026-12-27"
+  },
+  "odak": {
+    "manset": [
+      60,
+      369,
+      685,
+      1080
+    ],
+    "agiz": [
+      60,
+      1090,
+      1020,
+      1240
+    ],
+    "arsiv": [
+      60,
+      1245,
+      535,
+      1550
+    ],
+    "guncel": [
+      545,
+      1245,
+      1020,
+      1550
+    ]
+  }
+}
