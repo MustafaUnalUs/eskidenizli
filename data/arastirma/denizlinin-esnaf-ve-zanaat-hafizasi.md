@@ -10,11 +10,11 @@ sira: 23
 ---
 Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu dosyada eski çarşıyı, dükkânları, pazar yerlerini ve ustaların hafızasını arşiv fotoğrafları ve kaynaklarıyla derledim.
 
-29 bölüm, 46 bölüm içi arşiv görseli, 23 kronoloji kaydı, 38 kaynak. PDF kapak fotoğrafıyla birlikte 47 arşiv görseli.
+31 bölüm, 46 bölüm içi arşiv görseli, 30 kronoloji kaydı, 47 kaynak. PDF kapak fotoğrafıyla birlikte 47 arşiv görseli.
 
 ## İçindekiler
 
-<div class="ar-not" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px"><span><a href="#bolum-1">1. Dükkânların hatırası</a></span><span><a href="#bolum-2">2. 1844: defterlerdeki eski Denizli</a></span><span><a href="#bolum-3">3. 1844–1845: ustalar ve çıraklar</a></span><span><a href="#bolum-4">4. Kaleiçi: çarşının sokakları</a></span><span><a href="#bolum-5">5. Usta olmak, dükkân açmak</a></span><span><a href="#bolum-6">6. Demirciler, bakırcılar, kalaycılar</a></span><span><a href="#bolum-7">7. Nalbant Ali Rıza Çelikkol</a></span><span><a href="#bolum-8">8. Semerciler, saraçlar ve faytoncular</a></span><span><a href="#bolum-9">9. Debbağlık: deriden geçinen mahalleler</a></span><span><a href="#bolum-10">10. Yeşilyuva: kunduracılığın evi</a></span><span><a href="#bolum-11">11. Bir tezgâh, bir ev, bir aile</a></span><span><a href="#bolum-12">12. Babadağ ve Buldan: bezin pazar yolu</a></span><span><a href="#bolum-13">13. 1927’den 1942’ye: küçük üreticinin dayanışması</a></span><span><a href="#bolum-14">14. Çeyiz, kilim, keçe ve yorgan</a></span><span><a href="#bolum-15">15. Kadınlar Pazarı ve görünmeyen emek</a></span><span><a href="#bolum-16">16. Toprağın ustaları: testici ve çömlekçi</a></span><span><a href="#bolum-17">17. Hasır, urgan, sepet ve ahşap</a></span><span><a href="#bolum-18">18. Yatağan, Tavas ve ince el işçiliği</a></span><span><a href="#bolum-19">19. Değirmenler, fırınlar ve gıda esnafı</a></span><span><a href="#bolum-20">20. Karahöyük ve çevre pazarlar</a></span><span><a href="#bolum-21">21. Peynir, yoğurt, sebze ve pazarlar</a></span><span><a href="#bolum-22">22. Bakkal dükkânının tezgâhı</a></span><span><a href="#bolum-23">23. Berberler, fotoğrafçılar, kırtasiyeciler</a></span><span><a href="#bolum-24">24. Kahveler, lokantalar, oteller</a></span><span><a href="#bolum-25">25. Gazozcu, dağıtıcı ve küçük ulaşım esnafı</a></span><span><a href="#bolum-26">26. 19 ilçenin zanaat hafızası</a></span><span><a href="#bolum-27">27. Bir dükkândan yeni sanayiye</a></span><span><a href="#bolum-28">28. Ustaların isimleri kaybolmasın</a></span><span><a href="#bolum-29">29. Eski çarşıya bir daha bakmak</a></span><span><a href="#kronoloji">Kronoloji</a></span><span><a href="#kaynakca">Kaynakça</a></span><span><a href="/arastirma-pdf/denizlinin-esnaf-ve-zanaat-hafizasi.pdf">PDF dosyası (37 sayfa)</a></span></div>
+<div class="ar-not" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px"><span><a href="#bolum-1">1. Dükkânların hatırası</a></span><span><a href="#bolum-2">2. 1844: defterlerdeki eski Denizli</a></span><span><a href="#bolum-3">3. 1844–1845: ustalar ve çıraklar</a></span><span><a href="#bolum-4">4. Kaleiçi: çarşının sokakları</a></span><span><a href="#bolum-5">5. Usta olmak, dükkân açmak</a></span><span><a href="#bolum-6">6. Demirciler, bakırcılar, kalaycılar</a></span><span><a href="#bolum-7">7. Nalbant Ali Rıza Çelikkol</a></span><span><a href="#bolum-8">8. Semerciler, saraçlar ve faytoncular</a></span><span><a href="#bolum-9">9. Debbağlık: deriden geçinen mahalleler</a></span><span><a href="#bolum-10">10. Yeşilyuva: kunduracılığın evi</a></span><span><a href="#bolum-11">11. Bir tezgâh, bir ev, bir aile</a></span><span><a href="#bolum-12">12. Babadağ ve Buldan: bezin pazar yolu</a></span><span><a href="#bolum-13">13. 1927’den 1942’ye: küçük üreticinin dayanışması</a></span><span><a href="#bolum-14">14. Çeyiz, kilim, keçe ve yorgan</a></span><span><a href="#bolum-15">15. Kadınlar Pazarı ve görünmeyen emek</a></span><span><a href="#bolum-16">16. Toprağın ustaları: testici ve çömlekçi</a></span><span><a href="#bolum-17">17. Kızılhisar’ın toprağı: testi ve bardak</a></span><span><a href="#bolum-18">18. Hasır, urgan, sepet ve ahşap</a></span><span><a href="#bolum-19">19. Yatağan, Tavas ve ince el işçiliği</a></span><span><a href="#bolum-20">20. Değirmenler, fırınlar ve gıda esnafı</a></span><span><a href="#bolum-21">21. Serinhisar: leblebi ustalarının emeği</a></span><span><a href="#bolum-22">22. Karahöyük ve çevre pazarlar</a></span><span><a href="#bolum-23">23. Peynir, yoğurt, sebze ve pazarlar</a></span><span><a href="#bolum-24">24. Bakkal dükkânının tezgâhı</a></span><span><a href="#bolum-25">25. Berberler, fotoğrafçılar, kırtasiyeciler</a></span><span><a href="#bolum-26">26. Kahveler, lokantalar, oteller</a></span><span><a href="#bolum-27">27. Gazozcu, dağıtıcı ve küçük ulaşım esnafı</a></span><span><a href="#bolum-28">28. 19 ilçenin zanaat hafızası</a></span><span><a href="#bolum-29">29. Bir dükkândan yeni sanayiye</a></span><span><a href="#bolum-30">30. Ustaların isimleri kaybolmasın</a></span><span><a href="#bolum-31">31. Eski çarşıya bir daha bakmak</a></span><span><a href="#kronoloji">Kronoloji</a></span><span><a href="#kaynakca">Kaynakça</a></span><span><a href="/arastirma-pdf/denizlinin-esnaf-ve-zanaat-hafizasi.pdf">PDF dosyası (41 sayfa)</a></span></div>
 
 ## 1. Dükkânların hatırası
 
@@ -229,9 +229,23 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <div class="ar-not"><b>Kaynak görselleri</b><ul><li><a href="https://geka.gov.tr/uploads/pages_v/denizli-kultur-envanteri-2014.pdf#page=156" rel="noopener">Serinhisar’da çömlekçilik. GEKA, Denizli Kültür Envanteri (2014), s. 156.</a></li><li><a href="https://geka.gov.tr/uploads/pages_v/denizli-kultur-envanteri-2014.pdf#page=160" rel="noopener">Tavas-Medet’te terakota. GEKA, Denizli Kültür Envanteri (2014), s. 160.</a></li></ul></div>
 
-## 17. Hasır, urgan, sepet ve ahşap
+## 17. Kızılhisar’ın toprağı: testi ve bardak
 
 <span id="bolum-17"></span>
+
+<p>Kızılhisar’ın eski mesleklerinden biri de su ve yemek kaplarının yapıldığı bardakçılık. Burada bardak, yalnız günlük küçük içme kabını değil, suyu muhafaza eden ve taşıyan toprak kabı da ifade eder. Çömlekçi atölyelerinde testi, toprak bardak, küp, saksı, çanak ve güveç gibi eşya üretilirdi. Kaymakamlığın aktardığına göre Kızılhisar’ın kapları Burdur ve Antalya’ya, Elmalı, Tefenni, Tavas, Karacasu, Bozdoğan, Çal ve Çivril pazarlarına giderdi. [<a href="#source-22">22</a>][<a href="#source-43">43</a>][<a href="#source-47">47</a>]</p>
+
+<p>Kızılhisar Bardağı’nın kırmızı rengi toprağından gelir. Coğrafi işaret belgesinde Karabastı mevkiinin yağlı kırmızı toprağı ile Kumlu’dan çıkarılan killi kırmızı toprağın birlikte kullanıldığı anlatılıyor. Ustalar bu iki toprağı ayıklar, suyla dinlendirir, yoğurur; çarkta gövdeyi hazırlar. Boyun kısmının düzeltilmesinde kösele, yüzeyin işlenmesinde tahta tarak gibi gereçler kullanılır. Gözenekli yapı, kaptaki suyu serin tutar. [<a href="#source-44">44</a>]</p>
+
+<p>Toprak kap güneşte hemen kurutulacak bir eşya değildir. Tescil kaydı, yaz sıcağında çatlama riskine dikkat çekiyor; ilkbahar ve sonbaharda daha dengeli kuruma gerçekleşir. Pişirme, yörede bardak damı denen iki bölümlü, kubbeli fırında tamamlanır. 2014 kültür envanteri geleneksel ayakla işletilen kara düzen tezgâhların yanında motorlu çarkların da kullanıldığını bildiriyor. [<a href="#source-32">32</a>][<a href="#source-44">44</a>]</p>
+
+<p>Emzikli, kulplu, kulpsuz ve taslı çeşitler ilçenin bardak geleneğinde bir arada bulunur. İl Kültür ve Turizm Müdürlüğünün el sanatı ustaları listesinde Serinhisarlı Dursun Gündeş, testi, küp ve bardak ustası olarak kayıtlıdır. 8 Mayıs 2024’te Serinhisar Belediyesi tarafından yapılan başvuru, 18 Şubat 2025’te Kızılhisar Bardağı adıyla 1703 numaralı mahreç işareti olarak tescil edilmiştir. Bu tarih geleneğin başlangıcı değil, adının ve yerel üretim usulünün kayıt altına alındığı tarihtir. [<a href="#source-44">44</a>][<a href="#source-45">45</a>]</p>
+
+<div class="ar-not"><b>Kaynak görselleri</b><ul><li><a href="https://geka.gov.tr/uploads/pages_v/denizli-kultur-envanteri-2014.pdf#page=156" rel="noopener">GEKA, 2014 Denizli Kültür Envanteri, s. 156: çömlek ustası ve testiler.</a></li><li><a href="https://ci.turkpatent.gov.tr/Files/GeographicalSigns/7b2d12fc-1580-4199-b9b7-b3c9eb5ca8d4.pdf" rel="noopener">Kızılhisar Bardağı sicil belgesi: tescil ve üretim özellikleri.</a></li></ul></div>
+
+## 18. Hasır, urgan, sepet ve ahşap
+
+<span id="bolum-18"></span>
 
 <p>Hasır dokumacılığı göl çevresinden toplanan saz ve kamışla ilişkilidir. Çardak’ın Beylerli’si, Buldan’ın Süleymanlı’sı ve Çivril’in Gümüşsuyu bu işin kaynaklarda geçen yerleri. Basit ev örtülerinden tavan ve başka gündelik kullanımlara kadar farklı ihtiyaçlar için üretilirdi. [<a href="#source-5">5</a>][<a href="#source-9">9</a>]</p>
 
@@ -243,9 +257,9 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <div class="ar-not"><b>Kaynak görselleri</b><ul><li><a href="https://dergipark.org.tr/tr/download/article-file/383596#page=18" rel="noopener">Ahşap işçiliği örneği. A. Koyuncu Okca (2016), s. 218, fotoğraf 57.</a></li></ul></div>
 
-## 18. Yatağan, Tavas ve ince el işçiliği
+## 19. Yatağan, Tavas ve ince el işçiliği
 
-<span id="bolum-18"></span>
+<span id="bolum-19"></span>
 
 <p>Yatağan’da demir ve bıçakçılık geleneği uzun yıllar süren ustalığa dayanıyor. İl Kültür Müdürlüğü, mesleğin 1703 tarihli bir belgede Demirci Hüseyin adıyla anılan ustasını kaydeder. 20. yüzyılda Derviş Usta gibi isimler bu anlatıda yer alır. Burada özellikle günlük kullanım için yapılan aletler ve el sanatının kuşaklar arasındaki aktarımı üzerinde duruyorum. [<a href="#source-5">5</a>]</p>
 
@@ -257,9 +271,9 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <div class="ar-not"><b>Kaynak görselleri</b><ul><li><a href="https://dergipark.org.tr/tr/download/article-file/383596#page=17" rel="noopener">Çivril-Beyköy takı atölyesi. A. Koyuncu Okca (2016), s. 217, fotoğraf 53.</a></li><li><a href="https://dergipark.org.tr/tr/download/article-file/383596#page=14" rel="noopener">Boynuzdan yapılmış tarak. A. Koyuncu Okca (2016), s. 214, fotoğraf 42.</a></li></ul></div>
 
-## 19. Değirmenler, fırınlar ve gıda esnafı
+## 20. Değirmenler, fırınlar ve gıda esnafı
 
-<span id="bolum-19"></span>
+<span id="bolum-20"></span>
 
 <p>Denizli’de su yollarıyla çalışan değirmenlerin izini daha önce su ve sanayi çalışmalarımızda sürmüştük. 1844–1845 kayıtlarına bakıldığında merkez mahallelerinde 23 değirmenci, köylerde 12 değirmenci kaydedilmiş. Ekmekçileri, helvacıları, şerbetçileri, kasapları ve diğer gıda esnafını da aynı kayıtlar arasında görüyoruz. [<a href="#source-3">3</a>]</p>
 
@@ -271,9 +285,23 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 [foto geniş 0599: 1940’lar olarak kayıtlı Abalıoğlu un ve irmik fabrikası.]
 
-## 20. Karahöyük ve çevre pazarlar
+## 21. Serinhisar: leblebi ustalarının emeği
 
-<span id="bolum-20"></span>
+<span id="bolum-21"></span>
+
+<p>Kızılhisar denildiğinde toprağın kırmızısı, Serinhisar denildiğinde leblebinin kokusu akla geliyor. Denizli’nin bu ilçesinde leblebicilik, aile işletmelerinin kuşaktan kuşağa aktardığı bir uğraş. 2014 tarihli Denizli Kültür Envanteri ilçedeki üretimin 1940’lı yıllardan beri sürdüğünü yazıyor. Tarım ve Orman Bakanlığının 2019 tarihli haberinde ise Tavaslı Rasim Baştaş’ın 1960’larda ilçeye imalathane getirdiği ve 1980 sonrasında atölyelerin yaygınlaştığı anlatılıyor. Bunlar başlangıç tarihi konusunda farklı anlatımlardır; mesleğin gelişme devreleri olarak birlikte okunabilir. [<a href="#source-41">41</a>][<a href="#source-42">42</a>]</p>
+
+<p>Nohudun leblebiye dönüşmesi yalnız kavurma işi değil. İri ve uygun nohut seçilir; boylarına göre ayrılır, birden fazla ısıtma ve dinlendirme evresinden geçer. Tavlamadan sonra usta tanelerin kıvamını gözetir; maflak denilen ahşap gereçle kabuk ayrılır, son kavurma ve eleme yapılır. Tescil belgesinde Uşak, Kütahya ve Balıkesir yöresinden uygun nohutların kullanıldığı belirtiliyor. Yani Denizli leblebisinin ayırt edici tarafı, nohudun yalnız nerede yetiştiği değil, burada kazandığı işçilik ve yöre havasıdır. [<a href="#source-39">39</a>]</p>
+
+<p>2019 tarihli Bakanlık haberinde 96 işyerli leblebi küçük sanayi sitesinden söz ediliyor. Aynı kaynak 2018’de Denizli ili genelinde 6.036 ton leblebi ve mamulü ihracatı yapıldığını, 35 ülkeye ulaşıldığını bildiriyor. Küçük aile imalathanelerinden ortak üretim altyapısına uzanan yol, bu mesleğin sanayiye dönüşümünü anlatıyor. Bu rakamlar o günün il ve tesis kayıtlarıdır; bugüne ya da yalnız Serinhisar’a mal edilmemeli. [<a href="#source-41">41</a>][<a href="#source-46">46</a>]</p>
+
+<p>Yerel konuşmada Serinhisar leblebisi denilse de sicildeki coğrafi işaretin adı Denizli Leblebisi’dir. Başvuru 20 Şubat 2008’de yapılmış, ilan 2 Ağustos 2009 tarihli Resmî Gazete’de yayımlanmış; TÜRKPATENT tescil tarihi 25 Mayıs 2010, numarası 134’tür. Tescil ettiren Denizli Ticaret Borsasıdır. Böylece 2009 ve 2010 tarihleri arasındaki fark da açıklığa kavuşuyor. [<a href="#source-39">39</a>][<a href="#source-40">40</a>]</p>
+
+<div class="ar-not"><b>Kaynak görselleri</b><ul><li><a href="https://geka.gov.tr/uploads/pages_v/denizli-kultur-envanteri-2014.pdf#page=158" rel="noopener">2014 Denizli Kültür Envanteri, s. 158: leblebinin ürünü ve üretim alanları.</a></li><li><a href="https://www.tarimtv.gov.tr/tr/video-detay/leblebi-diyari-serinhisar-11106" rel="noopener">Tarım ve Orman Bakanlığı, 2019 Serinhisar leblebi üretimi görüntüleri.</a></li></ul></div>
+
+## 22. Karahöyük ve çevre pazarlar
+
+<span id="bolum-22"></span>
 
 <p>Denizli’nin ticareti yalnız kent merkezine bağlı değildi. Acıpayam ovasındaki Karahöyük, çevre köy ve kasabalardan gelenlerin buluştuğu eski pazar yerlerinden biriydi. Çal çevresindeki Kayı Pazarı da İl Kültür ve Turizm Müdürlüğünün tarihî pazarlar anlatısında yer alır; pazar yapılarıyla birlikte cami minaresinin kalmış olması o eski buluşma yerini hatırlatır. [<a href="#source-4">4</a>]</p>
 
@@ -287,9 +315,9 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 [foto geniş 0447: Çatalçeşme Pazarı. Eski Denizli arşivi, çekim tarihi bilinmiyor.]
 
-## 21. Peynir, yoğurt, sebze ve pazarlar
+## 23. Peynir, yoğurt, sebze ve pazarlar
 
-<span id="bolum-21"></span>
+<span id="bolum-23"></span>
 
 <p>Bayramyeri’nde gıda alışverişi ayrı çarşılarda yapılırdı. Geçmişten Günümüze Denizli’de yayımlanmış Yoğurt Pazarı hatırasında peynir, yoğurt ve kasap çarşısı ile sebze-meyve çarşısının 1955’te açıldığı aktarılıyor. Pazartesi ve perşembe köylerden gelen ürünler bu düzenin parçasıydı. Açılış belgesini henüz görmediğimiz için bu yılı bir hatıra kaydı olarak bırakıyorum. [<a href="#source-24">24</a>]</p>
 
@@ -303,9 +331,9 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 [foto 0607: Şeytan Pazarı, bugünkü Atatürk Caddesi çevresi. Tarih bilinmiyor.]
 [foto 2270: Tavas bağ pazarı, 1965. İbrahim Eygi katkısı.]
 
-## 22. Bakkal dükkânının tezgâhı
+## 24. Bakkal dükkânının tezgâhı
 
-<span id="bolum-22"></span>
+<span id="bolum-24"></span>
 
 <p>Babadağ’dan gelen iki ayrı bakkal fotoğrafında tezgâh, raflar ve ürünler görünüyor. Birinin arşiv notunda Menderes Mutçalı’nın adı geçiyor, diğerinin çekim tarihi ve dükkân sahibinin adı yazılmamış. Bu yüzden bu fotoğrafları isim vermeden saklıyoruz.</p>
 
@@ -318,9 +346,9 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 [foto geniş 0669: Delikliçınar’da Nuri Kalemci ile ilişkilendirilen dükkân. İsmail Aytaç katkısı.]
 
-## 23. Berberler, fotoğrafçılar, kırtasiyeciler
+## 25. Berberler, fotoğrafçılar, kırtasiyeciler
 
-<span id="bolum-23"></span>
+<span id="bolum-25"></span>
 
 <p>İstiklal Mahallesi’nden gelen kalabalık bir karede, arşiv notlarının Ahmet Türkmen olarak tanıttığı berberin adı yer alıyor. Fotoğraf berber dükkânını değil, mahallede tanınan bir insanı gösteriyor. Bu ayrımın kayıtlarda korunması önemli. Özkay Türkmen’in katkısıyla adı belleğimizde kalmış.</p>
 
@@ -328,13 +356,13 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <p>Cumhuriyet bayramlarında esnafın süslediği arabalar da sıkça arşivimize gelmiş. Yıldız Kırtasiye aracı ve esnaf odası geçidi bu geleneğe ait. Kırtasiye, fotoğrafhane, terzihane ve berber dükkânının günlük hayattaki yerini eksiksiz çıkarmak için eski ruhsat ve telefon rehberleri de bulunmalı.</p>
 
-[foto 0735: İstiklal Mahallesi; Ahmet Türkmen (Berber Ahmet). Özkay Türkmen’in 0637 numaralı arşiv kaydında anılıyor.]
+[foto geniş 0637: İstiklal Mahallesi; Ahmet Türkmen (Berber Ahmet) arşiv notunda anılıyor. Özkay Türkmen.]
 
 [foto geniş 1319: Yıldız Kırtasiye’nin bayram geçidine katılan aracı. Tarih belirtilmemiş.]
 
-## 24. Kahveler, lokantalar, oteller
+## 26. Kahveler, lokantalar, oteller
 
-<span id="bolum-24"></span>
+<span id="bolum-26"></span>
 
 <p>Denizli’nin eski konaklama yerleri ve kahveleri, çarşıya gelenlerin yalnız bir gece kaldığı mekânlar değildi. Meserret, Emniyet ve Şehir otellerinin arşivde kalan kareleri bu geçmişi hatırlatır. Meserret kahvesinin önündeki sokak manzarası, o yılların alışveriş hayatının da parçası.</p>
 
@@ -348,9 +376,9 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 [foto 0441: Bayramyeri, Hilal Lokantası ve Başbuğ kolonyaları. Halil Başbuğ.]
 [foto 0184: Bayramyeri, 1980 arşiv kaydı: Melek Pastanesi ve Yurdal Danışman bayisi.]
 
-## 25. Gazozcu, dağıtıcı ve küçük ulaşım esnafı
+## 27. Gazozcu, dağıtıcı ve küçük ulaşım esnafı
 
-<span id="bolum-25"></span>
+<span id="bolum-27"></span>
 
 <p>Zafer Gazozu’nun eşekle taşındığı yılların bir karesi Cahit Özdemir albümünden; eski dağıtım kamyonu Yavuz Özdemir albümünden geldi. İki fotoğraf, gazoz imalatının yanında bayi ve dağıtıcıların da hikâyesini anlatıyor. Zafer’in başlangıcı kurumsal tarihçede 1934’e bağlanıyor; ilk imalathanenin adı ve adresine dair sözlü anlatımlar farklı. [<a href="#source-25">25</a>]</p>
 
@@ -363,19 +391,19 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 [foto geniş 1393: Mehmet Okul’un Çarşı–Lise hattında kullandığı otomobil. Türkay Arkadaş.]
 
-## 26. 19 ilçenin zanaat hafızası
+## 28. 19 ilçenin zanaat hafızası
 
-<span id="bolum-26"></span>
+<span id="bolum-28"></span>
 
 <p>İl Millî Eğitim Müdürlüğünün 2022’de yayımladığı meslek dosyası bütün ilçelerden örnekler içermesi bakımından değerlidir. Bu çizelge o tarihte ele alınan işleri gösterir; ilçe başına tek meslek veya yalnız bu zanaatların bulunduğu anlamına gelmez. [<a href="#source-14">14</a>]</p>
 
 <p>Bu dağılımı eski fotoğraflarla genişletmek gerekiyor. Her ilçedeki ustaların ailelerinden gelecek fotoğraf ve belgeler, şimdiye kadar adı geçmeyen ustaların da yerini bulmasını sağlayabilir. Bu bir güncel esnaf sicili değil, geçmişten bugüne uzanan yerel meslek hatıralarının ilk toplu kaydıdır.</p>
 
-<div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>İlçe</th><th>2022 tarihli derlemede kaydedilen işler</th></tr></thead><tbody><tr><td>Acıpayam</td><td>Ayakkabıcılık</td></tr><tr><td>Babadağ</td><td>Dokumacılık</td></tr><tr><td>Baklan</td><td>Sepetçilik, yorgancılık</td></tr><tr><td>Bekilli</td><td>Pekmezcilik</td></tr><tr><td>Beyağaç</td><td>Katrancılık, kolan dokuma</td></tr><tr><td>Bozkurt</td><td>Fıçıcılık, Avdan bardağı</td></tr><tr><td>Buldan</td><td>Buldan bezi</td></tr><tr><td>Çal</td><td>Keçecilik</td></tr><tr><td>Çameli</td><td>Cura, sipsi</td></tr><tr><td>Çardak</td><td>Hasırcılık, deri peyniri</td></tr><tr><td>Çivril</td><td>Takı işçiliği, hasırcılık</td></tr><tr><td>Güney</td><td>Kilim dokuma</td></tr><tr><td>Honaz</td><td>Meyve kurutmacılığı</td></tr><tr><td>Kale</td><td>Semercilik</td></tr><tr><td>Merkezefendi</td><td>Bakırcılık, cam sanatı</td></tr><tr><td>Pamukkale</td><td>Bağlama ve kispet yapımı</td></tr><tr><td>Sarayköy</td><td>Çömlekçilik</td></tr><tr><td>Serinhisar</td><td>Yorgancılık, demir ve bıçakçılık</td></tr><tr><td>Tavas</td><td>Terakota, körüklü çizme</td></tr></tbody></table></div>
+<div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>İlçe</th><th>Derlenen başlıca işler (2022 ve ek kaynaklar)</th></tr></thead><tbody><tr><td>Acıpayam</td><td>Ayakkabıcılık</td></tr><tr><td>Babadağ</td><td>Dokumacılık</td></tr><tr><td>Baklan</td><td>Sepetçilik, yorgancılık</td></tr><tr><td>Bekilli</td><td>Pekmezcilik</td></tr><tr><td>Beyağaç</td><td>Katrancılık, kolan dokuma</td></tr><tr><td>Bozkurt</td><td>Fıçıcılık, Avdan bardağı</td></tr><tr><td>Buldan</td><td>Buldan bezi</td></tr><tr><td>Çal</td><td>Keçecilik</td></tr><tr><td>Çameli</td><td>Cura, sipsi</td></tr><tr><td>Çardak</td><td>Hasırcılık, deri peyniri</td></tr><tr><td>Çivril</td><td>Takı işçiliği, hasırcılık</td></tr><tr><td>Güney</td><td>Kilim dokuma</td></tr><tr><td>Honaz</td><td>Meyve kurutmacılığı</td></tr><tr><td>Kale</td><td>Semercilik</td></tr><tr><td>Merkezefendi</td><td>Bakırcılık, cam sanatı</td></tr><tr><td>Pamukkale</td><td>Bağlama ve kispet yapımı</td></tr><tr><td>Sarayköy</td><td>Çömlekçilik</td></tr><tr><td>Serinhisar</td><td>Leblebicilik, testi ve toprak bardak, yorgancılık, demir ve bıçakçılık [41,44]</td></tr><tr><td>Tavas</td><td>Terakota, körüklü çizme</td></tr></tbody></table></div>
 
-## 27. Bir dükkândan yeni sanayiye
+## 29. Bir dükkândan yeni sanayiye
 
-<span id="bolum-27"></span>
+<span id="bolum-29"></span>
 
 <p>1926’da Denizli Ticaret Odası kuruldu. İlk yıllarda Kaleiçi’ndeki eski borsa binasında faaliyet göstermesi, ticaretin çarşıyla bağını ortaya koyuyor. Odanın tarihçesinde 1950’lerden itibaren yol ve elektrik altyapısının, makineleşmenin ve ticaretin geliştiği anlatılır. [<a href="#source-6">6</a>]</p>
 
@@ -387,17 +415,17 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 [foto geniş 3309: Birinci Küçük Sanayi Sitesi, Örnek Caddesi, 1974–1980. Hasan Gönüllü arşivi.]
 
-## 28. Ustaların isimleri kaybolmasın
+## 30. Ustaların isimleri kaybolmasın
 
-<span id="bolum-28"></span>
+<span id="bolum-30"></span>
 
 <p>Bu dosyaya giren adlar, arşiv fotoğrafı, aile notu veya yayınlanmış söyleşi ile ilişkisi kurulabilen kişilerdir. Yalnız adı görülen kimseyi zanaatkâr saymadım. Liste tamamlanmış bir Denizli esnaf sicili değildir; gelecek bilgiyle genişletilmek üzere düzenlendi.</p>
 
 <div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>İsim</th><th>Hatırada / belgede geçen iş</th></tr></thead><tbody><tr><td>Ahmet Türkmen</td><td>İstiklal Mahallesi berberi, 0735 (0637 kaydı)</td></tr><tr><td>Ali Rıza Çelikkol</td><td>Nalbant, 0726 / 0632</td></tr><tr><td>Ahmet Nuri Erikoğlu</td><td>Bakırcılık, 1937 [25]</td></tr><tr><td>Abdurrahman Karadağ</td><td>Yeşilyuva ayakkabıcılığı [15]</td></tr><tr><td>Durmuş Özyurt</td><td>Karadağ’ın ustası [15]</td></tr><tr><td>Mehmet Cengiz Yılmaz</td><td>Babadağ dokumacısı [16]</td></tr><tr><td>Hüseyin Öksüz</td><td>Alfaklar keçecisi [17]</td></tr><tr><td>İrfan Ünsal</td><td>Öksüz’ün ustası [17]</td></tr><tr><td>Mustafa Uzundemir</td><td>Kale semercisi [18]</td></tr><tr><td>Necip Savcı</td><td>Medet terakota [21]</td></tr><tr><td>Mehmet Okul</td><td>Bakkal, dolmuşçu, 1393</td></tr><tr><td>Nuri ve Sadık Kalemci</td><td>Delikliçınar esnafı, 0669</td></tr><tr><td>Orhan Danişment, Rafet Kul</td><td>Orkul Pastanesi, 0477</td></tr><tr><td>Foto Namık, Foto Dündar</td><td>Fotoğraf stüdyoları, 3190 / 0490</td></tr></tbody></table></div>
 
-## 29. Eski çarşıya bir daha bakmak
+## 31. Eski çarşıya bir daha bakmak
 
-<span id="bolum-29"></span>
+<span id="bolum-31"></span>
 
 <p>Bir şehrin geçmişini yalnız büyük olaylar ve yapılardan okuyamayız. O yapının altında oturan berber, karşısındaki bakkal, arka sokaktaki nalbant ve evindeki tezgâhın başında çalışan kadın da aynı şehrin tarihindedir.</p>
 
@@ -413,7 +441,7 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <span id="kronoloji"></span>
 
-<div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>Tarih</th><th>Kayıt</th></tr></thead><tbody><tr><td>1844–45</td><td>Temettuat defterlerinde Denizli merkezinin ayrıntılı meslek kayıtları. [1–3]</td></tr><tr><td>1925 / 1929</td><td>Şemsi Terakki Debağat ortaklığı ve anonim şirket aşaması. [25]</td></tr><tr><td>1926</td><td>Denizli Ticaret Odasının kuruluşu. [6]</td></tr><tr><td>1927</td><td>Sanayi sayımında 423 dokuma işyeri ve 1.093 çalışan. [10]</td></tr><tr><td>1930–35</td><td>Nalbant Ali Rıza Çelikkol arşiv karesi.</td></tr><tr><td>1 Kasım 1933</td><td>Yerli Malları Pazarı açılış töreni, 1135.</td></tr><tr><td>1935</td><td>Bayramyeri meydanı ve hanlarının arşiv fotoğrafları.</td></tr><tr><td>1937</td><td>Ahmet Nuri Erikoğlu’nun Bakırcılar Çarşısı’nda işe başlaması. [25]</td></tr><tr><td>1938</td><td>Eckstein albümünde dokuma ve iplik eğirme.</td></tr><tr><td>20 Haziran 1942</td><td>Denizli Dokumacıları Birlik Kooperatifinin kuruluşu. [10]</td></tr><tr><td>1946</td><td>Yeşilyuva ayakkabıcı küçük sanat kooperatifi. [12]</td></tr><tr><td>1949</td><td>Haluk Cillov’un el dokumacılığı kitabı yayımlandı. [11]</td></tr><tr><td>1950</td><td>Ashaplar balya fotoğrafı ve L’Illustration de l’Orient özel sayısı.</td></tr><tr><td>1955</td><td>Gıda çarşılarının açılışı anılarda bu tarihe yerleştirilir. [24]</td></tr><tr><td>1965</td><td>Yeşilyuva esnaf kefalet kooperatifi. [12]</td></tr><tr><td>1973–74</td><td>Babadağlılar İşhanı inşaatı, 0349.</td></tr><tr><td>1974–80</td><td>Kaleiçi Aydın Kapısı ve Örnek Caddesi fotoğrafları.</td></tr><tr><td>1987 dolayları</td><td>Hüseyin Öksüz’ün hatırasında keçecilikte makineye geçiş. [17]</td></tr><tr><td>1990’lar</td><td>Yeşilyuva ayakkabıcılığında makineleşmenin hızlanması. [12]</td></tr><tr><td>2014</td><td>Denizli Kültür Envanteri. [13]</td></tr><tr><td>2016</td><td>Geleneksel meslekler saha araştırması. [8]</td></tr><tr><td>2022</td><td>19 ilçedeki meslekler ve usta söyleşileri Çınar’da. [14–20]</td></tr><tr><td>2025</td><td>Demirciler Çarşısı esnafıyla günümüze dair görüşmeler. [7]</td></tr></tbody></table></div>
+<div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>Tarih</th><th>Kayıt</th></tr></thead><tbody><tr><td>1844–45</td><td>Temettuat defterlerinde Denizli merkezinin ayrıntılı meslek kayıtları. [1–3]</td></tr><tr><td>1925 / 1929</td><td>Şemsi Terakki Debağat ortaklığı ve anonim şirket aşaması. [25]</td></tr><tr><td>1926</td><td>Denizli Ticaret Odasının kuruluşu. [6]</td></tr><tr><td>1927</td><td>Sanayi sayımında 423 dokuma işyeri ve 1.093 çalışan. [10]</td></tr><tr><td>1930–35</td><td>Nalbant Ali Rıza Çelikkol arşiv karesi.</td></tr><tr><td>1 Kasım 1933</td><td>Yerli Malları Pazarı açılış töreni, 1135.</td></tr><tr><td>1935</td><td>Bayramyeri meydanı ve hanlarının arşiv fotoğrafları.</td></tr><tr><td>1937</td><td>Ahmet Nuri Erikoğlu’nun Bakırcılar Çarşısı’nda işe başlaması. [25]</td></tr><tr><td>1938</td><td>Eckstein albümünde dokuma ve iplik eğirme.</td></tr><tr><td>1940’lar / 1960’lar</td><td>Serinhisar leblebiciliğinin gelişimine ilişkin iki farklı kaynak anlatımı. [41,42]</td></tr><tr><td>20 Haziran 1942</td><td>Denizli Dokumacıları Birlik Kooperatifinin kuruluşu. [10]</td></tr><tr><td>1946</td><td>Yeşilyuva ayakkabıcı küçük sanat kooperatifi. [12]</td></tr><tr><td>1949</td><td>Haluk Cillov’un el dokumacılığı kitabı yayımlandı. [11]</td></tr><tr><td>1950</td><td>Ashaplar balya fotoğrafı ve L’Illustration de l’Orient özel sayısı.</td></tr><tr><td>1955</td><td>Gıda çarşılarının açılışı anılarda bu tarihe yerleştirilir. [24]</td></tr><tr><td>1965</td><td>Yeşilyuva esnaf kefalet kooperatifi. [12]</td></tr><tr><td>1973–74</td><td>Babadağlılar İşhanı inşaatı, 0349.</td></tr><tr><td>1974–80</td><td>Kaleiçi Aydın Kapısı ve Örnek Caddesi fotoğrafları.</td></tr><tr><td>1980 sonrası</td><td>Serinhisar leblebi imalathanelerinin yaygınlaşması. [41]</td></tr><tr><td>1987 dolayları</td><td>Hüseyin Öksüz’ün hatırasında keçecilikte makineye geçiş. [17]</td></tr><tr><td>1990’lar</td><td>Yeşilyuva ayakkabıcılığında makineleşmenin hızlanması. [12]</td></tr><tr><td>20 Şubat 2008</td><td>Denizli Leblebisi coğrafi işaret başvurusu. [39,40]</td></tr><tr><td>2 Ağustos 2009</td><td>Denizli Leblebisi coğrafi işaret ilanı. [39]</td></tr><tr><td>25 Mayıs 2010</td><td>Denizli Leblebisi mahreç işareti tescili, no. 134. [40]</td></tr><tr><td>2014</td><td>Denizli Kültür Envanteri. [13]</td></tr><tr><td>2016</td><td>Geleneksel meslekler saha araştırması. [8]</td></tr><tr><td>2018</td><td>Denizli genelinde leblebi ve mamulleri ihracatı 6.036 ton; 35 ülke. [41]</td></tr><tr><td>2022</td><td>19 ilçedeki meslekler ve usta söyleşileri Çınar’da. [14–20]</td></tr><tr><td>2025</td><td>Demirciler Çarşısı esnafıyla günümüze dair görüşmeler. [7]</td></tr><tr><td>18 Şubat 2025</td><td>Kızılhisar Bardağı mahreç işareti tescili, no. 1703. [44]</td></tr></tbody></table></div>
 
 ## Kaynakça
 
@@ -495,6 +523,24 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <p id="source-38">38. <a href="https://www.denib.gov.tr/files/dergiler/DENIB-35.pdf#page=57" rel="noopener">DENİB, sayı 35, Çameli elmalı bezi ve kilimi; tescil bilgileri.</a></p>
 
+<p id="source-39">39. <a href="https://ci.turkpatent.gov.tr/Files/GeographicalSigns/134.pdf" rel="noopener">TÜRKPATENT, Denizli Leblebisi, tescil no. 134 ve üretim şartları.</a></p>
+
+<p id="source-40">40. <a href="https://ci.turkpatent.gov.tr/cografi-isaretler/37995" rel="noopener">TÜRKPATENT, Denizli Leblebisi sicil kaydı: başvuru 20 Şubat 2008, tescil 25 Mayıs 2010.</a></p>
+
+<p id="source-41">41. <a href="https://www.tarimtv.gov.tr/tr/video-detay/leblebi-diyari-serinhisar-11106" rel="noopener">Tarım ve Orman Bakanlığı, Leblebi diyarı Serinhisar, 24 Ocak 2019; İl Tarım Müdürlüğü verileri.</a></p>
+
+<p id="source-42">42. <a href="https://geka.gov.tr/uploads/pages_v/denizli-kultur-envanteri-2014.pdf#page=158" rel="noopener">GEKA, Denizli Kültür Envanteri, 2014, s. 158: Serinhisar Leblebisi.</a></p>
+
+<p id="source-43">43. <a href="https://www.serinhisar.gov.tr/bardakcilik" rel="noopener">T.C. Serinhisar Kaymakamlığı, Bardakçılık: pazarlar ve yerel gelenek.</a></p>
+
+<p id="source-44">44. <a href="https://ci.turkpatent.gov.tr/Files/GeographicalSigns/7b2d12fc-1580-4199-b9b7-b3c9eb5ca8d4.pdf" rel="noopener">TÜRKPATENT, Kızılhisar Bardağı, tescil no. 1703, 18 Şubat 2025; ürün ve üretim usulü.</a></p>
+
+<p id="source-45">45. <a href="https://denizli.ktb.gov.tr/TR-211843/el-sanati-ustalari.html" rel="noopener">Denizli İl Kültür ve Turizm Müdürlüğü, El Sanatı Ustaları.</a></p>
+
+<p id="source-46">46. <a href="https://www.serinhisar.bel.tr/fen-isleri-ve-imar-mudurlugu/69/4/leblebinin-baskenti" rel="noopener">Serinhisar Belediyesi, Leblebinin Başkenti: üretim ve sanayi sitesi.</a></p>
+
+<p id="source-47">47. <a href="https://denizli.meb.gov.tr/e-dergi/cinar11/files/basic-html/page23.html" rel="noopener">Denizli İl Millî Eğitim Müdürlüğü, Çınar e-dergisi 11, s. 23; Bardakçılık ve çömlekçilik.</a></p>
+
 Görsel kaynakları: Bu dosyada Eski Denizli arşivindeki yayınlanmış fotoğraflar kullanılmış; dış kurumların görsellerinin özgün kaynaklarına bağlantı verilmiştir.
 
-<div class="ar-not"><a href="/arastirma-pdf/denizlinin-esnaf-ve-zanaat-hafizasi.pdf">Araştırma dosyasını PDF olarak indir (37 sayfa)</a> · <a href="/gonder/">Fotoğraf ve bilgi gönderin.</a></div>
+<div class="ar-not"><a href="/arastirma-pdf/denizlinin-esnaf-ve-zanaat-hafizasi.pdf">Araştırma dosyasını PDF olarak indir (41 sayfa)</a> · <a href="/gonder/">Fotoğraf ve bilgi gönderin.</a></div>
