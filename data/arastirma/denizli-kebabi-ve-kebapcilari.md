@@ -14,7 +14,9 @@ Ustalar, fırınlar ve çarşının hafızası. Denizli kebabını, eski ustalar
 
 26 bölüm, 5 arşiv fotoğrafı, 26 kronoloji kaydı, 33 kaynak ve dış kaynakların özgün görsellerine 29 bağlantı.
 
-<section aria-label="Araştırma tanıtım videosu" style="margin:1.5rem auto 2rem;text-align:center;max-width:440px"><h2 style="font-size:1.15rem;margin:0 0 .65rem">30 saniyelik sesli tanıtım</h2><video controls playsinline preload="none" poster="/videos/arastirma/denizli-kebabi-ve-kebapcilari-tanitim-20261227.jpg" width="720" height="1280" style="display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#171513;margin:auto;border-radius:6px" aria-label="Denizli Kebabı ve Kebapçıları tanıtım videosu"><source src="/videos/arastirma/denizli-kebabi-ve-kebapcilari-tanitim-20261227.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video><p style="margin:.7rem 0 0;font-size:.9rem"><a href="/videos/arastirma/denizli-kebabi-ve-kebapcilari-tanitim-20261227.mp4">Tanıtım videosunu aç</a></p></section>
+## 30 saniyelik sesli tanıtım
+
+<section aria-label="Araştırma tanıtım videosu" style="margin:1.5rem auto 2rem;text-align:center;max-width:440px"><video controls playsinline preload="none" poster="/videos/arastirma/denizli-kebabi-ve-kebapcilari-tanitim-20261227.jpg" width="720" height="1280" style="display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#171513;margin:auto;border-radius:6px" aria-label="Denizli Kebabı ve Kebapçıları tanıtım videosu"><source src="/videos/arastirma/denizli-kebabi-ve-kebapcilari-tanitim-20261227.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video><p style="margin:.7rem 0 0;font-size:.9rem"><a href="/videos/arastirma/denizli-kebabi-ve-kebapcilari-tanitim-20261227.mp4">Tanıtım videosunu aç</a></p></section>
 
 ## İçindekiler
 

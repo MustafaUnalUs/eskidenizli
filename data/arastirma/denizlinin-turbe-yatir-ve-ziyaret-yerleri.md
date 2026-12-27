@@ -12,7 +12,9 @@ Denizli’nin köylerinde, mahallelerinde ve mezarlıklarında yaşatılan ziyar
 
 19 ilçe, 39 bölüm, 36 kronoloji kaydı, 83 başvuru kaynağı ve 320 ad/yer dizini kaydı. Eski Denizli ve Mustafa Ünal arşivlerinden 9 fotoğraf; 52 dış kaynak görselinin özgün sayfalarına bağlantı.
 
-<section aria-label="Araştırma tanıtım videosu" style="margin:1.5rem auto 2rem;text-align:center;max-width:440px"><h2 style="font-size:1.15rem;margin:0 0 .65rem">30 saniyelik sesli tanıtım</h2><video controls playsinline preload="none" poster="/videos/arastirma/denizlinin-turbe-yatir-ve-ziyaret-yerleri-tanitim-20261227.jpg" width="720" height="1280" style="display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#171513;margin:auto;border-radius:6px" aria-label="Denizli’nin Türbe, Yatır ve Ziyaret Yerleri tanıtım videosu"><source src="/videos/arastirma/denizlinin-turbe-yatir-ve-ziyaret-yerleri-tanitim-20261227.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video><p style="margin:.7rem 0 0;font-size:.9rem"><a href="/videos/arastirma/denizlinin-turbe-yatir-ve-ziyaret-yerleri-tanitim-20261227.mp4">Tanıtım videosunu aç</a></p></section>
+## 30 saniyelik sesli tanıtım
+
+<section aria-label="Araştırma tanıtım videosu" style="margin:1.5rem auto 2rem;text-align:center;max-width:440px"><video controls playsinline preload="none" poster="/videos/arastirma/denizlinin-turbe-yatir-ve-ziyaret-yerleri-tanitim-20261227.jpg" width="720" height="1280" style="display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#171513;margin:auto;border-radius:6px" aria-label="Denizli’nin Türbe, Yatır ve Ziyaret Yerleri tanıtım videosu"><source src="/videos/arastirma/denizlinin-turbe-yatir-ve-ziyaret-yerleri-tanitim-20261227.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video><p style="margin:.7rem 0 0;font-size:.9rem"><a href="/videos/arastirma/denizlinin-turbe-yatir-ve-ziyaret-yerleri-tanitim-20261227.mp4">Tanıtım videosunu aç</a></p></section>
 
 ## İçindekiler
 
