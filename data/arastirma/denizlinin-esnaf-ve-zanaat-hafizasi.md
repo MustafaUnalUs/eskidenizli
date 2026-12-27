@@ -330,7 +330,7 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <p>Cumhuriyet bayramlarında esnafın süslediği arabalar da sıkça arşivimize gelmiş. Yıldız Kırtasiye aracı ve esnaf odası geçidi bu geleneğe ait. Kırtasiye, fotoğrafhane, terzihane ve berber dükkânının günlük hayattaki yerini eksiksiz çıkarmak için eski ruhsat ve telefon rehberleri de bulunmalı.</p>
 
-[foto 0637: İstiklal Mahallesi; Ahmet Türkmen (Berber Ahmet) arşiv notunda anılıyor. Özkay Türkmen.]
+[foto 0735: İstiklal Mahallesi; Ahmet Türkmen (Berber Ahmet). Özkay Türkmen’in 0637 numaralı arşiv kaydında anılıyor.]
 [foto 0490: Foto Dündar, Denizli Hükümet Konağı / Çatalçeşme, 1928 arşiv kaydı.]
 
 [foto geniş 1319: Yıldız Kırtasiye’nin bayram geçidine katılan aracı. Tarih belirtilmemiş.]
@@ -396,7 +396,7 @@ Kaybolan meslekler, yaşayan ustalıklar. Denizli’nin 19 ilçesini kapsayan bu
 
 <p>Bu dosyaya giren adlar, arşiv fotoğrafı, aile notu veya yayınlanmış söyleşi ile ilişkisi kurulabilen kişilerdir. Yalnız adı görülen kimseyi zanaatkâr saymadım. Liste tamamlanmış bir Denizli esnaf sicili değildir; gelecek bilgiyle genişletilmek üzere düzenlendi.</p>
 
-<div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>İsim</th><th>Hatırada / belgede geçen iş</th></tr></thead><tbody><tr><td>Ahmet Türkmen</td><td>İstiklal Mahallesi berberi, 0637</td></tr><tr><td>Ali Rıza Çelikkol</td><td>Nalbant, 0726 / 0632</td></tr><tr><td>Ahmet Nuri Erikoğlu</td><td>Bakırcılık, 1937 [25]</td></tr><tr><td>Abdurrahman Karadağ</td><td>Yeşilyuva ayakkabıcılığı [15]</td></tr><tr><td>Durmuş Özyurt</td><td>Karadağ’ın ustası [15]</td></tr><tr><td>Mehmet Cengiz Yılmaz</td><td>Babadağ dokumacısı [16]</td></tr><tr><td>Hüseyin Öksüz</td><td>Alfaklar keçecisi [17]</td></tr><tr><td>İrfan Ünsal</td><td>Öksüz’ün ustası [17]</td></tr><tr><td>Mustafa Uzundemir</td><td>Kale semercisi [18]</td></tr><tr><td>Necip Savcı</td><td>Medet terakota [21]</td></tr><tr><td>Mehmet Okul</td><td>Bakkal, dolmuşçu, 1393</td></tr><tr><td>Nuri ve Sadık Kalemci</td><td>Delikliçınar esnafı, 0669</td></tr><tr><td>Orhan Danişment, Rafet Kul</td><td>Orkul Pastanesi, 0477</td></tr><tr><td>Foto Namık, Foto Dündar</td><td>Fotoğraf stüdyoları, 3190 / 0490</td></tr></tbody></table></div>
+<div style="overflow-x:auto;max-width:100%"><table><thead><tr><th>İsim</th><th>Hatırada / belgede geçen iş</th></tr></thead><tbody><tr><td>Ahmet Türkmen</td><td>İstiklal Mahallesi berberi, 0735 (0637 kaydı)</td></tr><tr><td>Ali Rıza Çelikkol</td><td>Nalbant, 0726 / 0632</td></tr><tr><td>Ahmet Nuri Erikoğlu</td><td>Bakırcılık, 1937 [25]</td></tr><tr><td>Abdurrahman Karadağ</td><td>Yeşilyuva ayakkabıcılığı [15]</td></tr><tr><td>Durmuş Özyurt</td><td>Karadağ’ın ustası [15]</td></tr><tr><td>Mehmet Cengiz Yılmaz</td><td>Babadağ dokumacısı [16]</td></tr><tr><td>Hüseyin Öksüz</td><td>Alfaklar keçecisi [17]</td></tr><tr><td>İrfan Ünsal</td><td>Öksüz’ün ustası [17]</td></tr><tr><td>Mustafa Uzundemir</td><td>Kale semercisi [18]</td></tr><tr><td>Necip Savcı</td><td>Medet terakota [21]</td></tr><tr><td>Mehmet Okul</td><td>Bakkal, dolmuşçu, 1393</td></tr><tr><td>Nuri ve Sadık Kalemci</td><td>Delikliçınar esnafı, 0669</td></tr><tr><td>Orhan Danişment, Rafet Kul</td><td>Orkul Pastanesi, 0477</td></tr><tr><td>Foto Namık, Foto Dündar</td><td>Fotoğraf stüdyoları, 3190 / 0490</td></tr></tbody></table></div>
 
 ## 29. Eski çarşıya bir daha bakmak
 
