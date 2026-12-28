@@ -160,5 +160,31 @@
       "url": "https://denizliyeniolay.com/guncel/134629-umre-kafileleri-mekkede-bulustu",
       "bag": "Uğurlamalardan kutsal yolculuklara: aynı şehrin hafızası."
     }
+  },
+  "2026-12-28": {
+    "no": "3252",
+    "baslik": "1930’larda karlı Denizli",
+    "surmanset": "Bir kış günü Denizli Lisesi’nden şehre bakış",
+    "altyazi": "1930’lar · Denizli Lisesi’nden şehre bakış. Zehra Yetimalar albümü, gönderen Ziya Yazıcı. Eski Denizli arşivi, No. 3252.",
+    "agiz": {
+      "kelime": "Saksağan beyni",
+      "anlam": "Kar ile pekmezden yapılan kış yiyeceği",
+      "yore": "Denizli",
+      "kaynak": "Nergis Biray, 2009, s. 761",
+      "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=15",
+      "ornek": "Her kış saksağanbeyni yapme bekleriz.",
+      "ornek_kaynak": "İhsan Ayaz · Denizli",
+      "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=15"
+    },
+    "alt_kose": {
+      "no": "1909",
+      "eski_baslik": "Acıpayam ve karlı Bozdağ",
+      "eski_kunye": "Tarihi bilinmiyor · acipayam.com arşivi",
+      "baslik": "Bozdağ yolu kapatıldı",
+      "metin": "27 Aralık’ta yoğun kar nedeniyle kayak merkezine araç çıkışı durduruldu.",
+      "kaynak": "D20Haber · 27 Aralık 2026",
+      "url": "https://d20haber.com/gundem/denizli-kar-yagisi-etkili-oluyor-kayak-merkezi-cameli/",
+      "bag": "Eski kışlardan bugüne, Denizli’nin kar hafızası."
+    }
   }
 }
