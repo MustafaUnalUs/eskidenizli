@@ -186,5 +186,31 @@
       "url": "https://d20haber.com/gundem/denizli-kar-yagisi-etkili-oluyor-kayak-merkezi-cameli/",
       "bag": "Eski kışlardan bugüne, Denizli’nin kar hafızası."
     }
+  },
+  "2026-12-29": {
+    "no": "3635",
+    "baslik": "1977’de Denizli Garı",
+    "surmanset": "Demiryoluyla şehre açılan kapı",
+    "altyazi": "1977 · Denizli Garı. Gönderen Ahmet Bahadır Batur. Eski Denizli arşivi, No. 3635.",
+    "agiz": {
+      "kelime": "Ekti oğlak gibi",
+      "anlam": "Birinin peşinden ayrılmayan kimse için söylenir",
+      "yore": "Denizli",
+      "kaynak": "Nergis Biray, 2009, s. 750",
+      "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=4",
+      "ornek": "Ekti oğlak gibi ardımda dolanıp durma.",
+      "ornek_kaynak": "Tülay Ayaz · Denizli",
+      "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=4"
+    },
+    "alt_kose": {
+      "no": "0216",
+      "eski_baslik": "İstasyon Caddesi, 1970’ler",
+      "eski_kunye": "1970’ler · Eski Denizli arşivi",
+      "baslik": "PAÜ’de Ulaşım Festivali",
+      "metin": "28–29 Aralık’ta, PAÜ Hüseyin Yılmaz Kongre ve Kültür Merkezi’nde U-Fest.",
+      "kaynak": "Pamukkale Üniversitesi · 29 Aralık",
+      "url": "https://www.pau.edu.tr/ogrencilerimiz/tr/etkinlikTakvimi/ulasim-festicali-denizlide",
+      "bag": "Dünden bugüne Denizli’nin ulaşım hafızası."
+    }
   }
 }

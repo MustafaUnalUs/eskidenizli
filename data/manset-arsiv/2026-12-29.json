@@ -1,0 +1,97 @@
+{
+  "tarih": "29 Aralık 2026 Salı",
+  "sayi": "Yıl 13 · Sayı 4.441",
+  "baslik": "1977’de Denizli Garı",
+  "alt": "1977 · Denizli Garı. Gönderen Ahmet Bahadır Batur. Eski Denizli arşivi, No. 3635.",
+  "no": "No. 3635",
+  "link": "https://eskidenizli.com/foto/3635/",
+  "surmanset": "Demiryoluyla şehre açılan kapı",
+  "denizli_agzi": {
+    "kelime": "Ekti oğlak gibi",
+    "anlam": "Birinin peşinden ayrılmayan kimse için söylenir",
+    "yore": "Denizli",
+    "kaynak": "Nergis Biray, 2009, s. 750",
+    "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=4",
+    "ornek": "Ekti oğlak gibi ardımda dolanıp durma.",
+    "ornek_kaynak": "Tülay Ayaz · Denizli",
+    "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=4"
+  },
+  "tarihte_bugun": {
+    "ust": "Tarihte bugün · Türkiye",
+    "baslik": "29 Aralık 1919",
+    "metin": "Mustafa Kemal, milletvekillerini Ankara’ya çağırdı.",
+    "kaynak": "Kültür ve Turizm Bakanlığı",
+    "url": "https://sakarya.ktb.gov.tr/TR-184199/1919.html"
+  },
+  "hava": {
+    "d": "parçalı bulutlu",
+    "metin": "Denizli: 3–10°C, parçalı bulutlu hava bekleniyor.",
+    "kaynak": "Denizlihaber · 28 Aralık tahmini",
+    "url": "https://www.denizlihaber.com/kent/denizlide-hava-sicakliklari-dusuyor/"
+  },
+  "fiyat": {
+    "gun": "2026-12-28",
+    "dolar": 51.6508,
+    "euro": 55.15,
+    "altin": 5969.48,
+    "kaynak": [
+      "Bloomberg HT · 28 Aralık 18.30",
+      "Kapalıçarşı"
+    ]
+  },
+  "gundem": {
+    "gun": "2026-12-29",
+    "denizli": [
+      {
+        "baslik": "PAÜ’de Ulaşım Festivali",
+        "kaynak": "Pamukkale Üniversitesi · 29 Aralık",
+        "url": "https://www.pau.edu.tr/ogrencilerimiz/tr/etkinlikTakvimi/ulasim-festicali-denizlide"
+      }
+    ],
+    "turkiye": []
+  },
+  "gun": "2026-12-29",
+  "hikaye_sayfa_haklari": "dogrulandi",
+  "sol_haber": {
+    "baslik": "İstasyon Caddesi, 1970’ler",
+    "kaynak": "1970’ler · Eski Denizli arşivi",
+    "url": "https://eskidenizli.com/foto/0216/",
+    "ses_metni": "Yetmişli yıllarda tren garından İstasyon Caddesi’ne bakış. Eski Denizli arşivi.",
+    "gorsel_turu": "haklari_dogrulandi",
+    "yayina_esas_gun": "2026-12-29"
+  },
+  "sag_haber": {
+    "baslik": "PAÜ’de Ulaşım Festivali",
+    "kaynak": "Pamukkale Üniversitesi · 29 Aralık",
+    "url": "https://www.pau.edu.tr/ogrencilerimiz/tr/etkinlikTakvimi/ulasim-festicali-denizlide",
+    "ses_metni": "Pamukkale Üniversitesinde ulaşım festivali bugün de devam ediyor.",
+    "gorsel_turu": "ozgun_bilgi_karti",
+    "yayina_esas_gun": "2026-12-29"
+  },
+  "odak": {
+    "manset": [
+      60,
+      369,
+      685,
+      1080
+    ],
+    "agiz": [
+      60,
+      1090,
+      1020,
+      1240
+    ],
+    "arsiv": [
+      60,
+      1245,
+      535,
+      1550
+    ],
+    "guncel": [
+      545,
+      1245,
+      1020,
+      1550
+    ]
+  }
+}
