@@ -1,0 +1,97 @@
+{
+  "tarih": "30 Aralık 2026 Çarşamba",
+  "sayi": "Yıl 13 · Sayı 4.442",
+  "baslik": "1938’de Denizli Çamlık",
+  "alt": "1938 · Denizli Çamlık. Eski Denizli arşivi, No. 0189.",
+  "no": "No. 0189",
+  "link": "https://eskidenizli.com/foto/0189/",
+  "surmanset": "Şehrin yeşil hafızası",
+  "denizli_agzi": {
+    "kelime": "Ossaat",
+    "anlam": "O anda, hemen, anında",
+    "yore": "Denizli",
+    "kaynak": "Nergis Biray, 2009, s. 770",
+    "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=24",
+    "ornek": "Sen çār, ossāt gelirin.",
+    "ornek_kaynak": "Tülay Ayaz · Denizli",
+    "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=24"
+  },
+  "tarihte_bugun": {
+    "ust": "Tarihte bugün · Türkiye",
+    "baslik": "30 Aralık 1924",
+    "metin": "Bahriye Vekâleti kuruldu.",
+    "kaynak": "Atatürk Araştırma Merkezi",
+    "url": "https://atam.gov.tr/wp-content/uploads/2024/10/Deniz-KURT.pdf#page=21"
+  },
+  "hava": {
+    "d": "az bulutlu",
+    "metin": "Denizli: 4–10°C, az bulutlu hava bekleniyor.",
+    "kaynak": "Günlük TV · 29 Aralık tahmini",
+    "url": "https://www.gunluk.tv/genel/denizlide-yilbasinda-hava-nasil-olacak/"
+  },
+  "fiyat": {
+    "gun": "2026-12-29",
+    "dolar": 51.68,
+    "euro": 55.21,
+    "altin": 5940.94,
+    "kaynak": [
+      "Bloomberg HT · 29 Aralık 18.30",
+      "Kapalıçarşı"
+    ]
+  },
+  "gundem": {
+    "gun": "2026-12-30",
+    "denizli": [
+      {
+        "baslik": "Çamlık’ta YeniDEN Fest",
+        "kaynak": "Denizli Büyükşehir Belediyesi",
+        "url": "https://www.deski.gov.tr/haber/camlik-ta-muzik-bilim-ve-cosku-dolu-13-gun-yeniden-fest-basliyor"
+      }
+    ],
+    "turkiye": []
+  },
+  "gun": "2026-12-30",
+  "hikaye_sayfa_haklari": "dogrulandi",
+  "sol_haber": {
+    "baslik": "Çamlık Koruluğu’na bakış",
+    "kaynak": "1974–1980 · Hasan Gönüllü arşivi",
+    "url": "https://eskidenizli.com/foto/3330/",
+    "ses_metni": "Bin dokuz yüz yetmiş dört ile seksen arasında, Çamlık Caddesi’nde yol yapımı. Hasan Gönüllü arşivi.",
+    "gorsel_turu": "haklari_dogrulandi",
+    "yayina_esas_gun": "2026-12-30"
+  },
+  "sag_haber": {
+    "baslik": "Çamlık’ta YeniDEN Fest",
+    "kaynak": "Denizli Büyükşehir Belediyesi",
+    "url": "https://www.deski.gov.tr/haber/camlik-ta-muzik-bilim-ve-cosku-dolu-13-gun-yeniden-fest-basliyor",
+    "ses_metni": "Çamlık’ta YeniDEN Fest, otuz bir Aralık gecesine kadar sürüyor.",
+    "gorsel_turu": "ozgun_bilgi_karti",
+    "yayina_esas_gun": "2026-12-30"
+  },
+  "odak": {
+    "manset": [
+      60,
+      369,
+      685,
+      1080
+    ],
+    "agiz": [
+      60,
+      1090,
+      1020,
+      1240
+    ],
+    "arsiv": [
+      60,
+      1245,
+      535,
+      1550
+    ],
+    "guncel": [
+      545,
+      1245,
+      1020,
+      1550
+    ]
+  }
+}

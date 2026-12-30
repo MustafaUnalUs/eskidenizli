@@ -212,5 +212,31 @@
       "url": "https://www.pau.edu.tr/ogrencilerimiz/tr/etkinlikTakvimi/ulasim-festicali-denizlide",
       "bag": "Dünden bugüne Denizli’nin ulaşım hafızası."
     }
+  },
+  "2026-12-30": {
+    "no": "0189",
+    "baslik": "1938’de Denizli Çamlık",
+    "surmanset": "Şehrin yeşil hafızası",
+    "altyazi": "1938 · Denizli Çamlık. Eski Denizli arşivi, No. 0189.",
+    "agiz": {
+      "kelime": "Ossaat",
+      "anlam": "O anda, hemen, anında",
+      "yore": "Denizli",
+      "kaynak": "Nergis Biray, 2009, s. 770",
+      "url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=24",
+      "ornek": "Sen çār, ossāt gelirin.",
+      "ornek_kaynak": "Tülay Ayaz · Denizli",
+      "ornek_url": "https://agiz.tdk.gov.tr/tdk_arsiv_pdf/TDKAAaa2a5a25-f136-40bb-8b53-76a4add1b6a3.pdf#page=24"
+    },
+    "alt_kose": {
+      "no": "3330",
+      "eski_baslik": "Çamlık Koruluğu’na bakış",
+      "eski_kunye": "1974–1980 · Hasan Gönüllü arşivi",
+      "baslik": "Çamlık’ta YeniDEN Fest",
+      "metin": "19–31 Aralık’ta Çamlık’ta konserler, alışveriş ve çocuk etkinlikleri.",
+      "kaynak": "Denizli Büyükşehir Belediyesi",
+      "url": "https://www.deski.gov.tr/haber/camlik-ta-muzik-bilim-ve-cosku-dolu-13-gun-yeniden-fest-basliyor",
+      "bag": "Dünden bugüne Denizli’nin Çamlık hafızası."
+    }
   }
 }
