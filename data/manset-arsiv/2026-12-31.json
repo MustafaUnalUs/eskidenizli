@@ -1,0 +1,98 @@
+{
+  "tarih": "31 Aralık 2026 Perşembe",
+  "sayi": "Yıl 13 · Sayı 4.443",
+  "baslik": "Denizli Lisesi boru takımı",
+  "alt": "1959 · Denizli Lisesi boru takımı. Yüksel Emekli arşivi, No. 1117.",
+  "no": "No. 1117",
+  "link": "https://eskidenizli.com/foto/1117/",
+  "surmanset": "Şehrin müzik hafızası",
+  "denizli_agzi": {
+    "kelime": "Songaltı",
+    "anlam": "En sona kalan; son çocuk",
+    "yore": "Denizli",
+    "kaynak": "Nergis Biray, 2009, s. 767",
+    "url": "https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/8/arastirmax-denizli-agzindan-derleme-sozlugune-katkilar.pdf#page=21",
+    "ornek": "Bizim songaltı da işTe bu gızım.",
+    "ornek_kaynak": "Tülay Ayaz · Denizli",
+    "ornek_url": "https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/8/arastirmax-denizli-agzindan-derleme-sozlugune-katkilar.pdf#page=21"
+  },
+  "tarihte_bugun": {
+    "ust": "Tarihte bugün · Türkiye",
+    "baslik": "31 Aralık 1961",
+    "metin": "Saraçhane’de işçi mitingi düzenlendi.",
+    "kaynak": "TÜRK-İŞ arşivi",
+    "url": "https://www.turkis.org.tr/dunden-bugune-eylemlerimiz/"
+  },
+  "hava": {
+    "d": "az bulutlu",
+    "metin": "Denizli: 3–13°C, az bulutlu hava bekleniyor.",
+    "kaynak": "Günlük TV · 29 Aralık tahmini",
+    "url": "https://www.gunluk.tv/genel/denizlide-yilbasinda-hava-nasil-olacak/"
+  },
+  "fiyat": {
+    "gun": "2026-12-30",
+    "dolar": 51.7,
+    "euro": 55.02,
+    "altin": 5900.9,
+    "kaynak": [
+      "Bloomberg HT · 30 Aralık 18.30",
+      "Kapalıçarşı",
+      "https://www.bloomberght.com/piyasalarda-gunun-ozeti-30-aralik-2026-bist-100-de-degisimler-ve-doviz-fiyatlari-pkh-3799260"
+    ]
+  },
+  "gundem": {
+    "gun": "2026-12-31",
+    "denizli": [
+      {
+        "baslik": "Çamlık’ta yılbaşı konseri",
+        "kaynak": "Denizli Büyükşehir Belediyesi",
+        "url": "https://www.denizli.bel.tr/etkinlikler"
+      }
+    ],
+    "turkiye": []
+  },
+  "gun": "2026-12-31",
+  "hikaye_sayfa_haklari": "dogrulandi",
+  "sol_haber": {
+    "baslik": "Denizli Lisesi trampetçileri",
+    "kaynak": "29 Ekim 1936 · Eski Denizli arşivi",
+    "url": "https://eskidenizli.com/foto/3371/",
+    "ses_metni": "Yirmi dokuz Ekim bin dokuz yüz otuz altı. Denizli Lisesi bando takımının trampetçileri.",
+    "gorsel_turu": "haklari_dogrulandi",
+    "yayina_esas_gun": "2026-12-31"
+  },
+  "sag_haber": {
+    "baslik": "Çamlık’ta yılbaşı konseri",
+    "kaynak": "Denizli Büyükşehir Belediyesi",
+    "url": "https://www.denizli.bel.tr/etkinlikler",
+    "ses_metni": "Bu akşam saat on dokuzda, Çamlık’ta Elif Buse Aşan konseri.",
+    "gorsel_turu": "ozgun_bilgi_karti",
+    "yayina_esas_gun": "2026-12-31"
+  },
+  "odak": {
+    "manset": [
+      60,
+      369,
+      685,
+      1080
+    ],
+    "agiz": [
+      60,
+      1090,
+      1020,
+      1240
+    ],
+    "arsiv": [
+      60,
+      1245,
+      535,
+      1550
+    ],
+    "guncel": [
+      545,
+      1245,
+      1020,
+      1550
+    ]
+  }
+}

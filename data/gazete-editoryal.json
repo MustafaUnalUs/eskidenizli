@@ -238,5 +238,31 @@
       "url": "https://www.deski.gov.tr/haber/camlik-ta-muzik-bilim-ve-cosku-dolu-13-gun-yeniden-fest-basliyor",
       "bag": "Dünden bugüne Denizli’nin Çamlık hafızası."
     }
+  },
+  "2026-12-31": {
+    "no": "1117",
+    "baslik": "Denizli Lisesi boru takımı",
+    "surmanset": "Şehrin müzik hafızası",
+    "altyazi": "1959 · Denizli Lisesi boru takımı. Yüksel Emekli arşivi, No. 1117.",
+    "agiz": {
+      "kelime": "Songaltı",
+      "anlam": "En sona kalan; son çocuk",
+      "yore": "Denizli",
+      "kaynak": "Nergis Biray, 2009, s. 767",
+      "url": "https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/8/arastirmax-denizli-agzindan-derleme-sozlugune-katkilar.pdf#page=21",
+      "ornek": "Bizim songaltı da işTe bu gızım.",
+      "ornek_kaynak": "Tülay Ayaz · Denizli",
+      "ornek_url": "https://arastirmax.com/en/system/files/dergiler/79199/makaleler/4/8/arastirmax-denizli-agzindan-derleme-sozlugune-katkilar.pdf#page=21"
+    },
+    "alt_kose": {
+      "no": "3371",
+      "eski_baslik": "Denizli Lisesi trampetçileri",
+      "eski_kunye": "29 Ekim 1936 · Eski Denizli arşivi",
+      "baslik": "Çamlık’ta yılbaşı konseri",
+      "metin": "Bu akşam saat 19.00’da Elif Buse Aşan, Çamlık Bulvarı’nda ücretsiz konser verecek.",
+      "kaynak": "Denizli Büyükşehir Belediyesi",
+      "url": "https://www.denizli.bel.tr/etkinlikler",
+      "bag": "Dünden bugüne Denizli’nin müzik hafızası."
+    }
   }
 }
