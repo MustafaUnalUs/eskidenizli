@@ -178,6 +178,136 @@ def ortak_hafiza_kapaklari(english=False):
     return '<div class="kapak-kutu" data-kapak-dizilimi="ortak-hafiza-alt-alta" style="display:grid;grid-template-columns:minmax(0,1fr);gap:1.15rem">' + "".join(figures) + '</div>'
 
 
+def standard_kitaplik(E, kartlar, belge_html):
+    """One responsive shelf for all publications; large details remain available below."""
+    css = """<style>
+.kitaplik-s .kl-wrap{max-width:1180px;margin:auto;padding:0 16px 3rem}
+.kitaplik-s .kl-head{padding:clamp(1.5rem,4vw,2.7rem) 0 1.1rem;border-bottom:1px solid var(--cizgi)}
+.kitaplik-s .kl-head h1{margin:.25rem 0 .5rem;font-size:clamp(2rem,4.7vw,3.5rem);line-height:1.08}
+.kitaplik-s .kl-head p{max-width:45rem;margin:.45rem 0;color:var(--soluk)}
+.kl-nav{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0 0}
+.kl-nav a{padding:.44rem .75rem;border:1px solid var(--cizgi);border-radius:4px;text-decoration:none;font-size:.9rem;color:var(--murekkep)}
+.kl-group{margin-top:2rem;scroll-margin-top:2rem}
+.kl-group h2{font-size:clamp(1.35rem,2.8vw,1.75rem);margin:0 0 .9rem;padding-bottom:.55rem;border-bottom:1px solid var(--cizgi)}
+.kl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+.kl-card,.kl-grid .kt-kart{min-width:0;background:var(--baski);color:#1f2630;border:1px solid #cbd5dd;border-radius:7px;box-shadow:0 2px 8px #33261513;padding:1rem;display:flex;flex-direction:column;gap:.75rem;scroll-margin-top:2rem;text-decoration:none}
+.kl-card .kl-cover,.kl-grid .kt-kart>img{width:100%;height:216px;background:#e7edf0;border:1px solid #cbd5dd;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kl-cover img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;object-position:center}
+.kl-grid .kt-kart>img{object-fit:contain;object-position:center}
+.kl-card-body{display:flex;flex:1;flex-direction:column;gap:.45rem;min-width:0}
+.kl-status{align-self:flex-start;display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.02em;color:#315a47;background:#e4efe4;padding:.25rem .48rem;border-radius:3px;text-transform:uppercase}
+.kl-status.soon{color:#81582b;background:#f1e6cd}
+.kl-status.archive{color:#675a42;background:#efe5d4}
+.kl-card h3,.kl-grid .kt-kart b{font:700 clamp(1.15rem,1.8vw,1.33rem)/1.25 var(--serif);margin:.1rem 0;color:#1f2630}
+.kl-card h3 a{color:inherit;text-decoration:none}
+.kl-credit,.kl-card p,.kl-grid .kt-kart small{color:#5f594d;margin:0;line-height:1.42}
+.kl-credit{font-size:.83rem;font-weight:600}
+.kl-card p.kl-summary{font-size:.93rem;line-height:1.46}
+.kl-facts{font-size:.83rem;color:#315a47!important;font-weight:650}
+.kl-actions{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:.45rem}
+.kl-action{border:1px solid #25384a;border-radius:4px;color:#25384a;background:transparent;padding:.50rem .65rem;font-size:.85rem;font-weight:650;line-height:1.1;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+.kl-action.main{background:#25384a;color:#fff}
+.kl-action:hover{background:#e7edf0;color:#25384a}
+.kl-action.main:hover{background:#1b2a39;color:white}
+.kl-grid .kt-kart{transform:none!important}
+.kl-grid .kt-kart span{display:block;flex:1}
+.kl-grid .kt-kart::after{content:"İncele →";align-self:flex-start;background:#25384a;border:1px solid #25384a;color:white;border-radius:4px;font-weight:650;font-size:.85rem;padding:.50rem .65rem;display:inline-flex;min-height:36px;box-sizing:border-box;align-items:center;margin-top:auto}
+.kl-details{margin:1rem 0 0;border:1px solid var(--cizgi);border-radius:6px;background:var(--kagit-2);color:var(--murekkep);padding:.7rem 1rem;scroll-margin-top:2rem}
+.kl-details summary{font-weight:700;cursor:pointer;padding:.3rem 0}
+.kl-detail-body{max-width:950px;padding:1rem 0;font-size:.98rem;line-height:1.55}
+.kl-detail-body p{margin:.6rem 0}
+.kl-cover-pair{display:flex;flex-wrap:wrap;gap:1rem;max-width:670px;margin:.5rem 0 1rem}
+.kl-cover-pair figure{margin:0;max-width:200px;flex:1 1 140px}
+.kl-cover-pair img{width:100%;height:230px;object-fit:contain;background:#e7edf0;padding:.3rem;box-sizing:border-box;border-radius:3px}
+.kl-cover-pair figcaption{font-size:.78rem;text-align:center;color:var(--soluk)}
+.kl-detail-body video{display:block;width:100%;max-width:650px;aspect-ratio:16/9;background:#141b20}
+.kl-group .yy-bio{max-width:68rem}
+.kl-more{margin:1rem 0}
+@media(max-width:850px){.kl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+ .kl-grid{grid-template-columns:1fr;gap:.65rem}
+ .kl-card,.kl-grid .kt-kart{display:grid;grid-template-columns:97px minmax(0,1fr);gap:.7rem;padding:.7rem;align-items:start}
+ .kl-card .kl-cover,.kl-grid .kt-kart>img{width:97px;height:140px;grid-row:1/3}
+ .kl-card-body{grid-column:2;gap:.30rem}
+ .kl-card h3,.kl-grid .kt-kart b{font-size:1.1rem}
+ .kl-card .kl-summary{font-size:.83rem}
+ .kl-action{min-height:32px;font-size:.77rem;padding:.4rem .48rem}
+ .kl-grid .kt-kart::after{grid-column:2;min-height:32px;justify-self:start;padding:.4rem .48rem}
+ .kl-group{margin-top:1.55rem}
+ .kl-wrap{padding-left:12px!important;padding-right:12px!important;min-width:0}.kl-head,.kl-nav,.kl-grid,.kl-card-body{min-width:0;overflow-wrap:anywhere}.kl-nav a{max-width:100%;white-space:normal}
+}
+</style>"""
+    def action(label, href, main=False):
+        return f'<a class="kl-action{" main" if main else ""}" href="{E(href)}">{E(label)}</a>'
+    def card(id, title, credit, summary, cover, status, facts, acts, coverhref):
+        badge = 'soon' if status == 'Hazırlanıyor' else 'archive' if status == 'Arşiv' else ''
+        identifier=f' id="{E(id)}"' if id else ''
+        return (f'<article class="kl-card"{identifier}><a class="kl-cover" href="{E(coverhref)}" aria-label="{E(title)}"><img src="{E(cover)}" alt="{E(title)} kapağı" loading="lazy"></a>'
+                f'<div class="kl-card-body"><span class="kl-status {badge}">{E(status)}</span><h3><a href="{E(coverhref)}">{E(title)}</a></h3>'
+                f'<p class="kl-credit">{E(credit)}</p><p class="kl-summary">{E(summary)}</p>'
+                +(f'<p class="kl-facts">{E(facts)}</p>' if facts else '')+
+                f'<div class="kl-actions">{"".join(acts)}</div></div></article>')
+    hh='/api/kitap-hatirla'
+    ih='/api/kitap-insan-hafizasi'
+    hv='20261227-713'; iv='20270101-368'
+    hf='/img/hatirla-ey-denizli-on.webp?v=20261224'
+    hb='/img/hatirla-ey-denizli-arka-20261227-713.png'
+    inf='/img/denizlinin-insan-hafizasi-on-20270101-368.webp'
+    inb='/img/denizlinin-insan-hafizasi-arka-20270101-368.webp'
+    af='/img/kitap-kapak.jpg?v=6'
+    ab='/img/kitap-arka-kapak.jpg?v=1'
+    def download(api,v):
+        return [action('Oku',f'{api}?v={v}',True),action('Web PDF',f'{api}?download=web&v={v}'),action('Tam PDF',f'{api}?download=full&v={v}')]
+    cards=[
+        card('denizlinin-insan-hafizasi','Denizli’nin İnsan Hafızası','Mustafa Ünal · Araştırma',
+             'Yapay zekâ çağında son organik Denizlililer. Antik çağdan bugüne bir şehrin yaşam öyküleri.',inf,'Yayında','368 kişi · 333 sayfa · 1 Ocak 2027',download(ih,iv)+[action('Ayrıntılar','#detay-insan-hafizasi')],'#detay-insan-hafizasi'),
+        card('hatirla-ey-denizli','Hatırla Ey Denizli','Mustafa Ünal · Araştırma',
+             'Denizli üzerine araştırma dosyaları; fotoğraflar, belgeler ve yerel tanıklıklar.',hf,'Yayında','29 bölüm · 713 sayfa · 27 Aralık 2026',download(hh,hv)+[action('Ayrıntılar','#detay-hatirla')],'#detay-hatirla'),
+        card('kitabimiz','Eski Denizli: Denizli’nin Ortak Hafızası','Derleyen: Mustafa Ünal · Fotoğraf albümü',
+             'Meydanlar, çarşılar, okullar, Pamukkale ve ilçelerden seçilmiş arşiv fotoğrafları.',af,'Hazırlanıyor','', [action('Tanıtım','#detay-ortak-hafiza',True)],'#detay-ortak-hafiza')]
+    other=[]
+    for i,(slug,ad,kim,tur,metin,buyuk,*extra) in enumerate(YAYINLAR):
+        u=f'{YAYIN}/kitaplar/{slug}/'; kapak=f'{YAYIN}/img/kapak/{slug}.webp?v={extra[0]}' if extra else f'/img/yayin/{slug}.webp?v=1'
+        soon=bool(extra)
+        other.append(card('',ad,kim+' · '+('Hazırlık' if soon else tur),metin,kapak,'Hazırlanıyor' if soon else 'Yayında','',[action('Kitabı tanı' if soon else 'Kitabı aç',u,True)],u))
+    def pair(front,back):
+        return (f'<div class="kl-cover-pair"><figure><a href="{E(front)}"><img src="{E(front)}" alt="Ön kapak" loading="lazy"></a><figcaption>Ön kapak</figcaption></figure>'
+                f'<figure><a href="{E(back)}"><img src="{E(back)}" alt="Arka kapak" loading="lazy"></a><figcaption>Arka kapak</figcaption></figure></div>')
+    def film(src,poster,title):
+        return f'<p><b>{E(title)}</b></p><video controls playsinline preload="none" poster="{E(poster)}" width="1920" height="1080" aria-label="{E(title)}"><source src="{E(src)}" type="video/mp4"></video>'
+    def details(id,title,body):
+        return f'<details class="kl-details" id="{E(id)}"><summary>{E(title)}</summary><div class="kl-detail-body">{body}</div></details>'
+    # Keep all published facts and historical version notes in the compact detail view.
+    ihbody=pair(inf,inb)+'<p><b>Mustafa Ünal</b> · Yapay zekâ çağında son organik Denizlililer.</p><p>Antik çağdan günümüze Denizli’ye iz bırakmış insanların yaşam öyküleri; arşiv fotoğrafları, belgeler, yazılı kaynaklar ve yerel tanıklıklarla. Hatırla Ey Denizli’nin tamamlayıcı eseri.</p><p>Yayında · 1 Ocak 2027 · 368 kişi · 333 sayfa. İlk basılı baskıya kadar canlı dijital kitap olarak geliştirilecek.</p><div class="kl-actions">'+''.join(download(ih,iv))+'</div>'+film('/filmler/insan-hafizasi-yayinda-20270101-60s.mp4','/filmler/insan-hafizasi-yayinda-20270101-60s.webp','2027’ye özel 60 saniyelik yayın duyurusu')
+    hhbody=pair(hf,hb)+'<p><b>Denizli üzerine araştırma dosyaları</b> · Yayına hazırlayan: Mustafa Ünal.</p><p>Eski Denizli’de yayımlanan araştırmalar, fotoğraflar, belgeler ve tanıklıklar 29 bölüm, 713 sayfalık bir kitapta toplandı. Kaleiçi’nden eski mahallelere, okullardan fabrikalara, ulaşım tarihinden kaybolan yapılara kadar şehrimizin hafızası; kaynakçalar, kronoloji ve kişi, yer, görsel, kurum ve işletme dizinleriyle birlikte.</p><p>İlk yayın 24 Aralık 2026 · Güncelleme 27 Aralık 2026 · 713 sayfa · 17 × 24 cm · Ücretsiz.</p><p>Kapak fotoğrafı: Lise Caddesi, Çatalçeşme, 1965–1966. Türkay Arkadaş arşivi (No. 0635); sağdaki çocuk Türkay Arkadaş’ın kendisi. <a href="/img/hatirla-ey-denizli-3b.webp?v=20261224">Üç boyutlu kapak</a></p><div class="kl-actions">'+''.join(download(hh,hv))+action('Kitabın tamamında ara','https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/ara/')+action('Araştırma dosyaları','/arastirma/')+'</div>'+film('/filmler/hatirla-ey-denizli-tanitim.mp4','/img/hatirla-ey-denizli-3b.webp?v=20261224','30 saniyelik sesli tanıtım')+'<details class="kl-details"><summary>Sürüm geçmişi</summary><p>24.12.2026 — 721 sayfa · 25.12.2026 — 725 sayfa · 26.12.2026 — 527 sayfa (mizanpaj, tipografi, arka kapak, önsöz, sonsöz, teşekkür, portre ve dizinler) · 27.12.2026 — 677 sayfa (esnaf, kebap, türbe, özgün görsel seçkisi, teşekkür ve dizinler) · 27.12.2026 — 688 sayfa (türbe, Eskiköy Müderris Süleyman Efendi, teşekkür ve dizinler) · 27.12.2026 — 713 sayfa (tarihî pazarlar, kronoloji ve dört dizin). İlk basılı baskıya kadar canlı dijital kitap.</p></details>'
+    afbody=pair('/img/kitap-kapak-buyuk.jpg?v=1',ab)+'<p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Ücretsiz dağıtılacak. Derleyen: Mustafa Ünal.</p><p>Kitap üzerinde çalışma sürüyor; şimdilik yalnız tanıtımı yayımlanıyor.</p><div class="kl-actions">'+action('Kitaba fotoğrafınızla katkıda bulunun','/gonder/',True)+'</div>'
+    original=yayinlar_html(E)
+    bio=original.split('<h3 class="yy-ara" id="kurucumuz">Kurucumuz Mustafa Ünal kimdir?</h3>',1)[1].split('<p>Eski Denizli’yi hazırlayan Mustafa Ünal’ın yazdığı',1)[0]
+    # Old anchor URLs are preserved: card ids and aliases. Details IDs remain separate.
+    return css+f"""<div class="kl-wrap">
+<header class="kl-head"><p class="dosya">ESKİ DENİZLİ · KİTAPLIK</p><h1>Eski Denizli <em>kitaplığı</em></h1>
+<p>Denizli’nin ortak hafızası, Mustafa Ünal’ın kitapları, eski kitaplar ve belgeler. Yayımlanmış eserleri ücretsiz okuyabilir, PDF olarak indirebilirsiniz.</p>
+<nav class="kl-nav" aria-label="Kitaplık bölümleri"><a href="#eden-yayinlar">Eski Denizli yayınları</a><a href="#yayinlarimiz">Mustafa Ünal’ın kitapları</a><a href="#eski-kitaplar">Eski kitaplar</a><a href="#belgeler">Gazete ve belgeler</a></nav>
+</header>
+<section class="kl-group" id="eden-yayinlar"><h2>Eski Denizli yayınları</h2>
+<span id="denizlinin-iz-birakan-sahsiyetleri" aria-hidden="true"></span><span id="hatirla-sevgili-denizli" aria-hidden="true"></span>
+<div class="kl-grid">{"".join(cards)}</div>
+{details('detay-insan-hafizasi','Denizli’nin İnsan Hafızası — kapaklar ve tanıtım',ihbody)}
+{details('detay-hatirla','Hatırla Ey Denizli — kapaklar ve sürüm geçmişi',hhbody)}
+{details('detay-ortak-hafiza','Eski Denizli fotoğraf albümü — kapaklar ve tanıtım',afbody)}
+</section>
+<section class="kl-group" id="yayinlarimiz"><h2>Mustafa Ünal’ın kitapları</h2>
+<div class="kl-grid">{"".join(other)}</div>
+{details('kurucumuz','Kurucumuz Mustafa Ünal kimdir?',bio)}
+<p class="kl-more"><a class="kl-action" href="{YAYIN}/#kitaplar">Bütün kitaplar mustafaunal.tr’de →</a></p>
+</section>
+<section class="kl-group" id="eski-kitaplar"><h2>Denizli üzerine eski kitaplar</h2><div class="kl-grid">{"".join(kartlar)}</div></section>
+<section class="kl-group" id="belgeler"><h2>Gazete, dergi ve belgeler</h2><div class="kl-grid">{belge_html}</div><p class="kl-more">Elinizde Denizli’yi anlatan eski bir kitap, dergi ya da gazete varsa <a href="/gonder/">arşivimize katkıda bulunun.</a></p></section>
+</div><script>
+(function(){{function openDetail(){{var h=location.hash.slice(1);if(h==='denizlinin-iz-birakan-sahsiyetleri')h='denizlinin-insan-hafizasi';if(h==='hatirla-sevgili-denizli')h='hatirla-ey-denizli';var el=document.getElementById(h);if(el&&el.tagName==='DETAILS')el.open=true;}}window.addEventListener('hashchange',openDetail);openDetail();}})();
+</script>"""
+
+
 def build(H):
     E, write, layout, MEDYA, nokta = H["E"], H["write"], H["layout"], H["MEDYA"], H["nokta"]
     kartlar = []
@@ -217,20 +347,7 @@ def build(H):
         V = json.loads(vp.read_text(encoding="utf-8"))
         belge_html += (f'<a class="kt-kart" href="/vekiller/"><img src="{MEDYA}/v/{V[0]["id"]}.jpg" alt="" loading="lazy">'
                        f'<span><b>Denizli’nin vekilleri 1920–2020</b><small>{len(V)} özgeçmiş kartı, aranabilir</small></span></a>')
-    body = f"""<header class="sayfa-bas">
-  <p class="dosya">Kitaplık</p>
-  <h1>Eski Denizli <em>kitaplığı</em></h1>
-  <p class="giris">Denizli üzerine eski kitaplar, gazeteler ve belgeler; sayfa sayfa, okunur ve aranabilir halde. Elinizde Denizli’yi anlatan eski bir kitap, dergi ya da gazete varsa taratıp ekleyelim.</p>
-</header>
-{hatirla_tanitim()}
-{sahsiyet_tanitim()}
-<section class="bolum ust-yok kitabimiz" id="kitabimiz">{ortak_hafiza_kapaklari()}
-<div><p class="dosya">Bizim kitabımız · Hazırlanıyor</p><h2>Eski Denizli: Denizli’nin Ortak Hafızası</h2><p>Eski Denizli arşivinden seçilmiş fotoğraflarla Denizli’nin albümü hazırlanıyor: meydanlar, çarşılar, okullar, Pamukkale, ilçeler, kaybolan yapılar ve devlet arşivinden belgeler; yıllarıyla, yerleriyle ve eski-yeni karşılaştırmalarıyla. Ücretsiz dağıtılacak. Derleyen: Mustafa Ünal.</p>
-<p class="hazirlaniyor">Kitap üzerinde çalışma sürüyor; şimdilik yalnız tanıtımı yayımlanıyor. Çıktığında burada ve Eski Denizli sayfasında duyuracağız.</p>
-<p class="dugmeler"><a class="dugme" href="/gonder/">Kitaba fotoğrafınızla katkıda bulunun</a></p></div></section>
-{yayinlar_html(E)}
-<section class="bolum"><h2>Denizli üzerine eski kitaplar</h2><div class="kt-liste">{"".join(kartlar)}</div></section>
-<section class="bolum"><h2>Gazete, dergi ve belgeler</h2><div class="kt-liste">{belge_html}</div></section>"""
+    body = standard_kitaplik(E, kartlar, belge_html)
     write("/kitaplik/", layout("/kitaplik/", "Kitaplık", body,
                                desc="Eski Denizli kitaplığı: Küçük Denizli Tarihi (1945), İstiklal Harbi gazetesi, L’Illustration 1950, vekil kartları.",
                                cls="kitaplik-s"))
