@@ -264,5 +264,31 @@
       "url": "https://www.denizli.bel.tr/etkinlikler",
       "bag": "Dünden bugüne Denizli’nin müzik hafızası."
     }
+  },
+  "2027-01-01": {
+    "no": "1152",
+    "baslik": "Denizlispor’un kuruluş kadrosu",
+    "surmanset": "Şehrin spor hafızası",
+    "altyazi": "1966 · Denizlispor’un kuruluş kadrosu. Eski Denizli arşivi, No. 1152.",
+    "agiz": {
+      "kelime": "Gargavı",
+      "anlam": "Kar ve pekmezle yapılan yiyecek",
+      "yore": "Çağırgan, Tavas",
+      "kaynak": "Himmet Büke, 2020, s. 134",
+      "url": "https://www.academia.edu/125386087/Denizli_A%C4%9Fz%C4%B1ndan_Derleme_S%C3%B6zl%C3%BC%C4%9F%C3%BCne_Katk%C4%B1lar",
+      "ornek": "",
+      "ornek_kaynak": "",
+      "ornek_url": ""
+    },
+    "alt_kose": {
+      "no": "1160",
+      "eski_baslik": "Denizli Hilal futbol takımı",
+      "eski_kunye": "1928 · Eski Denizli arşivi",
+      "baslik": "Kayak sezonu başladı",
+      "metin": "Denizli Kayak Merkezi, 31 Aralık’ta yeni sezonu açtı.",
+      "kaynak": "Denizli Büyükşehir Belediyesi",
+      "url": "https://deski.gov.tr/haber/denizli-kayak-merkezi-yeni-sezona-merhaba-diyor",
+      "bag": "Dünden bugüne Denizli’nin spor hafızası."
+    }
   }
 }
