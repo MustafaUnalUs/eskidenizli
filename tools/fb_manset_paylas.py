@@ -280,8 +280,10 @@ def arsivle(bilgi, resim):
             with Image.open(mevcut_jpg) as im0:
                 boyut_ok = im0.size == (1080, 1680)
             tam = (onayli.get("gun") == iso and boyut_ok
-                   and onayli.get("no") and onayli.get("tarih") and onayli.get("sayi")
-                   and all(onayli.get("denizli_agzi", {}).get(x) for x in ("kelime", "anlam", "kaynak", "url", "ornek"))
+                   and all(onayli.get(x) for x in ("tarih", "sayi", "baslik", "alt", "no", "link"))
+                   and all(onayli.get("denizli_agzi", {}).get(x) for x in ("kelime", "anlam", "kaynak", "url"))
+                   # A documented definition is valid even when the source has no sample sentence.
+                   # Do not invent an example or overwrite the checked page just for this.
                    and all(onayli.get("sol_haber", {}).get(x) for x in ("baslik", "kaynak", "url", "ses_metni"))
                    and all(onayli.get("sag_haber", {}).get(x) for x in ("baslik", "kaynak", "url", "ses_metni"))
                    and onayli.get("odak"))
@@ -306,6 +308,13 @@ def arsivle(bilgi, resim):
             # 1080 piksel genişlik = 13,5 cm → yaklaşık 203 dpi
             sayfalar[0].save(os.path.join(rd, "pdf", ay + ".pdf"), "PDF", save_all=True, append_images=sayfalar[1:], resolution=203.2)
     print("Arşive kaydedildi:", iso)
+    # Normal FB/IG posts should use the same immutable checked page, not a later RSS screenshot.
+    if onayli_koru:
+        with open(mevcut_jpg, "rb") as f:
+            resim = f.read()
+        for alan in ("tarih", "sayi", "baslik", "alt", "no", "link"):
+            bilgi[alan] = onayli[alan]
+    return resim
 
 
 def yalniz_hikaye():
@@ -362,7 +371,8 @@ def main():
         print("Deneme: Facebook'a gönderilmedi.")
         return
     try:
-        arsivle(bilgi, resim)  # önce arşiv: paylaşım aksasa da günün sayfası kaybolmasın
+        resim = arsivle(bilgi, resim)  # kaynaklı mevcut sayfayı normal gönderide de koru
+        yazi = metin(bilgi)
     except Exception as e:
         print("Arşive kaydedilemedi:", e)
     gonder(resim, yazi, bilgi)
