@@ -1,98 +1,96 @@
 {
-  "tarih": "1 Ocak 2027 Cuma",
-  "sayi": "Yıl 13 · Sayı 4.444",
-  "baslik": "Denizlispor’un kuruluş kadrosu",
-  "alt": "1966 · Denizlispor’un kuruluş kadrosu. Eski Denizli arşivi, No. 1152.",
-  "no": "No. 1152",
-  "link": "https://eskidenizli.com/foto/1152/",
-  "surmanset": "Şehrin spor hafızası",
-  "denizli_agzi": {
-    "kelime": "Gargavı",
-    "anlam": "Kar ve pekmezle yapılan yiyecek",
-    "yore": "Çağırgan, Tavas",
-    "kaynak": "Himmet Büke, 2020, s. 134",
-    "url": "https://www.academia.edu/125386087/Denizli_A%C4%9Fz%C4%B1ndan_Derleme_S%C3%B6zl%C3%BC%C4%9F%C3%BCne_Katk%C4%B1lar",
-    "ornek": "",
-    "ornek_kaynak": "",
-    "ornek_url": ""
-  },
-  "tarihte_bugun": {
-    "ust": "Tarihte bugün · Türkiye",
-    "baslik": "1 Ocak 1929",
-    "metin": "Millet Mektepleri açıldı.",
-    "kaynak": "Kültür ve Turizm Bakanlığı",
-    "url": "https://www.ktb.gov.tr/TR-96336/1929.html"
-  },
-  "hava": {
-    "d": "parçalı az bulutlu",
-    "metin": "Denizli: 0–12°C, parçalı az bulutlu hava bekleniyor.",
-    "kaynak": "Mynet · 1 Ocak tahmini",
-    "url": "https://www.mynet.com/hava-durumu/denizli-hava-durumu-bugun"
-  },
-  "fiyat": {
-    "gun": "2026-12-31",
-    "dolar": 51.84,
-    "euro": 54.87,
-    "altin": 5982.82,
-    "kaynak": [
-      "Canlı Para · 31 Aralık 18.05",
-      "Serbest piyasa",
-      "https://canlipara.com.tr/haberler/usdtry-gun-sonu-51-84-tl-dolar-yukseliste-31-aralik-2026/1865"
-    ]
-  },
-  "gundem": {
-    "gun": "2027-01-01",
-    "denizli": [
-      {
-        "baslik": "Kayak sezonu başladı",
-        "kaynak": "Denizli Büyükşehir Belediyesi",
-        "url": "https://deski.gov.tr/haber/denizli-kayak-merkezi-yeni-sezona-merhaba-diyor"
-      }
-    ],
-    "turkiye": []
-  },
+ "tarih": "1 Ocak 2027 Cuma",
+ "sayi": "Yıl 13 · Sayı 4.444",
+ "baslik": "Denizlispor’un kuruluş kadrosu",
+ "alt": "1966 · Denizlispor’un kuruluş kadrosu. Eski Denizli arşivi, No. 1152.",
+ "no": "No. 1152",
+ "link": "https://eskidenizli.com/foto/1152/",
+ "surmanset": "Şehrin spor hafızası",
+ "denizli_agzi": {
+  "kelime": "Gargavı",
+  "anlam": "Kar ve pekmezle yapılan yiyecek (Çağırgan, Tavas)",
+  "url": "https://www.academia.edu/125386087/Denizli_A%C4%9Fz%C4%B1ndan_Derleme_S%C3%B6zl%C3%BC%C4%9F%C3%BCne_Katk%C4%B1lar",
+  "kaynak": "Himmet Büke, 2020, s. 134"
+ },
+ "tarihte_bugun": {
+  "ust": "Tarihte bugün · Denizli",
+  "baslik": "1 Ocak 1934",
+  "metin": "Yılbaşı günü Denizli."
+ },
+ "hava": {
+  "gzHava": "",
+  "en": "11",
+  "ek": "-4",
+  "d": "sisli",
+  "dg": "08:18",
+  "bt": "17:54",
+  "metin": "Denizli: 11°, kapalı"
+ },
+ "gundem": {
   "gun": "2027-01-01",
-  "hikaye_sayfa_haklari": "dogrulandi",
-  "sol_haber": {
-    "baslik": "Denizli Hilal futbol takımı",
-    "kaynak": "1928 · Eski Denizli arşivi",
-    "url": "https://eskidenizli.com/foto/1160/",
-    "ses_metni": "Bin dokuz yüz yirmi sekiz. Denizli Hilal futbol takımı.",
-    "gorsel_turu": "haklari_dogrulandi",
-    "yayina_esas_gun": "2027-01-01"
-  },
-  "sag_haber": {
-    "baslik": "Kayak sezonu başladı",
-    "kaynak": "Denizli Büyükşehir Belediyesi",
-    "url": "https://deski.gov.tr/haber/denizli-kayak-merkezi-yeni-sezona-merhaba-diyor",
-    "ses_metni": "Denizli Kayak Merkezi, otuz bir Aralıkta yeni sezonu açtı.",
-    "gorsel_turu": "ozgun_bilgi_karti",
-    "yayina_esas_gun": "2027-01-01"
-  },
-  "odak": {
-    "manset": [
-      60,
-      369,
-      685,
-      1080
-    ],
-    "agiz": [
-      60,
-      1090,
-      1020,
-      1240
-    ],
-    "arsiv": [
-      60,
-      1245,
-      535,
-      1550
-    ],
-    "guncel": [
-      545,
-      1245,
-      1020,
-      1550
-    ]
-  }
+  "denizli": [
+   {
+    "baslik": "Denizli’de oğlunu kurtarmak için yanan daireye giren baba yaşamını yitirdi",
+    "kaynak": "Aydınlık",
+    "url": "https://www.aydinlik.com.tr/haber/denizlide-yanginda-oglunu-kurtarmaya-calisan-baba-oldu-606271",
+    "zaman": "2026-12-31T23:03:00.000Z"
+   }
+  ],
+  "turkiye": [
+   {
+    "baslik": "Beşiktaş'ın 2026 karnesi...",
+    "kaynak": "Duhuliye",
+    "url": "https://www.duhuliye.com/futbol/besiktasin-2026-karnesi-23525",
+    "zaman": "2026-12-31T21:10:00.000Z"
+   },
+   {
+    "baslik": "Bugün başladı: 1,2 milyon kişiyi ilgilendiriyor01 Ocak 2027 15:30 CumaSON DAKİKA",
+    "kaynak": "Yeni Şafak",
+    "url": "https://www.yenisafak.com/ekonomi/turkiye-ekonomisi",
+    "zaman": "2026-12-31T16:58:00.000Z"
+   }
+  ]
+ },
+ "fiyat": {
+  "gun": "2027-01-01",
+  "dolar": 51.6922,
+  "euro": 54.7361,
+  "altin": 5963.43,
+  "kaynak": [
+   "TCMB",
+   "Kapalıçarşı"
+  ]
+ },
+ "defter": {
+  "metin": "“Eski Denizli'ye hoş geldiniz. Bu defter sizin; bir hatıranızı, bir selamınızı bırakın. Fotoğraflarda tanıdığınız bir yer ya da yüz varsa yazın, birlikte tamamlayalım”",
+  "kim": "Mustafa Ünal, Denizli · 23 gün önce"
+ },
+ "okura_soru": "Fotoğraf No. 1319",
+ "odak": {
+  "agiz": [
+   56,
+   433,
+   1024,
+   474
+  ],
+  "manset": [
+   56,
+   474,
+   1024,
+   1052
+  ],
+  "tarih": [
+   698,
+   652,
+   1026,
+   795
+  ],
+  "guncel": [
+   542,
+   1319,
+   1021,
+   1510
+  ]
+ },
+ "gun": "2027-01-01"
 }
