@@ -290,5 +290,31 @@
       "url": "https://deski.gov.tr/haber/denizli-kayak-merkezi-yeni-sezona-merhaba-diyor",
       "bag": "Dünden bugüne Denizli’nin spor hafızası."
     }
+  },
+  "2027-01-02": {
+    "no": "0100",
+    "baslik": "Delikliçınar Meydanı, 1961",
+    "surmanset": "Şehrin meydan hafızası",
+    "altyazi": "1961 · Delikliçınar Meydanı ve Kışla (Lise) Caddesi. Foto Cengiz Denizli.",
+    "agiz": {
+      "kelime": "Busale",
+      "anlam": "Geçen yıl",
+      "yore": "Çağırgan, Tavas",
+      "kaynak": "Himmet Büke, 2020, s. 134",
+      "url": "https://dergipark.org.tr/en/download/article-file/1195868#page=4",
+      "ornek": "",
+      "ornek_kaynak": "",
+      "ornek_url": ""
+    },
+    "alt_kose": {
+      "no": "0095",
+      "eski_baslik": "Bayramyeri Meydanı",
+      "eski_kunye": "1961 · Eski Denizli arşivi",
+      "baslik": "Denizli yeni yılı ışıklarla karşıladı",
+      "metin": "Yeni yıl için Delikliçınar ve Bayramyeri meydanları ışıklandırıldı.",
+      "kaynak": "Denizli Yeni Olay / İHA",
+      "url": "https://www.denizliyeniolay.com/guncel/135148-denizli-2027yi-isil-isil-karsiladi",
+      "bag": "Dünden bugüne Denizli’nin meydan hafızası."
+    }
   }
 }

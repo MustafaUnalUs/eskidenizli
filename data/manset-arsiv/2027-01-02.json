@@ -1,0 +1,98 @@
+{
+  "tarih": "2 Ocak 2027 Cumartesi",
+  "sayi": "Yıl 13 · Sayı 4.445",
+  "baslik": "Delikliçınar Meydanı, 1961",
+  "alt": "1961 · Delikliçınar Meydanı ve Kışla (Lise) Caddesi. Foto Cengiz Denizli.",
+  "no": "No. 0100",
+  "link": "https://eskidenizli.com/foto/0100/",
+  "surmanset": "Şehrin meydan hafızası",
+  "denizli_agzi": {
+    "kelime": "Busale",
+    "anlam": "Geçen yıl",
+    "yore": "Çağırgan, Tavas",
+    "kaynak": "Himmet Büke, 2020, s. 134",
+    "url": "https://dergipark.org.tr/en/download/article-file/1195868#page=4",
+    "ornek": "",
+    "ornek_kaynak": "",
+    "ornek_url": ""
+  },
+  "tarihte_bugun": {
+    "ust": "Tarihte bugün · Türkiye",
+    "baslik": "2 Ocak 1935",
+    "metin": "Soyadı Kanunu uygulanmaya başlandı.",
+    "kaynak": "Atatürk Araştırma Merkezi",
+    "url": "https://atam.gov.tr/wp-content/uploads/2023/10/TURKIYE-CUMHURIYETI-TARIHI-2a.pdf#page=548"
+  },
+  "hava": {
+    "d": "kapalı",
+    "metin": "Denizli: 3–14°C, kapalı hava bekleniyor.",
+    "kaynak": "Mynet · 2 Ocak tahmini",
+    "url": "https://www.mynet.com/hava-durumu/denizli-15-gunluk-hava-durumu"
+  },
+  "fiyat": {
+    "gun": "2027-01-01",
+    "dolar": 51.84,
+    "euro": 55.3,
+    "altin": 5963.99,
+    "kaynak": [
+      "Canlı Para · 1 Ocak 18.05",
+      "Serbest piyasa",
+      "https://canlipara.com.tr/haberler/cuma-kapanis-bulteni-dolar-yukseliste-euro-yukseliste-gram-altin-5963-99-tl-1-ocak-2027/1915"
+    ]
+  },
+  "gundem": {
+    "gun": "2027-01-02",
+    "denizli": [
+      {
+        "baslik": "Denizli yeni yılı ışıklarla karşıladı",
+        "kaynak": "Denizli Yeni Olay / İHA",
+        "url": "https://www.denizliyeniolay.com/guncel/135148-denizli-2027yi-isil-isil-karsiladi"
+      }
+    ],
+    "turkiye": []
+  },
+  "gun": "2027-01-02",
+  "hikaye_sayfa_haklari": "dogrulandi",
+  "sol_haber": {
+    "baslik": "Bayramyeri Meydanı",
+    "kaynak": "1961 · Eski Denizli arşivi",
+    "url": "https://eskidenizli.com/foto/0095/",
+    "ses_metni": "Bin dokuz yüz altmış bir. Bayramyeri Meydanı.",
+    "gorsel_turu": "haklari_dogrulandi",
+    "yayina_esas_gun": "2027-01-02"
+  },
+  "sag_haber": {
+    "baslik": "Denizli yeni yılı ışıklarla karşıladı",
+    "kaynak": "Denizli Yeni Olay / İHA · 1 Ocak 2027",
+    "url": "https://www.denizliyeniolay.com/guncel/135148-denizli-2027yi-isil-isil-karsiladi",
+    "ses_metni": "Yeni yıl için Delikliçınar ve Bayramyeri meydanları ışıklandırıldı.",
+    "gorsel_turu": "ozgun_bilgi_karti",
+    "yayina_esas_gun": "2027-01-02"
+  },
+  "odak": {
+    "manset": [
+      60,
+      369,
+      685,
+      1080
+    ],
+    "agiz": [
+      60,
+      1090,
+      1020,
+      1240
+    ],
+    "arsiv": [
+      60,
+      1245,
+      535,
+      1550
+    ],
+    "guncel": [
+      545,
+      1245,
+      1020,
+      1550
+    ]
+  }
+}
